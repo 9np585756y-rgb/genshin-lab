@@ -1,0 +1,209 @@
+{
+  "version": "55",
+  "scope": "公式プロフィール・Wiki・任務資料に基づく役職。時点に注意。chartOrgは相関図上の補助的な所属枠で元データを変更しない。",
+  "roles": [
+    {
+      "id": "10000003",
+      "role": "代理団長（遠征時）",
+      "rank": 0,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%A2%E3%83%B3%E3%83%89",
+      "note": "ファルカの遠征中の役職。帰還後の現職は断定しない。"
+    },
+    {
+      "id": "10000128",
+      "role": "大団長・北風騎士",
+      "rank": 0,
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%95%E3%82%A1%E3%83%AB%E3%82%AB"
+    },
+    {
+      "id": "10000014",
+      "role": "助祭・アイドル",
+      "rank": 1,
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%90%E3%83%BC%E3%83%90%E3%83%A9"
+    },
+    {
+      "id": "10000015",
+      "role": "騎兵隊長",
+      "rank": 1,
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E5%BA%8F%E7%AB%A0"
+    },
+    {
+      "id": "10000006",
+      "role": "図書館司書",
+      "rank": 1,
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E5%BA%8F%E7%AB%A0"
+    },
+    {
+      "id": "10000021",
+      "role": "偵察騎士",
+      "rank": 2,
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E5%BA%8F%E7%AB%A0"
+    },
+    {
+      "id": "10000051",
+      "role": "遊撃小隊隊長",
+      "rank": 1,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%A2%E3%83%B3%E3%83%89"
+    },
+    {
+      "id": "10000038",
+      "role": "首席錬金術師・調査小隊長",
+      "rank": 1,
+      "sourceUrl": "https://wiki.hoyolab.com/pc/genshin/entry/47/?lang=ja-jp"
+    },
+    {
+      "id": "10000043",
+      "role": "錬金術師・アルベドの助手",
+      "rank": 2,
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%B9%E3%82%AF%E3%83%AD%E3%83%BC%E3%82%B9"
+    },
+    {
+      "id": "10000034",
+      "role": "騎士団のメイド",
+      "rank": 2,
+      "sourceUrl": "https://wiki.hoyolab.com/pc/genshin/entry/40?lang=ja-jp"
+    },
+    {
+      "id": "10000080",
+      "role": "前進測量士",
+      "rank": 2,
+      "sourceUrl": "https://wiki.hoyolab.com/pc/genshin/entry/3462?lang=ja-jp"
+    },
+    {
+      "id": "10000027",
+      "role": "璃月七星・天権",
+      "rank": 0,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E5%87%9D%E5%85%89"
+    },
+    {
+      "id": "10000042",
+      "role": "璃月七星・玉衡",
+      "rank": 0,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E5%88%BB%E6%99%B4"
+    },
+    {
+      "id": "10000037",
+      "role": "璃月七星全体の秘書",
+      "rank": 1,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E7%94%98%E9%9B%A8"
+    },
+    {
+      "id": "10000093",
+      "role": "仙人・留雲借風真君",
+      "rank": 1,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%92%83%E6%9C%88"
+    },
+    {
+      "id": "10000066",
+      "role": "社奉行・神里家当主",
+      "rank": 0,
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E7%A5%9E%E9%87%8C%E7%B6%BE%E4%BA%BA"
+    },
+    {
+      "id": "10000002",
+      "role": "神里家長女・祭事担当",
+      "rank": 1,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%A8%B2%E5%A6%BB"
+    },
+    {
+      "id": "10000050",
+      "role": "神里家の家司",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%83%88%E3%83%BC%E3%83%9E"
+    },
+    {
+      "id": "10000069",
+      "role": "レンジャー長",
+      "rank": 0,
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%BB%E3%83%8E/プロフィール"
+    },
+    {
+      "id": "10000067",
+      "role": "見習いレンジャー・学生",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%B3%E3%83%AC%E3%82%A4"
+    },
+    {
+      "id": "10000071",
+      "role": "大マハマトラ",
+      "rank": 0,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%BB%E3%83%8E"
+    },
+    {
+      "id": "10000078",
+      "role": "教令院の書記",
+      "rank": 1,
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%A2%E3%83%AB%E3%83%8F%E3%82%A4%E3%82%BC%E3%83%B3"
+    },
+    {
+      "id": "10000087",
+      "role": "最高審判官",
+      "rank": 0,
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%8C%E3%83%B4%E3%82%A3%E3%83%AC%E3%83%83%E3%83%88"
+    },
+    {
+      "id": "10000091",
+      "role": "棘薔薇の会 会長",
+      "rank": 0,
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%8A%E3%83%B4%E3%82%A3%E3%82%A2/プロフィール"
+    },
+    {
+      "id": "10000098",
+      "role": "決闘代理人",
+      "rank": 1,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AF%E3%83%AD%E3%83%AA%E3%83%B3%E3%83%87"
+    },
+    {
+      "id": "10000095",
+      "role": "看護師長",
+      "rank": 1,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%B7%E3%82%B0%E3%82%A6%E3%82%A3%E3%83%B3"
+    },
+    {
+      "id": "10000084",
+      "role": "魔術師",
+      "rank": 1,
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%AA%E3%83%8D",
+      "chartOrg": "壁炉の家"
+    },
+    {
+      "id": "10000083",
+      "role": "魔術師助手",
+      "rank": 2,
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%AA%E3%83%8D%E3%83%83%E3%83%88",
+      "chartOrg": "壁炉の家"
+    },
+    {
+      "id": "10000085",
+      "role": "潜水士",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%95%E3%82%A9%E3%83%B3%E3%83%86%E3%83%BC%E3%83%8C",
+      "chartOrg": "壁炉の家"
+    },
+    {
+      "id": "10000096",
+      "role": "壁炉の家の長・お父様",
+      "rank": 0,
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E5%A3%81%E7%82%89%E3%81%AE%E5%AE%B6",
+      "chartOrg": "壁炉の家"
+    },
+    {
+      "id": "10000106",
+      "role": "炎神・ナタの指導者",
+      "rank": 0,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AF%E3%82%A4%E3%83%83%E3%82%AF%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%88%E8%AA%AC%E6%98%8E%E6%96%87"
+    },
+    {
+      "id": "10000107",
+      "role": "黒曜石の老婆",
+      "rank": 1,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AF%E3%82%A4%E3%83%83%E3%82%AF%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%88%E8%AA%AC%E6%98%8E%E6%96%87"
+    },
+    {
+      "id": "10000110",
+      "role": "栄養士・コーチ",
+      "rank": 1,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%A4%E3%82%A2%E3%83%B3%E3%82%B5"
+    }
+  ]
+}

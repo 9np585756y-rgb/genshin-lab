@@ -1,8 +1,8 @@
-/* GENSHIN LAB v0.8 — local, source-backed stat UI */
+/* GENSHIN LAB v0.9 — local, source-backed stat UI */
 (function(){
 const cache=new Map();
 const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
-function load(file){if(!cache.has(file)){const p=fetch('data/'+file+'.json?v=0.8',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});cache.set(file,p);p.catch(()=>cache.delete(file))}return cache.get(file)}
+function load(file){if(!cache.has(file)){const p=fetch('data/'+file+'.json?v=0.9',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});cache.set(file,p);p.catch(()=>cache.delete(file))}return cache.get(file)}
 const number=(v,dp=0)=>Number.isFinite(v)?v.toLocaleString('ja-JP',{minimumFractionDigits:dp,maximumFractionDigits:dp}):'—';
 function specialized(v,type){return Number.isFinite(v)?type==='FIGHT_PROP_ELEMENT_MASTERY'?number(v):number(v*100,1)+'%':'—'}
 function phase(s,level,after){let i=s.promotion.findIndex(x=>level<=x.maxlevel);if(i<0)i=s.promotion.length-1;if(after&&s.promotion[i]?.maxlevel===level&&i<s.promotion.length-1)i++;return s.promotion[i]}

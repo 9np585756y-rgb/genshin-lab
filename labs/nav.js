@@ -1,5 +1,6 @@
 (() => {
   const labs = [
+    ["npcs.html", "NPC図鑑", "未プレイアブル人物", "✦"],
     ["wish.html", "GACHA LAB", "祈願を試す", "✧"],
     ["party.html", "PARTY LAB", "編成と育成", "◇"],
     ["collection.html", "COLLECTION LAB", "手持ちと育成", "◇"],
@@ -12,6 +13,7 @@
       "図鑑",
       [
         ["index.html", "キャラクター"],
+        ["npcs.html", "未プレイアブルキャラ"],
         ["equipment.html?kind=weapons", "武器"],
         ["equipment.html?kind=artifacts", "聖遺物"],
       ],

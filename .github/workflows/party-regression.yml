@@ -31,6 +31,7 @@ jobs:
           node tests/browser-smoke.cjs
           node tests/labs-browser.cjs
           node tests/media-browser.cjs
+          node tests/npcs-browser.cjs
       - name: Check deployed Pages version and rotation
         if: github.ref == 'refs/heads/main'
         env:
@@ -39,7 +40,7 @@ jobs:
           version=$(grep -oE 'Ver\.[0-9]+\.[0-9]+' party.html | head -1)
           for i in {1..12}; do
             if curl -fsS --max-time 10 "$PARTY_TEST_URL?v=${version#Ver.}&check=$i" | grep -Fq "$version"; then
-              if node tests/browser-smoke.cjs && LABS_URL="${PARTY_TEST_URL%party.html}" node tests/media-browser.cjs; then exit 0; fi
+              if node tests/browser-smoke.cjs && LABS_URL="${PARTY_TEST_URL%party.html}" node tests/media-browser.cjs && LABS_URL="${PARTY_TEST_URL%party.html}" node tests/npcs-browser.cjs; then exit 0; fi
               echo 'Pages assets or app not ready; retrying'
             fi
             sleep 5

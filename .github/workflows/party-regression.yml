@@ -1,0 +1,22 @@
+name: PARTY LAB regression
+on:
+  push:
+    branches: [main, 'dev/rotation-charges-021']
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  node-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run repository tests
+        run: |
+          for test in tests/*.mjs; do
+            echo "Running $test"
+            node "$test" || exit 1
+          done

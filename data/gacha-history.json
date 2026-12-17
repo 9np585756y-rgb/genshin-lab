@@ -6797,17 +6797,23 @@
       "end": "2025-10-21",
       "five": [
         "13516",
-        "15508",
-        "13505"
+        "15508"
       ],
-      "four": [],
+      "four": [
+        "11405",
+        "12401",
+        "13407",
+        "15403",
+        "14401"
+      ],
       "banners": [
         {
           "title": "神鋳賦形",
-          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-09-30-weapon-62-ja.jpg",
-          "source": "https://himapoke.com/genshin/gacha-history"
+          "url": "https://prcdn.freetls.fastly.net/release_image/96124/352/96124-352-dea68a7dfafe8ededf5eb54c59c9df80-1200x675.jpg?auto=webp&bg-color=fff&fit=bounds&format=jpeg&height=1350&quality=85%2C75&width=1950",
+          "source": "https://prtimes.jp/main/html/rd/p/000000352.000096124.html"
         }
-      ]
+      ],
+      "pickupSource": "https://prtimes.jp/main/html/rd/p/000000352.000096124.html"
     },
     {
       "id": "weapon-2025-10-22",

@@ -33,6 +33,12 @@ jobs:
           node tests/media-browser.cjs
           node tests/npcs-browser.cjs
           node tests/voices-browser.cjs
+      - name: Check live Furina external audio (experimental)
+        continue-on-error: true
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/genshin-voice-server.log 2>&1 &
+          for i in {1..10}; do curl -fsS http://127.0.0.1:8765/voices.html >/dev/null && break; sleep 1; done
+          node tests/voice-live.cjs
       - name: Check deployed Pages version and rotation
         if: github.ref == 'refs/heads/main'
         env:

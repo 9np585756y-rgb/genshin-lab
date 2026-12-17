@@ -1,7 +1,27 @@
 {
-  "version": "52",
-  "scope": "フリーナ日本語18項目のタイトルと要旨、短い引用、公式映像2本。個別音声は未確認、音声同梱なし。確認済み音源用インラインプレイヤー対応。",
+  "version": "53",
+  "scope": "フリーナ日本語18項目と外部音源試聴1件、公式映像2本。音声ファイルは同梱せず、外部公開プレビューを利用。",
   "lines": [
+    {
+      "character": "10000089",
+      "id": "furina-preview",
+      "category": "試聴実験",
+      "title": "任務会話・通り名（試聴テスト）",
+      "language": "ja",
+      "source": "https://huggingface.co/datasets/simon3000/genshin-voice",
+      "textSource": "https://huggingface.co/datasets/simon3000/genshin-voice",
+      "summary": "尋ねられるたびに、その場で思いついた通り名を名乗っていたと説明する。",
+      "filePage": null,
+      "audioUrl": null,
+      "preview": {
+        "dataset": "simon3000/genshin-voice",
+        "row": 1382,
+        "file": "Japanese\\VO_LQ\\VO_furina\\vo_CLLQ002_21_furina_14.wem",
+        "speaker": "Furina",
+        "language": "Japanese"
+      },
+      "verification": "公開データセットAPIで日本語WAVのURL取得確認。外部配信の可用性・許諾は保証されない。"
+    },
     {
       "character": "10000089",
       "id": "furina-hello",

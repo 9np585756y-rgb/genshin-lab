@@ -373,8 +373,8 @@ export function openEditor(p, i, apply, descriptions = {}) {
     return section("聖遺物スコア計算機",
       sel("scoreMode","評価方式",modes,scoreMode)+
       '<p class="muted">評価対象：'+esc(subKeys.filter(k=>weights[k]).map(k=>subNames[k]).join("・")||"なし")+'</p>'+
-      '<div class="score-metrics"><div>現在の育成・会心スコア<strong id="score-current-cv">'+fmt(total.cv,1)+'</strong></div><div>運用別スコア<strong id="score-current-role">'+fmt(total.score,1)+'</strong></div></div>'+
-      note("会心スコア＝会心率×2＋会心ダメージ。運用別は評価対象サブステの平均強化回数相当×6.605。メイン・武器・セット効果は除外。実数は既定の評価対象外です。チャージ必要量や反応条件は未判定。")+
+      '<div class="score-metrics"><div>現在の入力合計・会心<strong id="score-current-cv">'+fmt(total.cv,1)+'</strong></div><div>運用別スコア<strong id="score-current-role">'+fmt(total.score,1)+'</strong></div></div>'+
+      note("会心スコア＝会心率×2＋会心ダメージ。運用別は評価対象サブステの平均強化回数相当×6.605。メイン・武器・セット効果は除外。手動補正を合計欄に混ぜた場合はスコアにも含まれます。実数は既定の評価対象外です。チャージ必要量や反応条件は未判定。")+
       '<h4>部位ごとに計算（任意）</h4>'+note("ゲーム内のサブステータスを入力。数値は現在の画面内のみ保持し、反映すると5部位の合計で育成欄を置き換えます。")+
       bodyRows+'<div class="score-metrics"><div>入力合計・会心<strong id="score-draft-cv">0</strong></div><div>入力合計・運用別<strong id="score-draft-role">0</strong></div></div>'+
       '<button type="button" class="primary" data-score-apply>5部位の合計を育成に反映</button>');

@@ -151,6 +151,7 @@ async function init() {
           "　"
         : "") +
       (rows.length ? "該当 " + rows.length + "本" : "該当映像は未収録です。") +
+      (version ? '　<a class="film-event-link" href="events.html?version='+encodeURIComponent(version)+'">Ver.'+esc(version)+'のイベント履歴 ↗</a>' : "") +
       (!rows.length && type
         ? '<button data-genre="">種類をすべてに戻す</button>'
         : "");

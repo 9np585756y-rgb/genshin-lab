@@ -1,7 +1,20 @@
 {
-  "version": "51",
-  "scope": "フリーナ日本語6件の資料リンク・公式YouTube2本。個別音声の直接URL・再生は未確認。ゲーム音声の同梱なし。",
+  "version": "52",
+  "scope": "フリーナ日本語18項目のタイトルと要旨、短い引用、公式映像2本。個別音声は未確認、音声同梱なし。確認済み音源用インラインプレイヤー対応。",
   "lines": [
+    {
+      "character": "10000089",
+      "id": "furina-hello",
+      "category": "日常",
+      "title": "初めまして…",
+      "language": "ja",
+      "source": "https://wikiwiki.jp/genshinwiki/フリーナ",
+      "textSource": "https://wikiwiki.jp/genshinwiki/フリーナ",
+      "summary": "フォンテーヌの人気スターとして自己紹介する。",
+      "filePage": "https://genshin-impact.fandom.com/wiki/File:VO_JA_Furina_Hello.ogg",
+      "audioUrl": null,
+      "verification": "台詞の要旨を確認・直接音源未確認"
+    },
     {
       "character": "10000089",
       "id": "furina-tea",
@@ -11,7 +24,153 @@
       "source": "https://genshin-impact.fandom.com/wiki/Furina/Voice-Overs/Japanese",
       "filePage": "https://genshin-impact.fandom.com/wiki/File:VO_JA_Furina_Chat_-_Tea_Party.ogg",
       "audioUrl": null,
-      "verification": "資料にファイル名掲載・外部ページの現時点の再生可否未確認"
+      "verification": "資料にファイル名掲載・外部ページの現時点の再生可否未確認",
+      "summary": "お茶会の作法を旅人に教えると申し出る。",
+      "textSource": "https://wikiwiki.jp/genshinwiki/フリーナ"
+    },
+    {
+      "character": "10000089",
+      "id": "furina-fun",
+      "category": "日常",
+      "title": "世間話・面白いこと",
+      "language": "ja",
+      "source": "https://wikiwiki.jp/genshinwiki/フリーナ",
+      "textSource": "https://wikiwiki.jp/genshinwiki/フリーナ",
+      "summary": "退屈を訴え、面白い出来事を求める。",
+      "filePage": "https://genshin-impact.fandom.com/wiki/File:VO_JA_Furina_Chat_-_Fun.ogg",
+      "audioUrl": null,
+      "verification": "台詞の要旨を確認・直接音源未確認"
+    },
+    {
+      "character": "10000089",
+      "id": "furina-popularity",
+      "category": "日常",
+      "title": "世間話・人気",
+      "language": "ja",
+      "source": "https://wikiwiki.jp/genshinwiki/フリーナ",
+      "textSource": "https://wikiwiki.jp/genshinwiki/フリーナ",
+      "summary": "人気者ならではの悩みを語る。",
+      "filePage": null,
+      "audioUrl": null,
+      "verification": "台詞の要旨を確認・直接音源未確認"
+    },
+    {
+      "character": "10000089",
+      "id": "furina-sun",
+      "category": "天候",
+      "title": "晴れの日…",
+      "language": "ja",
+      "source": "https://wikiwiki.jp/genshinwiki/フリーナ",
+      "textSource": "https://wikiwiki.jp/genshinwiki/フリーナ",
+      "summary": "日差しの暑さを舞台照明になぞらえる。",
+      "filePage": "https://genshin-impact.fandom.com/wiki/File:VO_JA_Furina_When_the_Sun_Is_Out.ogg",
+      "audioUrl": null,
+      "verification": "台詞の要旨を確認・直接音源未確認"
+    },
+    {
+      "character": "10000089",
+      "id": "furina-rain",
+      "category": "天候",
+      "title": "雨の日…",
+      "language": "ja",
+      "source": "https://wikiwiki.jp/genshinwiki/フリーナ",
+      "textSource": "https://wikiwiki.jp/genshinwiki/フリーナ",
+      "summary": "大雨で水が溢れないか心配する。",
+      "excerpt": "なんて雨だ！",
+      "filePage": null,
+      "audioUrl": null,
+      "verification": "台詞の要旨を確認・直接音源未確認"
+    },
+    {
+      "character": "10000089",
+      "id": "furina-snow",
+      "category": "天候",
+      "title": "雪の日…",
+      "language": "ja",
+      "source": "https://wikiwiki.jp/genshinwiki/フリーナ",
+      "textSource": "https://wikiwiki.jp/genshinwiki/フリーナ",
+      "summary": "雪景色を撮影にふさわしい場所だと喜ぶ。",
+      "filePage": null,
+      "audioUrl": null,
+      "verification": "台詞の要旨を確認・直接音源未確認"
+    },
+    {
+      "character": "10000089",
+      "id": "furina-wind",
+      "category": "天候",
+      "title": "暴風の日…",
+      "language": "ja",
+      "source": "https://wikiwiki.jp/genshinwiki/フリーナ",
+      "textSource": "https://wikiwiki.jp/genshinwiki/フリーナ",
+      "summary": "風の音を怪獣の悪夢にたとえる。",
+      "filePage": null,
+      "audioUrl": null,
+      "verification": "台詞の要旨を確認・直接音源未確認"
+    },
+    {
+      "character": "10000089",
+      "id": "furina-desert",
+      "category": "天候",
+      "title": "砂漠にいる時…",
+      "language": "ja",
+      "source": "https://wikiwiki.jp/genshinwiki/フリーナ",
+      "textSource": "https://wikiwiki.jp/genshinwiki/フリーナ",
+      "summary": "乾燥した大地に水をもたらそうとする。",
+      "filePage": null,
+      "audioUrl": null,
+      "verification": "台詞の要旨を確認・直接音源未確認"
+    },
+    {
+      "character": "10000089",
+      "id": "furina-morning",
+      "category": "挨拶",
+      "title": "おはよう…",
+      "language": "ja",
+      "source": "https://wikiwiki.jp/genshinwiki/フリーナ",
+      "textSource": "https://wikiwiki.jp/genshinwiki/フリーナ",
+      "summary": "早起きに不満をこぼし、まだ眠りたがる。",
+      "filePage": null,
+      "audioUrl": null,
+      "verification": "台詞の要旨を確認・直接音源未確認"
+    },
+    {
+      "character": "10000089",
+      "id": "furina-afternoon",
+      "category": "挨拶",
+      "title": "こんにちは…",
+      "language": "ja",
+      "source": "https://wikiwiki.jp/genshinwiki/フリーナ",
+      "textSource": "https://wikiwiki.jp/genshinwiki/フリーナ",
+      "summary": "ケーキを欲しがる。",
+      "filePage": null,
+      "audioUrl": null,
+      "verification": "台詞の要旨を確認・直接音源未確認"
+    },
+    {
+      "character": "10000089",
+      "id": "furina-evening",
+      "category": "挨拶",
+      "title": "こんばんは…",
+      "language": "ja",
+      "source": "https://wikiwiki.jp/genshinwiki/フリーナ",
+      "textSource": "https://wikiwiki.jp/genshinwiki/フリーナ",
+      "summary": "クラバレッタさんのダイエットに付き合う話をする。",
+      "filePage": null,
+      "audioUrl": null,
+      "verification": "台詞の要旨を確認・直接音源未確認"
+    },
+    {
+      "character": "10000089",
+      "id": "furina-night",
+      "category": "挨拶",
+      "title": "おやすみ…",
+      "language": "ja",
+      "source": "https://wikiwiki.jp/genshinwiki/フリーナ",
+      "textSource": "https://wikiwiki.jp/genshinwiki/フリーナ",
+      "summary": "眠くなり、翌朝の起床を頼む。",
+      "filePage": null,
+      "audioUrl": null,
+      "verification": "台詞の要旨を確認・直接音源未確認"
     },
     {
       "character": "10000089",
@@ -22,7 +181,9 @@
       "source": "https://genshin-impact.fandom.com/ja/wiki/フリーナ/ボイス",
       "filePage": "https://genshin-impact.fandom.com/wiki/File:VO_JA_Furina_Birthday.ogg",
       "audioUrl": null,
-      "verification": "資料にファイル名掲載・外部ページの現時点の再生可否未確認"
+      "verification": "資料にファイル名掲載・外部ページの現時点の再生可否未確認",
+      "summary": "誕生日を祝い、特別に用意した歌劇へ招待する。",
+      "textSource": "https://wikiwiki.jp/genshinwiki/フリーナ"
     },
     {
       "character": "10000089",
@@ -33,7 +194,9 @@
       "source": "https://genshin-impact.fandom.com/ja/wiki/元素スキル/ボイス",
       "filePage": "https://genshin-impact.fandom.com/wiki/File:VO_JA_Furina_Elemental_Skill_1_01.ogg",
       "audioUrl": null,
-      "verification": "資料にファイル名掲載・外部ページの現時点の再生可否未確認"
+      "verification": "資料にファイル名掲載・外部ページの現時点の再生可否未確認",
+      "summary": "自身を称えるよう呼びかける。",
+      "textSource": "https://wikiwiki.jp/genshinwiki/フリーナ"
     },
     {
       "character": "10000089",
@@ -44,7 +207,9 @@
       "source": "https://genshin-impact.fandom.com/ja/wiki/元素爆発/ボイス",
       "filePage": "https://genshin-impact.fandom.com/wiki/File:VO_JA_Furina_Elemental_Burst_01.ogg",
       "audioUrl": null,
-      "verification": "資料にファイル名掲載・外部ページの現時点の再生可否未確認"
+      "verification": "資料にファイル名掲載・外部ページの現時点の再生可否未確認",
+      "summary": "世界中を熱狂させると宣言する。",
+      "textSource": "https://wikiwiki.jp/genshinwiki/フリーナ"
     },
     {
       "character": "10000089",
@@ -55,7 +220,9 @@
       "source": "https://genshin-impact.fandom.com/ja/wiki/チーム/ボイス",
       "filePage": "https://genshin-impact.fandom.com/wiki/File:VO_JA_Furina_Joining_Party_01.ogg",
       "audioUrl": null,
-      "verification": "資料にファイル名掲載・外部ページの現時点の再生可否未確認"
+      "verification": "資料にファイル名掲載・外部ページの現時点の再生可否未確認",
+      "summary": "旅人が自分を必要としていると得意げに話す。",
+      "textSource": "https://wikiwiki.jp/genshinwiki/フリーナ"
     },
     {
       "character": "10000089",
@@ -66,7 +233,9 @@
       "source": "https://genshin-impact.fandom.com/ja/wiki/戦闘不能/ボイス",
       "filePage": "https://genshin-impact.fandom.com/wiki/File:VO_JA_Furina_Fallen_01.ogg",
       "audioUrl": null,
-      "verification": "資料にファイル名掲載・外部ページの現時点の再生可否未確認"
+      "verification": "資料にファイル名掲載・外部ページの現時点の再生可否未確認",
+      "summary": "敗北が解放なのかと自問する。",
+      "textSource": "https://wikiwiki.jp/genshinwiki/フリーナ"
     }
   ],
   "official": [

@@ -23,7 +23,10 @@ for (const v of videos) {
     const c = idx.byId.get(id);
     assert(c, v.title);
     assert(idx.search({ id }).includes(v));
-    if (dedicated(v)) assert(v.title.includes(c.name), v.title);
+    if (dedicated(v)) {
+      assert((v.originalTitle || v.title).includes(c.name), v.title);
+      if (v.originalTitle) assert.match(v.classificationSource, /^https:\/\//);
+    }
   }
 }
 const ids = characters.map((c) => c.id);
@@ -46,6 +49,13 @@ assert(works("フリーナ").some((t) => t.includes("劇中人")));
 assert(works("シグウィン").some((t) => t.includes("ヌヴィレット")));
 assert(!works("ヌヴィレット").some((t) => t.includes("シグウィン")));
 assert(!idx.search({ id: "unknown" }).length);
+assert.equal(linked.length, characters.length);
+assert(idx.search({ id: "10000026", type: "キャラPV" }).some(v => v.id === "qgIVrMfs-r4"));
+assert(idx.search({ query: "護法仙衆夜叉録" }).some(v => v.id === "qgIVrMfs-r4"));
+assert(idx.search({ query: "エピソード 魈" }).some(v => v.id === "qgIVrMfs-r4"));
+assert(!idx.search({ id: "10000026", type: "実戦紹介" }).some(v => v.id === "qgIVrMfs-r4"));
+assert(!idx.search({ id: "10000003", type: "キャラPV" }).length);
+assert.equal(idx.findCharacters("ジン")[0].id, "10000003");
 assert(idx.full.length >= 78 && idx.featured.length >= 111);
 console.log(
   "PASS official videos",

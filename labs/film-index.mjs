@@ -27,14 +27,16 @@ export function makeIndex(videos, characters) {
   const featured = characters.filter((c) =>
     people.get(c.id).some((v) => dedicated(v) || v.type === "実戦紹介"),
   );
+  function findCharacters(query) {
+    const q = normalize(query);
+    return q ? characters.filter(
+      (c) => normalize(c.name) === q || normalize(c.en || "") === q,
+    ) : [];
+  }
   function search({ id = "", query = "", type = "" } = {}) {
     const pool = id ? people.get(id) || [] : videos;
     const q = normalize(query);
-    const exact = q
-      ? characters.filter(
-          (c) => normalize(c.name) === q || normalize(c.en || "") === q,
-        )
-      : [];
+    const exact = findCharacters(query);
     return pool.filter((v) => {
       if (
         type === "キャラPV"
@@ -48,6 +50,7 @@ export function makeIndex(videos, characters) {
       if (exact.length) return exact.some((c) => v.characters?.includes(c.id));
       return [
         v.title,
+        v.originalTitle || "",
         v.format || "",
         ...(v.characters?.flatMap((k) => [
           byId.get(k)?.name || "",
@@ -56,5 +59,5 @@ export function makeIndex(videos, characters) {
       ].some((t) => normalize(t).includes(q));
     });
   }
-  return { people, byId, full, featured, search };
+  return { people, byId, full, featured, search, findCharacters };
 }

@@ -208,6 +208,17 @@
   {"id": "M41ID8tLAWU", "title": "エピソード　胡桃(フータオ)「驚いた？」", "type": "キャラPV", "characters": ["10000046"], "format": "エピソード"},
   {"id": "KEqEtPU6XqY", "title": "チュートリアル動画　刻晴「天街巡遊」（ナレーション 津田健次郎ver.）", "type": "チュートリアル", "characters": ["10000042"]},
   {"id": "l7Rvnp5yGKY", "title": "チュートリアル動画　魈「降魔大聖」（ナレーション 津田健次郎ver.）", "type": "チュートリアル", "characters": ["10000026"]},
+  {
+    "id": "qgIVrMfs-r4",
+    "title": "ストーリームービー「護法仙衆夜叉録」",
+    "type": "キャラPV",
+    "characters": [
+      "10000026"
+    ],
+    "format": "エピソード",
+    "originalTitle": "エピソード　魈「護法仙衆夜叉録」",
+    "classificationSource": "https://www.4gamer.net/games/486/G048621/20210128054/"
+  },
   {"id": "-tCIg3NQh6Y", "title": "キャラクター実戦紹介　魈(CV：松岡禎丞)「劫を経りて、悪祟を祓う」", "type": "実戦紹介", "characters": ["10000026"]},
   {"id": "oebf9dJvUag", "title": "チュートリアル動画　甘雨「顧望幽岩」（ナレーション 津田健次郎ver.）", "type": "チュートリアル", "characters": ["10000037"]},
   {"id": "_yZTVFSzJC8", "title": "キャラクター実戦紹介動画　甘雨(CV：上田麗奈)「夢中の麗しき光景」", "type": "実戦紹介", "characters": ["10000037"]},

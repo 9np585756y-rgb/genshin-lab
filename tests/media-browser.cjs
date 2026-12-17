@@ -1,0 +1,70 @@
+// Film room regression. External video playback is not asserted: the iframe is mocked.
+const assert = require("node:assert/strict");
+const { chromium } = require("playwright");
+const base = process.env.LABS_URL || "http://127.0.0.1:8765/";
+(async () => {
+  const browser = await chromium.launch({headless:true});
+  try {
+    for (const width of [375,820,1280]) {
+      const p = await browser.newPage({viewport:{width,height:860},isMobile:width===375,hasTouch:width<1000});
+      try {
+        const errors = [];
+        let videoRequests = 0;
+        p.on("pageerror", e=>errors.push(e.message));
+        await p.route("**/*", r=>{
+          const url=r.request().url();
+          if (url.startsWith("https://www.youtube-nocookie.com/embed/")) {
+            videoRequests++;
+            return r.fulfill({status:200,contentType:"text/html",body:"<html><body>test player</body></html>"});
+          }
+          return url.startsWith(base) ? r.continue() : r.abort();
+        });
+        await p.goto(base+"media.html?character=10000026");
+        await p.locator("#media .vcard").first().waitFor();
+        assert.equal(await p.locator("#mc").inputValue(),"10000026");
+        assert.match(await p.locator("#film-status").innerText(),/専用PV 1本/);
+        assert.equal(await p.locator("#media iframe").count(),0);
+        assert.equal(videoRequests,0);
+        assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+        await p.locator('#film-tabs [data-genre="キャラPV"]').click();
+        assert.equal(await p.locator("#media .vcard").count(),1);
+        assert.match(await p.locator("#media .vcard").innerText(),/護法仙衆夜叉録/);
+        await p.locator('[data-video="qgIVrMfs-r4"]').click();
+        await p.locator("#player iframe").waitFor();
+        assert.match(await p.locator("#player iframe").getAttribute("src"),/qgIVrMfs-r4/);
+        await p.locator("#player iframe").evaluate(el=>new Promise(resolve=>{
+          if(el.contentWindow) resolve(); else el.addEventListener("load",resolve,{once:true});
+        }));
+        await p.locator("#end-video").click();
+        assert.equal(await p.locator("#player iframe").count(),0);
+        await p.locator('#film-tabs [data-genre="実戦紹介"]').click();
+        assert.equal(await p.locator('[data-video="qgIVrMfs-r4"]').count(),0);
+        await p.selectOption("#mc","10000003");
+        assert.match(await p.locator("#film-status").innerText(),/未確認/);
+        await p.locator('#film-tabs [data-genre="キャラPV"]').click();
+        assert.equal(await p.locator("#media .vcard").count(),0);
+        await p.locator('#film-status [data-genre=""]').click();
+        assert(await p.locator("#media .vcard").count()>0);
+        await p.locator("#mreset").click();
+        await p.fill("#mq","ジン");
+        assert.match(await p.locator("#film-status").innerText(),/未確認/);
+        await p.locator("#mreset").click();
+        assert.equal(await p.locator("#media .vcard").count(),18);
+        await p.locator("#film-more").click();
+        assert.equal(await p.locator("#media .vcard").count(),36);
+        await p.selectOption("#mc","10000026");
+        await p.locator('#film-status a').click();
+        await p.locator("#media .vcard").first().waitFor();
+        assert.match(p.url(),/character\.html\?id=10000026#media/);
+        assert.match(await p.locator("#film-status").innerText(),/専用PV 1本/);
+        assert.equal(await p.locator("#media iframe").count(),0);
+        await p.locator('#media .film-line a').click();
+        await p.locator("#media .vcard").first().waitFor();
+        assert.match(p.url(),/media\.html\?character=10000026/);
+        assert.equal(await p.locator("#mc").inputValue(),"10000026");
+        assert.deepEqual(errors,[]);
+        console.log("PASS media browser",width);
+      } finally { await p.context().close(); }
+    }
+  } finally { await browser.close(); }
+})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -32,6 +32,7 @@ jobs:
           node tests/labs-browser.cjs
           node tests/media-browser.cjs
           node tests/npcs-browser.cjs
+          node tests/voices-browser.cjs
       - name: Check deployed Pages version and rotation
         if: github.ref == 'refs/heads/main'
         env:

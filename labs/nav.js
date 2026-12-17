@@ -32,6 +32,7 @@
         ["world.html", "WORLD LAB"],
         ["relation.html", "RELATION LAB"],
         ["media.html", "公式映像室"],
+        ["voices.html", "VOICE LAB（試作）"],
       ],
     ],
     [

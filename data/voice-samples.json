@@ -1,0 +1,116 @@
+{
+  "version": "51-preview",
+  "scope": "外部試聴ページへのリンクのみ。音声ファイルの再配布なし。サイト内再生は許諾済み音源のローカル試聴テストに限定。",
+  "lines": [
+    {
+      "character": "10000089",
+      "id": "furina-tea",
+      "category": "日常",
+      "title": "世間話・お茶会",
+      "language": "ja",
+      "source": "https://genshin.honeyhunterworld.com/furina_089/?lang=JA",
+      "filePage": "https://genshin-impact.fandom.com/wiki/File:VO_JA_Furina_Chat_-_Tea_Party.ogg",
+      "audioUrl": null,
+      "verification": "公開資料に音声ファイル名の掲載あり・直接再生未確認"
+    },
+    {
+      "character": "10000089",
+      "id": "furina-birthday",
+      "category": "特別",
+      "title": "誕生日",
+      "language": "ja",
+      "source": "https://genshin.honeyhunterworld.com/furina_089/?lang=JA",
+      "filePage": "https://genshin-impact.fandom.com/wiki/File:VO_JA_Furina_Birthday.ogg",
+      "audioUrl": null,
+      "verification": "公開資料に音声ファイル名の掲載あり・直接再生未確認"
+    },
+    {
+      "character": "10000089",
+      "id": "furina-skill1",
+      "category": "戦闘",
+      "title": "元素スキル 1",
+      "language": "ja",
+      "source": "https://genshin.honeyhunterworld.com/furina_089/?lang=JA",
+      "filePage": "https://genshin-impact.fandom.com/wiki/File:VO_JA_Furina_Elemental_Skill_1_01.ogg",
+      "audioUrl": null,
+      "verification": "公開資料に音声ファイル名の掲載あり・直接再生未確認"
+    },
+    {
+      "character": "10000089",
+      "id": "furina-burst1",
+      "category": "戦闘",
+      "title": "元素爆発 1",
+      "language": "ja",
+      "source": "https://genshin.honeyhunterworld.com/furina_089/?lang=JA",
+      "filePage": "https://genshin-impact.fandom.com/wiki/File:VO_JA_Furina_Elemental_Burst_01.ogg",
+      "audioUrl": null,
+      "verification": "公開資料に音声ファイル名の掲載あり・直接再生未確認"
+    },
+    {
+      "character": "10000089",
+      "id": "furina-party1",
+      "category": "編成",
+      "title": "パーティ加入 1",
+      "language": "ja",
+      "source": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%81%E3%83%BC%E3%83%A0/%E3%83%9C%E3%82%A4%E3%82%B9",
+      "filePage": "https://genshin-impact.fandom.com/wiki/File:VO_JA_Furina_Joining_Party_01.ogg",
+      "audioUrl": null,
+      "verification": "公開資料に音声ファイル名の掲載あり・直接再生未確認"
+    },
+    {
+      "character": "10000089",
+      "id": "furina-fallen1",
+      "category": "戦闘",
+      "title": "戦闘不能 1",
+      "language": "ja",
+      "source": "https://genshin.honeyhunterworld.com/furina_089/?lang=JA",
+      "filePage": "https://genshin-impact.fandom.com/wiki/File:VO_JA_Furina_Fallen_01.ogg",
+      "audioUrl": null,
+      "verification": "公開資料に音声ファイル名の掲載あり・直接再生未確認"
+    },
+    {
+      "character": "10000120",
+      "id": "flins-chat",
+      "category": "日常",
+      "title": "世間話・ワイルドハント",
+      "language": "ja",
+      "source": "https://gensh.honeyhunterworld.com/flins_120/?lang=JA",
+      "filePage": "https://genshin-impact.fandom.com/wiki/File:VO_JA_Flins_Chat_-_The_Wild_Hunt.ogg",
+      "audioUrl": null,
+      "verification": "公開資料に音声ファイル名の掲載あり・直接再生未確認"
+    },
+    {
+      "character": "10000120",
+      "id": "flins-thunder",
+      "category": "天候",
+      "title": "雷の日",
+      "language": "ja",
+      "source": "https://gensh.honeyhunterworld.com/flins_120/?lang=JA",
+      "filePage": "https://genshin-impact.fandom.com/wiki/File:VO_JA_Flins_When_Thunder_Strikes.ogg",
+      "audioUrl": null,
+      "verification": "公開資料に音声ファイル名の掲載あり・直接再生未確認"
+    },
+    {
+      "character": "10000120",
+      "id": "flins-party1",
+      "category": "編成",
+      "title": "パーティ加入 1",
+      "language": "ja",
+      "source": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%81%E3%83%BC%E3%83%A0/%E3%83%9C%E3%82%A4%E3%82%B9",
+      "filePage": "https://genshin-impact.fandom.com/wiki/File:VO_JA_Flins_Joining_Party_01.ogg",
+      "audioUrl": null,
+      "verification": "公開資料に音声ファイル名の掲載あり・直接再生未確認"
+    },
+    {
+      "character": "10000058",
+      "id": "yae-party1",
+      "category": "編成",
+      "title": "パーティ加入 1",
+      "language": "ja",
+      "source": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%81%E3%83%BC%E3%83%A0/%E3%83%9C%E3%82%A4%E3%82%B9",
+      "filePage": "https://genshin-impact.fandom.com/wiki/File:VO_JA_Yae_Miko_Joining_Party_01.ogg",
+      "audioUrl": null,
+      "verification": "公開資料に音声ファイル名の掲載あり・直接再生未確認"
+    }
+  ]
+}

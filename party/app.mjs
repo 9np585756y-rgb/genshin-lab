@@ -109,6 +109,20 @@ const notify = (s) => {
 };
 const delayScroll = (y) => requestAnimationFrame(() => window.scrollTo(0, y));
 const iconSources = new Map();
+// LabImages starts its timeout immediately. Queue portraits here so waiting
+// for a network connection cannot consume the entire fallback budget.
+const pendingImages = new Set();
+let fetchingImages = 0;
+function drainImages() {
+  while (pendingImages.size && fetchingImages < 18) {
+    const list = [...pendingImages];
+    const img = list.find((i) => i.closest("#slots")) || list.at(-1);
+    pendingImages.delete(img);
+    if (!img.isConnected || img.closest("dialog:not([open])")) continue;
+    fetchingImages++;
+    startImage(img);
+  }
+}
 function startImage(img) {
   const x = byKey.get(img.dataset.key);
   const fallback = img.nextElementSibling;
@@ -120,12 +134,14 @@ function startImage(img) {
       img.style.visibility = "visible";
       fallback.hidden = true;
     } else img.hidden = true;
+    fetchingImages--;
+    queueMicrotask(drainImages);
   };
   if (window.LabImages) {
     const urls = LabImages.candidates(x.icon, x.fallback);
     const cached = iconSources.get(x.id);
     if (cached) urls.unshift(cached);
-    LabImages.load(img, [...new Set(urls)], done);
+    LabImages.load(img, [...new Set(urls)], done, 30000);
   } else {
     img.onload = () => done(true, img.src);
     img.onerror = () => done(false);
@@ -133,18 +149,24 @@ function startImage(img) {
   }
 }
 const watch = new IntersectionObserver(
-  (entries) =>
-    entries.forEach((e) => {
+  (entries) => {
+    entries.reverse().forEach((e) => {
       if (e.isIntersecting) {
         watch.unobserve(e.target);
-        startImage(e.target);
+        e.target.nextElementSibling.hidden = false;
+        pendingImages.add(e.target);
       }
-    }),
+    });
+    drainImages();
+  },
   { rootMargin: "300px" },
 );
 function display(id, markup) {
   const root = $(id);
-  root.querySelectorAll("img").forEach((i) => watch.unobserve(i));
+  root.querySelectorAll("img").forEach((i) => {
+    watch.unobserve(i);
+    pendingImages.delete(i);
+  });
   root.innerHTML = markup;
   root.querySelectorAll("img[data-key]").forEach((i) => watch.observe(i));
 }

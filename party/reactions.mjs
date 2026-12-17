@@ -166,6 +166,7 @@ export function reactionStats({
   notes,
   hit,
   event,
+  weaponOf,
 }) {
   const get = (n) => team.find((y) => y.n === n),
     read = (v) => (v === x ? stats : statsOf(v));
@@ -198,6 +199,16 @@ export function reactionStats({
     baseBonus += add(v.name + "・基礎", Math.min(cap, read(v)[stat] * rate));
   }
   bonus += add("聖遺物・反応", specialSetBonus(rx, set, b, party));
+  if(rx==="星電導"&&!b.offField&&weaponOf){
+    let spring=0;
+    for(const v of team){
+      const gear=weaponOf(v),cfg=config(v);
+      if(gear?.id!==12517||!cfg.weaponOn)continue;
+      const nums=(gear.effects[cfg.refine-1]?.match(/[\d.]+(?=%)/g)||[]).map(Number);
+      spring+= (nums[1]||0)+(cfg.weaponSecond?(nums[3]||0):0);
+    }
+    bonus+=add("春の水・出場中の星電導",spring);
+  }
   if (rx === "月感電" && x.n === 120 && party.stage === 2 && b.level >= 20)
     bonus += add("フリンズ・満照", 20);
   const bina = get(125),

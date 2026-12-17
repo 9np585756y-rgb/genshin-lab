@@ -173,3 +173,24 @@ console.log({
   sets: db.sets.length,
   samplePassiveCount: refCounts.size,
 });
+
+// 7.3: catalogue growth and artifact stats feed the actual damage engine.
+assert.equal(Math.round(growth(db.weaponStats,15517,90).atk),674);
+assert.equal(Math.round(growth(db.weaponStats,12517,90).atk),741);
+assert.equal(Math.round(growth(db.weaponStats,15517,90).bonus*10)/10,44.1);
+assert.equal(Math.round(growth(db.weaponStats,12517,90).bonus*10)/10,16.5);
+const artBase=calc(by(2),{hit:"manual",ratio:100});
+const artBuilt=calc(by(2),{hit:"manual",ratio:100,flower:"hpFlat",plume:"atkFlat",sands:"atkPct",cr:10,cd:20});
+near(artBuilt.stats.hp-artBase.stats.hp,4780);
+near(artBuilt.stats.atk-artBase.stats.atk,311+artBase.baseAtk*.466);
+near(artBuilt.stats.cr-artBase.stats.cr,10);
+near(artBuilt.stats.cd-artBase.stats.cd,20);
+assert(artBuilt.value.avg>artBase.value.avg);
+const anna=by(149),danika=by(147);
+const an0=calc(anna,{weapon:15517,weaponOn:false});
+const an1=calc(anna,{weapon:15517,weaponOn:true});
+near(an1.stats.atk-an0.stats.atk,an0.baseAtk*.4);
+assert.equal(an1.stats.cd-an0.stats.cd,40);
+const d0=calc(danika,{weapon:12517});
+const d1=calc(danika,{weapon:12517,weaponOn:true,weaponSecond:true});
+near(d1.stats.atk-d0.stats.atk,d0.baseAtk*.16);

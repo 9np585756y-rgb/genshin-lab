@@ -1,12 +1,12 @@
 import {buildProfiles,recommendGear,recommendTeam,subKeys,subNames,scoreWeights,artifactScore,sumPieces} from "./gear-lab.mjs?v=0.31";
 import { preview } from "./preview.mjs?v=0.20";
-import { kinds } from "./reactions.mjs?v=0.20";
+import { kinds } from "./reactions.mjs?v=0.32";
 import { setTriggers, setStacks, extraSetBonus } from "./sets.mjs?v=0.20";
 import {
   secondConditions,
   secondStacks,
   shieldWeapons,
-} from "./weapons.mjs?v=0.20";
+} from "./weapons.mjs?v=0.32";
 import {
   defaults,
   scales,
@@ -30,7 +30,7 @@ import {
   transform,
   transformative,
   four,
-} from "./damage.mjs?v=0.20";
+} from "./damage.mjs?v=0.32";
 import { inspect } from "./rules.mjs?v=0.20";
 const $ = (id) => document.getElementById(id);
 const esc = (s) =>
@@ -611,6 +611,9 @@ export function openEditor(p, i, apply, descriptions = {}) {
         html += check("weaponSecond", secondConditions[w.id]);
       if (secondStacks[w.id])
         html += stack("extraStacks", ...secondStacks[w.id]);
+      if(w.id===15517)html+=note("星反応会心ダメージは星反応の攻撃にだけ反映。延長・エネルギー回復はスキル回しで手動管理。");
+      if(w.id===12517)html+=note("強化は侍女の掟と両方ON。出場中の味方への星電導補正を計算。効果時間は手動管理。");
+      if(w.dataNote)html+=note(w.dataNote);
       if (shieldWeapons.includes(w.id)) html += check("shield", "シールドあり");
       if (w.id === 12514) html += check("nightsoul", "夜魂の加護状態");
       if ([13507, 13514].includes(w.id)) html += check("offField", "待機中");

@@ -1,4 +1,4 @@
-import { rotationEditor, outline } from "./rotation-ui.mjs?v=0.27";
+import { rotationEditor, outline } from "./rotation-ui.mjs?v=0.32";
 import {
   prepare,
   openEditor,
@@ -6,7 +6,7 @@ import {
   resonance,
   slotGear,
   autoGearTeam,
-} from "./workbench.mjs?v=0.31";
+} from "./workbench.mjs?v=0.32";
 import {
   profiles,
   elements,

@@ -7,7 +7,7 @@ import {
   reactionStats,
   events,
   combine,
-} from "./reactions.mjs?v=0.20";
+} from "./reactions.mjs?v=0.32";
 import { applyTraits, afterStats, share, infusion } from "./traits.mjs?v=0.20";
 import {
   equipmentEffects,
@@ -16,7 +16,7 @@ import {
   moreConditions,
   percentages,
   masteryValues,
-} from "./weapons.mjs?v=0.20";
+} from "./weapons.mjs?v=0.32";
 // References: KQM Damage Formula, 原神 Wiki* ダメージ計算式 (links in party.html).
 import {
   cap,
@@ -801,6 +801,7 @@ export function buildStats(db, x, p, b, isolated = false, event = null) {
         t.key === "em" ||
         b[{ atk: "baseATK", hp: "baseHP", def: "baseDEF" }[t.key]] > 0),
   );
+  if (id === 15517 && b.weaponOn && special?.startsWith("星")) effect("cd", num[1]);
   stats.cd = s.cd;
   const locked =
     !event &&
@@ -822,6 +823,7 @@ export function buildStats(db, x, p, b, isolated = false, event = null) {
           notes,
           hit,
           event,
+          weaponOf: (y) => weaponOf(db, y, config(y)),
         })
       : null;
   const value =

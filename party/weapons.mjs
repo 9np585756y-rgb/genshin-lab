@@ -86,6 +86,8 @@ export const moreConditions = {
   14413: "通常攻撃命中後6秒",
   13512: "命の契約あり（30%未満）",
   14519: "初霞の彩り発動中",
+  15517: "ペールクラウンの遺産が有効",
+  12517: "侍女の掟（雷攻撃命中後15秒）が有効",
 };
 export const secondConditions = {
   12511: "被弾後8秒",
@@ -95,6 +97,7 @@ export const secondConditions = {
   14413: "重撃命中後6秒",
   13512: "命の契約が30%以上",
   14519: "薄暮の輝き発動中",
+  12517: "侍女の掟が星電導で強化済み",
 };
 export const secondStacks = {
   11513: ["仲間のHP変動", 2],
@@ -164,6 +167,8 @@ export function equipmentEffects({
     if (on) put("defPct", n[1]);
   }
   if (id === 14501) put("elemental", n[0]);
+  if (id === 15517 && on) put("atkPct", n[0]);
+  if (id === 12517 && on && second) put("atkPct", n[2]);
   if (id === 15503) put("em", a[0]);
   if (id === 11503) put("dmg", n[0]);
   if (id === 12503) put("atkPct", n[0]);

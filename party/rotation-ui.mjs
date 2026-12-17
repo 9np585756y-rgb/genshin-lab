@@ -126,7 +126,7 @@ export function rotationEditor(
       picker +
       '<div class="line"><small>タップで末尾に追加。間隔の初期値2秒は仮置きです。</small><button data-rot="wait">＋ 待機</button></div>';
     const rules =
-      '<details class="rt-guide"><summary>時間とダメージの読み方</summary><p>間隔は次の行動までの時間です。最後の間隔も1周に含めます。例は支援役から順にスキルと爆発を並べた編集用の案です。実際の動作時間や交代時間に合わせて調整してください。</p><p>タイムラインのNは通常系、Eは元素スキル、Qは元素爆発、CTはクールタイムです。夜蘭・スクロースの1凸は2チャージ、回復は順番に進みます。他キャラは従来の1回分の近似です。2周目は1周目と同じCTで全行動を再確認します。未収録は判定外です。風共鳴とベネットの固有天賦、香菱4凸と行秋2凸の継続延長を反映します。長押しなど発動終了後から始まるCTは、CT開始までの秒数を入力してください（例：夜蘭の疾走終了時）。他キャラの複数チャージ、確率リセット、特殊短縮などは未対応です。爆発のエネルギーは必要量のみで、粒子回収は判定しません。</p><p>育成の設定を使い、各行動の開始時に選んだ一撃が当たると仮定します。継続攻撃や追撃の実際の発生回数、敵の付着、ヒット時刻、スナップショットは未判定です。手動の属性・バフ区分・蒸発や激化は育成と同じ一撃のときに引き継ぎます。違う一撃は自動属性・反応指定なしです。</p><p>時間連動を有効にすると、ベネットの攻撃力支援、夜蘭の出場バフ、鍾離の長押しシールドと耐性低下、フリーナの設定済みテンション、先行収録のアナスターシャの慈愛爆発、ダニカの設定済みの錨、旧貴族4の効果を後続の行動に適用します。発動の瞬間を含む最初の一撃は対象外です。その他の条件は育成の設定を使用します。表示する継続時間は天賦上の参考値で、交代や被弾による解除は含みません。</p><a href="https://library.keqingmains.com/combat-mechanics/cooldowns" target="_blank" rel="noopener">KQM・クールタイムの資料 ↗</a></details>';
+      '<details class="rt-guide"><summary>時間とダメージの読み方</summary><p>間隔は次の行動までの時間です。最後の間隔も1周に含めます。例は支援役から順にスキルと爆発を並べた編集用の案です。実際の動作時間や交代時間に合わせて調整してください。</p><p>タイムラインのNは通常系、Eは元素スキル、Qは元素爆発、CTはクールタイムです。魈・クレー・八重神子・ナヴィアと、夜蘭・スクロース・アンバー・甘雨・申鶴・白朮・リネット・閑雲・藍硯の凸チャージを反映します。回復は順番に進みます。未対応キャラは1回分の近似です。2周目は1周目と同じCTで全行動を再確認します。未収録は判定外です。風共鳴とベネットの固有天賦、香菱4凸と行秋2凸の継続延長を反映します。長押しなど発動終了後から始まるCTは、CT開始までの秒数を入力してください（例：夜蘭の疾走終了時）。タルタリヤは近接継続時間でCTを試算します。アンバー4凸と万葉1凸のCT短縮、万葉1凸の爆発によるスキルCTリセットにも対応。祭礼等の確率リセット、連続再発動やその他の特殊短縮は未対応です。爆発のエネルギーは必要量のみで、粒子回収は判定しません。</p><p>育成の設定を使い、各行動の開始時に選んだ一撃が当たると仮定します。継続攻撃や追撃の実際の発生回数、敵の付着、ヒット時刻、スナップショットは未判定です。手動の属性・バフ区分・蒸発や激化は育成と同じ一撃のときに引き継ぎます。違う一撃は自動属性・反応指定なしです。</p><p>時間連動を有効にすると、ベネットの攻撃力支援、夜蘭の出場バフ、鍾離の長押しシールドと耐性低下、フリーナの設定済みテンション、先行収録のアナスターシャの慈愛爆発、ダニカの設定済みの錨、旧貴族4の効果を後続の行動に適用します。発動の瞬間を含む最初の一撃は対象外です。その他の条件は育成の設定を使用します。表示する継続時間は天賦上の参考値で、交代や被弾による解除は含みません。</p><a href="https://library.keqingmains.com/combat-mechanics/cooldowns" target="_blank" rel="noopener">KQM・クールタイムの資料 ↗</a></details>';
     let content = '<div class="panel">' + add + "</div>";
     if (r) {
       const board =
@@ -210,7 +210,7 @@ export function rotationEditor(
       }
       const releaseInput = $('[data-field="release"]');
       if (releaseInput) {
-        releaseInput.max = r.s.span;
+        releaseInput.max = r.x?.n === 33 && r.s.act === "E" ? Math.min(30,r.s.span) : r.s.span;
         if (document.activeElement !== releaseInput) releaseInput.value = r.s.release ?? "";
       }
       for (const k of ["cd", "duration"]) {
@@ -367,7 +367,7 @@ export function rotationEditor(
           '<div class="rt-fields">' +
           input("cd", "CT（秒）", s.cd, seconds(r.cd)) +
           input("duration", "継続（秒）", s.duration, seconds(r.duration)) +
-          input("release", "CT開始まで（秒）", s.release, "0秒・即時近似", s.span) +
+          input("release", r.x?.n === 33 && s.act === "E" ? "近接継続時間（秒）" : "CT開始まで（秒）", s.release, r.x?.n === 33 && s.act === "E" ? "入力必須（自動CT）" : "0秒・即時近似", r.x?.n === 33 && s.act === "E" ? Math.min(30,s.span) : s.span) +
           '</div><small class="rt-times">空欄は自動。CT ' +
           seconds(r.cd) +
           " ／ " +
@@ -375,6 +375,7 @@ export function rotationEditor(
           " " +
           seconds(r.duration) +
           (result.wind ? " ／ 風共鳴あり" : "") +
+          (r.timingNote ? " ／ " + r.timingNote : "") + (r.reset ? " ／ スキルCTリセット" : "") +
           (r.charges ? " ／ チャージ " + r.charges.before + "→" + (r.condition ? r.charges.before : r.charges.after) + "/" + r.charges.count + (r.charges.recovery.length && !r.condition ? " ／ 回復予定 " + r.charges.recovery.map(seconds).join("・") + "（周の開始から）" : "") : "") +
           "</small>";
       if (plan.auto && team.some((a) => [30, 32].includes(a.n)))

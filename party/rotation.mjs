@@ -63,8 +63,32 @@ export function keepMembers(plan, p) {
   );
   return steps.some((s) => s.act !== "W") ? { ...plan, steps } : fresh();
 }
-function chargeCount(x, act) {
-  return act === "E" && [60,43].includes(x.n) && x.c >= 1 ? 2 : 1;
+// Verified skill charges, distinct from recast states and conditional resets.
+// [base charges, constellation granting one additional charge (if any)].
+const chargeRules = {
+  21: [1, 4], // Amber
+  26: [2, 1], // Xiao
+  29: [2],    // Klee
+  37: [1, 2], // Ganyu
+  43: [1, 1], // Sucrose
+  58: [3],    // Yae Miko
+  60: [1, 1], // Yelan
+  63: [1, 1], // Shenhe
+  82: [1, 1], // Baizhu
+  83: [1, 4], // Lynette
+  91: [2],    // Navia
+  93: [1, 1], // Xianyun
+  108: [1, 6], // Lan Yan
+};
+export function chargeCount(x, act) {
+  const rule = act === "E" && chargeRules[x.n];
+  return rule ? rule[0] + Number(rule[1] !== undefined && x.c >= rule[1]) : 1;
+}
+// Approximate stance duration, explicitly supplied by the user.
+// At maximum duration the game imposes a 45s cooldown.
+export function stanceCooldown(seconds, constellation) {
+  if (!Number.isFinite(seconds) || seconds < 0 || seconds > 30) return null;
+  return (seconds === 30 ? 45 : 6 + Math.floor(seconds)) * (constellation >= 1 ? 0.8 : 1);
 }
 
 function spendCharge(pools, id, time, count, cd, release=0) {
@@ -78,15 +102,16 @@ function spendCharge(pools, id, time, count, cd, release=0) {
 }
 
 function repeatCharges(rows,length,pools) {
-  const casts=rows.filter(r=>r.id && r.s.act !== "N" && !r.delay && !r.condition && r.cd !== null);
+  const casts=rows.filter(r=>r.id && r.s.act !== "N" && !r.delay && !r.condition && (r.cd !== null || r.reset));
   function replay(gap, annotate=false) {
     const copy=new Map([...pools].map(([id,q])=>[id,[...q]]));
     let ok=true;
     for(const r of casts) {
       const t=Math.round((length+gap+r.start)*1000)/1000;
-      const q=spendCharge(copy,r.id,t,r.charges.count,r.cd,r.release);
+      const q=r.charges ? spendCharge(copy,r.id,t,r.charges.count,r.cd,r.release) : {delay:0};
       if(annotate) r.nextGap=q.delay;
       if(q.delay) ok=false;
+      else if(r.reset) copy.delete(r.reset);
     }
     return ok;
   }
@@ -270,7 +295,10 @@ export function simulate(db, p, plan) {
           (h) => h.id === "manual" || h.name.includes(names[s.mode]),
         );
     }
-    let cd = variant?.value ?? null;
+    const stance = x.n === 33 && s.act === "E";
+    let cd = stance ? stanceCooldown(s.release, x.c) : (variant?.value ?? null);
+    if (x.n === 21 && s.act === "E" && x.c >= 4 && cd !== null) cd *= 0.8;
+    if (x.n === 47 && s.act === "E" && x.c >= 1 && cd !== null) cd *= 0.9;
     if (cd !== null && wind) cd *= 0.95;
     if (x.n === 32 && s.act === "E" && cd !== null) {
       if (b.level >= 20) cd *= 0.8;
@@ -290,6 +318,13 @@ export function simulate(db, p, plan) {
     const charges = cast && cd !== null ? spendCharge(new Map(next), id, start, count, cd, release) : null;
     const delay = charges?.delay || 0;
     const hit = attackFor(meta, b, s);
+    const reset = x.n === 47 && x.c >= 1 && s.act === "Q" ? s.key + "/E" : null;
+    const timingNote = stance
+      ? (s.release === undefined ? "近接継続時間を入力してください。未入力時の自動CTは保留します。" : "近接終了後のCTを試算。近接中の他行動・6凸リセットは未判定です。")
+      : (x.n === 60 || x.n === 3 || x.n === 53 || x.n === 93 || x.n === 83) && s.act === "E"
+        ? "長押し・連続動作は終了までの時間をCT開始欄で指定してください。"
+        : "";
+    if (stance && s.release > 30) row.condition = "近接継続時間は30秒以内です。";
     if (meta.early && x.n === 149 && s.act === "Q") {
       const required = s.mode ? "glory" : "mercy";
       if (!active.some((a) => a.tag === required))
@@ -309,11 +344,14 @@ export function simulate(db, p, plan) {
       energy: meta.energy,
       charges,
       release,
+      reset,
+      timingNote,
     });
     if (delay || row.condition) continue;
     if (hit) row.result = sample(db, p, x, b, s, hit, active, plan.auto, start);
     if (!cast) continue;
     if (cd !== null) spendCharge(next, id, start, count, cd, release);
+    if (reset) next.delete(reset);
     function add(tag, label, seconds) {
       if (!seconds) return;
       for (const prev of effects)

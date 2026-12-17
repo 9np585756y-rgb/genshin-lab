@@ -165,3 +165,32 @@ const hold=run([{...by(60),c:0}],{...make(60,"E",3),release:3},make(60,"E"));
 assert.equal(hold.rows[1].delay,10);
 assert.throws(()=>planOf({auto:true,steps:[{...make(60,"E"),release:3}]},[by(60)]));
 console.log("PASS sequential charge regression");
+
+// Extended verified charge coverage and stance timing.
+for (const [n, base, extraAt] of [[21,1,4],[26,2,1],[29,2],[37,1,2],[43,1,1],[58,3],[60,1,1],[63,1,1],[82,1,1],[83,1,4],[91,2],[93,1,1],[108,1,6]]) {
+  for (const c of extraAt === undefined ? [0,6] : [0,extraAt-1,extraAt,6]) {
+    const x={...by(n),c};
+    const capacity=base+Number(extraAt!==undefined&&c>=extraAt);
+    const e={...make(n,"E",0.1),hit:"-"};
+    const v=run([x],...Array(capacity+1).fill(e));
+    assert.equal(v.rows[0].charges.count,capacity,n);
+    assert.equal(v.rows[capacity-1].charges.after,0,n);
+    assert(v.rows[capacity].delay>0,n);
+    assert.equal(v.conflicts,1,n);
+  }
+}
+assert.equal(run([{...by(21),c:4}],make(21,"E")).rows[0].cd,12);
+const tart=make(33,"E",8);
+assert.equal(run([by(33)],tart).rows[0].unknown,true);
+let stance=run([{...by(33),c:0}],{...tart,release:8},tart);
+assert.equal(stance.rows[0].cd,14);
+assert.equal(stance.rows[0].charges.recovery[0],22);
+assert.equal(run([{...by(33),c:1}],{...tart,release:8}).rows[0].cd,11.2);
+assert.equal(run([{...by(33),c:0}],{...tart,span:30,release:30}).rows[0].cd,45);
+assert.equal(run([{...by(33),c:0}],{...tart,span:31,release:31}).unmet,1);
+const k1={...by(47),c:1}, k0={...by(47),c:0};
+const ke=make(47,"E"), kq=make(47,"Q");
+assert.equal(run([k1],ke,kq,ke).rows[2].delay,0);
+assert(run([k0],ke,kq,ke).rows[2].delay>0);
+assert.equal(run([k1],ke,kq,ke).rows[0].cd,5.4);
+console.log("PASS extended charge coverage");

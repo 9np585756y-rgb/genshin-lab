@@ -20,7 +20,13 @@ const test = (...ids) => inspect(make(...ids));
 const has = (a, r) => a.rx.some((x) => x.name === r);
 assert.equal(new Set(all.map((x) => x.id)).size, data.length);
 assert.equal(all.filter((x) => x.trav).length, 14);
-assert(all.every((x) => x.special || (x.weapon && x.desc && x.roles.length)));
+assert(
+  all.every(
+    (x) =>
+      x.special ||
+      (x.weapon && x.desc && (x.roles.length || x.desc.includes("未検証"))),
+  ),
+);
 for (const t of archive) {
   const p = decode(t.members, all);
   assert.equal(inspect(p).team.length, 4);

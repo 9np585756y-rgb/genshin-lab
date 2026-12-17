@@ -279,3 +279,33 @@
 #b-body .toggle:has(:checked) {
   color: var(--gold);
 }
+#bench .rx-jump {
+  min-height: 42px;
+  border: 1px solid #8c794e;
+  color: #ffd88e;
+  border-radius: 12px;
+  padding: 8px 14px;
+  background: #272634;
+}
+#bench .rx-jump[aria-pressed="true"] {
+  background: #ffdf9d;
+  color: #201e2d;
+  box-shadow: 0 0 0 2px #ffdf9d2b;
+}
+#bench .rx-result {
+  margin: 8px 0;
+  background: #111a2d;
+  border: 1px solid #364862;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+#bench .rx-result summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+#bench .rx-result strong {
+  display: block;
+  margin: 6px 0 0;
+  color: #ffdb97;
+  font-variant-numeric: tabular-nums;
+}

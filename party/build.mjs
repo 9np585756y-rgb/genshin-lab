@@ -1,4 +1,4 @@
-import { traitDefaults, stacksMax } from "./traits.mjs?v=0.18";
+import { traitDefaults, stacksMax } from "./traits.mjs?v=0.19";
 // Persist only public build inputs. All derived values are recomputed on load.
 export const levelFactors = {
   1: 17.17,
@@ -23,6 +23,9 @@ export const scales = {
   em: "元素熟知",
 };
 export const fields = {
+  specialBase: ["反応の基礎ボーナス %", 500],
+  specialFlat: ["反応専用の実数加算", 100000],
+  elevate: ["ダメージ向上 %", 500],
   bond: ["命の契約（HP上限比 %）", 200],
   overflowFan: ["上限超過テンション", 400],
   hpFlat: ["HP実数", 100000],
@@ -70,6 +73,29 @@ export const pieces = {
   hat: ["理の冠", ...shared, "cr", "cd"],
 };
 export const defaults = {
+  customBase: false,
+  annaBurst: false,
+  anchor: false,
+  specialManual: "",
+  polar: 0,
+  dew: 1,
+  moonDomain: false,
+  nightingale: false,
+  hymn: false,
+  laumaActive: false,
+  laumaRes: false,
+  taiyin: false,
+  odetteBurst: false,
+  flameVeil: false,
+  moonCrit: 0,
+  lumi: false,
+  stormCrit: 0,
+  setExtra: false,
+  previousAttack: 0,
+  scrollBuff: 0,
+  instructor: false,
+  petra: false,
+  participates: true,
   ...traitDefaults,
   weaponSecond: false,
   extraStacks: 0,
@@ -130,6 +156,7 @@ export const defaults = {
   resolve: 0,
 };
 const choices = {
+  specialManual: ["", "月感電", "月開花", "月結晶", "星電導", "星拡散"],
   level: Object.keys(levelFactors).map(Number),
   type: ["", ...damageTypes],
   kind: ["", "通常", "重撃", "落下", "スキル", "爆発"],
@@ -141,6 +168,12 @@ const choices = {
   ),
 };
 const limits = {
+  polar: [0, 12],
+  dew: [1, 3],
+  moonCrit: [0, 3],
+  stormCrit: [0, 4],
+  previousAttack: [0, 2],
+  scrollBuff: [0, 3],
   ...Object.fromEntries(Object.entries(stacksMax).map(([k, n]) => [k, [0, n]])),
   extraStacks: [0, 4],
   song: [0, 3],
@@ -155,7 +188,7 @@ const limits = {
   setA: [0, 99999],
   setB: [0, 99999],
   stacks: [0, 10],
-  artifactStacks: [0, 4],
+  artifactStacks: [0, 5],
   fan: [0, 400],
   dragonLayers: [0, 3],
 };

@@ -1,0 +1,16 @@
+{
+  "10000147": {
+    "profile": {
+      "name": "ダニカ", "en": "Danica", "element": "雷", "rarity": 5,
+      "weapon": "両手剣", "iconKey": "Danica",
+      "desc": "星電導支援・掃討モードで出場火力"
+    }
+  },
+  "10000149": {
+    "profile": {
+      "name": "アナスターシャ", "en": "Anastasya", "element": "氷", "rarity": 5,
+      "weapon": "弓", "iconKey": "Anastasya",
+      "desc": "星電導・星拡散の出場／控え火力"
+    }
+  }
+}

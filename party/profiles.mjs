@@ -1,4 +1,5 @@
-import { sanitize } from "./build.mjs?v=0.18";
+import { preview } from "./preview.mjs?v=0.19";
+import { sanitize } from "./build.mjs?v=0.19";
 // Numeric keys are Enka avatar IDs minus 10000000. Tags describe typical uses,
 // not exclusive builds. Conditional roles are evaluated in rules.mjs.
 export const elements = [..."炎水風雷草氷岩"];
@@ -112,8 +113,11 @@ export function profiles(chars, meta) {
         key: trav ? id + e : id,
         unit: trav ? "旅人" : c.special ? "ドール" : id,
         weapon: info.weapon || "未収録",
-        roles,
-        specials: special,
+        roles: info.roles || roles,
+        desc:
+          (info.desc || "役割・個別効果は未検証") +
+          (preview[n] && !info.talent ? "（Lv.90・星反応を先行収録）" : ""),
+        specials: info.specials || special,
         c: 0,
         lock: false,
       };

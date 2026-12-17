@@ -1,8 +1,11 @@
+import { preview } from "./preview.mjs?v=0.19";
+import { kinds } from "./reactions.mjs?v=0.19";
+import { setTriggers, setStacks, extraSetBonus } from "./sets.mjs?v=0.19";
 import {
   secondConditions,
   secondStacks,
   shieldWeapons,
-} from "./weapons.mjs?v=0.18";
+} from "./weapons.mjs?v=0.19";
 import {
   defaults,
   scales,
@@ -16,17 +19,18 @@ import {
   sanitize,
   resonanceKeys,
   resonanceData,
-} from "./build.mjs?v=0.18";
+} from "./build.mjs?v=0.19";
 import {
   buildStats,
+  eventEstimates,
   compatible,
   stackRules,
   weaponConditions,
   transform,
   transformative,
   four,
-} from "./damage.mjs?v=0.18";
-import { inspect } from "./rules.mjs?v=0.18";
+} from "./damage.mjs?v=0.19";
+import { inspect } from "./rules.mjs?v=0.19";
 const $ = (id) => document.getElementById(id);
 const esc = (s) =>
   String(s)
@@ -306,16 +310,23 @@ export function openEditor(p, i, apply, descriptions = {}) {
           "</b></div>",
       )
       .join("");
-    $("b-err").textContent = !r.value
-      ? "参照ステータスと天賦倍率を入力してください。"
-      : !r.w
-        ? "武器なしの試算です。武器タブで選択できます。"
-        : "";
+    $("b-err").textContent = r.locked
+      ? x.n === 116
+        ? "固有天賦の解放には突破後Lv.20以上が必要です。"
+        : "追加攻撃には月兆・満照が必要です。"
+      : !r.value
+        ? "参照ステータスと天賦倍率を入力してください。"
+        : !r.w
+          ? "武器なしの試算です。武器タブで選択できます。"
+          : "";
   }
   function skillTab(r) {
     const opts = r.hits.map((h) => [
       h.id,
-      talentNames[h.index] + " ｜ " + h.name,
+      (h.reaction ? "【" + h.reaction + "】" : "") +
+        talentNames[h.index] +
+        " ｜ " +
+        h.name,
     ]);
     opts.push(["manual", "倍率を手動入力"]);
     const passives = [1, 2, 3, 4]
@@ -326,23 +337,55 @@ export function openEditor(p, i, apply, descriptions = {}) {
       )
       .join("");
     const arrow = "初期値";
+    const candidates = r.hits.filter((h) => h.reaction);
+    const current = inspect(team()).rx.map((e) => e.name);
+    const shortcuts = [...new Set(candidates.map((h) => h.reaction))]
+      .map(
+        (rx) =>
+          '<button class="rx-jump" data-rx="' +
+          rx +
+          '" aria-pressed="' +
+          (r.special === rx) +
+          '">' +
+          rx +
+          (current.includes(rx) ? " ✓" : "") +
+          "</button>",
+      )
+      .join("");
     const chosen =
+      (shortcuts
+        ? '<div class="row">' +
+          shortcuts +
+          "</div>" +
+          note("タップで対象の一撃を選択。✓ は編成内で起こせる反応です。")
+        : "") +
       sel("hit", "試算する攻撃（1ヒット）", opts, r.hit.id) +
-      row(
-        sel("type", "ダメージ属性", [
-          ["", "自動・" + r.autoType],
-          ...record(damageTypes),
-        ]),
-        sel("kind", "適用するバフ", [
-          ["", arrow + "・" + r.hit.kind],
-          ...record(["通常", "重撃", "落下", "スキル", "爆発"]),
-        ]),
-      ) +
+      (r.hit.reaction
+        ? note(
+            r.type +
+              "元素・" +
+              r.special +
+              "扱い。発動条件は戦闘条件タブで確認できます。",
+          )
+        : row(
+            sel("type", "ダメージ属性", [
+              ["", "自動・" + r.autoType],
+              ...record(damageTypes),
+            ]),
+            sel("kind", "適用するバフ", [
+              ["", arrow + "・" + r.hit.kind],
+              ...record(["通常", "重撃", "落下", "スキル", "爆発"]),
+            ]),
+          )) +
       (r.hit.id === "manual"
-        ? row(sel("scale", "参照値", Object.entries(scales)), num("ratio"))
+        ? row(sel("scale", "参照値", Object.entries(scales)), num("ratio")) +
+          sel("specialManual", "計算方式", [
+            ["", "通常のダメージ"],
+            ...record(kinds),
+          ])
         : text(formula(r), "gold")) +
       note(
-        "一部の元素付与は戦闘条件で自動切替。手動指定を優先します。連撃・持続は1回分です。月・星反応専用の倍率は対象外です。特殊攻撃は属性と区分を確認してください。",
+        "一部の元素付与は戦闘条件で自動切替。手動指定を優先します。連撃・持続は1回分です。月・星の専用倍率は【反応名】付きの攻撃です。特殊攻撃は属性と区分を確認してください。",
       );
     return (
       section(
@@ -362,9 +405,21 @@ export function openEditor(p, i, apply, descriptions = {}) {
                 x.c,
               ),
         ) +
+          (preview[x.n] && (!db.talents[x.talent] || !db.chars.items[x.id])
+            ? text(
+                "先行収録 ・ Lv.90の表示値と星反応の倍率（Lv.1〜13）のみ。通常の攻撃は手動入力です。",
+                "gold",
+              ) +
+              '<a target="_blank" rel="noopener" href="' +
+              preview[x.n].source +
+              '">参照した数値表 ↗</a>' +
+              (b.level === 90
+                ? check("customBase", "基礎値を手動で指定（突破補正も手入力）")
+                : "")
+            : "") +
           (!r.ch
             ? text(
-                "基礎値と天賦倍率が未収録です。武器を除く基礎値を入力してください。会心は初期値5%／50%を仮定します。",
+                "このレベルの基礎値は手動設定です。武器を除く基礎値を入力してください。会心は初期値5%／50%を仮定します。",
                 "warn",
               ) + row(num("baseHP"), num("baseATK"), num("baseDEF"))
             : note(
@@ -375,7 +430,7 @@ export function openEditor(p, i, apply, descriptions = {}) {
                   "　／　Lv.95・100は図鑑の成長曲線による参考値。",
               )),
       ) +
-      (r.ch
+      (r.ts.every((t) => t.skill)
         ? section(
             "天賦レベル",
             row(
@@ -406,24 +461,28 @@ export function openEditor(p, i, apply, descriptions = {}) {
                   passives +
                   "</details>"
                 : "") +
-              (x.c
-                ? "<details><summary>解放した命ノ星座</summary>" +
-                  range(x.c)
-                    .map((n) => {
-                      let cs = db.consts[x.talent]?.["c" + n];
-                      return cs
-                        ? text(n + "凸 " + cs.name, "gold") +
-                            text(cs.description.replaceAll("**", ""))
-                        : "";
-                    })
-                    .join("") +
-                  "</details>"
-                : "") +
+              (x.c && !db.consts[x.talent]
+                ? note("命ノ星座の詳細は未収録です。")
+                : x.c
+                  ? "<details><summary>解放した命ノ星座</summary>" +
+                    range(x.c)
+                      .map((n) => {
+                        let cs = db.consts[x.talent]?.["c" + n];
+                        return cs
+                          ? text(n + "凸 " + cs.name, "gold") +
+                              text(cs.description.replaceAll("**", ""))
+                          : "";
+                      })
+                      .join("") +
+                    "</details>"
+                  : "") +
               note(
                 "天賦Lv.の加算は自動です。「戦闘条件」で発動状況を選択し、「計算内訳」で反映された効果を確認できます。説明のみ掲載の効果もあります。",
               ),
           )
-        : "") +
+        : note(
+            "天賦倍率は未収録です。ゲーム内で確認した倍率を手動で入力できます。",
+          )) +
       section("攻撃を選ぶ", chosen)
     );
   }
@@ -549,6 +608,36 @@ export function openEditor(p, i, apply, descriptions = {}) {
     if ([15019, 15016].includes(r.set))
       sets += check("artifactOn", "スキル使用後の4セット効果が発動中");
     if (r.set === 14001) sets += auraSelect();
+    if (setTriggers[r.set]) sets += check("artifactOn", setTriggers[r.set]);
+    if (setStacks[r.set]) sets += stack("artifactStacks", ...setStacks[r.set]);
+    if (r.set === 15034)
+      sets += check("setExtra", "結晶シールド・月籠の追加効果あり");
+    if (r.set === 15040)
+      sets += sel("previousAttack", "直前6秒にダメージを与えた攻撃", [
+        [0, "なし"],
+        [1, "通常攻撃"],
+        [2, "元素爆発"],
+      ]);
+    if (r.set === 15043) sets += check("offField", "待機効果が有効");
+    if (r.set === 15044 && x.roles.includes("hex"))
+      sets += check("setExtra", "魔女の課題クリア済み");
+    if ([15041, 15042, 15043].includes(r.set))
+      sets += note(
+        "月兆 " +
+          r.party.moons +
+          "人 ・ 月輝明光 " +
+          r.party.light +
+          "種類。味方への効果は装備者の設定を編成に反映すると有効です。",
+      );
+    if (
+      [15005, 15002, 15028, 15041, 15042, 15043, 15046, 15047, 15048].includes(
+        r.set,
+      )
+    )
+      sets += note(
+        "月・星の補正は専用の一撃や「計算内訳」の反応別試算に含まれます。",
+      );
+
     if (r.set === 15015) sets += check("shield", "シールドあり");
     sets +=
       text("追加反映　" + buffs(r.setEffects), "ok") +
@@ -688,6 +777,65 @@ export function openEditor(p, i, apply, descriptions = {}) {
         num("overflowFan") +
           note("テンション400時に超過分をHP上限に変換します。"),
       );
+    if (set(10007)) conditions.push(check("instructor", "教官4・反応後8秒"));
+    if (set(15014) && "炎水氷雷".includes(r.type))
+      conditions.push(check("petra", "磐岩4・対象の欠片取得か月結晶後"));
+    if (set(15037) && r.type !== "物理")
+      conditions.push(
+        sel("scrollBuff", "絵巻4・対象元素に有効な効果", [
+          [0, "なし"],
+          [1, "通常 +12%"],
+          [2, "夜魂分のみ +28%"],
+          [3, "両方 +40%"],
+        ]),
+      );
+    const lunar = inspect(team()).rx.filter((v) => kinds.includes(v.name));
+    const specials = [];
+    if (r.special === "星電導")
+      specials.push(
+        stack(
+          "polar",
+          "極星フィールドの元素力（前の4秒間の氷・雷付着回数）",
+          12,
+        ),
+      );
+    if (r.special === "月開花" && x.n === 119)
+      specials.push(sel("dew", "消費する草露", record([1, 2, 3])));
+    if (x.n === 126 && r.hit.name.includes("翔ける霊駒") && r.special)
+      specials.push(check("taiyin", "太陰降の4秒以内"));
+    if (x.n === 122 && r.party.stage === 2)
+      specials.push(check("flameVeil", "偽りの帳3層到達・更新後8秒"));
+    if (x.n === 125) specials.push(stack("moonCrit", "誘月の層数", 3));
+    if (x.n === 136)
+      specials.push(stack("stormCrit", "ビーコン生成後の強化層数", 4));
+    if (get(119))
+      specials.push(
+        check("laumaRes", "ラウマ・スキル命中後の草／水耐性低下"),
+        check("laumaActive", "ラウマ・スキル後20秒（満照で月開花の会心強化）"),
+        check("hymn", "ラウマ・蒼の讃歌を消費"),
+      );
+    if (get(125))
+      specials.push(check("moonDomain", "コロンビーナ・月の領域内"));
+    if (get(127) && r.special === "月結晶")
+      specials.push(check("nightingale", "イルーガ・夜鳴鶯の歌を消費"));
+    if (get(130)) specials.push(check("lumi", "リンネア・ルミの近くの敵"));
+    if (get(147))
+      specials.push(check("anchor", "ダニカ・輝映中の雷の錨に近い敵"));
+    if (get(149))
+      specials.push(check("annaBurst", "アナスターシャ・新世界への強化中"));
+    if (x.n === 150) specials.push(check("odetteBurst", "雪鳥の夢の効果中"));
+    if (
+      lunar.some(
+        (v) =>
+          ["月感電", "月結晶", "星拡散"].includes(v.name) && v.es.includes(x.e),
+      )
+    )
+      specials.push(
+        check(
+          "participates",
+          "反応の合算に参加（このキャラが付着・起動した場合）",
+        ),
+      );
     const options = compatible(r.type);
     return (
       section(
@@ -695,24 +843,40 @@ export function openEditor(p, i, apply, descriptions = {}) {
         row(
           num("enemy"),
           num("res"),
-          sel(
-            "reaction",
-            "反応を起こす一撃",
-            [["", "なし"], ...record(options)],
-            r.rx,
-          ),
+          r.special
+            ? ""
+            : sel(
+                "reaction",
+                "反応を起こす一撃",
+                [["", "なし"], ...record(options)],
+                r.rx,
+              ),
         ) +
           note(
-            "選択した属性で起こせる増幅・激化を試算。敵への事前付着を仮定し、編成外の元素も指定できます。",
+            r.special
+              ? "月・星の一撃には通常のダメージバフと敵防御を適用しません。"
+              : "選択した属性で起こせる増幅・激化を試算。敵への事前付着を仮定し、編成外の元素も指定できます。",
           ) +
           (r.rx && !inspect(team()).rx.some((v) => v.name === r.rx)
             ? text(
-                "現在の4枠だけではこの反応に必要な元素が揃いません。",
+                "編成内でこの反応を起こせません。必要な付着や発動条件が揃った場合の参考値です。",
                 "warn",
               )
             : "") +
-          row(num("shred"), num("reduce"), num("ignore")),
+          (r.special
+            ? num("shred")
+            : row(num("shred"), num("reduce"), num("ignore"))),
       ) +
+      (specials.length || r.special || lunar.length
+        ? section(
+            "月反応・星反応",
+            specials.join("") +
+              row(num("specialBase"), num("specialFlat"), num("elevate")) +
+              note(
+                "手動分だけを追加。実数加算は専用の一撃のみ。反応参加者の合算は計算内訳で確認できます。",
+              ),
+          )
+        : "") +
       (additions.length
         ? section(
             "固有天賦・凸・仲間の支援",
@@ -731,59 +895,146 @@ export function openEditor(p, i, apply, descriptions = {}) {
       ) +
       section(
         "追加の補正",
-        row(num("dmg"), num("flat"), num("reactionBonus")) +
+        (r.special
+          ? num("reactionBonus")
+          : row(num("dmg"), num("flat"), num("reactionBonus"))) +
           note(
-            "Ver.0.18で自動反映する効果が増えました。以前の編成で手動加算した効果が「計算内訳」にもある場合は、重複する分を手入力から除いてください。",
+            "Ver.0.19で自動反映する効果が増えました。以前の編成で手動加算した効果が「計算内訳」にもある場合は、重複する分を手入力から除いてください。",
           ),
       )
     );
   }
   function explanation(r) {
     const v = r.value;
+    const groups = eventEstimates(db, team(), x, b, inspect(team()).rx);
+    const groupHtml = groups.length
+      ? section(
+          "参加者ごとの月・星反応",
+          note(
+            "付着に参加した同元素の仲間を含む1回分。会心の全組み合わせで高い順に100%、50%、1/12、1/12を合算します。上の一撃には足しません。",
+          ) +
+            groups
+              .map(
+                ({ name, label, type, rows, missing, total }) =>
+                  '<details class="rx-result"><summary>' +
+                  name +
+                  " ・ " +
+                  label +
+                  "<strong>" +
+                  type +
+                  "　" +
+                  (total ? "期待値 " + fmt(total.avg) : "保留") +
+                  "</strong></summary>" +
+                  (total
+                    ? text(
+                        "全員非会心 " +
+                          fmt(total.normal) +
+                          " ／ 全員会心 " +
+                          fmt(total.crit),
+                        "gold",
+                      )
+                    : text(
+                        missing.length
+                          ? missing.join("・") + "の参加者が必要です。"
+                          : "参加者の基礎値が未収録です。",
+                        "warn",
+                      )) +
+                  rows
+                    .map((z) =>
+                      text(
+                        z.name +
+                          " Lv." +
+                          z.level +
+                          " ・ 熟知" +
+                          fmt(z.stats.em) +
+                          " ／ 個別期待値 " +
+                          (z.manual ? "未収録" : fmt(z.value.avg)),
+                      ),
+                    )
+                    .join("") +
+                  "</details>",
+              )
+              .join("") +
+            note(
+              "初期耐性と手入力の耐性低下はこの画面の値、装備と発動設定は各参加者の値です。未設定はLv.90・武器なし。参加は戦闘条件で変更できます。",
+            ) +
+            (groups.some((g) => g.name === "星拡散")
+              ? note(
+                  "星の嵐は生成後3秒間に星拡散を3回起こすと強化。通常と強化は別ケースです。",
+                )
+              : "") +
+            (groups.some((g) => g.name === "月結晶")
+              ? note(
+                  "月結晶3回で月籠が共鳴。水を付着した人と、水付着中に岩で起動した人を選択してください。",
+                )
+              : ""),
+        )
+      : "";
     const data = v
-      ? [
-          [
-            "基礎値",
-            formula(r) +
-              (r.multiplier !== 1
-                ? " × 固有倍率 " + fmt(r.multiplier, 5)
-                : "") +
-              " ＋ 加算 " +
-              fmt(r.flat, 2) +
-              " → " +
-              fmt(v.base, 2),
-          ],
-          ["激化加算", "＋" + fmt(v.extra, 2)],
-          ["ダメージバフ", "×" + fmt(1 + r.bonus / 100, 4)],
-          ["蒸発・溶解", "×" + fmt(v.amp, 4)],
-          [
-            "防御補正",
-            "×" +
-              fmt(v.defense, 4) +
-              "（低下 " +
-              fmt(r.reduce, 1) +
-              "%・無視 " +
-              fmt(Math.min(100, r.ignore), 1) +
-              "%）",
-          ],
-          [
-            "耐性補正",
-            "×" +
-              fmt(v.resist, 4) +
-              "（実効耐性 " +
-              fmt(b.res - r.shred, 1) +
-              "%）",
-          ],
-          [
-            "会心期待補正",
-            "×" +
-              fmt(
-                1 +
-                  (Math.max(0, Math.min(100, r.stats.cr)) * r.stats.cd) / 10000,
-                4,
-              ),
-          ],
-        ]
+      ? (r.special
+          ? [
+              [
+                "参照値",
+                formula(r) +
+                  " × " +
+                  fmt(r.multiplier, 3) +
+                  " → " +
+                  fmt(v.source, 2),
+              ],
+              ["反応係数", "×" + fmt(v.coefficient, 3)],
+              ["基礎ボーナス", "+" + fmt(v.baseBonus, 3) + "%"],
+              ["熟知補正", "+" + fmt(v.mastery * 100, 2) + "%"],
+              ["反応ボーナス", "+" + fmt(v.bonus, 2) + "%"],
+              ["実数加算", "+" + fmt(v.flat, 2)],
+              ["ダメージ向上", "+" + fmt(v.elevate, 2) + "%"],
+              ["耐性補正", "×" + fmt(v.resist, 4)],
+              ["会心期待補正", "×" + fmt(1 + (v.chance * r.stats.cd) / 100, 4)],
+            ]
+          : [
+              [
+                "基礎値",
+                formula(r) +
+                  (r.multiplier !== 1
+                    ? " × 固有倍率 " + fmt(r.multiplier, 5)
+                    : "") +
+                  " ＋ 加算 " +
+                  fmt(r.flat, 2) +
+                  " → " +
+                  fmt(v.base, 2),
+              ],
+              ["激化加算", "＋" + fmt(v.extra, 2)],
+              ["ダメージバフ", "×" + fmt(1 + r.bonus / 100, 4)],
+              ["蒸発・溶解", "×" + fmt(v.amp, 4)],
+              [
+                "防御補正",
+                "×" +
+                  fmt(v.defense, 4) +
+                  "（低下 " +
+                  fmt(r.reduce, 1) +
+                  "%・無視 " +
+                  fmt(Math.min(100, r.ignore), 1) +
+                  "%）",
+              ],
+              [
+                "耐性補正",
+                "×" +
+                  fmt(v.resist, 4) +
+                  "（実効耐性 " +
+                  fmt(b.res - r.shred, 1) +
+                  "%）",
+              ],
+              [
+                "会心期待補正",
+                "×" +
+                  fmt(
+                    1 +
+                      (Math.max(0, Math.min(100, r.stats.cr)) * r.stats.cd) /
+                        10000,
+                    4,
+                  ),
+              ],
+            ]
+        )
           .map(
             ([k, t]) =>
               '<div class="b-factor"><b>' +
@@ -793,7 +1044,9 @@ export function openEditor(p, i, apply, descriptions = {}) {
               "</span></div>",
           )
           .join("")
-      : "基礎値か天賦倍率が未設定です。";
+      : r.locked
+        ? "発動条件が未達です。"
+        : "基礎値か天賦倍率が未設定です。";
     const reactions = inspect(team())
       .rx.map((v) => v.name)
       .filter((n) => transform[n]);
@@ -820,7 +1073,7 @@ export function openEditor(p, i, apply, descriptions = {}) {
               b.level,
               r.stats.em,
               b.res - b.shred,
-              bonus + b.reactionBonus,
+              bonus + b.reactionBonus + extraSetBonus(n, r.set, b),
             ),
           ) +
           "</b></div>"
@@ -832,7 +1085,9 @@ export function openEditor(p, i, apply, descriptions = {}) {
         "1ヒットの計算過程",
         data +
           note(
-            "（基礎値＋激化加算）× バフ × 増幅反応 × 防御補正 × 耐性補正。会心率は0〜100%に制限。会心不可の場合は会心値を表示しません。",
+            r.special
+              ? "（参照値 × 反応係数 × 基礎補正 ×（1＋熟知補正＋反応ボーナス）＋実数加算）× 向上補正 × 会心補正 × 耐性補正。通常のダメージバフや防御補正は対象外。"
+              : "（基礎値＋激化加算）× バフ × 増幅反応 × 防御補正 × 耐性補正。会心率は0〜100%に制限。会心不可の場合は会心値を表示しません。",
           ),
       ) +
       section(
@@ -849,6 +1104,7 @@ export function openEditor(p, i, apply, descriptions = {}) {
             "キャラ・武器の基礎値と突破、武器サブ、選択した聖遺物ステータスと手入力値を含みます。未表示のパッシブ・凸・装備効果は未計算。",
           ),
       ) +
+      groupHtml +
       (extra
         ? section(
             "劇変反応の単発参考値",
@@ -860,7 +1116,7 @@ export function openEditor(p, i, apply, descriptions = {}) {
       section(
         "計算範囲と資料",
         note(
-          "月反応・星反応専用ダメージ、複数体、ローテーション、一部の特殊な会心・別枠倍率は未対応。実測DPSではありません。",
+          "月開花と星電導の反応単独にはダメージがありません。専用天賦は攻撃一覧から選択。複数体・ローテーション・一部の固有効果は未対応。実測DPSではありません。",
         ) +
           '<div class="row"><a target="_blank" rel="noopener" href="https://library.keqingmains.com/combat-mechanics/damage/damage-formula">KQM Damage Formula</a><a target="_blank" rel="noopener" href="https://wikiwiki.jp/genshinwiki/ダメージ計算式">原神 Wiki* 計算式</a><a target="_blank" rel="noopener" href="https://kamigame.jp/genshin/page/127720787359581690.html">元素共鳴一覧</a></div>',
       )
@@ -918,6 +1174,13 @@ export function openEditor(p, i, apply, descriptions = {}) {
     if (k === "setA" || k === "setB") {
       b.artifactOn = false;
       b.artifactStacks = 0;
+      b.setExtra = false;
+      b.previousAttack = 0;
+    }
+    if (k === "customBase" && !value) {
+      b.baseATK = 0;
+      b.baseHP = 0;
+      b.baseDEF = 0;
     }
     if (k === "hit") {
       b.type = "";
@@ -944,6 +1207,16 @@ export function openEditor(p, i, apply, descriptions = {}) {
       body.querySelector(":invalid").reportValidity();
       return;
     }
+    if (el.dataset.rx) {
+      const h = evaluate().hits.find((h) => h.reaction === el.dataset.rx);
+      if (!h) return;
+      b.hit = h.id;
+      b.kind = "";
+      b.type = "";
+      b.reaction = "";
+      render();
+      return;
+    }
     if (el.dataset.btab != null) {
       tab = +el.dataset.btab;
       render(true);
@@ -952,6 +1225,8 @@ export function openEditor(p, i, apply, descriptions = {}) {
       b.setB = b.setA;
       b.artifactOn = false;
       b.artifactStacks = 0;
+      b.setExtra = false;
+      b.previousAttack = 0;
       render();
     }
     if (el.id === "b-reset") {

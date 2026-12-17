@@ -125,15 +125,24 @@ for (const x of all.filter((x) => !x.special)) {
     assert(calc(v, { baseATK: 300, ratio: 200 }).value);
     continue;
   }
+  if (!db.talents[x.talent] && !r.ch.preview) {
+    assert(!r.hits.length && !r.value, x.name);
+    continue;
+  }
   assert(r.hits.length, x.name);
-  assert.equal(
-    r.ts.reduce((a, t) => a + t.plus, 0),
-    x.n === 62 ? 0 : x.n === 33 ? 7 : 6,
-    x.name,
-  );
+  if (db.consts[x.talent] || r.ch.preview)
+    assert.equal(
+      r.ts.reduce((a, t) => a + t.plus, 0),
+      x.n === 62 ? 0 : x.n === 33 ? 7 : 6,
+      x.name,
+    );
   total++;
   for (const h of r.hits) {
-    const t = calc(v, { normal: 10, skill: 10, burst: 10, hit: h.id });
+    const t = calc(
+      v,
+      { normal: 10, skill: 10, burst: 10, hit: h.id },
+      v.n === 126 ? [by(125)] : [],
+    );
     assert(
       Number.isFinite(t.value?.avg) && t.hit.id === h.id,
       x.name + " " + h.name,

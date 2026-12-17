@@ -32,21 +32,29 @@ for (const c of get("characters").characters) {
     out[traveler ? name : c.id] = {
       weapon: ja[k].weaponText,
       region: ja[k].region,
-      desc,
+      desc: desc || "役割・個別効果は未検証",
       cost: q?.parameters[code]?.[0],
       talent: name,
     };
   }
 }
-// Ver.7.3 official release notes, pending the next Japanese data refresh.
-out[10000147] ??= {
-  weapon: "両手剣",
-  desc: "星電導支援・掃討モードで出場火力（詳細未収録）",
-};
-out[10000149] ??= {
-  weapon: "弓",
-  desc: "星電導・星拡散の出場／控え火力（詳細未収録）",
-};
+// An early profile yields to the archive as soon as those fields exist.
+for (const [id, v] of Object.entries(require("./overrides.json"))) {
+  const { roles, specials, blessing, desc, profile } = v;
+  const entry = out[id] || { weapon: profile?.weapon };
+  out[id] = {
+    ...entry,
+    roles,
+    specials,
+    blessing,
+    desc:
+      desc ||
+      (entry.desc && !entry.desc.includes("未検証")
+        ? entry.desc
+        : profile?.desc) ||
+      "役割・個別効果は未検証",
+  };
+}
 require("fs").writeFileSync(
   __dirname + "/performance.json",
   "{\n" +

@@ -147,7 +147,11 @@ for (const v of all.filter((v) => !v.special)) {
   for (const c of [0, 6]) {
     const x = { ...v, c };
     for (const h of calc(x).hits) {
-      const r = calc(x, { ...enabled, hit: h.id, em: 400, bond: 130 });
+      const r = calc(
+        x,
+        { ...enabled, hit: h.id, em: 400, bond: 130 },
+        x.n === 126 ? [by(125)] : [],
+      );
       assert(Number.isFinite(r.value?.avg), v.name + h.name);
       for (const { key, name } of r.controls) {
         assert(

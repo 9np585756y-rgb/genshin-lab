@@ -1,4 +1,4 @@
-import { roleNames, conversions, limits } from "./profiles.mjs?v=0.18";
+import { roleNames, conversions, limits } from "./profiles.mjs?v=0.19";
 export const reactions = {
   蒸発: "水炎",
   溶解: "氷炎",

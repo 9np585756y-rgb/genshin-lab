@@ -3,7 +3,7 @@
 
 ## PARTY LAB Ver.0.16
 
-Open [PARTY LAB](https://9np585756y-rgb.github.io/genshin-lab/party.html?v=0.18) on Pages or serve this directory over HTTP. No build is needed.
+Open [PARTY LAB](https://9np585756y-rgb.github.io/genshin-lab/party.html?v=0.19) on Pages or serve this directory over HTTP. No build is needed.
 
 - `party.html?team=team-001` loads an archive team. `party.html?character=10000002` starts with one member.
 - `data/characters.json` and `data/teams.json` remain the shared rosters. All selections use string avatar IDs. Traveler variants and dolls each share a duplicate-prevention key.
@@ -29,3 +29,28 @@ Use 育成 on a party slot. 編成に反映 updates the working party and 編成
 - `party/traits.mjs` defines condition fields, character and team rules. Conditions apply to the selected hit. The contributing member's own build supplies their stats. A second, isolated calculation excludes recursive transfers. No timing, rotation, hit history, or snapshot simulation is implied. Only the listed effects are applied. Do not re-enter automatic effects in the manual fields.
 - `party/weapons.mjs` maps selected refinement text to individual stat effects and stack limits. Recheck percentage positions after refreshing the Japanese data. An effect in one case does not establish complete weapon coverage.
 - Sources include the in-repo Japanese talent, constellation and weapon descriptions, [KQM damage formula and conversion rules](https://library.keqingmains.com/combat-mechanics/damage/damage-formula), [Bennett](https://library.keqingmains.com/bennett/), [Xilonen](https://keqingmains.com/q/xilonen-quickguide/), [Arlecchino](https://keqingmains.com/q/arlecchino-quickguide/) and [Furina](https://keqingmains.com/furina/).
+
+## Ver.0.19 — 月・星反応と新キャラの追加
+
+「育成」→「天賦」の反応名から専用の一撃を選び、「戦闘条件」で発動状態を指定します。「計算内訳」では参加者の装備・元素熟知・会心を使った雷雲、月籠1基、星拡散の試算も確認できます。これらを一撃の期待値に足していません。月開花と星電導の反応発生時に単独ダメージはありません。天賦・装備の条件、付着順、対象数、発動回数はゲーム内で確認してください。
+
+- [ダメージ計算式](https://wikiwiki.jp/genshinwiki/ダメージ計算式) と [KQM](https://library.keqingmains.com/combat-mechanics/damage/damage-formula) を参照。専用式と付着参加者の集計は `party/reactions.mjs`、追加の聖遺物効果は `party/sets.mjs` に分離しています。詳しい効果の値は図鑑の日本語データに基づきます。
+- 装備者側の4セット発動状態を保存すると、月輝明光と星反応のチーム強化は他の枠にも反映されます。発動中の同名効果は一度だけ加算。全装備・全固有効果のシミュレーションは未対応です。
+
+### 新キャラを追加する手順
+
+1. 公式発表を確認してから、必要なら `party/overrides.json` のダニカの例に沿ってキャラIDと `profile` を記入します。画像が未確認なら `iconKey` は省略できます。下記の最初の2行で確認・反映すると図鑑と編成に追加されます。役割や倍率を推測する必要はありません。
+2. [genshin-db](https://github.com/theBowja/genshin-db) の日本語データが揃ったら、下記のパスと対象IDを置き換えて実行します。初回から直接取り込むこともできます。複数人は `--id` を繰り返します。外部データからの書き込みは指定した公開済みIDに限定します。
+3. 確認済みの項目だけ `profile` と同じ階層に記入します。`roles` は profiles.mjs のタグ配列、`specials` は変換可能な反応名の配列、`blessing` は専用基礎ボーナスの [参照値のキー, 1ポイントごとの百分率, 上限の百分率] です。複雑な条件は rules.mjs と traits.mjs に個別実装します。任意の先行数値は出典を添えて preview.mjs に登録します。
+4. 変更差分と取り込み漏れを確認してテストします。公開前に追加キャラの詳細、アイコン、装備選択、凸の倍率、過去の保存編成をブラウザでも確認します。
+
+```sh
+node party/sync.mjs
+node party/sync.mjs --write
+node party/sync.mjs --source ../genshin-db/src/data
+node party/sync.mjs --source ../genshin-db/src/data --id 10000147 --id 10000149 --write
+git diff --stat
+for test in intake party damage traits reactions; do node "tests/$test.mjs" || exit 1; done
+```
+
+Node.js 20以上を推奨。引数なしの監査は、先行値があっても正式な成長曲線や天賦等が欠けているキャラを報告します。既存の図鑑レコードや手動設定を保持し、欠けているレコードと画像URLを補います。既存倍率の訂正や効果の変更には別途レビューが必要です。外部データの自動巡回や無人公開は行いません。

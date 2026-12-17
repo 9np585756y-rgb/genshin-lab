@@ -3,17 +3,17 @@ import {
   openEditor,
   results,
   resonance,
-} from "./workbench.mjs?v=0.18";
+} from "./workbench.mjs?v=0.19";
 import {
   profiles,
   elements,
   roleNames,
   decode,
   conversions,
-} from "./profiles.mjs?v=0.18";
-import { inspect, reactions, names } from "./rules.mjs?v=0.18";
-import { roll, modes, suggest } from "./planner.mjs?v=0.18";
-import { collection, pack, unpack } from "./storage.mjs?v=0.18";
+} from "./profiles.mjs?v=0.19";
+import { inspect, reactions, names } from "./rules.mjs?v=0.19";
+import { roll, modes, suggest } from "./planner.mjs?v=0.19";
+import { collection, pack, unpack } from "./storage.mjs?v=0.19";
 const $ = (id) => document.getElementById(id);
 const esc = (s) =>
   String(s).replace(
@@ -41,7 +41,7 @@ const options = (obj, first) =>
     .join("");
 const dict = (arr) => Object.fromEntries([...arr].map((k) => [k, k]));
 const load = async (path) => {
-  const r = await fetch(path + "?v=0.18");
+  const r = await fetch(path + "?v=0.19", { cache: "no-cache" });
   if (!r.ok) throw Error(path);
   return r.json();
 };
@@ -366,6 +366,9 @@ function analysis(a) {
           "<h3>起こせる元素反応</h3><div>" +
           rxTags(a) +
           "</div>" +
+          (a.rx.some((r) => /^[月星]/.test(r.name))
+            ? '<p class="gold">「育成」→「天賦」で月・星反応の一撃を選べます。雷雲・月籠・星拡散は「計算内訳」で参加者別に確認できます。</p>'
+            : "") +
           (upgrades.length
             ? "<details><summary>月・星反応に変えるには</summary>" +
               upgrades.join("") +
@@ -488,7 +491,7 @@ function detail(x) {
     (items.length ? "" : "詳細未収録・読込前") +
     '<p><a href="character.html?id=' +
     x.id +
-    '&v=0.18" target="_blank" rel="noopener">図鑑を別タブで開く</a></p></details>'
+    '&v=0.19" target="_blank" rel="noopener">図鑑を別タブで開く</a></p></details>'
   );
 }
 function choose() {

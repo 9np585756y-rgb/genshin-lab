@@ -1,4 +1,14 @@
-import { applyTraits, afterStats, share, infusion } from "./traits.mjs?v=0.18";
+import { previewSkills, previewStats } from "./preview.mjs?v=0.19";
+import { teamEffects, applySets } from "./sets.mjs?v=0.19";
+import {
+  specialHits,
+  specialDamage,
+  directCoefficient,
+  reactionStats,
+  events,
+  combine,
+} from "./reactions.mjs?v=0.19";
+import { applyTraits, afterStats, share, infusion } from "./traits.mjs?v=0.19";
 import {
   equipmentEffects,
   energy,
@@ -6,7 +16,7 @@ import {
   moreConditions,
   percentages,
   masteryValues,
-} from "./weapons.mjs?v=0.18";
+} from "./weapons.mjs?v=0.19";
 // References: KQM Damage Formula, 原神 Wiki* ダメージ計算式 (links in party.html).
 import {
   cap,
@@ -17,7 +27,7 @@ import {
   pieces,
   scales,
   damageTypes,
-} from "./build.mjs?v=0.18";
+} from "./build.mjs?v=0.19";
 export const statMap = {
   ATTACK_PERCENT: "atkPct",
   HP_PERCENT: "hpPct",
@@ -63,7 +73,8 @@ export function growth(table, id, level) {
 }
 const clean = (s) => s.replace(/[・·*\s]/g, "");
 export function talents(db, x, p, b) {
-  const skills = db.talents[x.talent]?.skills,
+  const loaded = db.talents[x.talent]?.skills,
+    skills = loaded || previewSkills(x),
     cs = db.consts[x.talent];
   const result = ["normal", "skill", "burst"].map((k, i) => ({
     base: Math.min(cap(b.level), b[k]),
@@ -74,6 +85,10 @@ export function talents(db, x, p, b) {
   function boost(t, n, reason) {
     t.plus += n;
     t.reasons.push(reason);
+  }
+  if (!loaded && skills) {
+    if (x.c >= 3) boost(result[2], 3, "3凸");
+    if (x.c >= 5) boost(result[1], 3, "5凸");
   }
   for (let n of [3, 5]) {
     const desc = cs?.["c" + n]?.description || "";
@@ -189,7 +204,7 @@ export function attacks(x, ts) {
       }
     });
   }
-  return list;
+  return list.concat(specialHits(x, ts));
 }
 export function resMult(r) {
   return r < 0 ? 1 - r / 2 : r < 0.75 ? 1 - r : 1 / (1 + 4 * r);
@@ -344,7 +359,7 @@ export function setsOf(db, b) {
 export function four(b) {
   return b?.setA && b.setA === b.setB ? b.setA : 0;
 }
-export function buildStats(db, x, p, b, isolated = false) {
+export function buildStats(db, x, p, b, isolated = false, event = null) {
   const team = p.filter(Boolean),
     config = (y) => (y === x ? b : y.build || defaults);
   const snapshots = new Map();
@@ -357,21 +372,35 @@ export function buildStats(db, x, p, b, isolated = false) {
   }
   const ts = talents(db, x, p, b),
     hits = attacks(x, ts);
-  const hit = hits.find((h) => h.id === b.hit) ||
-    (b.hit === "manual"
-      ? null
-      : hits.find((h) => h.index === 1) || hits[0]) || {
-      id: "manual",
-      name: "手動入力",
-      type: x.e,
-      kind: "スキル",
-      terms: [{ key: b.scale, ratio: b.ratio / 100 }],
-    };
-  const kind = b.kind || hit.kind,
+  const hit = event
+    ? {
+        id: "event",
+        name: event[1],
+        type: event[2],
+        reaction: event[0],
+        kind: "反応",
+        terms: [],
+      }
+    : hits.find((h) => h.id === b.hit) ||
+      (b.hit === "manual"
+        ? null
+        : hits.find((h) => !h.reaction && h.index === 1) ||
+          hits.find((h) => !h.reaction) ||
+          (b.baseATK || b.baseHP || b.baseDEF || b.ratio || b.customBase
+            ? null
+            : hits[0])) || {
+        id: "manual",
+        name: "手動入力",
+        type: x.e,
+        kind: "スキル",
+        terms: [{ key: b.scale, ratio: b.ratio / 100 }],
+      };
+  const special = hit.reaction || (hit.id === "manual" ? b.specialManual : "");
+  const kind = special ? "反応" : b.kind || hit.kind,
     autoType = infusion(x, b, hit, kind),
-    type = b.type || autoType,
-    rx = compatible(type).includes(b.reaction) ? b.reaction : "";
-  const ch = growth(db.chars, x.id, b.level);
+    type = hit.reaction ? hit.type : b.type || autoType,
+    rx = special || (compatible(type).includes(b.reaction) ? b.reaction : "");
+  const ch = growth(db.chars, x.id, b.level) || previewStats(x, b);
   const w = weaponOf(db, x, b),
     ws = w && growth(db.weaponStats, w.id, b.wl);
   const baseAtk = (ch?.atk ?? b.baseATK) + (ws?.atk || 0);
@@ -435,6 +464,14 @@ export function buildStats(db, x, p, b, isolated = false) {
   if (id === 11518 && kind === "爆発") effect("cd", num[0]);
   const setEffects = [];
   for (const a of new Set(art.filter(Boolean))) {
+    if (a.id === 10010) {
+      add("hpFlat", 1000);
+      setEffects.push("hpFlat +1000");
+    }
+    if (a.id === 10011) {
+      add("defFlat", 100);
+      setEffects.push("defFlat +100");
+    }
     fixedEffect(a.effect2, (k, v) => {
       add(k, v);
       setEffects.push(k + " +" + v);
@@ -449,8 +486,8 @@ export function buildStats(db, x, p, b, isolated = false) {
   if (set === 15032) artifact("スキル", b.offField ? 50 : 25);
   if (set === 15031) artifact("cr", 12 * Math.min(3, b.artifactStacks));
   if (set === 15021) {
-    artifact("defPct", 6 * b.artifactStacks);
-    artifact("岩", 6 * b.artifactStacks);
+    artifact("defPct", 6 * Math.min(4, b.artifactStacks));
+    artifact("岩", 6 * Math.min(4, b.artifactStacks));
   }
   if (set === 15035) artifact("dmg", 18 * Math.min(3, b.artifactStacks));
   if (set === 15026 && b.artifactOn) {
@@ -492,6 +529,44 @@ export function buildStats(db, x, p, b, isolated = false) {
   }
   const get = (n) => team.find((t) => t.n === n),
     partySet = (id) => team.some((v) => four(v === x ? b : v.build) === id);
+  const party = teamEffects(team, config);
+  applySets({ set, b, artifact, kind, x, party, partySet, buff, type });
+  if (x.n === 126 && b.level >= 60) {
+    const geo = team.filter((v) => v !== x && v.e === "岩").length,
+      hydro = team.filter((v) => v.e === "水").length;
+    if (geo)
+      buff("defPct", 15 * geo, "兹白・岩の仲間 防御力+" + 15 * geo + "%");
+    if (hydro) buff("em", 60 * hydro, "兹白・水の仲間 熟知+" + 60 * hydro);
+  }
+  if (x.n === 122 && b.level >= 20 && party.stage === 2 && b.flameVeil)
+    buff("em", 100, "ネフェル・偽りの帳 熟知+100");
+  if (x.n === 125 && b.level >= 20 && b.moonCrit)
+    buff(
+      "cr",
+      b.moonCrit * 5,
+      "コロンビーナ・誘月 会心率+" + 5 * b.moonCrit + "%",
+    );
+  if (x.n === 136 && b.level >= 60 && b.stormCrit)
+    buff(
+      "cr",
+      b.stormCrit * 5,
+      "ミティヤ・ビーコン 会心率+" + 5 * b.stormCrit + "%",
+    );
+  if (b.laumaRes && get(119) && "水草".includes(type)) {
+    const t = skillsOf(get(119))[1],
+      v = t.skill.parameters.param8[t.lv - 1] * 100;
+    buff("shred", v, "ラウマ・耐性−" + Number(v.toFixed(2)) + "%");
+  }
+  if (
+    b.anchor &&
+    get(147) &&
+    config(get(147)).level >= 20 &&
+    "氷雷".includes(type) &&
+    team.some((v) => v.e === "氷")
+  )
+    buff("shred", 30, "ダニカ・輝映中の雷の錨 耐性−30%");
+  if (b.lumi && get(130) && config(get(130)).level >= 20 && type === "岩")
+    buff("shred", 15 * party.stage, "ルミ・岩耐性−" + 15 * party.stage + "%");
   if (b.noble && partySet(15007)) buff("atkPct", 20, "旧貴族4 攻撃力+20%");
   if (b.mill && partySet(15017)) buff("atkPct", 20, "千岩4 攻撃力+20%");
   if (b.vv && partySet(15002) && "炎水氷雷".includes(type))
@@ -671,6 +746,12 @@ export function buildStats(db, x, p, b, isolated = false) {
     if (x.c >= 6 && hit.index === 2)
       traits.give("アルレッキーノ6凸", "flat", ((atk * b.bond) / 100) * 7);
   }
+  if ([120, 133].includes(x.n) && b.level >= 60) {
+    const em = Math.min(160, atk * 0.08);
+    buff("em", em, x.name + "・攻撃力参照 熟知+" + Number(em.toFixed(2)));
+  }
+  if (set === 15024 && b.artifactOn && kind === "通常")
+    artifact("flat", 0.7 * atk);
   const stats = { atk, hp, def, em: s.em, cr: s.cr, cd: s.cd, er: s.er };
   if (x.n === 52 && hit.index === 2 && b.resolve) {
     const gain =
@@ -704,6 +785,8 @@ export function buildStats(db, x, p, b, isolated = false) {
     if (x.c >= 2) add("cd", 14 * layers);
     notes.push("遺龍の栄光 " + layers + "層（登場時の凸効果込み）");
   }
+  if (special && x.n === 119 && hit.id !== "manual" && !event)
+    multiplier = b.dew;
   const base = rawBase * multiplier;
   const bonus =
     s.dmg +
@@ -717,24 +800,63 @@ export function buildStats(db, x, p, b, isolated = false) {
         t.key === "em" ||
         b[{ atk: "baseATK", hp: "baseHP", def: "baseDEF" }[t.key]] > 0),
   );
-  const value = ready
-    ? calculate({
-        base: base + s.flat,
-        level: b.level,
-        enemy: b.enemy,
-        res: b.res - s.shred,
-        reduce: s.reduce,
-        ignore: s.ignore,
-        cr: s.cr,
-        cd: s.cd,
-        bonus,
-        em: s.em,
-        rx,
-        element: type,
-        rxBonus: s.reactionBonus,
-      })
-    : null;
+  stats.cd = s.cd;
+  const locked =
+    !event &&
+    ((x.n === 116 && hit.id === "2-999-0" && b.level < 20) ||
+      (x.n === 126 && hit.name.includes("4段目追加") && party.stage < 2));
+  const formula =
+    special && !isolated
+      ? reactionStats({
+          team,
+          x,
+          b,
+          statsOf,
+          skillsOf,
+          config,
+          party,
+          stats,
+          rx,
+          set,
+          notes,
+          hit,
+          event,
+        })
+      : null;
+  const value =
+    locked || !ready
+      ? null
+      : special
+        ? formula
+          ? specialDamage({
+              ...formula,
+              source: event ? levelFactors[b.level] : base,
+              coefficient: event ? event[3] : directCoefficient(special, b),
+              em: stats.em,
+              cr: stats.cr,
+              cd: stats.cd,
+              resist: resMult((b.res - s.shred) / 100),
+            })
+          : null
+        : calculate({
+            base: base + s.flat,
+            level: b.level,
+            enemy: b.enemy,
+            res: b.res - s.shred,
+            reduce: s.reduce,
+            ignore: s.ignore,
+            cr: s.cr,
+            cd: s.cd,
+            bonus,
+            em: s.em,
+            rx,
+            element: type,
+            rxBonus: s.reactionBonus,
+          });
   return {
+    special,
+    locked,
+    party,
     controls: traits.controls,
     autoType,
     energyTotal,
@@ -753,7 +875,7 @@ export function buildStats(db, x, p, b, isolated = false) {
     art,
     set,
     ref,
-    stats: { ...stats, cd: s.cd },
+    stats,
     baseAtk,
     value,
     bonus,
@@ -764,4 +886,55 @@ export function buildStats(db, x, p, b, isolated = false) {
     shred: s.shred,
     ignore: s.ignore,
   };
+}
+
+// Participants default to the matching elements. Strike-specific effects use
+// the reaction type, not the wearer's currently selected normal attack.
+export function eventEstimates(db, p, active, config, rx) {
+  const team = p.filter((y) => y && !y.special);
+  const results = [];
+  for (const event of events) {
+    const [name, label, type] = event,
+      found = rx.find((r) => r.name === name);
+    if (!found) continue;
+    const participants = team.filter(
+      (y) =>
+        found.es.includes(y.e) &&
+        (y === active ? config : y.build || defaults).participates,
+    );
+    const missing = [...found.es].filter(
+      (e) => !participants.some((y) => y.e === e),
+    );
+    const rows = participants.map((y) => {
+      const d = y === active ? config : y.build || defaults;
+      const r = buildStats(
+        db,
+        y,
+        p,
+        { ...d, res: config.res, shred: config.shred },
+        false,
+        event,
+      );
+      return {
+        name: y.name,
+        level: d.level,
+        stats: r.stats,
+        value: r.value,
+        shred: r.shred,
+        manual: !r.ch,
+      };
+    });
+    results.push({
+      name,
+      label,
+      type,
+      rows,
+      missing,
+      total:
+        missing.length || rows.some((r) => r.manual)
+          ? null
+          : combine(rows.map((r) => r.value)),
+    });
+  }
+  return results;
 }

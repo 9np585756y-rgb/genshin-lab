@@ -1,7 +1,7 @@
 // Single-target hit proposals, not a frame or aura simulator.
 const round=n=>Math.round(n*1000)/1000;
 const group=(hit,count=1,offset=0,interval=0)=>({hit,count,offset:round(offset),interval:round(interval),reaction:""});
-const direct=new Set(["32/E","32/Q","25/E","60/E","2/E","26/E","37/E","82/E","89/Q"]);
+const direct=new Set(["32/E","32/Q","25/E","60/E","2/E","26/E","89/Q"]);
 const find=(r,id)=>r.meta.hits.find(h=>h.id===id);
 const known=(r,groups,note,review=false)=>({groups:groups.filter(g=>find(r,g.hit)),note,review:review||groups.some(g=>!find(r,g.hit))});
 function selected(r) {
@@ -18,6 +18,9 @@ function base(r) {
     const count=Math.max(0,Math.floor((d-.934)/1.2)+1);
     return known(r,[group("3-0-0",1,.3),group("3-1-0",1,.55),group("3-2-0",1,.933),...(count?[group("3-3-0",count,.934,1.2)]:[])],"旋火輪約1.2秒ごとに全命中する仮定。3段＋回転。スナップショット・蒸発未自動化。");
   }
+  if(n===37&&a==="E"&&d!==null)return known(r,[group("2-0-0",1),group("2-0-0",1,d)],"氷蓮の生成＋自然消滅の2回、全命中。敵による早期破壊は未判定。");
+  if(n===82&&a==="E")return known(r,[group("2-0-0",3,.3,.35)],"白朮の遊糸徴霊3回の全命中を仮定。時刻近似、敵との距離による不発・2凸追撃は別途。",r.x.c>=2);
+  if(n===32&&a==="E"&&r.s.mode===2)return known(r,[...selected(r),group("2-3-0")],"2段チャージの追加爆発は位置と条件を確認。",true);
   if(n===2&&a==="Q")return known(r,[group("3-0-0",19,1,.25),group("3-1-0",1,5.75)],"爆発19斬撃＋咲き1回。時刻近似、全命中・スナップショット未反映。2凸追加刃は別途。",r.x.c>=2);
   if(n===87&&a==="N"&&r.hit?.name.includes("衡平な裁量"))return known(r,[group(r.hit.id,8,.15,.4)],"衡平な裁量8ヒット（60fps・短縮チャージ前提）。",r.x.c>=6||r.s.span<3);
   if(n===87&&a==="Q")return known(r,[group("3-0-0",1,.5),group("3-1-0",2,1.1,0)],"爆発1回＋瀑2回の全命中、時刻近似。");
@@ -34,7 +37,13 @@ export function autoHitPlan(rows,length) {
   const out=new Map(), normalTimes=[], directTimes=[];
   const actors=rows.filter(r=>r.x&&!r.delay&&!r.condition&&!r.unknown);
   for(const r of actors){
-    if(r.s.events===undefined)out.set(r.i,base(r));
+    if(r.s.events===undefined){
+      const proposal=base(r);
+      if(r.s.act==="N"&&r.x.n===52&&actors.some(q=>q.i<r.i&&q.x.key===r.x.key&&q.s.act==="Q"&&q.duration!==null&&r.start<q.start+q.duration)){
+        proposal.groups=[];proposal.review=true;proposal.note="夢想の一心中の通常攻撃は爆発の倍率で登録してください。";
+      }
+      out.set(r.i,proposal);
+    }
     const gs=r.s.events??out.get(r.i)?.groups??[];
     for(const g of gs){
       const h=find(r,g.hit);if(!h)continue;

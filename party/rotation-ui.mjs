@@ -329,7 +329,7 @@ export function rotationEditor(
         select(k+"reaction","反応（手動）",[["","なし"],["蒸発","蒸発"],["溶解","溶解"],["草激化","草激化"],["超激化","超激化"]],g.reaction)+'</div>';
     }).join("");
     return '<div class="rt-dmg-editor"><h3>ローテーションに加えるヒット</h3><small>発動後の秒数は次の行動を越えても可。命中回数・間隔を実際の回しに合わせて入力。倍率の異なる攻撃は別々に登録します。</small>'+
-      (suggestion?'<div class="rt-group-note"><p><small>'+esc(suggestion.note)+'</small></p><small>候補 '+suggestion.groups.reduce((n,g)=>n+g.count,0)+'ヒット'+(suggestion.review?' ／ 要確認':'')+'</small><button data-rot="accept-proposal">候補を手動欄にコピー</button></div>':"")+
+      (suggestion?'<div class="rt-group-note"><p><small>'+esc(suggestion.note)+'</small></p><small>候補 '+suggestion.groups.reduce((n,g)=>n+g.count,0)+'ヒット'+(suggestion.review?' ／ 要確認':'')+'</small><button data-rot="accept-proposal" '+(!suggestion.groups.length&&suggestion.review?"disabled":"")+'>候補を手動欄にコピー</button></div>':"")+
       html+'<div class="row"><button data-rot="event-add" '+(!opts.length||(gs||[]).length>=maxGroups?"disabled":"")+'>＋ ヒット登録</button><button data-rot="event-none">ダメージなし</button><button data-rot="event-clear">未設定に戻す</button></div>'+
       '<div class="rt-group-note"><small>'+(gs===undefined?(r.generated?"自動集計："+val(r.eventDamage):"未設定"):gs.length===0?"ダメージなしを指定済み":"この行動の登録ダメージ："+val(r.eventDamage))+'</small>'+ (r.eventIssues||[]).map(m=>'<p class="warn">'+esc(m)+'</p>').join("")+'</div></div>';
   }
@@ -617,13 +617,13 @@ export function rotationEditor(
       )
         return;
       reset();
-      if (rot === "sample") plan.steps = example(members());
+      if (rot === "sample") {plan.steps = example(members());plan.autoHits=true;}
       render();
       return;
     }
     edit((draft, steps) => {
       const r = result.rows[selected];
-      if(rot==="accept-proposal"&&r.proposal){
+      if(rot==="accept-proposal"&&r.proposal&&(!r.proposal.review||r.proposal.groups.length)){
         steps[selected].events=r.proposal.groups.map(g=>({...g}));
       }
       if (rot === "event-add") {

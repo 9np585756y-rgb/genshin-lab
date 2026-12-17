@@ -104,3 +104,5 @@ GitHub Actions で全6個のNode.jsテストとChromiumによる画面幅320・7
 全収録キャラの天賦倍率から選択した行の複数倍率と明示された×回数を展開。スラッシュ区分、特殊反応や未確認の継続攻撃は候補に留め、未確定の行動があれば部分DPSを表示します。個別モデルは香菱、行秋、夜蘭、雷電将軍、神里綾華、ヌヴィレット、フィッシュル、ナヒーダなど。通常攻撃連携は登録された通常系命中時刻をトリガーの近似に使用し、同時刻の多段は1回の機会とします。連鎖追撃・長い通常攻撃の追加波、敵付着、エネルギー、スナップショット、特殊凸、攻撃の当たり判定は未自動化。時間は近似、全命中の単体シナリオであり実測・gcsim相当ではありません。自動候補は再計算され、手動設定は優先されます。雷電ナショナルの参考回しは20秒の編集用シナリオ（雷電の爆発内攻撃を明示登録）。
 
 参照：[香菱](https://library.keqingmains.com/characters/pyro/xiangling)、[行秋](https://library.keqingmains.com/characters/hydro/xingqiu)、[夜蘭](https://library.keqingmains.com/characters/hydro/yelan)、[雷電](https://library.keqingmains.com/raiden/)、[綾華](https://library.keqingmains.com/kamisato-ayaka/)、[ヌヴィレット](https://library.keqingmains.com/characters/hydro/neuvillette)、[フィッシュル](https://library.keqingmains.com/fischl/)。
+
+甘雨の氷蓮は生成・自然消滅、白朮Eは3命中の候補を追加。雷電爆発後の通常系は通常天賦と混同しないよう要確認にします。 [甘雨](https://library.keqingmains.com/characters/cryo/ganyu)・[白朮](https://library.keqingmains.com/baizhu/)。

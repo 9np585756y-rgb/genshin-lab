@@ -1,7 +1,7 @@
 import { preview } from "./preview.mjs?v=0.20";
 // Time is kept in seconds to 3 decimal places. Effects use half-open intervals.
 // Cooldown sources: https://library.keqingmains.com/combat-mechanics/cooldowns
-import { defaults, resonanceKeys } from "./build.mjs?v=0.20";
+import { defaults, resonanceKeys, sanitize, pieces } from "./build.mjs?v=0.20";
 import { talents, attacks, buildStats, four } from "./damage.mjs?v=0.20";
 import { energy } from "./weapons.mjs?v=0.20";
 
@@ -62,7 +62,7 @@ export function planOf(plan, p) {
         if (!g || typeof g.hit !== "string" || !/^(?:[123]-\d{1,3}-\d{1,2}|manual)$/.test(g.hit) ||
             !Number.isInteger(g.count) || g.count < 1 || g.count > 60 ||
             !validSeconds(g.offset) || !validSeconds(g.interval) ||
-            (g.count > 1 && g.interval === 0) || !eventReactions.includes(g.reaction)) fail();
+            !eventReactions.includes(g.reaction)) fail();
         return {hit:g.hit,count:g.count,offset:g.offset,interval:g.interval,reaction:g.reaction};
       });
     }
@@ -70,6 +70,21 @@ export function planOf(plan, p) {
     return { key, act, span, hit, mode, cd, duration, field, ...(s.release === undefined ? {} : { release: s.release }), ...(events === undefined ? {} : {events}) };
   });
   return { auto: plan.auto, steps };
+}
+// Compare against a transparent equipment baseline: actual catalogue items and
+// Lv20 artifact main stats, never guessed substats or guaranteed energy.
+export function comparisonBuild(db, x) {
+  const b=db.builds?.[x.id]?.builds?.[0];
+  if(!b) return null;
+  const weapons=(b.weapons||[]).map(([id])=>db.weapons.find(w=>w.id===id&&w.type===x.weapon&&db.weaponStats.items[id])).filter(Boolean);
+  const w=weapons.find(w=>w.rarity===4)||weapons[0];
+  const sets=(b.artifacts||[]).map(([id])=>db.sets.find(s=>s.id===id&&Math.max(...(s.rarities||[]))===5)).filter(Boolean);
+  if(!w||!sets.length) return null;
+  const stat={"攻撃力%":"atkPct","HP%":"hpPct","防御力%":"defPct","元素熟知":"em","元素チャージ効率":"er","会心率":"cr","会心ダメージ":"cd","物理ダメージ":"物理",...Object.fromEntries([..."炎水雷氷風岩草"].map(e=>[e+"元素ダメージ",e]))};
+  const main=(k,i)=>(b.main?.[i]||"").split("/").map(s=>stat[s.trim().replace(/（.*）$/,"")]).find(v=>pieces[k].slice(1).includes(v))||"";
+  const setA=sets[0].id;
+  const setB=b.artifactTitle?.includes("2+2")?(sets.find(s=>s.id!==setA)?.id||0):setA;
+  return sanitize({weapon:w.id,wl:db.weaponStats.items[w.id].promotion.at(-1).maxlevel,refine:1,setA,setB,flower:"hpFlat",plume:"atkFlat",sands:main("sands",0),cup:main("cup",1),hat:main("hat",2)});
 }
 export function keepMembers(plan, p) {
   const steps = plan.steps.filter(
@@ -283,7 +298,7 @@ function rotationDamage(db, p, plan, rows, effects, length, extra) {
   const actions=rows.filter(r=>r.x);
   const totalRequested=actions.reduce((n,r)=>n+(r.s.events||[]).reduce((a,g)=>a+g.count,0),0);
   const builds=p.filter(x=>x&&!x.special);
-  const bare=builds.filter(x=>!x.build?.weapon).map(x=>x.name);
+  const bare=builds.filter(x=>!db.weapons.some(w=>w.id===x.build?.weapon&&w.type===x.weapon&&db.weaponStats.items[w.id])).map(x=>x.name);
   const unbuilt=builds.filter(x=>!x.build).map(x=>x.name);
   const opponents=new Set(builds.map(x=>[(x.build||defaults).enemy,(x.build||defaults).res].join("/")));
   if (opponents.size>1) issues.push("敵レベル・耐性を全員で統一してください。");
@@ -305,8 +320,9 @@ function rotationDamage(db, p, plan, rows, effects, length, extra) {
         // sample the timeline at their explicit timestamp (dynamic only).
         const active=effects.filter(a=>a.start<=t&&t<a.end&&!(t===r.start&&a.i===r.i));
         const current=rows.find(q=>q.start<=t&&t<q.end);
-        const offField=current?.x?.key!==r.x.key;
-        const cfg={...r.s,field:r.s.field&&!offField};
+        const onField=current?.x ? current : rows.slice(0,(current?.i??0)+1).reverse().find(q=>q.x);
+        const offField=onField?.x?.key!==r.x.key;
+        const cfg={...r.s,field:!offField&&!!onField?.s.field};
         const calc=sample(db,p,r.x,r.x.build||defaults,cfg,hit,active,plan.auto,t,{offField,reaction:g.reaction});
         if (g.reaction && calc.rx!==g.reaction) {r.eventIssues.push("指定反応と攻撃元素が一致しません。");continue;}
         const value=calc.value?.avg;

@@ -253,6 +253,12 @@ function slot(x, i) {
 const rotation = rotationEditor($("rotation"), {
   members: () => slots,
   loadData: () => prepare(load),
+  applyComparison: changes => {
+    const map=new Map(changes);
+    slots=slots.map(x=>x&&!x.build&&map.has(x.key)?{...x,build:map.get(x.key)}:x);
+    update();
+    notify(changes.length+"人に比較用装備を反映（★4優先・R1・サブステータスなし）");
+  },
   display,
   pic,
   color,

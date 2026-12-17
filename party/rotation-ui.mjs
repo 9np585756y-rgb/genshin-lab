@@ -5,6 +5,7 @@ import {
   keepMembers,
   maxSteps,
   maxGroups,
+  comparisonBuild,
   planOf,
   simulate,
   step,
@@ -22,7 +23,7 @@ export const outline = (plan) =>
     : "";
 export function rotationEditor(
   root,
-  { members, loadData, display, pic, color, esc, notify },
+  { members, loadData, display, pic, color, esc, notify, applyComparison },
 ) {
   let plan = fresh(),
     selected = 0,
@@ -125,7 +126,7 @@ export function rotationEditor(
     const add =
       toolbar +
       picker +
-      '<div class="line"><small>タップで末尾に追加。間隔の初期値2秒は仮置きです。</small><button data-rot="wait">＋ 待機</button></div>';
+      '<div class="line"><small>タップで末尾に追加。間隔の初期値2秒は仮置きです。</small><button data-rot="wait">＋ 待機</button></div><div class="line"><small>比較用：未育成のみ、図鑑のおすすめ★4優先・R1・聖遺物メイン（サブなし）</small><button data-rot="comparison-build" '+(team.some(x=>!x.build&&comparisonBuild(data,x))?"":"disabled")+'>比較用装備を一括設定</button></div>';
     const rules =
       '<details class="rt-guide"><summary>時間とダメージの読み方</summary><p>間隔は次の行動までの時間です。最後の間隔も1周に含めます。例は支援役から順にスキルと爆発を並べた編集用の案です。実際の動作時間や交代時間に合わせて調整してください。</p><p>タイムラインのNは通常系、Eは元素スキル、Qは元素爆発、CTはクールタイムです。魈・クレー・八重神子・ナヴィア・ヴァレサと、夜蘭・スクロース・アンバー・甘雨・申鶴・白朮・リネット・閑雲・藍硯の凸チャージを反映します。回復は順番に進みます。未対応キャラは1回分の近似です。2周目は1周目と同じCTで全行動を再確認します。未収録は判定外です。風共鳴とベネットの固有天賦、香菱4凸と行秋2凸の継続延長を反映します。長押しなど発動終了後から始まるCTは、CT開始までの秒数を入力してください（例：夜蘭の疾走終了時）。タルタリヤは近接継続時間でCTを試算します。アンバー4凸と万葉1凸のCT短縮、万葉1凸の爆発によるスキルCTリセットにも対応。祭礼等の確率リセット、連続再発動やその他の特殊短縮は未対応です。爆発のエネルギーは必要量のみで、粒子回収は判定しません。</p><p>育成の設定を使い、各行動の開始時に選んだ一撃が当たると仮定します。登録したヒットは指定時刻に動的バフを再計算します。継続攻撃や追撃の実際の発生回数、敵の付着、スナップショットは未自動化です。手動の属性・バフ区分・蒸発や激化は育成と同じ一撃のときに引き継ぎます。違う一撃は自動属性・反応指定なしです。</p><p>時間連動を有効にすると、ベネットの攻撃力支援、夜蘭の出場バフ、鍾離の長押しシールドと耐性低下、フリーナの設定済みテンション、先行収録のアナスターシャの慈愛爆発、ダニカの設定済みの錨、旧貴族4の効果を後続の行動に適用します。発動の瞬間を含む最初の一撃は対象外です。その他の条件は育成の設定を使用します。表示する継続時間は天賦上の参考値で、交代や被弾による解除は含みません。</p><a href="https://library.keqingmains.com/combat-mechanics/cooldowns" target="_blank" rel="noopener">KQM・クールタイムの資料 ↗</a></details>';
     let content = '<div class="panel">' + add + "</div>";
@@ -308,7 +309,7 @@ export function rotationEditor(
     if(d.configured<d.actions) messages.push("未設定の行動があります。全行動でヒットを登録、またはダメージなしを指定してください。");
     return '<div class="panel rt-dmg-summary"><div class="line"><h3>1ローテーション火力</h3><small>入力したヒットの参考値</small></div><div class="rt-dmg-metrics"><div><small>'+ (show?"登録ヒット総ダメージ":"集計済みの部分ダメージ") +'</small><strong>'+val(d.hits.length?d.total:null)+'</strong></div><div><small>参考DPS（1周）</small><strong>'+val(d.dps)+'</strong></div><div><small>CT待機込み参考DPS</small><strong>'+val(d.cycleDps)+'</strong></div><div><small>設定済み行動 / 登録ヒット</small><strong>'+d.configured+'/'+d.actions+' ／ '+d.hits.length+'</strong></div></div>'+
       messages.map(m=>'<p class="warn">'+esc(m)+'</p>').join("")+
-      '<small>単体・会心期待値。入力した命中時刻と回数のみ。エネルギー、付着、反応発生数、スナップショット、実際の攻撃回数は未自動化。</small>'+
+      '<small>単体・会心期待値。入力した命中時刻と回数のみ。比較用装備のサブステータスは0。エネルギー、付着、反応発生数、スナップショット、実際の攻撃回数は未自動化。</small>'+
       (d.total>0?'<div class="rt-dmg-bars">'+d.members.map(m=>'<div><div class="line"><b>'+esc(m.name)+'</b><span>'+val(m.total)+' ／ '+(100*m.total/d.total).toFixed(1)+'%</span></div><div class="rt-dmg-bar"><i style="width:'+100*m.total/d.total+'%"></i></div></div>').join("")+'</div>':"")+'</div>';
   }
   function groups(r) {
@@ -320,7 +321,7 @@ export function rotationEditor(
       const numeric=(prop,label,value,max,step,min=0)=>'<label>'+label+'<input type="number" inputmode="decimal" data-field="'+k+prop+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"></label>';
       return '<div class="rt-dmg-group"><div class="line"><b>ヒット '+(i+1)+'</b><button data-rot="event-remove" data-i="'+i+'">削除</button></div>'+
         select(k+"hit","使用する倍率",options,g.hit)+
-        '<div class="rt-fields">'+numeric("count","命中回数",g.count,60,1,1)+numeric("offset","発動から何秒後",g.offset,120,.001)+numeric("interval","命中間隔（秒）",g.interval,120,.001)+'</div>'+
+        '<div class="rt-fields">'+numeric("count","命中回数",g.count,60,1,1)+numeric("offset","発動から何秒後",g.offset,120,.001)+numeric("interval","命中間隔（秒・同時は0）",g.interval,120,.001)+'</div>'+
         select(k+"reaction","反応（手動）",[["","なし"],["蒸発","蒸発"],["溶解","溶解"],["草激化","草激化"],["超激化","超激化"]],g.reaction)+'</div>';
     }).join("");
     return '<div class="rt-dmg-editor"><h3>ローテーションに加えるヒット</h3><small>発動後の秒数は次の行動を越えても可。命中回数・間隔を実際の回しに合わせて入力。倍率の異なる攻撃は別々に登録します。</small>'+
@@ -532,7 +533,7 @@ export function rotationEditor(
       if (group) {
         if (el.value==="") return;
         s.events[+group[1]][group[2]]=+el.value;
-        if (group[2]==="count"&&+el.value>1&&!s.events[+group[1]].interval) s.events[+group[1]].interval=1;
+
         return;
       }
       if (k === "release" && el.value === "") delete s.release;
@@ -579,6 +580,11 @@ export function rotationEditor(
     if (!btn) return;
     const { rot, actor, action, i } = btn.dataset;
     if (rot === "retry") return render();
+    if (rot === "comparison-build") {
+      const changes=usable(members()).filter(x=>!x.build).map(x=>[x.key,comparisonBuild(data,x)]).filter(([,b])=>b);
+      if(changes.length) applyComparison(changes);
+      return;
+    }
     if (rot === "play") {
       if (clock) return stop();
       if (cursor >= result.length) seek(0);

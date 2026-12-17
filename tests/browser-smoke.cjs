@@ -44,6 +44,8 @@ const base = process.env.PARTY_TEST_URL || "http://127.0.0.1:8765/party.html";
       assert.equal(await page.locator('[data-field="event-0-count"]').inputValue(),"1");
       assert.match(await page.locator(".rt-dmg-summary").innerText(),/2\/2 ／ 3/);
       await page.goto(base+"?v=0.22&team=team-027&tab=rotation");
+      await page.locator('[data-rot="comparison-build"]').click();
+      assert.equal(await page.locator('#slots button[data-build]').filter({hasText:"Lv.90"}).count(),4);
       await page.locator('[data-rot="sample"]').click();
       await page.locator(".rt-list button").nth(7).waitFor();
       assert.equal(await page.locator(".rt-list button").count(),8);

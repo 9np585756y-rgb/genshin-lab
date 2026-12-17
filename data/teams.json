@@ -1,6 +1,6 @@
 {
-  "version": "0.13",
-  "note": "独自の編成候補。実測DPS順位ではありません。凸数・敵・装備・ローテーションで評価が変化します。",
+  "version": "0.15.2",
+  "note": "攻略資料の編成軸と独自の代替・低コスト候補。掲載順は強さの順位ではなく、実測DPS・全編成の実戦検証は未実施。カードの参考資料は関連する編成軸の説明であり、4人全員の組合せを資料が推奨するとは限りません。",
   "sources": [
     {
       "name": "KQM チーム構築の基本",
@@ -13,6 +13,66 @@
     {
       "name": "ゲームエイト ローエンの編成解説",
       "url": "https://game8.jp/genshin/788167"
+    },
+    {
+      "name": "GameWith アナスターシャ編成",
+      "url": "https://gamewith.jp/genshin/article/show/595616"
+    },
+    {
+      "name": "ゲームエイト ダニカ編成",
+      "url": "https://game8.jp/genshin/855043"
+    },
+    {
+      "name": "KQM Mavuika",
+      "url": "https://keqingmains.com/q/mavuika-quickguide/"
+    },
+    {
+      "name": "KQM Xilonen",
+      "url": "https://keqingmains.com/q/xilonen-quickguide/"
+    },
+    {
+      "name": "KQM Skirk",
+      "url": "https://keqingmains.com/q/skirk-quickguide/"
+    },
+    {
+      "name": "KQM Arlecchino",
+      "url": "https://keqingmains.com/q/arlecchino-quickguide/"
+    },
+    {
+      "name": "KQM Nilou",
+      "url": "https://keqingmains.com/q/nilou-quickguide/"
+    },
+    {
+      "name": "KQM Alhaitham",
+      "url": "https://keqingmains.com/q/alhaitham-quickguide/"
+    },
+    {
+      "name": "KQM Cyno",
+      "url": "https://keqingmains.com/q/cyno-quickguide/"
+    },
+    {
+      "name": "KQM Chevreuse",
+      "url": "https://keqingmains.com/q/chevreuse-quickguide/"
+    },
+    {
+      "name": "KQM Keqing",
+      "url": "https://keqingmains.com/q/keqing-quickguide/"
+    },
+    {
+      "name": "KQM Chasca",
+      "url": "https://keqingmains.com/q/chasca-quickguide/"
+    },
+    {
+      "name": "KQM Navia",
+      "url": "https://keqingmains.com/navia/"
+    },
+    {
+      "name": "ゲームエイト 初心者編成",
+      "url": "https://game8.jp/genshin/540801"
+    },
+    {
+      "name": "ゲームエイト 編成のポイント",
+      "url": "https://game8.jp/genshin/353419"
     }
   ],
   "teams": [
@@ -2258,17 +2318,3919 @@
       "caution": "水耐性低下・中断対策を確認。",
       "level": "初期候補",
       "fiveStars": 3
+    },
+    {
+      "id": "team-084",
+      "name": "女皇星電導",
+      "type": "星電導",
+      "members": [
+        {
+          "id": "10000149",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000150",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000058",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000147",
+          "role": "バフ・耐性支援"
+        }
+      ],
+      "summary": "氷雷の控え付着を維持して女皇の特殊攻撃を支える",
+      "caution": "星反応の発動条件、氷雷付着を確認。",
+      "level": "最新候補",
+      "fiveStars": 4,
+      "reference": {
+        "name": "GameWith アナスターシャ編成",
+        "url": "https://gamewith.jp/genshin/article/show/595616"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-085",
+      "name": "サンドローネ女皇支援",
+      "type": "星電導",
+      "members": [
+        {
+          "id": "10000133",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000149",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000058",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000147",
+          "role": "バフ・耐性支援"
+        }
+      ],
+      "summary": "女皇の支援とダニカの耐性低下で氷火力を支える",
+      "caution": "星反応の発動条件、氷雷付着を確認。",
+      "level": "最新候補",
+      "fiveStars": 4,
+      "reference": {
+        "name": "GameWith アナスターシャ編成",
+        "url": "https://gamewith.jp/genshin/article/show/595616"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-086",
+      "name": "ダニカ表運用",
+      "type": "星電導",
+      "members": [
+        {
+          "id": "10000147",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000149",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000150",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000137",
+          "role": "シールド"
+        }
+      ],
+      "summary": "氷2枠で星反応を支えつつ雷側で表に出る",
+      "caution": "星反応の発動条件、氷雷付着を確認。",
+      "level": "最新候補",
+      "fiveStars": 3,
+      "reference": {
+        "name": "ゲームエイト ダニカ編成",
+        "url": "https://game8.jp/genshin/855043"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-087",
+      "name": "リオセスリ星電導",
+      "type": "星電導",
+      "members": [
+        {
+          "id": "10000086",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000149",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000147",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000150",
+          "role": "控え火力"
+        }
+      ],
+      "summary": "氷火力と星反応支援を合わせる。氷雷付着を維持",
+      "caution": "星反応の発動条件、氷雷付着を確認。",
+      "level": "最新候補",
+      "fiveStars": 4,
+      "reference": {
+        "name": "ゲームエイト ダニカ編成",
+        "url": "https://game8.jp/genshin/855043"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-088",
+      "name": "ミティヤ女皇支援",
+      "type": "星電導",
+      "members": [
+        {
+          "id": "10000136",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000149",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000147",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000150",
+          "role": "控え火力"
+        }
+      ],
+      "summary": "星反応と支援を重ねる。熟知依存への攻撃バフの恩恵は限定的",
+      "caution": "星反応の発動条件、氷雷付着を確認。",
+      "level": "最新候補",
+      "fiveStars": 4,
+      "reference": {
+        "name": "ゲームエイト ダニカ編成",
+        "url": "https://game8.jp/genshin/855043"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-089",
+      "name": "女皇星拡散",
+      "type": "星拡散",
+      "members": [
+        {
+          "id": "10000143",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000149",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000150",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000140",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "風火力を氷付着と星反応で強化",
+      "caution": "星反応の発動条件・氷付着を確認。",
+      "level": "最新候補",
+      "fiveStars": 4,
+      "reference": {
+        "name": "GameWith アナスターシャ編成",
+        "url": "https://gamewith.jp/genshin/article/show/595616"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-090",
+      "name": "女皇低コスト星電導",
+      "type": "星電導",
+      "members": [
+        {
+          "id": "10000149",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000031",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000137",
+          "role": "シールド"
+        },
+        {
+          "id": "10000045",
+          "role": "控え火力"
+        }
+      ],
+      "summary": "星4の雷・氷付着で女皇を支える",
+      "caution": "星反応の発動条件、氷雷付着を確認。",
+      "level": "低コスト・代替候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-091",
+      "name": "ダニカ低コスト支援",
+      "type": "星電導",
+      "members": [
+        {
+          "id": "10000085",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000147",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000031",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000039",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "雷氷付着と耐久を優先した候補",
+      "caution": "星反応の発動条件、氷雷付着を確認。",
+      "level": "最新候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "ゲームエイト ダニカ編成",
+        "url": "https://game8.jp/genshin/855043"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-092",
+      "name": "スカークヴォジャニーツァ",
+      "type": "氷水",
+      "members": [
+        {
+          "id": "10000114",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000112",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000089",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000140",
+          "role": "バフ・耐性支援"
+        }
+      ],
+      "summary": "氷水限定で耐性低下を重ねる",
+      "caution": "固有条件に合わせ氷水を維持。",
+      "level": "追加候補",
+      "fiveStars": 4,
+      "reference": {
+        "name": "KQM Skirk",
+        "url": "https://keqingmains.com/q/skirk-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-093",
+      "name": "スカーク申鶴",
+      "type": "氷水",
+      "members": [
+        {
+          "id": "10000114",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000063",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000054",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000060",
+          "role": "控え火力"
+        }
+      ],
+      "summary": "氷ダメージ加算と水付着を活用",
+      "caution": "固有条件に合わせ氷水を維持。",
+      "level": "追加候補",
+      "fiveStars": 4,
+      "reference": {
+        "name": "KQM Skirk",
+        "url": "https://keqingmains.com/q/skirk-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-094",
+      "name": "スカーク星4補助",
+      "type": "氷水",
+      "members": [
+        {
+          "id": "10000114",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000025",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000039",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000115",
+          "role": "バフ・耐性支援"
+        }
+      ],
+      "summary": "氷水条件を守る低コスト案",
+      "caution": "固有条件に合わせ氷水を維持。",
+      "level": "追加候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "KQM Skirk",
+        "url": "https://keqingmains.com/q/skirk-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-095",
+      "name": "綾華エスコフィエ",
+      "type": "凍結",
+      "members": [
+        {
+          "id": "10000002",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000112",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000089",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000063",
+          "role": "バフ・耐性支援"
+        }
+      ],
+      "summary": "氷水限定で耐性低下と氷ダメージ加算",
+      "caution": "凍結無効の敵では拘束不可。爆発回転を確保。",
+      "level": "追加候補",
+      "fiveStars": 4,
+      "reference": {
+        "name": "KQM Skirk",
+        "url": "https://keqingmains.com/q/skirk-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-096",
+      "name": "綾華低コスト",
+      "type": "凍結",
+      "members": [
+        {
+          "id": "10000002",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000025",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000039",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000043",
+          "role": "集敵・拡散"
+        }
+      ],
+      "summary": "水付着と氷粒子を確保",
+      "caution": "凍結無効の敵では拘束不可。爆発回転を確保。",
+      "level": "低コスト・代替候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-097",
+      "name": "綾華モナ",
+      "type": "凍結",
+      "members": [
+        {
+          "id": "10000002",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000041",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000039",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000047",
+          "role": "集敵・拡散"
+        }
+      ],
+      "summary": "モナのバフを爆発に重ねる",
+      "caution": "凍結無効の敵では拘束不可。爆発回転を確保。",
+      "level": "追加候補",
+      "fiveStars": 3,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-098",
+      "name": "甘雨エスコフィエ",
+      "type": "凍結",
+      "members": [
+        {
+          "id": "10000037",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000112",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000089",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000063",
+          "role": "バフ・耐性支援"
+        }
+      ],
+      "summary": "氷水限定で重撃と爆発を支援",
+      "caution": "凍結無効の敵では拘束不可。爆発回転を確保。",
+      "level": "追加候補",
+      "fiveStars": 4,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-099",
+      "name": "リオセスリ溶解",
+      "type": "溶解",
+      "members": [
+        {
+          "id": "10000086",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000023",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000030",
+          "role": "シールド"
+        }
+      ],
+      "summary": "炎付着と攻撃バフで逆溶解",
+      "caution": "付着量・反応順序と中断対策を確認。",
+      "level": "追加候補",
+      "fiveStars": 2,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-100",
+      "name": "リオセスリ燃焼溶解",
+      "type": "溶解",
+      "members": [
+        {
+          "id": "10000086",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000073",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000050",
+          "role": "シールド"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "燃焼で炎付着を補助。燃焼の自傷に注意",
+      "caution": "付着量・反応順序と中断対策を確認。",
+      "level": "追加候補",
+      "fiveStars": 2,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-101",
+      "name": "ガイア凍結",
+      "type": "凍結",
+      "members": [
+        {
+          "id": "10000015",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000025",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000036",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000053",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "重雲の氷付与で近接通常を強化",
+      "caution": "凍結無効の敵では拘束不可。爆発回転を確保。",
+      "level": "追加候補",
+      "fiveStars": 0,
+      "reference": {
+        "name": "ゲームエイト 初心者編成",
+        "url": "https://game8.jp/genshin/540801"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-102",
+      "name": "重雲凍結",
+      "type": "凍結",
+      "members": [
+        {
+          "id": "10000036",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000025",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000045",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000053",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "氷水付着を維持。大剣で砕氷する点に注意",
+      "caution": "凍結無効の敵では拘束不可。爆発回転を確保。",
+      "level": "追加候補",
+      "fiveStars": 0,
+      "reference": {
+        "name": "ゲームエイト 初心者編成",
+        "url": "https://game8.jp/genshin/540801"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-103",
+      "name": "アーロイ溶解",
+      "type": "溶解",
+      "members": [
+        {
+          "id": "10000062",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000023",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000043",
+          "role": "集敵・拡散"
+        }
+      ],
+      "summary": "爆発の溶解を中心に運用する趣味枠",
+      "caution": "付着量・反応順序と中断対策を確認。",
+      "level": "追加候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-104",
+      "name": "ローエン氷水",
+      "type": "氷水",
+      "members": [
+        {
+          "id": "10000129",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000112",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000089",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000060",
+          "role": "控え火力"
+        }
+      ],
+      "summary": "氷水耐性低下と控え火力を活用",
+      "caution": "固有条件に合わせ氷水を維持。",
+      "level": "追加候補",
+      "fiveStars": 4,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-105",
+      "name": "ローエン星電導",
+      "type": "星電導",
+      "members": [
+        {
+          "id": "10000129",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000149",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000147",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000058",
+          "role": "控え火力"
+        }
+      ],
+      "summary": "氷攻撃と星反応の支援を組み合わせる候補",
+      "caution": "星反応の発動条件、氷雷付着を確認。",
+      "level": "最新候補",
+      "fiveStars": 4,
+      "reference": {
+        "name": "ゲームエイト ダニカ編成",
+        "url": "https://game8.jp/genshin/855043"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-106",
+      "name": "オデット氷水支援",
+      "type": "氷水",
+      "members": [
+        {
+          "id": "10000086",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000150",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000112",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000089",
+          "role": "バフ・耐性支援"
+        }
+      ],
+      "summary": "氷水耐性低下と控え氷火力を活用",
+      "caution": "固有条件に合わせ氷水を維持。",
+      "level": "追加候補",
+      "fiveStars": 4,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-107",
+      "name": "マーヴィカ蒸発",
+      "type": "蒸発",
+      "members": [
+        {
+          "id": "10000106",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000089",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000103",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000032",
+          "role": "バフ・耐性支援"
+        }
+      ],
+      "summary": "水付着と夜魂消費で表火力を支える",
+      "caution": "水炎付着と通常攻撃連動を確認。",
+      "level": "追加候補",
+      "fiveStars": 3,
+      "reference": {
+        "name": "KQM Mavuika",
+        "url": "https://keqingmains.com/q/mavuika-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-108",
+      "name": "マーヴィカ低コスト溶解",
+      "type": "溶解",
+      "members": [
+        {
+          "id": "10000106",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000045",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000074",
+          "role": "シールド"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "氷2枠で溶解を狙う。戦意の確保に注意",
+      "caution": "付着量・反応順序と中断対策を確認。",
+      "level": "低コスト・代替候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "KQM Mavuika",
+        "url": "https://keqingmains.com/q/mavuika-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-109",
+      "name": "マーヴィカ蒸発夜蘭",
+      "type": "蒸発",
+      "members": [
+        {
+          "id": "10000106",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000060",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000100",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "夜魂支援と水追撃。通常攻撃連動を意識",
+      "caution": "水炎付着と通常攻撃連動を確認。",
+      "level": "追加候補",
+      "fiveStars": 2,
+      "reference": {
+        "name": "KQM Mavuika",
+        "url": "https://keqingmains.com/q/mavuika-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-110",
+      "name": "マーヴィカ控え燃焼",
+      "type": "燃焼",
+      "members": [
+        {
+          "id": "10000101",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000106",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000099",
+          "role": "控え火力"
+        }
+      ],
+      "summary": "控え炎付着でキィニチとエミリエを支える",
+      "caution": "燃焼の自傷と元素付着を確認。",
+      "level": "追加候補",
+      "fiveStars": 3,
+      "reference": {
+        "name": "KQM Mavuika",
+        "url": "https://keqingmains.com/q/mavuika-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-111",
+      "name": "ムアラニ香菱蒸発",
+      "type": "蒸発",
+      "members": [
+        {
+          "id": "10000102",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000023",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000103",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000043",
+          "role": "バフ・耐性支援"
+        }
+      ],
+      "summary": "香菱の炎付着を確保。香菱のチャージが重要",
+      "caution": "水炎付着と通常攻撃連動を確認。",
+      "level": "追加候補",
+      "fiveStars": 2,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-112",
+      "name": "ムアラニ低コスト",
+      "type": "蒸発",
+      "members": [
+        {
+          "id": "10000102",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000023",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000100",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000014",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "岩の絵巻支援と耐久。バーバラの水付着干渉に注意",
+      "caution": "水炎付着と通常攻撃連動を確認。",
+      "level": "低コスト・代替候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-113",
+      "name": "ムアラニ燃焼蒸発",
+      "type": "蒸発",
+      "members": [
+        {
+          "id": "10000102",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000073",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000079",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000103",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "燃焼で炎付着を補い水蒸発を狙う",
+      "caution": "水炎付着と通常攻撃連動を確認。",
+      "level": "追加候補",
+      "fiveStars": 4,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-114",
+      "name": "アルレッキーノ蒸発",
+      "type": "蒸発",
+      "members": [
+        {
+          "id": "10000096",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000060",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000032",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000030",
+          "role": "シールド"
+        }
+      ],
+      "summary": "水付着とシールドで通常攻撃を継続",
+      "caution": "水炎付着と通常攻撃連動を確認。",
+      "level": "追加候補",
+      "fiveStars": 3,
+      "reference": {
+        "name": "KQM Arlecchino",
+        "url": "https://keqingmains.com/q/arlecchino-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-115",
+      "name": "アルレッキーノ単炎",
+      "type": "単元素",
+      "members": [
+        {
+          "id": "10000096",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000023",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000032",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000103",
+          "role": "バフ・耐性支援"
+        }
+      ],
+      "summary": "炎火力と耐性低下を集中。自己回復管理",
+      "caution": "装備・凸・敵・操作によって変動。",
+      "level": "追加候補",
+      "fiveStars": 2,
+      "reference": {
+        "name": "KQM Arlecchino",
+        "url": "https://keqingmains.com/q/arlecchino-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-116",
+      "name": "アルレッキーノ風蒸発",
+      "type": "蒸発",
+      "members": [
+        {
+          "id": "10000096",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000025",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000032",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000047",
+          "role": "集敵・拡散"
+        }
+      ],
+      "summary": "炎拡散と蒸発を狙う。回復を受けられないため被弾注意",
+      "caution": "水炎付着と通常攻撃連動を確認。",
+      "level": "追加候補",
+      "fiveStars": 2,
+      "reference": {
+        "name": "KQM Arlecchino",
+        "url": "https://keqingmains.com/q/arlecchino-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-117",
+      "name": "アルレッキーノ雷盾",
+      "type": "過負荷",
+      "members": [
+        {
+          "id": "10000096",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000058",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000090",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000137",
+          "role": "シールド"
+        }
+      ],
+      "summary": "炎雷限定で支援を維持し盾で守る",
+      "caution": "炎雷限定の条件と吹き飛びに注意。",
+      "level": "追加候補",
+      "fiveStars": 2,
+      "reference": {
+        "name": "KQM Chevreuse",
+        "url": "https://keqingmains.com/q/chevreuse-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-118",
+      "name": "胡桃落下",
+      "type": "蒸発",
+      "members": [
+        {
+          "id": "10000046",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000089",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000093",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000060",
+          "role": "元素付着"
+        }
+      ],
+      "summary": "落下攻撃と蒸発を組み合わせる",
+      "caution": "水炎付着と通常攻撃連動を確認。",
+      "level": "追加候補",
+      "fiveStars": 4,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-119",
+      "name": "胡桃シロネン",
+      "type": "蒸発",
+      "members": [
+        {
+          "id": "10000046",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000025",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000060",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000103",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "水共鳴と耐性低下。HP維持は盾編成と異なる",
+      "caution": "水炎付着と通常攻撃連動を確認。",
+      "level": "追加候補",
+      "fiveStars": 3,
+      "reference": {
+        "name": "KQM Xilonen",
+        "url": "https://keqingmains.com/q/xilonen-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-120",
+      "name": "胡桃低コスト",
+      "type": "蒸発",
+      "members": [
+        {
+          "id": "10000046",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000025",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000050",
+          "role": "シールド"
+        },
+        {
+          "id": "10000043",
+          "role": "集敵・拡散"
+        }
+      ],
+      "summary": "炎拡散と水付着を確保。トーマの反応干渉に注意",
+      "caution": "水炎付着と通常攻撃連動を確認。",
+      "level": "低コスト・代替候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-121",
+      "name": "宵宮フリーナ",
+      "type": "蒸発",
+      "members": [
+        {
+          "id": "10000049",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000089",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000103",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000060",
+          "role": "元素付着"
+        }
+      ],
+      "summary": "水付着とバフで通常攻撃を強化。中断に注意",
+      "caution": "水炎付着と通常攻撃連動を確認。",
+      "level": "追加候補",
+      "fiveStars": 4,
+      "reference": {
+        "name": "KQM Xilonen",
+        "url": "https://keqingmains.com/q/xilonen-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-122",
+      "name": "宵宮低コスト",
+      "type": "蒸発",
+      "members": [
+        {
+          "id": "10000049",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000025",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000064",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000050",
+          "role": "シールド"
+        }
+      ],
+      "summary": "星4支援で連段を維持",
+      "caution": "水炎付着と通常攻撃連動を確認。",
+      "level": "低コスト・代替候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-123",
+      "name": "宵宮過負荷",
+      "type": "過負荷",
+      "members": [
+        {
+          "id": "10000049",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000031",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000090",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000050",
+          "role": "シールド"
+        }
+      ],
+      "summary": "炎雷の過負荷を遠距離から維持",
+      "caution": "炎雷限定の条件と吹き飛びに注意。",
+      "level": "追加候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "KQM Chevreuse",
+        "url": "https://keqingmains.com/q/chevreuse-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-124",
+      "name": "煙緋蒸発",
+      "type": "蒸発",
+      "members": [
+        {
+          "id": "10000048",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000025",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000043",
+          "role": "集敵・拡散"
+        }
+      ],
+      "summary": "通常で水追撃を起動して重撃を蒸発",
+      "caution": "水炎付着と通常攻撃連動を確認。",
+      "level": "追加候補",
+      "fiveStars": 0,
+      "reference": {
+        "name": "ゲームエイト 初心者編成",
+        "url": "https://game8.jp/genshin/540801"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-125",
+      "name": "煙緋シールド型",
+      "type": "蒸発",
+      "members": [
+        {
+          "id": "10000046",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000025",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000060",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000048",
+          "role": "シールド"
+        }
+      ],
+      "summary": "煙緋4凸の盾を利用。爆発チャージ必須",
+      "caution": "水炎付着と通常攻撃連動を確認。",
+      "level": "追加候補",
+      "fiveStars": 2,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-126",
+      "name": "クレー蒸発",
+      "type": "蒸発",
+      "members": [
+        {
+          "id": "10000029",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000089",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000060",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000003",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "控え水火力と全体回復。炎付着が多く反応所有者は変動",
+      "caution": "水炎付着と通常攻撃連動を確認。",
+      "level": "追加候補",
+      "fiveStars": 4,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-127",
+      "name": "クレー過負荷",
+      "type": "過負荷",
+      "members": [
+        {
+          "id": "10000029",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000031",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000090",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000024",
+          "role": "控え火力"
+        }
+      ],
+      "summary": "炎雷のみの範囲攻撃。北斗の起動を意識",
+      "caution": "炎雷限定の条件と吹き飛びに注意。",
+      "level": "追加候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "KQM Chevreuse",
+        "url": "https://keqingmains.com/q/chevreuse-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-128",
+      "name": "ディルック過負荷",
+      "type": "過負荷",
+      "members": [
+        {
+          "id": "10000016",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000031",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000090",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000032",
+          "role": "バフ・耐性支援"
+        }
+      ],
+      "summary": "炎雷バフを利用",
+      "caution": "炎雷限定の条件と吹き飛びに注意。",
+      "level": "追加候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "KQM Chevreuse",
+        "url": "https://keqingmains.com/q/chevreuse-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-129",
+      "name": "リネ炎岩",
+      "type": "単元素",
+      "members": [
+        {
+          "id": "10000084",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000023",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000103",
+          "role": "バフ・耐性支援"
+        }
+      ],
+      "summary": "炎3枠と耐性低下を両立",
+      "caution": "装備・凸・敵・操作によって変動。",
+      "level": "追加候補",
+      "fiveStars": 2,
+      "reference": {
+        "name": "KQM Xilonen",
+        "url": "https://keqingmains.com/q/xilonen-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-130",
+      "name": "リネ炎雷",
+      "type": "過負荷",
+      "members": [
+        {
+          "id": "10000084",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000032",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000090",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000031",
+          "role": "控え火力"
+        }
+      ],
+      "summary": "炎3枠を維持して過負荷支援",
+      "caution": "炎雷限定の条件と吹き飛びに注意。",
+      "level": "追加候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "KQM Chevreuse",
+        "url": "https://keqingmains.com/q/chevreuse-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-131",
+      "name": "嘉明低コスト",
+      "type": "蒸発",
+      "members": [
+        {
+          "id": "10000092",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000025",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000043",
+          "role": "集敵・拡散"
+        }
+      ],
+      "summary": "落下前の通常で行秋を起動",
+      "caution": "水炎付着と通常攻撃連動を確認。",
+      "level": "低コスト・代替候補",
+      "fiveStars": 0,
+      "reference": {
+        "name": "ゲームエイト 初心者編成",
+        "url": "https://game8.jp/genshin/540801"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-132",
+      "name": "嘉明溶解",
+      "type": "溶解",
+      "members": [
+        {
+          "id": "10000092",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000107",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000045",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "氷付着から炎落下を溶解",
+      "caution": "付着量・反応順序と中断対策を確認。",
+      "level": "追加候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-133",
+      "name": "アンバー低コスト溶解",
+      "type": "溶解",
+      "members": [
+        {
+          "id": "10000021",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000015",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000043",
+          "role": "集敵・拡散"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "氷付着と拡散を使う狙い撃ち型",
+      "caution": "付着量・反応順序と中断対策を確認。",
+      "level": "低コスト・代替候補",
+      "fiveStars": 0,
+      "reference": {
+        "name": "ゲームエイト 初心者編成",
+        "url": "https://game8.jp/genshin/540801"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-134",
+      "name": "ベネット表溶解",
+      "type": "溶解",
+      "members": [
+        {
+          "id": "10000032",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000036",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000045",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000043",
+          "role": "集敵・拡散"
+        }
+      ],
+      "summary": "重雲の氷付与と短いスキルを活用。ベネット6凸では氷付与競合",
+      "caution": "付着量・反応順序と中断対策を確認。",
+      "level": "追加候補",
+      "fiveStars": 0,
+      "reference": {
+        "name": "ゲームエイト 初心者編成",
+        "url": "https://game8.jp/genshin/540801"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-135",
+      "name": "雷電フリーナ",
+      "type": "感電",
+      "members": [
+        {
+          "id": "10000052",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000089",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000060",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000003",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "全体回復と爆発回転で水雷火力",
+      "caution": "付着・チャージ・耐久に注意。",
+      "level": "追加候補",
+      "fiveStars": 4,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-136",
+      "name": "雷電炎雷爆発",
+      "type": "過負荷",
+      "members": [
+        {
+          "id": "10000052",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000023",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000090",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000032",
+          "role": "バフ・耐性支援"
+        }
+      ],
+      "summary": "爆発回転と炎雷バフ",
+      "caution": "炎雷限定の条件と吹き飛びに注意。",
+      "level": "追加候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "KQM Chevreuse",
+        "url": "https://keqingmains.com/q/chevreuse-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-137",
+      "name": "雷電九条風支援",
+      "type": "雷火力",
+      "members": [
+        {
+          "id": "10000052",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000056",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000047",
+          "role": "集敵・拡散"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "雷爆発に攻撃・耐性支援を集中。裟羅6凸推奨",
+      "caution": "装備・凸・敵・操作によって変動。",
+      "level": "追加候補",
+      "fiveStars": 2,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-138",
+      "name": "刻晴炎雷",
+      "type": "過負荷",
+      "members": [
+        {
+          "id": "10000042",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000090",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000031",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000023",
+          "role": "控え火力"
+        }
+      ],
+      "summary": "短い出場時間で控え火力と炎雷耐性支援",
+      "caution": "炎雷限定の条件と吹き飛びに注意。",
+      "level": "追加候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "KQM Keqing",
+        "url": "https://keqingmains.com/q/keqing-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-139",
+      "name": "刻晴草盾",
+      "type": "激化",
+      "members": [
+        {
+          "id": "10000042",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000031",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000073",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000061",
+          "role": "シールド"
+        }
+      ],
+      "summary": "激化とシールドで重撃の中断を防ぐ",
+      "caution": "草雷付着を維持。",
+      "level": "追加候補",
+      "fiveStars": 2,
+      "reference": {
+        "name": "KQM Keqing",
+        "url": "https://keqingmains.com/q/keqing-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-140",
+      "name": "八重激化",
+      "type": "激化",
+      "members": [
+        {
+          "id": "10000058",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000031",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000073",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000082",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "設置火力と草雷激化を組み合わせる",
+      "caution": "草雷付着を維持。",
+      "level": "追加候補",
+      "fiveStars": 3,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-141",
+      "name": "八重超開花",
+      "type": "超開花",
+      "members": [
+        {
+          "id": "10000058",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000073",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000025",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000065",
+          "role": "反応起爆"
+        }
+      ],
+      "summary": "忍を原核起爆役として使う",
+      "caution": "起爆役のレベル・熟知を優先。",
+      "level": "追加候補",
+      "fiveStars": 2,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-142",
+      "name": "セノ激化",
+      "type": "激化",
+      "members": [
+        {
+          "id": "10000071",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000073",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000031",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000082",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "長い出場時間に対応する草支援",
+      "caution": "草雷付着を維持。",
+      "level": "追加候補",
+      "fiveStars": 3,
+      "reference": {
+        "name": "KQM Cyno",
+        "url": "https://keqingmains.com/q/cyno-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-143",
+      "name": "セノ低コスト",
+      "type": "超開花",
+      "members": [
+        {
+          "id": "10000071",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000005",
+          "role": "元素付着",
+          "element": "草"
+        },
+        {
+          "id": "10000025",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000077",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "草旅人固定。爆発持続と草原核生成を確保",
+      "caution": "起爆役のレベル・熟知を優先。",
+      "level": "低コスト・代替候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "KQM Cyno",
+        "url": "https://keqingmains.com/q/cyno-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-144",
+      "name": "クロリンデ過負荷",
+      "type": "過負荷",
+      "members": [
+        {
+          "id": "10000098",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000031",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000090",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000050",
+          "role": "シールド"
+        }
+      ],
+      "summary": "炎雷耐性支援とシールドを使う",
+      "caution": "炎雷限定の条件と吹き飛びに注意。",
+      "level": "追加候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "KQM Chevreuse",
+        "url": "https://keqingmains.com/q/chevreuse-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-145",
+      "name": "クロリンデクイックブルーム",
+      "type": "激化・超開花",
+      "members": [
+        {
+          "id": "10000098",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000073",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000089",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000082",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "激化と原核起爆を併用",
+      "caution": "装備・凸・敵・操作によって変動。",
+      "level": "追加候補",
+      "fiveStars": 4,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-146",
+      "name": "ヴァレサ落下",
+      "type": "雷火力",
+      "members": [
+        {
+          "id": "10000111",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000093",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000089",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000110",
+          "role": "バフ・耐性支援"
+        }
+      ],
+      "summary": "落下支援と攻撃バフを集中",
+      "caution": "装備・凸・敵・操作によって変動。",
+      "level": "追加候補",
+      "fiveStars": 3,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-147",
+      "name": "ヴァレサ低コスト",
+      "type": "過負荷",
+      "members": [
+        {
+          "id": "10000111",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000110",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000090",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000031",
+          "role": "控え火力"
+        }
+      ],
+      "summary": "炎雷制限とイアンサの移動条件を守る",
+      "caution": "炎雷限定の条件と吹き飛びに注意。",
+      "level": "低コスト・代替候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "KQM Chevreuse",
+        "url": "https://keqingmains.com/q/chevreuse-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-148",
+      "name": "セトス低コスト",
+      "type": "激化",
+      "members": [
+        {
+          "id": "10000097",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000031",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000005",
+          "role": "元素付着",
+          "element": "草"
+        },
+        {
+          "id": "10000077",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "草旅人固定で激化と雷粒子を確保",
+      "caution": "草雷付着を維持。",
+      "level": "低コスト・代替候補",
+      "fiveStars": 0,
+      "reference": {
+        "name": "ゲームエイト 初心者編成",
+        "url": "https://game8.jp/genshin/540801"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-149",
+      "name": "リサ過負荷",
+      "type": "過負荷",
+      "members": [
+        {
+          "id": "10000006",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000031",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000090",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000032",
+          "role": "バフ・耐性支援"
+        }
+      ],
+      "summary": "防御低下と炎雷耐性支援",
+      "caution": "炎雷限定の条件と吹き飛びに注意。",
+      "level": "追加候補",
+      "fiveStars": 0,
+      "reference": {
+        "name": "KQM Chevreuse",
+        "url": "https://keqingmains.com/q/chevreuse-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-150",
+      "name": "フィッシュル物理",
+      "type": "物理",
+      "members": [
+        {
+          "id": "10000031",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000045",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000080",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000024",
+          "role": "控え火力"
+        }
+      ],
+      "summary": "物理通常と超電導。北斗の追撃を発動",
+      "caution": "超電導の維持と物理耐性に注意。",
+      "level": "追加候補",
+      "fiveStars": 0,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-151",
+      "name": "ドリー激化",
+      "type": "激化",
+      "members": [
+        {
+          "id": "10000068",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000042",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000073",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000031",
+          "role": "控え火力"
+        }
+      ],
+      "summary": "充電と回復で雷表火力を支える",
+      "caution": "草雷付着を維持。",
+      "level": "追加候補",
+      "fiveStars": 2,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-152",
+      "name": "ヌヴィレット盾",
+      "type": "水火力",
+      "members": [
+        {
+          "id": "10000087",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000089",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000047",
+          "role": "集敵・拡散"
+        },
+        {
+          "id": "10000030",
+          "role": "シールド"
+        }
+      ],
+      "summary": "中断対策と水耐性低下を両立",
+      "caution": "装備・凸・敵・操作によって変動。",
+      "level": "追加候補",
+      "fiveStars": 4,
+      "reference": {
+        "name": "KQM Xilonen",
+        "url": "https://keqingmains.com/q/xilonen-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-153",
+      "name": "ヌヴィレット月感電",
+      "type": "月感電",
+      "members": [
+        {
+          "id": "10000087",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000116",
+          "role": "シールド"
+        },
+        {
+          "id": "10000125",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000047",
+          "role": "集敵・拡散"
+        }
+      ],
+      "summary": "月感電と水雷付着、盾で重撃を維持",
+      "caution": "月兆と水雷付着を維持。",
+      "level": "追加候補",
+      "fiveStars": 4,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-154",
+      "name": "タルタリヤ感電",
+      "type": "感電",
+      "members": [
+        {
+          "id": "10000033",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000024",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000031",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "高速水付着で範囲追撃を起動",
+      "caution": "付着・チャージ・耐久に注意。",
+      "level": "追加候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-155",
+      "name": "綾人蒸発",
+      "type": "蒸発",
+      "members": [
+        {
+          "id": "10000066",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000023",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000047",
+          "role": "集敵・拡散"
+        }
+      ],
+      "summary": "水通常で香菱の蒸発を支援",
+      "caution": "水炎付着と通常攻撃連動を確認。",
+      "level": "追加候補",
+      "fiveStars": 2,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-156",
+      "name": "綾人超開花",
+      "type": "超開花",
+      "members": [
+        {
+          "id": "10000066",
+          "role": "反応ドライバー"
+        },
+        {
+          "id": "10000073",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000065",
+          "role": "反応起爆"
+        },
+        {
+          "id": "10000077",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "水草で原核を作り忍で起爆",
+      "caution": "起爆役のレベル・熟知を優先。",
+      "level": "追加候補",
+      "fiveStars": 2,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-157",
+      "name": "心海感電",
+      "type": "感電",
+      "members": [
+        {
+          "id": "10000054",
+          "role": "反応ドライバー"
+        },
+        {
+          "id": "10000024",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000031",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000047",
+          "role": "集敵・拡散"
+        }
+      ],
+      "summary": "回復しながら水通常で雷追撃起動",
+      "caution": "付着・チャージ・耐久に注意。",
+      "level": "追加候補",
+      "fiveStars": 2,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-158",
+      "name": "心海超開花",
+      "type": "超開花",
+      "members": [
+        {
+          "id": "10000054",
+          "role": "反応ドライバー"
+        },
+        {
+          "id": "10000073",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000065",
+          "role": "反応起爆"
+        },
+        {
+          "id": "10000060",
+          "role": "控え火力"
+        }
+      ],
+      "summary": "回復と水付着、原核生成を両立",
+      "caution": "起爆役のレベル・熟知を優先。",
+      "level": "追加候補",
+      "fiveStars": 3,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-159",
+      "name": "バーバラ超開花",
+      "type": "超開花",
+      "members": [
+        {
+          "id": "10000014",
+          "role": "反応ドライバー"
+        },
+        {
+          "id": "10000005",
+          "role": "元素付着",
+          "element": "草"
+        },
+        {
+          "id": "10000065",
+          "role": "反応起爆"
+        },
+        {
+          "id": "10000067",
+          "role": "元素付着"
+        }
+      ],
+      "summary": "草旅人固定。低コストで原核生成",
+      "caution": "起爆役のレベル・熟知を優先。",
+      "level": "追加候補",
+      "fiveStars": 0,
+      "reference": {
+        "name": "ゲームエイト 初心者編成",
+        "url": "https://game8.jp/genshin/540801"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-160",
+      "name": "夜蘭水火力",
+      "type": "水火力",
+      "members": [
+        {
+          "id": "10000066",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000060",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000089",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000003",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "水共鳴と回復で控え水火力を支援",
+      "caution": "装備・凸・敵・操作によって変動。",
+      "level": "追加候補",
+      "fiveStars": 4,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-161",
+      "name": "行秋ナショナル",
+      "type": "蒸発",
+      "members": [
+        {
+          "id": "10000023",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000025",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000036",
+          "role": "メイン火力"
+        }
+      ],
+      "summary": "氷付与と控え炎水の反応。星4中心",
+      "caution": "水炎付着と通常攻撃連動を確認。",
+      "level": "追加候補",
+      "fiveStars": 0,
+      "reference": {
+        "name": "ゲームエイト 初心者編成",
+        "url": "https://game8.jp/genshin/540801"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-162",
+      "name": "スクロースナショナル",
+      "type": "蒸発",
+      "members": [
+        {
+          "id": "10000043",
+          "role": "反応ドライバー"
+        },
+        {
+          "id": "10000023",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000025",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "拡散と熟知バフで控え蒸発を強化",
+      "caution": "水炎付着と通常攻撃連動を確認。",
+      "level": "追加候補",
+      "fiveStars": 0,
+      "reference": {
+        "name": "ゲームエイト 初心者編成",
+        "url": "https://game8.jp/genshin/540801"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-163",
+      "name": "モナ蒸発爆発",
+      "type": "蒸発",
+      "members": [
+        {
+          "id": "10000041",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000023",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000043",
+          "role": "集敵・拡散"
+        }
+      ],
+      "summary": "爆発の反応順序を管理して大ダメージを狙う",
+      "caution": "水炎付着と通常攻撃連動を確認。",
+      "level": "追加候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-164",
+      "name": "ニィロウ草旅人",
+      "type": "開花",
+      "members": [
+        {
+          "id": "10000070",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000005",
+          "role": "元素付着",
+          "element": "草"
+        },
+        {
+          "id": "10000025",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000077",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "草旅人固定。水草制限と回復を確保",
+      "caution": "水草のみ。開花自傷と反応所有者に注意。",
+      "level": "追加候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "KQM Nilou",
+        "url": "https://keqingmains.com/q/nilou-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-165",
+      "name": "ニィロウアルハイゼン",
+      "type": "開花",
+      "members": [
+        {
+          "id": "10000070",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000078",
+          "role": "反応ドライバー"
+        },
+        {
+          "id": "10000025",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000077",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "草表火力と水付着で豊穣の核生成",
+      "caution": "水草のみ。開花自傷と反応所有者に注意。",
+      "level": "追加候補",
+      "fiveStars": 2,
+      "reference": {
+        "name": "KQM Alhaitham",
+        "url": "https://keqingmains.com/q/alhaitham-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-166",
+      "name": "ニィロウバーバラ低コスト",
+      "type": "開花",
+      "members": [
+        {
+          "id": "10000070",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000014",
+          "role": "反応ドライバー"
+        },
+        {
+          "id": "10000005",
+          "role": "元素付着",
+          "element": "草"
+        },
+        {
+          "id": "10000067",
+          "role": "元素付着"
+        }
+      ],
+      "summary": "草旅人固定。水草限定で低コスト",
+      "caution": "水草のみ。開花自傷と反応所有者に注意。",
+      "level": "低コスト・代替候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "KQM Nilou",
+        "url": "https://keqingmains.com/q/nilou-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-167",
+      "name": "ニィロウ月開花",
+      "type": "月開花",
+      "members": [
+        {
+          "id": "10000070",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000119",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000122",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000054",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "月開花キャラを活用。豊穣の核と草露条件を個別に確認",
+      "caution": "月兆・草露条件を確認。",
+      "level": "追加候補",
+      "fiveStars": 4,
+      "reference": {
+        "name": "KQM Nilou",
+        "url": "https://keqingmains.com/q/nilou-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-168",
+      "name": "アルハイゼン激化",
+      "type": "激化",
+      "members": [
+        {
+          "id": "10000078",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000058",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000073",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000065",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "草火力の激化と雷控え付着",
+      "caution": "草雷付着を維持。",
+      "level": "追加候補",
+      "fiveStars": 3,
+      "reference": {
+        "name": "KQM Alhaitham",
+        "url": "https://keqingmains.com/q/alhaitham-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-169",
+      "name": "アルハイゼンフリーナ",
+      "type": "激化・超開花",
+      "members": [
+        {
+          "id": "10000078",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000089",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000065",
+          "role": "反応起爆"
+        },
+        {
+          "id": "10000082",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "回復と水付着で激化・超開花を併用",
+      "caution": "装備・凸・敵・操作によって変動。",
+      "level": "追加候補",
+      "fiveStars": 3,
+      "reference": {
+        "name": "KQM Alhaitham",
+        "url": "https://keqingmains.com/q/alhaitham-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-170",
+      "name": "ティナリ低コスト",
+      "type": "激化",
+      "members": [
+        {
+          "id": "10000069",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000031",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000067",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000065",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "草共鳴と雷控え付着。短い出場時間",
+      "caution": "草雷付着を維持。",
+      "level": "低コスト・代替候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-171",
+      "name": "カーヴェ低コスト",
+      "type": "開花",
+      "members": [
+        {
+          "id": "10000081",
+          "role": "反応ドライバー"
+        },
+        {
+          "id": "10000025",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000067",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000014",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "水草で開花を維持し回復",
+      "caution": "水草のみ。開花自傷と反応所有者に注意。",
+      "level": "低コスト・代替候補",
+      "fiveStars": 0,
+      "reference": {
+        "name": "ゲームエイト 初心者編成",
+        "url": "https://game8.jp/genshin/540801"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-172",
+      "name": "カーヴェ烈開花",
+      "type": "烈開花",
+      "members": [
+        {
+          "id": "10000081",
+          "role": "反応ドライバー"
+        },
+        {
+          "id": "10000025",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000050",
+          "role": "反応起爆"
+        },
+        {
+          "id": "10000077",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "原核をトーマで起爆。通常攻撃連動",
+      "caution": "起爆役の熟知とチャージ、自傷対策。",
+      "level": "追加候補",
+      "fiveStars": 0,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-173",
+      "name": "トーマ低コスト烈開花",
+      "type": "烈開花",
+      "members": [
+        {
+          "id": "10000050",
+          "role": "反応起爆"
+        },
+        {
+          "id": "10000005",
+          "role": "元素付着",
+          "element": "草"
+        },
+        {
+          "id": "10000025",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000077",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "草旅人固定。トーマの熟知と充電",
+      "caution": "起爆役の熟知とチャージ、自傷対策。",
+      "level": "低コスト・代替候補",
+      "fiveStars": 0,
+      "reference": {
+        "name": "ゲームエイト 初心者編成",
+        "url": "https://game8.jp/genshin/540801"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-174",
+      "name": "コレイ超開花",
+      "type": "超開花",
+      "members": [
+        {
+          "id": "10000067",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000014",
+          "role": "反応ドライバー"
+        },
+        {
+          "id": "10000065",
+          "role": "反応起爆"
+        },
+        {
+          "id": "10000025",
+          "role": "元素付着"
+        }
+      ],
+      "summary": "低コストの原核生成と回復",
+      "caution": "起爆役のレベル・熟知を優先。",
+      "level": "追加候補",
+      "fiveStars": 0,
+      "reference": {
+        "name": "ゲームエイト 初心者編成",
+        "url": "https://game8.jp/genshin/540801"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-175",
+      "name": "ヨォーヨ激化",
+      "type": "激化",
+      "members": [
+        {
+          "id": "10000077",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000042",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000058",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000047",
+          "role": "集敵・拡散"
+        }
+      ],
+      "summary": "回復と草付着で雷激化を支援",
+      "caution": "草雷付着を維持。",
+      "level": "追加候補",
+      "fiveStars": 3,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-176",
+      "name": "エミリエ炎付着",
+      "type": "燃焼",
+      "members": [
+        {
+          "id": "10000099",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000084",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000079",
+          "role": "シールド"
+        }
+      ],
+      "summary": "炎付着で燃焼を維持",
+      "caution": "燃焼の自傷と元素付着を確認。",
+      "level": "追加候補",
+      "fiveStars": 3,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-177",
+      "name": "キィニチ低コスト",
+      "type": "燃焼",
+      "members": [
+        {
+          "id": "10000101",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000023",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000050",
+          "role": "シールド"
+        }
+      ],
+      "summary": "炎粒子を共有し燃焼を維持",
+      "caution": "燃焼の自傷と元素付着を確認。",
+      "level": "低コスト・代替候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-178",
+      "name": "キィニチマーヴィカ",
+      "type": "燃焼",
+      "members": [
+        {
+          "id": "10000101",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000106",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000103",
+          "role": "バフ・耐性支援"
+        }
+      ],
+      "summary": "夜魂支援と燃焼を利用",
+      "caution": "燃焼の自傷と元素付着を確認。",
+      "level": "追加候補",
+      "fiveStars": 3,
+      "reference": {
+        "name": "KQM Mavuika",
+        "url": "https://keqingmains.com/q/mavuika-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-179",
+      "name": "魈低コスト",
+      "type": "風火力",
+      "members": [
+        {
+          "id": "10000026",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000076",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000074",
+          "role": "シールド"
+        }
+      ],
+      "summary": "風支援と攻撃バフ・盾",
+      "caution": "装備・凸・敵・操作によって変動。",
+      "level": "低コスト・代替候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-180",
+      "name": "放浪者フリーナ",
+      "type": "風火力",
+      "members": [
+        {
+          "id": "10000075",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000076",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000089",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000003",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "風耐性低下と全体回復でバフ",
+      "caution": "装備・凸・敵・操作によって変動。",
+      "level": "追加候補",
+      "fiveStars": 3,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-181",
+      "name": "平蔵ナショナル",
+      "type": "蒸発",
+      "members": [
+        {
+          "id": "10000059",
+          "role": "反応ドライバー"
+        },
+        {
+          "id": "10000023",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000025",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "通常攻撃で控え水を起動し拡散",
+      "caution": "水炎付着と通常攻撃連動を確認。",
+      "level": "追加候補",
+      "fiveStars": 0,
+      "reference": {
+        "name": "ゲームエイト 初心者編成",
+        "url": "https://game8.jp/genshin/540801"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-182",
+      "name": "ジン雷電",
+      "type": "感電",
+      "members": [
+        {
+          "id": "10000052",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000089",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000031",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000003",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "全体回復と雷控え付着。耐性低下対象に注意",
+      "caution": "付着・チャージ・耐久に注意。",
+      "level": "追加候補",
+      "fiveStars": 3,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-183",
+      "name": "ジンサンファイア",
+      "type": "蒸発",
+      "members": [
+        {
+          "id": "10000066",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000003",
+          "role": "集敵・拡散"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000023",
+          "role": "控え火力"
+        }
+      ],
+      "summary": "ジンとベネット爆発を重ね炎付着を活用",
+      "caution": "水炎付着と通常攻撃連動を確認。",
+      "level": "追加候補",
+      "fiveStars": 2,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-184",
+      "name": "ウェンティ通常型",
+      "type": "風火力",
+      "members": [
+        {
+          "id": "10000022",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000076",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000123",
+          "role": "バフ・耐性支援"
+        }
+      ],
+      "summary": "魔導秘儀条件と風支援で表火力",
+      "caution": "装備・凸・敵・操作によって変動。",
+      "level": "追加候補",
+      "fiveStars": 2,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-185",
+      "name": "瑞希低コスト",
+      "type": "感電",
+      "members": [
+        {
+          "id": "10000109",
+          "role": "反応ドライバー"
+        },
+        {
+          "id": "10000031",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000105",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000014",
+          "role": "元素付着"
+        }
+      ],
+      "summary": "控え雷付着を活用。通常連動を避ける",
+      "caution": "付着・チャージ・耐久に注意。",
+      "level": "低コスト・代替候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-186",
+      "name": "チャスカ氷水炎",
+      "type": "多元素",
+      "members": [
+        {
+          "id": "10000104",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000112",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000089",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000032",
+          "role": "バフ・耐性支援"
+        }
+      ],
+      "summary": "氷水炎の弾丸変化とバフを活用",
+      "caution": "固有天賦の元素人数条件を確認。",
+      "level": "追加候補",
+      "fiveStars": 3,
+      "reference": {
+        "name": "KQM Chasca",
+        "url": "https://keqingmains.com/q/chasca-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-187",
+      "name": "チャスカ低コスト",
+      "type": "多元素",
+      "members": [
+        {
+          "id": "10000104",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000045",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000031",
+          "role": "控え火力"
+        }
+      ],
+      "summary": "炎氷雷の3元素を揃える",
+      "caution": "固有天賦の元素人数条件を確認。",
+      "level": "低コスト・代替候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "KQM Chasca",
+        "url": "https://keqingmains.com/q/chasca-quickguide/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-188",
+      "name": "ファルカ雷風",
+      "type": "多元素",
+      "members": [
+        {
+          "id": "10000128",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000076",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000031",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000058",
+          "role": "控え火力"
+        }
+      ],
+      "summary": "風2・雷2の条件を満たす。回復なし",
+      "caution": "固有天賦の元素人数条件を確認。",
+      "level": "追加候補",
+      "fiveStars": 2,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-189",
+      "name": "ファルカ水風",
+      "type": "多元素",
+      "members": [
+        {
+          "id": "10000128",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000124",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000089",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000060",
+          "role": "控え火力"
+        }
+      ],
+      "summary": "風2・水2条件と回復を維持",
+      "caution": "固有天賦の元素人数条件を確認。",
+      "level": "追加候補",
+      "fiveStars": 3,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-190",
+      "name": "一斗低コスト",
+      "type": "岩",
+      "members": [
+        {
+          "id": "10000057",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000055",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000100",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "岩3枠でゴロー支援を最大化",
+      "caution": "岩粒子・シールドの維持。",
+      "level": "低コスト・代替候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-191",
+      "name": "ノエル低コスト",
+      "type": "岩",
+      "members": [
+        {
+          "id": "10000034",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000055",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000100",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000031",
+          "role": "控え火力"
+        }
+      ],
+      "summary": "岩3枠と粒子生成。ノエル爆発回転に注意",
+      "caution": "岩粒子・シールドの維持。",
+      "level": "低コスト・代替候補",
+      "fiveStars": 0,
+      "reference": {
+        "name": "ゲームエイト 初心者編成",
+        "url": "https://game8.jp/genshin/540801"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-192",
+      "name": "ノエルナヴィア",
+      "type": "結晶",
+      "members": [
+        {
+          "id": "10000034",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000091",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000089",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000060",
+          "role": "元素付着"
+        }
+      ],
+      "summary": "全体回復と短時間岩火力で結晶を利用",
+      "caution": "結晶生成と取得を維持。",
+      "level": "追加候補",
+      "fiveStars": 3,
+      "reference": {
+        "name": "KQM Navia",
+        "url": "https://keqingmains.com/navia/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-193",
+      "name": "ナヴィアシロネン",
+      "type": "結晶",
+      "members": [
+        {
+          "id": "10000091",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000103",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000089",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "水炎付着と耐性低下から結晶を集める",
+      "caution": "結晶生成と取得を維持。",
+      "level": "追加候補",
+      "fiveStars": 3,
+      "reference": {
+        "name": "KQM Navia",
+        "url": "https://keqingmains.com/navia/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-194",
+      "name": "ナヴィア千織",
+      "type": "結晶",
+      "members": [
+        {
+          "id": "10000091",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000094",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000023",
+          "role": "元素付着"
+        }
+      ],
+      "summary": "岩共鳴と炎付着。千織の岩創造物条件に注意",
+      "caution": "結晶生成と取得を維持。",
+      "level": "追加候補",
+      "fiveStars": 2,
+      "reference": {
+        "name": "KQM Navia",
+        "url": "https://keqingmains.com/navia/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-195",
+      "name": "凝光低コスト",
+      "type": "結晶",
+      "members": [
+        {
+          "id": "10000027",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000100",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000023",
+          "role": "元素付着"
+        }
+      ],
+      "summary": "岩共鳴と炎付着を用意",
+      "caution": "結晶生成と取得を維持。",
+      "level": "低コスト・代替候補",
+      "fiveStars": 0,
+      "reference": {
+        "name": "ゲームエイト 初心者編成",
+        "url": "https://game8.jp/genshin/540801"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-196",
+      "name": "千織岩構造物",
+      "type": "岩",
+      "members": [
+        {
+          "id": "10000057",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000094",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000055",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000030",
+          "role": "シールド"
+        }
+      ],
+      "summary": "岩創造物で千織の人形条件を満たす",
+      "caution": "岩粒子・シールドの維持。",
+      "level": "追加候補",
+      "fiveStars": 3,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-197",
+      "name": "アルベド結晶",
+      "type": "結晶",
+      "members": [
+        {
+          "id": "10000091",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000038",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000089",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000032",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "控え岩火力と結晶を活用。設置物破壊に注意",
+      "caution": "結晶生成と取得を維持。",
+      "level": "追加候補",
+      "fiveStars": 3,
+      "reference": {
+        "name": "KQM Navia",
+        "url": "https://keqingmains.com/navia/"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-198",
+      "name": "兹白月結晶低コスト",
+      "type": "月結晶",
+      "members": [
+        {
+          "id": "10000126",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000127",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000121",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000100",
+          "role": "バフ・耐性支援"
+        }
+      ],
+      "summary": "岩水構成で月兆と防御支援。回復なし",
+      "caution": "月兆と水岩付着を維持。",
+      "level": "低コスト・代替候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-199",
+      "name": "兹白耐久型",
+      "type": "月結晶",
+      "members": [
+        {
+          "id": "10000126",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000127",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000125",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000030",
+          "role": "シールド"
+        }
+      ],
+      "summary": "岩水付着と盾を維持",
+      "caution": "月兆と水岩付着を維持。",
+      "level": "追加候補",
+      "fiveStars": 3,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-200",
+      "name": "リンネア月結晶",
+      "type": "月結晶",
+      "members": [
+        {
+          "id": "10000126",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000130",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000121",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000127",
+          "role": "バフ・耐性支援"
+        }
+      ],
+      "summary": "岩水で月結晶反応と防御・熟知支援",
+      "caution": "月兆と水岩付着を維持。",
+      "level": "追加候補",
+      "fiveStars": 2,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-201",
+      "name": "フリンズ月感電支援",
+      "type": "月感電",
+      "members": [
+        {
+          "id": "10000120",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000116",
+          "role": "シールド"
+        },
+        {
+          "id": "10000121",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000124",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "月兆と盾・回復を確保",
+      "caution": "月兆と水雷付着を維持。",
+      "level": "追加候補",
+      "fiveStars": 2,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-202",
+      "name": "フリンズ星4風",
+      "type": "月感電",
+      "members": [
+        {
+          "id": "10000120",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000121",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000031",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000043",
+          "role": "集敵・拡散"
+        }
+      ],
+      "summary": "水雷付着と熟知支援。回復なし",
+      "caution": "月兆と水雷付着を維持。",
+      "level": "追加候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-203",
+      "name": "イネファ月感電表水",
+      "type": "月感電",
+      "members": [
+        {
+          "id": "10000066",
+          "role": "反応ドライバー"
+        },
+        {
+          "id": "10000116",
+          "role": "シールド"
+        },
+        {
+          "id": "10000125",
+          "role": "バフ・耐性支援"
+        },
+        {
+          "id": "10000124",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "表水と月感電の控え雷、回復",
+      "caution": "月兆と水雷付着を維持。",
+      "level": "追加候補",
+      "fiveStars": 3,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-204",
+      "name": "ネフェル月開花低コスト",
+      "type": "月開花",
+      "members": [
+        {
+          "id": "10000122",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000121",
+          "role": "元素付着"
+        },
+        {
+          "id": "10000077",
+          "role": "回復・支援"
+        },
+        {
+          "id": "10000067",
+          "role": "元素付着"
+        }
+      ],
+      "summary": "草水と月兆で草露を維持",
+      "caution": "月兆・草露条件を確認。",
+      "level": "低コスト・代替候補",
+      "fiveStars": 1,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
+    },
+    {
+      "id": "team-205",
+      "name": "コロンビーナ月感電",
+      "type": "月感電",
+      "members": [
+        {
+          "id": "10000125",
+          "role": "メイン火力"
+        },
+        {
+          "id": "10000116",
+          "role": "シールド"
+        },
+        {
+          "id": "10000031",
+          "role": "控え火力"
+        },
+        {
+          "id": "10000124",
+          "role": "回復・支援"
+        }
+      ],
+      "summary": "月反応と控え雷付着を利用",
+      "caution": "月兆と水雷付着を維持。",
+      "level": "追加候補",
+      "fiveStars": 2,
+      "reference": {
+        "name": "ゲームエイト 編成のポイント",
+        "url": "https://game8.jp/genshin/353419"
+      },
+      "referenceNote": "関連する編成軸の参考資料。個別編成の最適性・順位は独自候補として未検証。"
     }
   ],
   "pending": [
-    {
-      "id": "10000147",
-      "reason": "詳細性能の検証待ち"
-    },
-    {
-      "id": "10000149",
-      "reason": "詳細性能の検証待ち"
-    },
     {
       "id": "10000117-11701",
       "reason": "特殊枠の戦闘仕様確認待ち"

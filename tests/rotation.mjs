@@ -167,7 +167,7 @@ assert.throws(()=>planOf({auto:true,steps:[{...make(60,"E"),release:3}]},[by(60)
 console.log("PASS sequential charge regression");
 
 // Extended verified charge coverage and stance timing.
-for (const [n, base, extraAt] of [[21,1,4],[26,2,1],[29,2],[37,1,2],[43,1,1],[58,3],[60,1,1],[63,1,1],[82,1,1],[83,1,4],[91,2],[93,1,1],[108,1,6]]) {
+for (const [n, base, extraAt] of [[21,1,4],[26,2,1],[29,2],[37,1,2],[43,1,1],[58,3],[60,1,1],[63,1,1],[82,1,1],[83,1,4],[91,2],[93,1,1],[108,1,6],[111,2]]) {
   for (const c of extraAt === undefined ? [0,6] : [0,extraAt-1,extraAt,6]) {
     const x={...by(n),c};
     const capacity=base+Number(extraAt!==undefined&&c>=extraAt);

@@ -79,6 +79,7 @@ const chargeRules = {
   91: [2],    // Navia
   93: [1, 1], // Xianyun
   108: [1, 6], // Lan Yan
+  111: [2],    // Varesa (base charges only)
 };
 export function chargeCount(x, act) {
   const rule = act === "E" && chargeRules[x.n];
@@ -321,6 +322,7 @@ export function simulate(db, p, plan) {
     const reset = x.n === 47 && x.c >= 1 && s.act === "Q" ? s.key + "/E" : null;
     const timingNote = stance
       ? (s.release === undefined ? "近接継続時間を入力してください。未入力時の自動CTは保留します。" : "近接終了後のCTを試算。近接中の他行動・6凸リセットは未判定です。")
+      : x.n === 111 && s.act === "E" ? "基礎2チャージのみ。猛烈パッションの追加使用は未判定です。"
       : (x.n === 60 || x.n === 3 || x.n === 53 || x.n === 93 || x.n === 83) && s.act === "E"
         ? "長押し・連続動作は終了までの時間をCT開始欄で指定してください。"
         : "";

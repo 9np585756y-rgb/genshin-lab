@@ -79,6 +79,8 @@ for test in tests/*.mjs; do node "$test" || exit 1; done
 
 ### Ver.0.21 追加検証
 
-- チャージ対応を13キャラに拡張。基礎チャージ：魈2・クレー2・八重神子3・ナヴィア2。凸追加：アンバー4、魈1、甘雨2、スクロース1、夜蘭1、申鶴1、白朮1、リネット4、閑雲1、藍硯6。アンバー4凸のCT20%短縮と万葉1凸のCT10%短縮・爆発によるEリセットを追加。
+- チャージ対応を14キャラに拡張。基礎チャージ：魈2・クレー2・八重神子3・ナヴィア2・ヴァレサ2（猛烈パッションの追加使用は未判定）。凸追加：アンバー4、魈1、甘雨2、スクロース1、夜蘭1、申鶴1、白朮1、リネット4、閑雲1、藍硯6。アンバー4凸のCT20%短縮と万葉1凸のCT10%短縮・爆発によるEリセットを追加。
 - タルタリヤのEはCT開始欄で近接時間（0〜30秒）を入力。6秒＋経過整数秒の近似、30秒で強制終了45秒、1凸20%短縮。未入力は自動CT未収録扱い。近接状態中の別行動、6凸リセット、祭礼、八重神子爆発による設置物依存のリセット、他の特殊再発動は未実装。2周目は同じCT・同じ行動条件の近似。確率や未収録数値は補完しない。
 - 出典： [KQM CT](https://library.keqingmains.com/combat-mechanics/cooldowns)、[魈](https://keqingmains.com/q/xiao-quickguide/)、[クレー](https://keqingmains.com/klee/)、[八重神子](https://keqingmains.com/q/yae-quickguide/)、[ナヴィア](https://keqingmains.com/q/navia-quickguide/)、[タルタリヤ](https://library.keqingmains.com/tartaglia/)、[夜蘭の実測](https://library.keqingmains.com/evidence/characters/hydro/yelan)、リポジトリの日本語凸・天賦データ。
+
+ヴァレサの基礎チャージ出典：[KQM TCL](https://library.keqingmains.com/characters/electro/varesa)。

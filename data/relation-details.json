@@ -1,6 +1,6 @@
 {
-  "version": "50",
-  "scope": "公式任務・プロフィール・公開資料で確認できる関係を個別登録。所属表記からの自動生成とは別。執行官の所属は登場時点の関係であり現在の地位とは限らない。",
+  "version": "55",
+  "scope": "公式任務・プロフィール・公開資料で確認できる関係を個別登録。所属表記からの自動生成とは別。執行官の所属は登場時点の関係であり現在の地位とは限らない。 Ver.55は役職と個別の人物関係を追加。役職は記載された物語時点のもの。",
   "edges": [
     {
       "from": "npc-paimon",
@@ -491,6 +491,266 @@
       "source": "任務・プロフィール・人物資料",
       "sourceUrl": "https://ghost.mwb.moe/ja/genshin/main_quest/1031",
       "spoiler": true
+    },
+    {
+      "from": "10000003",
+      "to": "10000014",
+      "type": "家族",
+      "label": "実の姉妹",
+      "text": "ジンは姉、バーバラは妹。所属はそれぞれ西風騎士団と西風教会。",
+      "source": "人物プロフィール・任務資料",
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%90%E3%83%BC%E3%83%90%E3%83%A9",
+      "spoiler": false
+    },
+    {
+      "from": "10000128",
+      "to": "10000003",
+      "type": "主従",
+      "label": "大団長・代理団長",
+      "text": "ファルカが遠征した間、ジンが代理団長として騎士団を率いた。",
+      "source": "人物プロフィール・任務資料",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%A2%E3%83%B3%E3%83%89",
+      "spoiler": false
+    },
+    {
+      "from": "10000003",
+      "to": "10000015",
+      "type": "主従",
+      "label": "代理団長と隊長",
+      "text": "序章ではジンが団長代理、ガイアが騎兵隊長として活動。",
+      "source": "人物プロフィール・任務資料",
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E5%BA%8F%E7%AB%A0",
+      "spoiler": false
+    },
+    {
+      "from": "10000003",
+      "to": "10000006",
+      "type": "仲間",
+      "label": "代理団長と司書",
+      "text": "騎士団でジンは指揮を、リサは司書としての職務を担う。",
+      "source": "人物プロフィール・任務資料",
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E5%BA%8F%E7%AB%A0",
+      "spoiler": false
+    },
+    {
+      "from": "10000003",
+      "to": "10000021",
+      "type": "仲間",
+      "label": "代理団長と偵察騎士",
+      "text": "序章で騎士団の職務を分担する。",
+      "source": "人物プロフィール・任務資料",
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E5%BA%8F%E7%AB%A0",
+      "spoiler": false
+    },
+    {
+      "from": "10000038",
+      "to": "10000043",
+      "type": "師弟",
+      "label": "錬金術師と助手",
+      "text": "スクロースはアルベドの助手として錬金術を研究する。",
+      "source": "人物プロフィール・任務資料",
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%B9%E3%82%AF%E3%83%AD%E3%83%BC%E3%82%B9",
+      "spoiler": false
+    },
+    {
+      "from": "10000051",
+      "to": "10000080",
+      "type": "主従",
+      "label": "隊長と測量士",
+      "text": "遊撃小隊の隊長と前進測量士。",
+      "source": "人物プロフィール・任務資料",
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E8%A5%BF%E9%A2%A8%E9%A8%8E%E5%A3%AB%E5%9B%A3",
+      "spoiler": false
+    },
+    {
+      "from": "10000027",
+      "to": "10000042",
+      "type": "協力",
+      "label": "天権と玉衡",
+      "text": "ともに璃月七星の一員として璃月の統治を担う。",
+      "source": "人物プロフィール・任務資料",
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E7%92%83%E6%9C%88%E4%B8%83%E6%98%9F",
+      "spoiler": false
+    },
+    {
+      "from": "10000027",
+      "to": "10000037",
+      "type": "協力",
+      "label": "七星と秘書",
+      "text": "甘雨は凝光個人の専属ではなく七星全体の秘書。",
+      "source": "人物プロフィール・任務資料",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E7%94%98%E9%9B%A8",
+      "spoiler": false
+    },
+    {
+      "from": "10000042",
+      "to": "10000037",
+      "type": "協力",
+      "label": "七星と秘書",
+      "text": "刻晴は七星の玉衡、甘雨は七星全体の秘書。",
+      "source": "人物プロフィール・任務資料",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E7%94%98%E9%9B%A8",
+      "spoiler": false
+    },
+    {
+      "from": "10000093",
+      "to": "10000037",
+      "type": "師弟",
+      "label": "師匠と弟子",
+      "text": "留雲借風真君が幼い甘雨を引き取り、弟子として育てた。",
+      "source": "人物プロフィール・任務資料",
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E9%96%91%E9%9B%B2/プロット",
+      "spoiler": false
+    },
+    {
+      "from": "10000066",
+      "to": "10000002",
+      "type": "家族",
+      "label": "実の兄妹",
+      "text": "綾人は神里家当主で、綾華の兄。",
+      "source": "人物プロフィール・任務資料",
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E7%A5%9E%E9%87%8C%E7%B6%BE%E4%BA%BA",
+      "spoiler": false
+    },
+    {
+      "from": "10000066",
+      "to": "10000050",
+      "type": "主従",
+      "label": "当主と家司",
+      "text": "神里家の家司であるトーマは当主の仕事を補佐する。",
+      "source": "人物プロフィール・任務資料",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%83%88%E3%83%BC%E3%83%9E",
+      "spoiler": false
+    },
+    {
+      "from": "10000002",
+      "to": "10000050",
+      "type": "協力",
+      "label": "令嬢と家司",
+      "text": "神里家でトーマが綾華の用事を手伝う。",
+      "source": "人物プロフィール・任務資料",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%83%88%E3%83%BC%E3%83%9E",
+      "spoiler": false
+    },
+    {
+      "from": "10000066",
+      "to": "10000053",
+      "type": "主従",
+      "label": "社奉行と終末番",
+      "text": "終末番は社奉行当主の統括下にある忍者組織。",
+      "source": "人物プロフィール・任務資料",
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E7%A8%B2%E5%A6%BB/文化",
+      "spoiler": false
+    },
+    {
+      "from": "10000069",
+      "to": "10000067",
+      "type": "師弟",
+      "label": "師匠と見習い",
+      "text": "ティナリの下でコレイが学び、助手として活動する。",
+      "source": "人物プロフィール・任務資料",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%B3%E3%83%AC%E3%82%A4",
+      "spoiler": false
+    },
+    {
+      "from": "10000071",
+      "to": "10000067",
+      "type": "協力",
+      "label": "封印と保護",
+      "text": "セノがコレイに宿った魔神の残滓の封印を助けた。",
+      "source": "人物プロフィール・任務資料",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%B3%E3%83%AC%E3%82%A4",
+      "spoiler": true
+    },
+    {
+      "from": "10000071",
+      "to": "10000069",
+      "type": "友人",
+      "label": "親友",
+      "text": "互いに親交があり、コレイのことも見守っている。",
+      "source": "人物プロフィール・任務資料",
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%BB%E3%83%8E/プロフィール",
+      "spoiler": false
+    },
+    {
+      "from": "10000078",
+      "to": "10000081",
+      "type": "仲間",
+      "label": "ルームメイト",
+      "text": "アルハイゼンがカーヴェに同居を提案し、同じ家に暮らす。",
+      "source": "人物プロフィール・任務資料",
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%A2%E3%83%AB%E3%83%8F%E3%82%A4%E3%82%BC%E3%83%B3%E3%81%AE%E5%AE%B6",
+      "spoiler": false
+    },
+    {
+      "from": "10000084",
+      "to": "10000083",
+      "type": "家族",
+      "label": "双子の兄妹",
+      "text": "リネは兄で、リネットは双子の妹。魔術公演でも協力する。",
+      "source": "人物プロフィール・任務資料",
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%AA%E3%83%8D",
+      "spoiler": false
+    },
+    {
+      "from": "10000084",
+      "to": "10000085",
+      "type": "家族",
+      "label": "義兄弟",
+      "text": "壁炉の家で家族として育った兄弟。血縁ではない。",
+      "source": "人物プロフィール・任務資料",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%95%E3%82%A9%E3%83%B3%E3%83%86%E3%83%BC%E3%83%8C",
+      "spoiler": false
+    },
+    {
+      "from": "10000083",
+      "to": "10000085",
+      "type": "家族",
+      "label": "義姉弟",
+      "text": "壁炉の家で家族として暮らす姉弟。血縁ではない。",
+      "source": "人物プロフィール・任務資料",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%95%E3%82%A9%E3%83%B3%E3%83%86%E3%83%BC%E3%83%8C",
+      "spoiler": false
+    },
+    {
+      "from": "10000096",
+      "to": "10000084",
+      "type": "主従",
+      "label": "お父様と子供",
+      "text": "壁炉の家を率いるアルレッキーノを子供たちはお父様と呼ぶ。",
+      "source": "人物プロフィール・任務資料",
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E5%A3%81%E7%82%89%E3%81%AE%E5%AE%B6",
+      "spoiler": true
+    },
+    {
+      "from": "10000096",
+      "to": "10000083",
+      "type": "主従",
+      "label": "お父様と子供",
+      "text": "壁炉の家を率いるアルレッキーノを子供たちはお父様と呼ぶ。",
+      "source": "人物プロフィール・任務資料",
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E5%A3%81%E7%82%89%E3%81%AE%E5%AE%B6",
+      "spoiler": true
+    },
+    {
+      "from": "10000096",
+      "to": "10000085",
+      "type": "主従",
+      "label": "お父様と子供",
+      "text": "壁炉の家を率いるアルレッキーノを子供たちはお父様と呼ぶ。",
+      "source": "人物プロフィール・任務資料",
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E5%A3%81%E7%82%89%E3%81%AE%E5%AE%B6",
+      "spoiler": true
+    },
+    {
+      "from": "10000098",
+      "to": "10000085",
+      "type": "協力",
+      "label": "命の恩人",
+      "text": "フレミネはクロリンデに命を救われたことを語る。",
+      "source": "人物プロフィール・任務資料",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AF%E3%83%AD%E3%83%AA%E3%83%B3%E3%83%87",
+      "spoiler": false
     }
   ]
 }

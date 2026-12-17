@@ -119,3 +119,5 @@ KQMのSnapshot & Dynamic表に基づく明示されたヒットを分類。保�
 
 ## Ver.0.27 — 元素エネルギー収支（期待値）
 KQM粒子表を参照した対応スキルについて、登録ヒットに連動する粒子数・既定0.7秒の飛翔時間を近似し、実際の行動順から受け取り役を判定。同元素3、異元素1、無色2、4人控え0.6/3人0.7/2人0.8、各受取者ERを乗算。西風は会心率・精錬・内部CTの確率状態分布で期待粒子を算出（装備者が出場中のみ）。雷電Qは実際に登録した一心攻撃で最大5回、1秒間隔、天賦・ERを用いて固定回復。初期満タン、CT待機を含む2周を検証、満タン超過を記録。足りない爆発は不足量を記録し仮補充する条件付き計算で、DPSは変更しない。必要ER下限は2周目の生成量から逆算した目安（回復あふれ・回収時刻・未実装効果を無視）。未収録粒子・敵ドロップは手動指定可能。祭礼リセット、敵HP粒子、通常攻撃のランダム固定回復、特殊ゲージ、その他の武器・凸・エネルギー効果は未完全対応。保存のenergyCheck/particleCount/particleDelay/neutralParticles/flatEnergyは任意。資料：https://library.keqingmains.com/combat-mechanics/energy ・ https://library.keqingmains.com/resources/compendiums/elemental-skill-particles ・ https://library.keqingmains.com/characters/electro/raiden-shogun
+
+ER目安は現在の固定回復と粒子期待値を固定した場合の近似。チャージ効率自体の時間変動はまだ未対応。

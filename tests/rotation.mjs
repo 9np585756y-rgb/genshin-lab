@@ -390,7 +390,7 @@ assert(capCore.metrics().converted>=2);
 const nv26=simulate(dbPreset,equippedNational,{...nationalExample(equippedNational),autoReactions:true});
 assert(nv26.damage.reactionHits.length>0);
 assert.equal(nv26.damage.total,nv26.damage.directTotal+nv26.damage.reactionTotal);
-console.log("Ver.0.26 national test",{total:nv26.damage.total,dps:nv26.damage.dps,direct:nv26.damage.directTotal,reaction:nv26.damage.reactionTotal,reactions:nv26.damage.reactionDamageCounts});
+console.log("Ver.0.27 national test",{total:nv26.damage.total,dps:nv26.damage.dps,direct:nv26.damage.directTotal,reaction:nv26.damage.reactionTotal,reactions:nv26.damage.reactionDamageCounts});
 
 import { particleValue } from "../party/energy.mjs";
 assert.equal(particleValue("炎","炎",true,4,200),6);
@@ -417,3 +417,14 @@ assert(en27.energy.log.some(e=>e.label.includes("行秋 E")&&e.count===5));
 assert.equal(en27.energy.period,21);
 assert.equal(en27.damage.total,nv26.damage.total);
 console.log("PASS energy funnel, two-cycle shortage, persistence and Raiden refund",JSON.stringify({members:en27.energy.members.map(({name,er,second,required})=>({name,er,second,required})),checks:en27.energy.checks,particleEvents:en27.energy.log.length,missing:en27.energy.missing,unknown:en27.energy.unverified}));
+
+// Favonius expected-value procs: R5 guaranteed at 100% CR; ICD crosses cycles.
+const favB={...by(32),build:sanitize({weapon:11401,refine:5,cr:100})};
+const favTeam=[favB,by(23),null,null];
+const favSteps=[{...step(favB.key,"N",4),events:[grp("1-0-0",2,0,1)]},step("","W",3)];
+const favV=simulate(db,favTeam,{auto:true,energyCheck:true,steps:favSteps});
+const favLog=favV.energy.log.filter(e=>e.label==="西風・期待値");
+assert.equal(favLog.length,2);assert(favLog.every(e=>Math.abs(e.count-3)<1e-8));
+const favOff=simulate(db,favTeam,{auto:true,energyCheck:true,steps:[{...step(favB.key,"N",1),events:[grp("1-0-0",1,2,0)]},step(by(23).key,"N",6)]});
+assert(!favOff.energy.log.some(e=>e.label==="西風・期待値"));
+console.log("PASS Favonius expected probability, cooldown and off-field exclusion");

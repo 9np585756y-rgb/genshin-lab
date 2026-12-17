@@ -12,7 +12,7 @@ import {
   step,
   usable,
   lengthOf,
-} from "./rotation.mjs?v=0.26";
+} from "./rotation.mjs?v=0.27";
 const seconds = (v) => (v == null ? "未収録" : v + "秒");
 const val = (n) => (n == null ? "—" : Math.round(n).toLocaleString("ja-JP"));
 export const outline = (plan) =>
@@ -308,12 +308,12 @@ export function rotationEditor(
     '"></label>';
   function energySummary(e) {
     if(!e)return "";
-    return '<div class="panel rt-energy"><h3>元素エネルギー収支・2周検証</h3><p><b>'+ (e.conditional?"エネルギー不足 "+e.missing+"回":"登録済み爆発は期待値上で発動可") +'</b> ／ 1周 '+seconds(e.period)+'</p><small>初期満タン、粒子平均数・西風確率の期待値。CT待機込み。足りない爆発は不足分を仮補充して予定行動を維持するため、火力は発動できた場合の条件付き試算です。</small>'+
-    '<div class="rt-energy-grid">'+e.members.map(m=>'<div><b>'+esc(m.name)+'</b><small>ER '+val(m.er)+'% ／ 爆発 '+val(m.capacity)+'</small><small>2周目回復 '+val(m.second.particle+m.second.flat)+' ／ 消費 '+val(m.second.spent)+'</small><small>粒子 '+val(m.second.particle)+' ／ 固定 '+val(m.second.flat)+' ／ あふれ '+val(m.second.wasted)+'</small><div class="rt-dmg-bar"><i style="width:'+Math.min(100,m.second.spent?100*(m.second.particle+m.second.flat)/m.second.spent:0)+'%"></i></div><small>必要ER下限 '+(m.required===null?"—":val(m.required)+"%")+' ／ 不足 '+val(m.second.shortage)+'</small></div>').join("")+'</div>'+
-    (e.unverified.length?'<p class="warn">未確認の粒子生成 '+e.unverified.length+'行動。手動入力で補完してください。</p>':"")+
+    return '<div class="panel rt-energy"><h3>元素エネルギー収支・2周検証</h3><p><b>'+ (!e.checks.length?"爆発の検証対象なし":e.conditional?"エネルギー不足 "+e.missing+"回":"登録済み爆発は期待値上で発動可") +'</b> ／ 1周 '+seconds(e.period)+'</p><small>初期満タン、粒子平均数・西風確率の期待値。CT待機込み。足りない爆発は不足分を仮補充して予定行動を維持するため、火力は発動できた場合の条件付き試算です。</small>'+
+    '<div class="rt-energy-grid">'+e.members.map(m=>'<div><b>'+esc(m.name)+'</b><small>ER '+val(m.er)+'% ／ 爆発 '+val(m.capacity)+'</small><small>2周目回復 '+val(m.second.particle+m.second.flat)+' ／ 消費 '+val(m.second.spent)+'</small><small>粒子 '+val(m.second.particle)+' ／ 固定 '+val(m.second.flat)+' ／ あふれ '+val(m.second.wasted)+'</small><div class="rt-dmg-bar"><i style="width:'+Math.min(100,m.second.spent?100*(m.second.particle+m.second.flat)/m.second.spent:0)+'%"></i></div><small>必要ER目安 '+(m.required===null?"—":val(m.required)+"%")+' ／ 不足 '+val(m.second.shortage)+'</small></div>').join("")+'</div>'+
+    (e.unverified.length?'<p class="warn">未確認の粒子生成 '+e.unverified.length+'行動。手動入力で補完してください。</p><small>'+esc(e.unverified.map(n=>n.name+"・"+n.reason).join(" ／ "))+'</small>':"")+
     e.notes.map(n=>'<small>'+esc(n)+'</small>').join(" ")+
     '<details><summary>爆発発動チェック（'+e.checks.length+'件）</summary><div class="rt-aura-log">'+e.checks.map(c=>'<div><b>'+c.cycle+'周目 '+seconds(c.time)+' '+esc(c.name)+'</b><small>'+val(c.before)+' / '+c.cost+' ／ '+(c.missing>1e-7?"不足 "+val(c.missing):"発動可")+'</small></div>').join("")+'</div></details>'+
-    '<details><summary>粒子・固定回復ログ（'+e.log.length+'件）</summary><div class="rt-aura-log">'+e.log.map(l=>'<div><b>'+seconds(l.time)+' '+esc(l.label)+'</b><small>'+ (l.type==="particle"?val(l.count)+"個 "+esc(l.element)+" ／ 受取 "+esc(l.catcher):"固定回復 "+val(l.value))+'</small><small>'+esc(l.gains.map(g=>g.name+" +"+val(g.gain)).join(" ／ "))+'</small></div>').join("")+'</div></details><small>必要ER下限は2周目の未上限制限回復から逆算。回復あふれ・タイミング・未対応の武器/凸/敵ドロップで変動します。実戦保証ではありません。</small></div>';
+    '<details><summary>粒子・固定回復ログ（'+e.log.length+'件）</summary><div class="rt-aura-log">'+e.log.map(l=>'<div><b>'+seconds(l.time)+' '+esc(l.label)+'</b><small>'+ (l.type==="particle"?val(l.count)+"個 "+esc(l.element)+" ／ 受取 "+esc(l.catcher):"固定回復 "+val(l.value))+'</small><small>'+esc(l.gains.map(g=>g.name+" +"+val(g.gain)).join(" ／ "))+'</small></div>').join("")+'</div></details><small>必要ER目安は2周目の回復量から逆算（現在の固定回復・粒子生成を維持）。回復あふれ・タイミング・未対応の武器/凸/敵ドロップで変動します。実戦保証ではありません。</small></div>';
   }
   function damageSummary(v) {
     const d=v.damage;

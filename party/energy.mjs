@@ -25,7 +25,7 @@ export function energyAudit(db,p,plan,rows,table,damage,length,extra){
  }));
  const good=r=>r.x&&!r.delay&&!r.condition&&!r.unknown;
  function fieldAt(t){
-  const local=t%period;
+  const local=round(t%period);
   const r=rows.find(q=>q.start<=local&&local<q.end);
   return r?.x?.key||rows.filter(q=>q.x&&q.start<=local).at(-1)?.x.key||team[0].key;
  }

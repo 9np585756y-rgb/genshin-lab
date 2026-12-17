@@ -1,4 +1,4 @@
-import { planOf } from "./rotation.mjs?v=0.26";
+import { planOf } from "./rotation.mjs?v=0.27";
 import { decode, stateOf } from "./profiles.mjs?v=0.20";
 const key = "genshin-lab/parties/v1";
 export function pack(records) {

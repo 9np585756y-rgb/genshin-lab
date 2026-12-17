@@ -2334,6 +2334,20 @@
       "newCharacters": [
         "10000149",
         "10000147"
+      ],
+      "banners": [
+        {
+          "character": "10000149",
+          "title": "極夜の明ける時",
+          "url": "https://prcdn.freetls.fastly.net/release_image/96124/482/96124-482-56ebc5c7ac8c1af65ef19dbff0445f3f-1200x675.jpg",
+          "source": "https://prtimes.jp/main/html/rd/p/000000482.000096124.html"
+        },
+        {
+          "character": "10000147",
+          "title": "星に仕える者",
+          "url": "https://prcdn.freetls.fastly.net/release_image/96124/482/96124-482-17c16e3401eb0458555d7b5e2aa3afe7-1200x675.jpg",
+          "source": "https://prtimes.jp/main/html/rd/p/000000482.000096124.html"
+        }
       ]
     }
   ],

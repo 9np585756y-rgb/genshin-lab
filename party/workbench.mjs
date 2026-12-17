@@ -1,3 +1,4 @@
+import { catalogueControls } from "./equipment-effects.mjs?v=0.34";
 import {buildProfiles,recommendGear,recommendTeam,subKeys,subNames,scoreWeights,artifactScore,sumPieces} from "./gear-lab.mjs?v=0.31";
 import { preview } from "./preview.mjs?v=0.20";
 import { kinds } from "./reactions.mjs?v=0.33";
@@ -30,7 +31,7 @@ import {
   transform,
   transformative,
   four,
-} from "./damage.mjs?v=0.33";
+} from "./damage.mjs?v=0.34";
 import { inspect } from "./rules.mjs?v=0.20";
 const $ = (id) => document.getElementById(id);
 const esc = (s) =>
@@ -604,7 +605,8 @@ export function openEditor(p, i, apply, descriptions = {}) {
       const autoBond = w.id === 13512 && x.n === 96;
       if (autoBond)
         html += num("bond") + note("戦闘条件の命の契約と連動します。");
-      if (!autoBond && weaponConditions[w.id])
+      if(w.combatEffects){for(const v of catalogueControls(w.combatEffects,w.combatLabels))html+=v.max?stack(v.key,v.label,v.max):check(v.key,v.label);html+=note("データ定義の効果を計算します。発動状態は手動指定。");}
+      if (!w.combatEffects && !autoBond && weaponConditions[w.id])
         html += check("weaponOn", weaponConditions[w.id]);
       if (stackRules[w.id]) html += stack("stacks", ...stackRules[w.id]);
       if (!autoBond && secondConditions[w.id])
@@ -670,7 +672,8 @@ export function openEditor(p, i, apply, descriptions = {}) {
     if ([15019, 15016].includes(r.set))
       sets += check("artifactOn", "スキル使用後の4セット効果が発動中");
     if (r.set === 14001) sets += auraSelect();
-    if (setTriggers[r.set]) sets += check("artifactOn", setTriggers[r.set]);
+    if (r.set&&r.art[0]?.combatEffects4){for(const v of catalogueControls(r.art[0].combatEffects4,r.art[0].combatLabels))sets+=v.max?stack(v.key,v.label,v.max):check(v.key,v.label);}
+    else if (setTriggers[r.set]) sets += check("artifactOn", setTriggers[r.set]);
     if(r.set===15049)sets+=note("星火の獲得・消費時間は手動管理。氷の会心率と星反応の追加会心率を分けて計算します。");
     if(r.set===15050)sets+=note("現在公開されている効果のみ計算します。");
     if (setStacks[r.set]) sets += stack("artifactStacks", ...setStacks[r.set]);

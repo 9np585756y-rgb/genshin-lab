@@ -1,3 +1,4 @@
+import { catalogueEffects } from "./equipment-effects.mjs?v=0.34";
 import { previewSkills, previewStats } from "./preview.mjs?v=0.20";
 import { teamEffects, applySets } from "./sets.mjs?v=0.33";
 import {
@@ -432,8 +433,9 @@ export function buildStats(db, x, p, b, isolated = false, event = null) {
   const energyTotal = [12416, 13416, 15416].includes(id)
     ? team.reduce((n, y) => n + energy(skillsOf(y)[2]), 0)
     : 0;
-  equipmentEffects({ id, x, team, kind, b, num, ref, effect, energyTotal });
-  fixedEffect(ref, effect);
+  const context={b,type,kind,reaction:rx};
+  if(w?.combatEffects)catalogueEffects(w.combatEffects,context,effect);
+  else {equipmentEffects({ id, x, team, kind, b, num, ref, effect, energyTotal });fixedEffect(ref, effect);}
   if (id === 13509 && b.weaponOn) effect("er", num[3]);
   if (id === 11509 && b.stacks) effect(x.e, num[Math.min(b.stacks, 3)]);
   if (id === 14514 && b.stacks) effect("重撃", num[1] * Math.min(3, b.stacks));
@@ -473,15 +475,18 @@ export function buildStats(db, x, p, b, isolated = false, event = null) {
       add("defFlat", 100);
       setEffects.push("defFlat +100");
     }
-    fixedEffect(a.effect2, (k, v) => {
+    const addTwo=(k,v)=>{
       add(k, v);
       setEffects.push(k + " +" + v);
-    });
+    };
+    if(a.combatEffects2)catalogueEffects(a.combatEffects2,context,addTwo);else fixedEffect(a.effect2,addTwo);
   }
   const artifact = (k, v) => {
     add(k, v);
     setEffects.push(k + " +" + v);
   };
+  const activeSet=art[0];
+  catalogueEffects(set?activeSet?.combatEffects4:null,context,artifact);
   if (set === 15001 && !["法器", "弓"].includes(x.weapon)) artifact("通常", 35);
   if (set === 15003 && ["法器", "弓"].includes(x.weapon)) artifact("重撃", 35);
   if (set === 15032) artifact("スキル", b.offField ? 50 : 25);
@@ -753,7 +758,9 @@ export function buildStats(db, x, p, b, isolated = false, event = null) {
   }
   if (set === 15024 && b.artifactOn && kind === "通常")
     artifact("flat", 0.7 * atk);
-  if(set===15049&&b.artifactOn&&type==="氷")artifact("cr",special?.startsWith("星")?40:20);
+  if(set===15049&&!activeSet?.combatEffects4&&b.artifactOn&&type==="氷")artifact("cr",special?.startsWith("星")?40:20);
+  catalogueEffects(set?activeSet?.combatEffects4:null,context,artifact,"late");
+  catalogueEffects(w?.combatEffects,context,effect,"late");
   const stats = { atk, hp, def, em: s.em, cr: s.cr, cd: s.cd, er: s.er };
   if (x.n === 52 && hit.index === 2 && b.resolve) {
     const gain =
@@ -802,7 +809,7 @@ export function buildStats(db, x, p, b, isolated = false, event = null) {
         t.key === "em" ||
         b[{ atk: "baseATK", hp: "baseHP", def: "baseDEF" }[t.key]] > 0),
   );
-  if (id === 15517 && b.weaponOn && special?.startsWith("星")) effect("cd", num[1]);
+  if (id === 15517 && !w?.combatEffects && b.weaponOn && special?.startsWith("星")) effect("cd", num[1]);
   stats.cd = s.cd;
   const locked =
     !event &&

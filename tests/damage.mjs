@@ -204,3 +204,8 @@ near(epochStar.stats.cr-epochOff.stats.cr,40);
 const emp=calc(by(2),{setA:15050,setB:15050,hit:"manual",ratio:100,kind:"スキル"});
 near(emp.stats.er,120);
 near(emp.bonus,25);
+
+// Data-driven effects: additional items need no new ID-specific code.
+const synthetic={id:99999,type:"片手剣",effects:["任意の表示文"],combatEffects:[{stat:"atkPct",value:[10,20,30,40,50],flag:"weaponOn"}]};
+db.weapons.push(synthetic);const testOff=calc(by(2),{weapon:99999,weaponOn:false,refine:2});const testOn=calc(by(2),{weapon:99999,weaponOn:true,refine:2});near(testOn.stats.atk-testOff.stats.atk,testOff.baseAtk*.2);
+const syntheticSet={id:99998,effect2:"テスト",effect4:"テスト",combatEffects2:[{stat:"atkPct",value:18}],combatEffects4:[{stat:"cr",value:20,flag:"artifactOn",element:"氷",phase:"late"}]};db.sets.push(syntheticSet);const sOff=calc(by(2),{setA:99998,setB:99998,hit:"manual",ratio:100,type:"氷"});const sOn=calc(by(2),{setA:99998,setB:99998,hit:"manual",ratio:100,type:"氷",artifactOn:true});near(sOn.stats.cr-sOff.stats.cr,20);

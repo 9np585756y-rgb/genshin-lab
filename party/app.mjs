@@ -1,4 +1,4 @@
-import { rotationEditor, outline } from "./rotation-ui.mjs?v=0.33";
+import { rotationEditor, outline } from "./rotation-ui.mjs?v=0.34";
 import {
   prepare,
   openEditor,
@@ -6,7 +6,7 @@ import {
   resonance,
   slotGear,
   autoGearTeam,
-} from "./workbench.mjs?v=0.33";
+} from "./workbench.mjs?v=0.34";
 import {
   profiles,
   elements,
@@ -44,7 +44,7 @@ const options = (obj, first) =>
     .join("");
 const dict = (arr) => Object.fromEntries([...arr].map((k) => [k, k]));
 const load = async (path) => {
-  const r = await fetch(path + "?v=0.33", { cache: "no-cache" });
+  const r = await fetch(path + "?v=0.34", { cache: "no-cache" });
   if (!r.ok) throw Error(path);
   return r.json();
 };

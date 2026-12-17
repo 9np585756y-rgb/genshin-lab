@@ -106,3 +106,7 @@ GitHub Actions で全6個のNode.jsテストとChromiumによる画面幅320・7
 参照：[香菱](https://library.keqingmains.com/characters/pyro/xiangling)、[行秋](https://library.keqingmains.com/characters/hydro/xingqiu)、[夜蘭](https://library.keqingmains.com/characters/hydro/yelan)、[雷電](https://library.keqingmains.com/raiden/)、[綾華](https://library.keqingmains.com/kamisato-ayaka/)、[ヌヴィレット](https://library.keqingmains.com/characters/hydro/neuvillette)、[フィッシュル](https://library.keqingmains.com/fischl/)。
 
 甘雨の氷蓮は生成・自然消滅、白朮Eは3命中の候補を追加。雷電爆発後の通常系は通常天賦と混同しないよう要確認にします。 [甘雨](https://library.keqingmains.com/characters/cryo/ganyu)・[白朮](https://library.keqingmains.com/baizhu/)。
+
+## Ver.0.24 — 設置時ステータス保持と時間連動
+
+KQMのSnapshot & Dynamic表に基づく明示されたヒットを分類。保持するのは今回時間連動するベネット攻撃力と旧貴族4（ベネット完凸炎バフも現在の一体化実装に従う）のみ。発動開始時を既定の近似とし、行動内の保持時刻を手動変更できます。保持時刻前のヒットは動的評価。夜蘭・フリーナ・雷電Eの爆発ダメージバフ、敵の玉璋耐性低下は命中時評価。未分類のヒットは動的近似として件数を明示。固定パネル・条件バフ・実際のHP/テンション変化・フレーム・バフ更新間隔・付着・反応は未完全対応。旧データ互換、時間連動OFFでは従来の手動条件を維持。出典：https://library.keqingmains.com/combat-mechanics/snapshot-and-dynamic

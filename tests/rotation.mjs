@@ -290,3 +290,32 @@ for(const x of usable(all))for(const act of ["N","E","Q"]){
  proposals++;
 }
 console.log("PASS all character-form N/E/Q candidates",proposals);
+
+const snapTeam=[{...by(32),build:sanitize({setA:15007,setB:15007})},by(23),by(25),by(52)];
+const py={...make(23,"Q",2),events:[grp("3-3-0",2,0,10)]};
+const waitSnap=step("","W",12);
+const snapRun=run(snapTeam,make(32,"Q",2),py,make(25,"N",2),waitSnap);
+const sh=snapRun.damage.hits.filter(h=>h.row===1);
+assert.equal(sh.length,2);
+assert(sh.every(h=>h.timing==="snapshot"&&h.bennett&&h.noble));
+assert.equal(sh[0].value,sh[1].value);
+const liveRun=run(snapTeam,make(32,"Q",2),{...py,snapshotDynamic:true},make(25,"N",2),waitSnap);
+const lh=liveRun.damage.hits.filter(h=>h.row===1);
+assert(lh[0].value>lh[1].value);
+assert.equal(lh[1].bennett,false);
+assert.equal(lh[1].noble,false);
+const lateSnap=run(snapTeam,make(32,"Q",11.5),{...py,snapshotOffset:1},waitSnap);
+assert.equal(lateSnap.rows[1].snapshotBuffs.bennett,false);
+const offSnap=run(snapTeam,make(32,"Q",2),{...py,field:false},waitSnap);
+assert.equal(offSnap.rows[1].snapshotBuffs.bennett,false);
+const xqSnap=run(snapTeam,make(32,"Q",2),{...make(25,"Q",2),events:[grp("3-0-0",2,0,10)]},make(23,"N",2),waitSnap);
+const xh=xqSnap.damage.hits.filter(h=>h.row===1);
+assert(xh[0].value>xh[1].value);
+assert(xh.every(h=>h.timing==="dynamic"));
+const eyeSnap=run(snapTeam,make(52,"E",1),{...make(23,"Q",2),events:[grp("3-3-0")]},waitSnap);
+const noEye=run(snapTeam,{...make(23,"Q",2),events:[grp("3-3-0")]},waitSnap);
+assert(eyeSnap.damage.hits[0].value>noEye.damage.hits[0].value);
+const savedSnap={auto:true,steps:[{...py,snapshotDynamic:true,snapshotOffset:1}]};
+assert.deepEqual(unpack(pack([{name:"snap",p:snapTeam,plan:savedSnap}]),all)[0].plan,savedSnap);
+assert.throws(()=>planOf({auto:true,steps:[{...py,snapshotOffset:2}]},snapTeam));
+console.log("PASS snapshot ATK retention, dynamic attacks, Raiden eye and saved options", {frozen:sh.map(h=>h.value),dynamic:lh.map(h=>h.value)});

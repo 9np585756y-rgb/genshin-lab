@@ -130,7 +130,7 @@ export function rotationEditor(
       picker +
       '<div class="line"><small>タップで末尾に追加。間隔の初期値2秒は仮置きです。</small><button data-rot="wait">＋ 待機</button></div><div class="line"><small>比較用：未育成のみ、図鑑のおすすめ★4優先・R1・聖遺物メイン（サブなし）</small><button data-rot="comparison-build" '+(comparisonTeam(data,team).length?"":"disabled")+'>比較用装備を一括設定</button></div>';
     const rules =
-      '<details class="rt-guide"><summary>時間とダメージの読み方</summary><p>間隔は次の行動までの時間です。最後の間隔も1周に含めます。例は支援役から順にスキルと爆発を並べた編集用の案です。実際の動作時間や交代時間に合わせて調整してください。</p><p>タイムラインのNは通常系、Eは元素スキル、Qは元素爆発、CTはクールタイムです。魈・クレー・八重神子・ナヴィア・ヴァレサと、夜蘭・スクロース・アンバー・甘雨・申鶴・白朮・リネット・閑雲・藍硯の凸チャージを反映します。回復は順番に進みます。未対応キャラは1回分の近似です。2周目は1周目と同じCTで全行動を再確認します。未収録は判定外です。風共鳴とベネットの固有天賦、香菱4凸と行秋2凸の継続延長を反映します。長押しなど発動終了後から始まるCTは、CT開始までの秒数を入力してください（例：夜蘭の疾走終了時）。タルタリヤは近接継続時間でCTを試算します。アンバー4凸と万葉1凸のCT短縮、万葉1凸の爆発によるスキルCTリセットにも対応。祭礼等の確率リセット、連続再発動やその他の特殊短縮は未対応です。爆発のエネルギーは必要量のみで、粒子回収は判定しません。</p><p>育成の設定を使い、各行動の開始時に選んだ一撃が当たると仮定します。登録したヒットは指定時刻に動的バフを再計算します。継続攻撃や追撃の実際の発生回数、敵の付着、スナップショットは未自動化です。手動の属性・バフ区分・蒸発や激化は育成と同じ一撃のときに引き継ぎます。違う一撃は自動属性・反応指定なしです。</p><p>時間連動を有効にすると、ベネットの攻撃力支援、夜蘭の出場バフ、鍾離の長押しシールドと耐性低下、フリーナの設定済みテンション、先行収録のアナスターシャの慈愛爆発、ダニカの設定済みの錨、旧貴族4の効果を後続の行動に適用します。発動の瞬間を含む最初の一撃は対象外です。その他の条件は育成の設定を使用します。表示する継続時間は天賦上の参考値で、交代や被弾による解除は含みません。</p><a href="https://library.keqingmains.com/combat-mechanics/cooldowns" target="_blank" rel="noopener">KQM・クールタイムの資料 ↗</a></details>';
+      '<details class="rt-guide"><summary>時間とダメージの読み方</summary><p>間隔は次の行動までの時間です。最後の間隔も1周に含めます。例は支援役から順にスキルと爆発を並べた編集用の案です。実際の動作時間や交代時間に合わせて調整してください。</p><p>タイムラインのNは通常系、Eは元素スキル、Qは元素爆発、CTはクールタイムです。魈・クレー・八重神子・ナヴィア・ヴァレサと、夜蘭・スクロース・アンバー・甘雨・申鶴・白朮・リネット・閑雲・藍硯の凸チャージを反映します。回復は順番に進みます。未対応キャラは1回分の近似です。2周目は1周目と同じCTで全行動を再確認します。未収録は判定外です。風共鳴とベネットの固有天賦、香菱4凸と行秋2凸の継続延長を反映します。長押しなど発動終了後から始まるCTは、CT開始までの秒数を入力してください（例：夜蘭の疾走終了時）。タルタリヤは近接継続時間でCTを試算します。アンバー4凸と万葉1凸のCT短縮、万葉1凸の爆発によるスキルCTリセットにも対応。祭礼等の確率リセット、連続再発動やその他の特殊短縮は未対応です。爆発のエネルギーは必要量のみで、粒子回収は判定しません。</p><p>育成の設定を使い、各行動の開始時に選んだ一撃が当たると仮定します。登録したヒットは指定時刻に動的バフを再計算します。継続攻撃や追撃の実際の発生回数、敵の付着、設置時保持は対応済み攻撃のベネット・旧貴族のみ反映します。手動の属性・バフ区分・蒸発や激化は育成と同じ一撃のときに引き継ぎます。違う一撃は自動属性・反応指定なしです。</p><p>時間連動を有効にすると、ベネットの攻撃力支援、夜蘭の出場バフ、鍾離の長押しシールドと耐性低下、フリーナの設定済みテンション、先行収録のアナスターシャの慈愛爆発、ダニカの設定済みの錨、旧貴族4の効果を後続の行動に適用します。発動の瞬間を含む最初の一撃は対象外です。その他の条件は育成の設定を使用します。表示する継続時間は天賦上の参考値で、交代や被弾による解除は含みません。</p><a href="https://library.keqingmains.com/combat-mechanics/cooldowns" target="_blank" rel="noopener">KQM・クールタイムの資料 ↗</a></details>';
     let content = '<div class="panel">' + add + "</div>";
     if (r) {
       const board =
@@ -160,7 +160,7 @@ export function rotationEditor(
         '" step="0.001" aria-label="経過時間"><output id="rt-now"></output></div><div id="rt-live"></div>' +
         '<label class="rt-check"><input type="checkbox" data-field="auto" ' +
         (plan.auto ? "checked" : "") +
-        "> 効果時間を一撃の試算に反映</label><label class=\"rt-check\"><input type=\"checkbox\" data-field=\"autoHits\" "+(plan.autoHits?"checked":"")+"> 未設定の攻撃を自動推定</label><small>ベネット・夜蘭・鍾離・フリーナ・先行収録のアナスターシャ・旧貴族4に対応。その他は育成で設定。</small></div>";
+        "> 効果時間を一撃の試算に反映</label><label class=\"rt-check\"><input type=\"checkbox\" data-field=\"autoHits\" "+(plan.autoHits?"checked":"")+"> 未設定の攻撃を自動推定</label><small>ベネット・夜蘭・鍾離・フリーナ・雷電E・先行収録のアナスターシャ・旧貴族4に対応。その他は育成で設定。</small></div>";
       const queue =
         '<div class="panel rt-list"><h3>行動順</h3><div class="rt-scroll">' +
         rows
@@ -210,10 +210,13 @@ export function rotationEditor(
         ".rt-times",
         ".rt-dmg-summary",
         ".rt-group-note",
+        ".rt-snapshot-note",
       ]) {
         const replacement = next.content.querySelector(selector);
         if (replacement) $(selector)?.replaceWith(replacement);
       }
+      const snapInput=$('[data-field="snapshotOffset"]');
+      if(snapInput){snapInput.max=Math.max(0,r.s.span-.001);if(document.activeElement!==snapInput)snapInput.value=r.s.snapshotOffset??"";}
       const releaseInput = $('[data-field="release"]');
       if (releaseInput) {
         releaseInput.max = r.x?.n === 33 && r.s.act === "E" ? Math.min(30,r.s.span) : r.s.span;
@@ -309,15 +312,17 @@ export function rotationEditor(
     if(d.unbuilt.length) messages.push("育成未設定："+d.unbuilt.join("・"));
     if(d.failures) messages.push("CT・入力・倍率に要確認の行動："+d.failures+"件");
     if(d.configured<d.actions) messages.push("未設定・要確認の行動があります。部分DPSを表示し、全体DPSは保留します。");
+    if(d.snapshotHits||d.dynamicHits||d.unverifiedHits) messages.push("設置時保持 "+d.snapshotHits+"ヒット ／ 命中時更新 "+d.dynamicHits+"ヒット ／ 保持仕様未確認 "+d.unverifiedHits+"ヒット");
     if(d.autoCount) messages.push("自動候補 "+d.autoCount+"行動 ／ 要確認 "+d.reviewCount+"行動。全命中・時刻近似のシナリオです。");
     return '<div class="panel rt-dmg-summary"><div class="line"><h3>1ローテーション火力</h3><small>入力したヒットの参考値</small></div><div class="rt-dmg-metrics"><div><small>'+ (show?"登録ヒット総ダメージ":"集計済みの部分ダメージ") +'</small><strong>'+val(d.hits.length?d.total:null)+'</strong></div><div><small>参考DPS（1周）</small><strong>'+val(d.dps)+'</strong>'+(d.dps===null&&d.partialDps!==null?'<small>集計分DPS '+val(d.partialDps)+'</small>':"")+'</div><div><small>CT待機込み参考DPS</small><strong>'+val(d.cycleDps)+'</strong></div><div><small>設定済み行動 / 登録ヒット</small><strong>'+d.configured+'/'+d.actions+' ／ '+d.hits.length+'</strong></div></div>'+
       messages.map(m=>'<p class="warn">'+esc(m)+'</p>').join("")+
-      '<small>単体・会心期待値。登録または自動推定した命中を集計。比較用装備のサブステータスは0。エネルギー、元素付着・反応発生数、スナップショット、未対応追撃は未自動化。</small>'+
+      '<small>単体・会心期待値。登録または自動推定した命中を集計。比較用装備のサブステータスは0。エネルギー、元素付着・反応発生数、未対応追撃は未自動化。設置時保持は対応済み攻撃のベネット・旧貴族のみ。</small>'+
       (d.total>0?'<div class="rt-dmg-bars">'+d.members.map(m=>'<div><div class="line"><b>'+esc(m.name)+'</b><span>'+val(m.total)+' ／ '+(100*m.total/d.total).toFixed(1)+'%</span></div><div class="rt-dmg-bar"><i style="width:'+100*m.total/d.total+'%"></i></div></div>').join("")+'</div>':"")+'</div>';
   }
   function groups(r) {
     const gs=r.s.events;
     const suggestion=r.proposal;
+    const snap=r.snapshot;
     const opts=r.meta.hits.map(h=>[h.id,h.name]);
     const html=(gs||[]).map((g,i)=>{
       const k="event-"+i+"-";
@@ -329,6 +334,7 @@ export function rotationEditor(
         select(k+"reaction","反応（手動）",[["","なし"],["蒸発","蒸発"],["溶解","溶解"],["草激化","草激化"],["超激化","超激化"]],g.reaction)+'</div>';
     }).join("");
     return '<div class="rt-dmg-editor"><h3>ローテーションに加えるヒット</h3><small>発動後の秒数は次の行動を越えても可。命中回数・間隔を実際の回しに合わせて入力。倍率の異なる攻撃は別々に登録します。</small>'+
+      (snap?'<div class="rt-snapshot"><h4>設置時ステータス保持</h4><small>対象：'+esc(snap.names.join("・"))+'</small>'+input("snapshotOffset","保持する時刻（発動から秒）",r.s.snapshotOffset,"0・発動開始の近似",Math.max(0,r.s.span-.001))+'<label class="rt-check"><input type="checkbox" data-field="snapshotDynamic" '+(r.s.snapshotDynamic?"checked":"")+'> この行動を命中時更新にする（比較用）</label><p class="rt-snapshot-note"><small>'+ (r.snapshotBuffs?"保持時刻 "+seconds(snap.time)+" ／ ベネット "+(r.snapshotBuffs.bennett?"有効":"なし")+" ／ 旧貴族 "+(r.snapshotBuffs.noble?"有効":"なし"):"時間連動OFFまたは命中時更新")+'</small></p></div>':"")+
       (suggestion?'<div class="rt-group-note"><p><small>'+esc(suggestion.note)+'</small></p><small>候補 '+suggestion.groups.reduce((n,g)=>n+g.count,0)+'ヒット'+(suggestion.review?' ／ 要確認':'')+'</small><button data-rot="accept-proposal" '+(!suggestion.groups.length&&suggestion.review?"disabled":"")+'>候補を手動欄にコピー</button></div>':"")+
       html+'<div class="row"><button data-rot="event-add" '+(!opts.length||(gs||[]).length>=maxGroups?"disabled":"")+'>＋ ヒット登録</button><button data-rot="event-none">ダメージなし</button><button data-rot="event-clear">未設定に戻す</button></div>'+
       '<div class="rt-group-note"><small>'+(gs===undefined?(r.generated?"自動集計："+val(r.eventDamage):"未設定"):gs.length===0?"ダメージなしを指定済み":"この行動の登録ダメージ："+val(r.eventDamage))+'</small>'+ (r.eventIssues||[]).map(m=>'<p class="warn">'+esc(m)+'</p>').join("")+'</div></div>';
@@ -502,7 +508,8 @@ export function rotationEditor(
             "秒</span>",
         )
         .join("") || "<small>継続中の効果なし</small>") +
-      "</div>";
+      "</div>" +
+      (result.damage.hits.length?'<small>経過ダメージ '+val(result.damage.hits.filter(h=>h.time<=cursor).reduce((n,h)=>n+h.value,0))+' ／ '+val(result.damage.total)+'</small>':"");
   }
   function edit(fn, typing = false) {
     const draft = planOf(plan, members()),
@@ -541,9 +548,11 @@ export function rotationEditor(
 
         return;
       }
-      if (k === "release" && el.value === "") delete s.release;
+      if (k === "snapshotOffset" && el.value === "") delete s.snapshotOffset;
+      else if (k === "release" && el.value === "") delete s.release;
       else s[k] = el.value === "" ? null : +el.value;
       if (k === "span" && s.release > s.span) s.release = s.span;
+      if(k==="span"&&s.snapshotOffset>=s.span)s.snapshotOffset=Math.max(0,Math.round((s.span-.001)*1000)/1000);
     }, true);
   });
   root.addEventListener("change", (e) => {
@@ -562,6 +571,7 @@ export function rotationEditor(
       if (group) s.events[+group[1]][group[2]]=el.value;
       else if (k === "auto") draft.auto = el.checked;
       else if(k==="autoHits")draft.autoHits=el.checked;
+      else if(k==="snapshotDynamic")s.snapshotDynamic=el.checked;
       else if (k === "key" || k === "act")
         steps[selected] = step(
           k === "key" ? el.value : s.key,
@@ -575,6 +585,8 @@ export function rotationEditor(
         if (k === "mode") {
           s.cd = s.duration = null;
           delete s.release;
+          delete s.snapshotOffset;
+          delete s.snapshotDynamic;
           s.hit = "";
           delete s.events;
         }

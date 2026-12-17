@@ -5,6 +5,7 @@ import { defaults, resonanceKeys, sanitize, pieces } from "./build.mjs?v=0.20";
 import { talents, attacks, buildStats, four } from "./damage.mjs?v=0.23";
 import { energy } from "./weapons.mjs?v=0.20";
 import { autoHitPlan } from "./auto-hits.mjs?v=0.23";
+import { snapshotMode, snapshotSummary } from "./snapshot.mjs?v=0.24";
 
 export const actions = { N: "通常系", E: "スキル", Q: "爆発", W: "待機" };
 export const maxSteps = 48;
@@ -49,6 +50,8 @@ export function planOf(plan, p) {
       !validSeconds(s.span, 0.1) ||
       ![s.cd, s.duration].every((n) => n === null || validSeconds(n)) ||
       (s.release !== undefined && (!validSeconds(s.release) || s.release > s.span)) ||
+      (s.snapshotOffset !== undefined && (s.act==="W" || !validSeconds(s.snapshotOffset) || s.snapshotOffset>=s.span)) ||
+      (s.snapshotDynamic !== undefined && (s.act==="W" || typeof s.snapshotDynamic!=="boolean")) ||
       typeof s.field !== "boolean" ||
       !Number.isInteger(s.mode) ||
       s.mode < 0 ||
@@ -69,7 +72,7 @@ export function planOf(plan, p) {
       });
     }
     const { key, act, span, hit, mode, cd, duration, field } = s;
-    return { key, act, span, hit, mode, cd, duration, field, ...(s.release === undefined ? {} : { release: s.release }), ...(events === undefined ? {} : {events}) };
+    return { key, act, span, hit, mode, cd, duration, field, ...(s.release === undefined ? {} : { release: s.release }), ...(events === undefined ? {} : {events}), ...(s.snapshotOffset===undefined?{}:{snapshotOffset:s.snapshotOffset}), ...(s.snapshotDynamic===undefined?{}:{snapshotDynamic:s.snapshotDynamic}) };
   });
   return { auto: plan.auto, steps, ...(plan.autoHits===undefined?{}:{autoHits:plan.autoHits}) };
 }
@@ -304,10 +307,12 @@ function sample(db, p, x, b, s, hit, active, auto, now, eventConfig = null) {
   }
   if (auto) {
     const up = (k) => active.find((a) => a.tag === k);
-    cfg.bennett = !!up("bennett") && s.field;
-    cfg.noble = !!up("noble");
-    cfg.jade = !!up("jade") && s.field;
-    if (cfg.jade) cfg.shield = true;
+    const fixed = eventConfig?.snapshot;
+    cfg.bennett = fixed ? fixed.bennett : !!up("bennett") && s.field;
+    cfg.noble = fixed ? fixed.noble : !!up("noble");
+    cfg.jade = !!up("jade") && (eventConfig ? eventConfig.enemyNear : s.field);
+    if (cfg.jade && !eventConfig?.offField) cfg.shield = true;
+    cfg.eye = !!up("eye");
     cfg.yelanTime = !eventConfig?.offField && up("yelan")
       ? Math.min(15, 1 + Math.floor(round(now - up("yelan").start)))
       : 0;
@@ -323,6 +328,7 @@ function sample(db, p, x, b, s, hit, active, auto, now, eventConfig = null) {
 function rotationDamage(db, p, plan, rows, effects, length, extra) {
   const proposals=autoHitPlan(rows,length);
   const hits=[], members=new Map(), issues=[];
+  let snapshotHits=0,dynamicHits=0,unverifiedHits=0;
   const actions=rows.filter(r=>r.x);
   for(const r of actions){
     r.proposal=proposals.get(r.i);
@@ -342,6 +348,13 @@ function rotationDamage(db, p, plan, rows, effects, length, extra) {
   for (const r of actions) {
     r.eventDamage=0;
     r.eventIssues=[];
+    r.snapshot=snapshotSummary(r);
+    r.snapshotBuffs=null;
+    if(plan.auto&&r.snapshot&&!r.s.snapshotDynamic){
+      const at=r.snapshot.time;
+      const active=effects.filter(a=>a.start<=at&&at<a.end&&a.i!==r.i);
+      r.snapshotBuffs={bennett:r.s.field&&active.some(a=>a.tag==="bennett"),noble:active.some(a=>a.tag==="noble")};
+    }
     if (r.eventGroups===undefined) continue;
     if (r.delay || r.condition || r.unknown) {r.eventIssues.push("行動条件・CTを確認してください。");continue;}
     if (totalRequested>maxEvents) continue;
@@ -359,11 +372,15 @@ function rotationDamage(db, p, plan, rows, effects, length, extra) {
         const onField=current?.x ? current : rows.slice(0,(current?.i??0)+1).reverse().find(q=>q.x);
         const offField=onField?.x?.key!==r.x.key;
         const cfg={...r.s,field:!offField&&!!onField?.s.field};
-        const calc=sample(db,p,r.x,r.x.build||defaults,cfg,hit,active,plan.auto,t,{offField,reaction:g.reaction});
+        const mode=snapshotMode(r.x,r.s.act,hit);
+        const frozen=plan.auto&&!r.s.snapshotDynamic&&mode==="snapshot"&&r.snapshotBuffs&&t>=r.snapshot.time;
+        const calc=sample(db,p,r.x,r.x.build||defaults,cfg,hit,active,plan.auto,t,{offField,reaction:g.reaction,enemyNear:!!onField?.s.field,snapshot:frozen?r.snapshotBuffs:null});
         if (g.reaction && calc.rx!==g.reaction) {r.eventIssues.push("指定反応と攻撃元素が一致しません。");continue;}
         const value=calc.value?.avg;
         if (!Number.isFinite(value)||value<0) {r.eventIssues.push("計算できないヒットがあります。");continue;}
-        hits.push({time:t,key:r.x.key,name:r.x.name,hit:hit.name,value,row:r.i});
+        const timing=frozen?"snapshot":mode==="unverified"?"unverified":"dynamic";
+        if(timing==="snapshot")snapshotHits++;else if(timing==="unverified")unverifiedHits++;else dynamicHits++;
+        hits.push({time:t,key:r.x.key,name:r.x.name,hit:hit.name,value,row:r.i,timing,bennett:calc.notes.some(n=>n.includes("ベネット 爆発")),noble:calc.notes.some(n=>n.includes("旧貴族4")),shred:calc.shred});
         r.eventDamage+=value;
         members.set(r.x.key,{key:r.x.key,name:r.x.name,total:(members.get(r.x.key)?.total||0)+value});
       }
@@ -373,7 +390,7 @@ function rotationDamage(db, p, plan, rows, effects, length, extra) {
   const total=hits.reduce((a,h)=>a+h.value,0);
   const failures=actions.filter(r=>r.delay||r.condition||r.unknown||r.eventIssues.length).length;
   const complete=actions.length>0 && configured===actions.length && !issues.length && !failures && hits.length>0;
-  return {total,autoCount,reviewCount,partialDps:hits.length&&length>0?total/length:null,hits:hits.sort((a,b)=>a.time-b.time||a.row-b.row),members:[...members.values()].sort((a,b)=>b.total-a.total),configured,actions:actions.length,issues,bare,unbuilt,failures,complete,dps:complete&&length>0?total/length:null,cycleDps:complete&&length+extra>0?total/(length+extra):null};
+  return {total,autoCount,reviewCount,snapshotHits,dynamicHits,unverifiedHits,partialDps:hits.length&&length>0?total/length:null,hits:hits.sort((a,b)=>a.time-b.time||a.row-b.row),members:[...members.values()].sort((a,b)=>b.total-a.total),configured,actions:actions.length,issues,bare,unbuilt,failures,complete,dps:complete&&length>0?total/length:null,cycleDps:complete&&length+extra>0?total/(length+extra):null};
 }
 export function simulate(db, p, plan) {
   const table = catalog(db, p),
@@ -502,7 +519,9 @@ export function simulate(db, p, plan) {
               60: ["yelan", "玲瓏一擲"],
               89: ["furina", "フリーナ爆発"],
             }[x.n]
-          : shieldCast
+          : x.n===52&&s.act==="E"
+            ? ["eye","雷罰悪曜の眼"]
+            : shieldCast
             ? ["jade", "玉璋シールド"]
             : null;
     if (source) add(...source, duration);

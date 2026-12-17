@@ -1,13 +1,19 @@
 import {
+  prepare,
+  openEditor,
+  results,
+  resonance,
+} from "./workbench.mjs?v=0.17";
+import {
   profiles,
   elements,
   roleNames,
   decode,
   conversions,
-} from "./profiles.mjs?v=0.16-r2";
-import { inspect, reactions, names } from "./rules.mjs?v=0.16-r2";
-import { roll, modes, suggest } from "./planner.mjs?v=0.16-r2";
-import { collection, pack, unpack } from "./storage.mjs?v=0.16-r2";
+} from "./profiles.mjs?v=0.17";
+import { inspect, reactions, names } from "./rules.mjs?v=0.17";
+import { roll, modes, suggest } from "./planner.mjs?v=0.17";
+import { collection, pack, unpack } from "./storage.mjs?v=0.17";
 const $ = (id) => document.getElementById(id);
 const esc = (s) =>
   String(s).replace(
@@ -35,7 +41,7 @@ const options = (obj, first) =>
     .join("");
 const dict = (arr) => Object.fromEntries([...arr].map((k) => [k, k]));
 const load = async (path) => {
-  const r = await fetch(path + "?v=0.16");
+  const r = await fetch(path + "?v=0.17");
   if (!r.ok) throw Error(path);
   return r.json();
 };
@@ -195,6 +201,13 @@ function slot(x, i) {
           Array.from({ length: 7 }, (_, j) => rank(j)),
           x.c,
         )) +
+    (x.special
+      ? ""
+      : '<button class="setup" data-build="' +
+        i +
+        '">' +
+        (x.build ? "育成 Lv." + x.build.level : "育成") +
+        "</button>") +
     '<div class="ops"><button data-move="' +
     i +
     '" data-dir="-1" aria-label="左へ" ' +
@@ -349,9 +362,8 @@ function analysis(a) {
       : "") +
       panel(
         "元素構成　" + elem,
-        "<p>共鳴　" +
-          (a.full ? a.res.join(" ／ ") : "通常キャラ4人で判定") +
-          "</p><div>" +
+        resonance(slots, colors) +
+          "<h3>起こせる元素反応</h3><div>" +
           rxTags(a) +
           "</div>" +
           (upgrades.length
@@ -369,6 +381,7 @@ function analysis(a) {
               "<small>元素を付着させる順番や敵の状態によって変わります。月・星に変換する反応は変換後の名称で表示します。</small></details>"
             : ""),
       ) +
+      results(slots) +
       '<div class="duo stack"><div>' +
       panel(
         "天賦と編成条件",
@@ -475,7 +488,7 @@ function detail(x) {
     (items.length ? "" : "詳細未収録・読込前") +
     '<p><a href="character.html?id=' +
     x.id +
-    '&v=0.16" target="_blank" rel="noopener">図鑑を別タブで開く</a></p></details>'
+    '&v=0.17" target="_blank" rel="noopener">図鑑を別タブで開く</a></p></details>'
   );
 }
 function choose() {
@@ -607,14 +620,22 @@ function compare(a, b) {
   const render = (t, other) => {
     const v = inspect(t.p);
     const diff = t.p.filter(
-      (x) => x && !other.p.some((y) => y?.key === x.key && x.c === y.c),
+      (x) =>
+        x &&
+        !other.p.some(
+          (y) =>
+            y?.key === x.key &&
+            x.c === y.c &&
+            JSON.stringify(x.build) === JSON.stringify(y.build),
+        ),
     );
     return (
       '<div class="panel"><h3>' +
       esc(t.name) +
       "</h3>" +
       mini(t.p) +
-      '<p class="gold">相手と異なる枠・凸</p>' +
+      results(t.p, true) +
+      '<p class="gold">相手と異なる枠・凸・育成</p>' +
       esc(diff.map((x) => label(x) + " " + rank(x.c)).join("・") || "なし") +
       "<p>" +
       rxTags(v) +
@@ -800,8 +821,22 @@ function bind() {
       slots[d.element] = {
         ...byKey.get(old.id + e.target.value),
         lock: old.lock,
+        ...(old.build
+          ? {
+              build: {
+                ...old.build,
+                normal: 1,
+                skill: 1,
+                burst: 1,
+                hit: "",
+                type: "",
+                kind: "",
+                reaction: "",
+              },
+            }
+          : {}),
       };
-      notify("旅人の元素を変更し、凸数を無凸に戻しました。");
+      notify("旅人の元素を変更し、凸数と天賦を初期化しました。");
     }
     update();
   };
@@ -815,6 +850,28 @@ function bind() {
       tab = d.tab || d.open;
       pane();
       if (d.open) $("tabs").scrollIntoView({ block: "nearest" });
+      return;
+    }
+    if ("build" in d) {
+      const i = +d.build,
+        previous = slots[i];
+      btn.disabled = true;
+      prepare(load)
+        .then(() => {
+          if (previous !== slots[i] || document.querySelector("dialog[open]"))
+            return;
+          openEditor(slots, i, (v) => {
+            slots[i] = v;
+            update();
+            delayScroll(y);
+            notify(v.name + "の育成設定を反映しました。");
+          });
+        })
+        .catch((err) => {
+          console.error(err);
+          notify("育成データを取得できませんでした。再度お試しください。");
+        })
+        .finally(() => (btn.disabled = false));
       return;
     }
     if ("pick" in d) return picker(+d.pick);
@@ -917,13 +974,23 @@ async function init() {
     slots = t.p.slice();
     title = t.name;
   } else if (x) slots[0] = x;
+  const memo = new Map();
+  const shared = (path) => {
+    if (!memo.has(path)) memo.set(path, load(path));
+    return memo.get(path);
+  };
+  prepare(shared)
+    .then(() => {
+      if (tab === "library") comparison();
+    })
+    .catch(() => {});
   bind();
   update();
   $("loading").hidden = true;
   $("editor").hidden = false;
   Promise.all([
     load("data/ja-talents.json"),
-    load("data/ja-constellations.json"),
+    shared("data/ja-constellations.json"),
   ])
     .then(([t, c]) => {
       talents = t;

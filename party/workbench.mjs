@@ -1,0 +1,887 @@
+import {
+  defaults,
+  scales,
+  fields,
+  mainStats,
+  pieces,
+  damageTypes,
+  talentNames,
+  levelFactors,
+  cap,
+  sanitize,
+  resonanceKeys,
+  resonanceData,
+} from "./build.mjs?v=0.17";
+import {
+  buildStats,
+  compatible,
+  stackRules,
+  weaponConditions,
+  transform,
+  transformative,
+  four,
+} from "./damage.mjs?v=0.17";
+import { inspect } from "./rules.mjs?v=0.17";
+const $ = (id) => document.getElementById(id);
+const esc = (s) =>
+  String(s)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+const fmt = (n, d = 0) =>
+  Number.isFinite(n)
+    ? n.toLocaleString("ja-JP", { maximumFractionDigits: d })
+    : "—";
+const range = (n) => Array.from({ length: n }, (_, j) => j + 1);
+const text = (s, cls = "") => '<p class="' + cls + '">' + esc(s) + "</p>";
+const record = (vals) => vals.map((v) => [v, v]);
+const row = (...items) => '<div class="bgrid">' + items.join("") + "</div>";
+const list = (s) => s.filter(Boolean).join(" ／ ") || "なし";
+const cn = ["無凸", "1凸", "2凸", "3凸", "4凸", "5凸", "完凸"];
+const attr = {
+  atk: "攻撃力",
+  def: "防御力",
+  hp: "HP上限",
+  em: "元素熟知",
+  cr: "会心率",
+  cd: "会心ダメ",
+  er: "チャージ",
+  flat: "基礎加算",
+  dmg: "与ダメージ",
+  elemental: "全元素ダメージ",
+  reactionBonus: "反応ボーナス",
+};
+function buffs(arr) {
+  return list(
+    arr.map((v) => {
+      const [key, val] = v.split(" "),
+        n = Number(val);
+      return (
+        (attr[key] || fields[key]?.[0]?.replace(" %", "") || key) +
+        " " +
+        (n >= 0 ? "+" : "") +
+        fmt(n, 2) +
+        (["atkFlat", "defFlat", "hpFlat", "flat", "em"].includes(key)
+          ? ""
+          : "%")
+      );
+    }),
+  );
+}
+let db, request;
+export function prepare(load) {
+  if (!request)
+    request = Promise.all(
+      [
+        "character-stats",
+        "weapon-stats",
+        "weapons",
+        "artifacts",
+        "talent-stats",
+        "ja-constellations",
+        "builds",
+      ].map((k) => load("data/" + k + ".json")),
+    )
+      .then(([chars, weaponStats, w, a, t, c, builds]) => {
+        db = {
+          chars,
+          weaponStats,
+          weapons: w.items,
+          sets: a.items.filter((s) => s.effect2),
+          talents: t.items,
+          consts: c,
+          builds: builds.characters,
+        };
+      })
+      .catch((e) => {
+        request = null;
+        throw e;
+      });
+  return request;
+}
+export function resonance(p, colors) {
+  const keys = resonanceKeys(p),
+    members = p.filter((x) => x && !x.special);
+  if (!keys.length) {
+    const counts = [...new Set(members.map((x) => x.e))].filter(
+      (e) => members.filter((x) => x.e === e).length >= 2,
+    );
+    return (
+      '<div class="res-wait">元素共鳴　' +
+      (counts.length
+        ? counts.map((e) => resonanceData[e][0]).join("・") + "の候補　"
+        : "") +
+      "発動まであと" +
+      (4 - members.length) +
+      "人</div>"
+    );
+  }
+  return (
+    '<div class="res-list">' +
+    keys
+      .map((k) => {
+        const [name, main, info] = resonanceData[k];
+        return (
+          '<section class="res-card" style="--el:' +
+          (colors[k] || "#edcf92") +
+          '"><div><b>' +
+          name +
+          "</b><small>発動中</small></div><strong>" +
+          main +
+          "</strong><p>" +
+          info +
+          "</p><small>" +
+          members
+            .filter((x) => k === "全" || x.e === k)
+            .map((x) => esc(x.name))
+            .join(" ・ ") +
+          "</small></section>"
+        );
+      })
+      .join("") +
+    "</div>"
+  );
+}
+function equipment(r, b) {
+  const parts = r.art.filter(Boolean);
+  return list([
+    r.w ? r.w.name + " Lv." + r.ws.level + " R" + b.refine : "武器なし",
+    r.set
+      ? parts[0].name + "×4"
+      : parts.map((a) => a.name + "×2").join(" ＋ ") || "セットなし",
+  ]);
+}
+export function results(p, compact = false) {
+  if (!p.some((x) => x?.build)) return "";
+  if (!db) return "<p>育成データの読み込み待ち</p>";
+  return (
+    '<div class="build-list"><h3>設定済みの育成とダメージ</h3>' +
+    p
+      .map((x, i) => {
+        if (!x?.build) return "";
+        const b = x.build,
+          r = buildStats(db, x, p, b);
+        return (
+          '<div class="build-summary"><div><strong>' +
+          esc(x.name) +
+          " Lv." +
+          b.level +
+          " ・ " +
+          cn[x.c] +
+          "</strong><small>天賦 " +
+          r.ts.map((t) => t.lv).join(" / ") +
+          "　" +
+          esc(equipment(r, b)) +
+          "</small><small>" +
+          esc(r.hit.name) +
+          " ・ " +
+          r.type +
+          " ・ " +
+          (r.rx || "反応なし") +
+          " ／ 敵Lv." +
+          b.enemy +
+          " 耐性" +
+          b.res +
+          '%</small></div><div><strong class="gold">期待値 ' +
+          fmt(r.value?.avg) +
+          "</strong>" +
+          (compact ? "" : ' <button data-build="' + i + '">調整</button>') +
+          "</div></div>"
+        );
+      })
+      .join("") +
+    "<small>選択した攻撃1ヒットの試算。キャラごとの敵条件と発動設定を使います。</small></div>"
+  );
+}
+const typeLabels = ["天賦", "武器", "聖遺物", "戦闘条件", "計算内訳"];
+export function openEditor(p, i, apply) {
+  const original = p[i],
+    dialog = $("bench"),
+    body = $("b-body");
+  let x = { ...original },
+    b = { ...defaults, ...x.build },
+    tab = 0;
+  const team = () => p.map((v, j) => (j === i ? x : v));
+  const evaluate = () => buildStats(db, x, team(), b);
+  const before = evaluate().value?.avg;
+  function sel(k, name, entries, value = b[k]) {
+    return (
+      "<label>" +
+      esc(name) +
+      '<select data-b="' +
+      k +
+      '">' +
+      entries
+        .map(
+          ([v, l]) =>
+            '<option value="' +
+            esc(v) +
+            '" ' +
+            (value === v ? "selected" : "") +
+            ">" +
+            esc(l) +
+            "</option>",
+        )
+        .join("") +
+      "</select></label>"
+    );
+  }
+  const num = (k) => {
+    const [label, max, min = 0] =
+      fields[k] ||
+      { fan: ["フリーナ テンション", 400], panelBonus: ["属性バフ %", 500] }[k];
+    return (
+      "<label>" +
+      label +
+      '<input type="number" step="any" inputmode="' +
+      (min < 0 ? "text" : "decimal") +
+      '" data-b="' +
+      k +
+      '" min="' +
+      min +
+      '" max="' +
+      max +
+      '" value="' +
+      b[k] +
+      '"></label>'
+    );
+  };
+  const check = (k, n) =>
+    '<label class="toggle"><input data-b="' +
+    k +
+    '" type="checkbox" ' +
+    (b[k] ? "checked" : "") +
+    ">" +
+    esc(n) +
+    "</label>";
+  const stack = (k, n, l) => sel(k, n, record([0, ...range(l)]));
+  const section = (name, html) =>
+    '<section class="block"><h3>' + name + "</h3>" + html + "</section>";
+  const note = (s) => text(s, "muted");
+  const formula = (r) =>
+    r.hit.terms
+      .map((t) => scales[t.key] + " × " + fmt(100 * t.ratio, 3) + "%")
+      .join(" ＋ ");
+  const portrait = (url, name) =>
+    url
+      ? '<img src="' + esc(url) + '" alt="' + esc(name) + '" class="gear">'
+      : "";
+  function header(r) {
+    const diff = r.value && before != null ? r.value.avg - before : 0;
+    $("b-name").textContent = x.name + "　" + cn[x.c] + " ・ Lv." + b.level;
+    $("b-numbers").innerHTML = [
+      ["非会心", r.value?.normal],
+      ["会心時", r.value && r.stats.cr > 0 ? r.value.crit : null],
+      ["期待値", r.value?.avg],
+    ]
+      .map(
+        ([k, n]) =>
+          "<div><small>" + k + "</small><strong>" + fmt(n) + "</strong></div>",
+      )
+      .join("");
+    $("b-line").textContent =
+      r.type +
+      " ・ " +
+      r.hit.name +
+      " ／ " +
+      (r.rx || "反応なし") +
+      (Math.abs(diff) > 0.5
+        ? "　変更前比 " + (diff > 0 ? "+" : "") + fmt(diff)
+        : "");
+    $("b-stats").innerHTML = Object.entries(r.stats)
+      .map(
+        ([k, n]) =>
+          "<div><small>" +
+          attr[k] +
+          "</small><b>" +
+          fmt(n, 1) +
+          (["cr", "cd", "er"].includes(k) ? "%" : "") +
+          "</b></div>",
+      )
+      .join("");
+    $("b-err").textContent = !r.value
+      ? "参照ステータスと天賦倍率を入力してください。"
+      : !r.w
+        ? "武器なしの試算です。武器タブで選択できます。"
+        : "";
+  }
+  function skillTab(r) {
+    const opts = r.hits.map((h) => [
+      h.id,
+      talentNames[h.index] + " ｜ " + h.name,
+    ]);
+    opts.push(["manual", "倍率を手動入力"]);
+    const arrow = "初期値";
+    const chosen =
+      sel("hit", "試算する攻撃（1ヒット）", opts, r.hit.id) +
+      row(
+        sel("type", "ダメージ属性", [
+          ["", arrow + "・" + r.hit.type],
+          ...record(damageTypes),
+        ]),
+        sel("kind", "適用するバフ", [
+          ["", arrow + "・" + r.hit.kind],
+          ...record(["通常", "重撃", "落下", "スキル", "爆発"]),
+        ]),
+      ) +
+      (r.hit.id === "manual"
+        ? row(sel("scale", "参照値", Object.entries(scales)), num("ratio"))
+        : text(formula(r), "gold")) +
+      note(
+        "元素付与や特殊な攻撃区分は手動で切替。連撃・持続は1回分です。月・星反応専用の倍率は対象外です。特殊攻撃は属性と区分を確認してください。",
+      );
+    return (
+      section(
+        "キャラクター",
+        row(
+          sel(
+            "level",
+            "レベル（突破後）",
+            record(Object.keys(levelFactors).map(Number)),
+          ),
+          x.n === 62
+            ? ""
+            : sel(
+                "c",
+                "命ノ星座",
+                cn.map((n, c) => [c, n]),
+                x.c,
+              ),
+        ) +
+          (!r.ch
+            ? text(
+                "基礎値と天賦倍率が未収録です。武器を除く基礎値を入力してください。会心は初期値5%／50%を仮定します。",
+                "warn",
+              ) + row(num("baseHP"), num("baseATK"), num("baseDEF"))
+            : note(
+                "基礎攻撃力 " +
+                  fmt(r.ch.atk, 1) +
+                  " ＋ 武器 " +
+                  fmt(r.ws?.atk || 0, 1) +
+                  "　／　Lv.95・100は図鑑の成長曲線による参考値。",
+              )),
+      ) +
+      (r.ch
+        ? section(
+            "天賦レベル",
+            row(
+              ...r.ts.map((t, j) =>
+                sel(
+                  ["normal", "skill", "burst"][j],
+                  talentNames[j],
+                  range(cap(b.level)).map((n) => [
+                    n,
+                    "Lv." + n + (t.plus ? " → " + (n + t.plus) : ""),
+                  ]),
+                  t.base,
+                ),
+              ),
+            ) +
+              r.ts
+                .map((t, j) =>
+                  note(
+                    t.skill.name +
+                      "　Lv." +
+                      t.lv +
+                      (t.plus ? "（" + list(t.reasons) + "）" : ""),
+                  ),
+                )
+                .join("") +
+              (x.c
+                ? "<details><summary>解放した命ノ星座</summary>" +
+                  range(x.c)
+                    .map((n) => {
+                      let cs = db.consts[x.talent]?.["c" + n];
+                      return cs
+                        ? text(n + "凸 " + cs.name, "gold") +
+                            text(cs.description.replaceAll("**", ""))
+                        : "";
+                    })
+                    .join("") +
+                  "</details>"
+                : "") +
+              note(
+                "天賦Lv.加算を自動反映します。その他の凸や固有天賦は計算内訳に出た効果のみ反映します。",
+              ),
+          )
+        : "") +
+      section("攻撃を選ぶ", chosen)
+    );
+  }
+  const rec = (field) =>
+    new Set(
+      (db.builds[x.id]?.builds || [])
+        .filter((v) => !x.trav || v.role.startsWith(x.e))
+        .flatMap((v) => v[field].map((u) => u[0])),
+    );
+  function equipmentList(key, label, items, field) {
+    let fav = rec(field);
+    return sel(key, label, [
+      [0, "なし"],
+      ...items
+        .slice()
+        .sort(
+          (a, b) =>
+            Number(fav.has(b.id)) - Number(fav.has(a.id)) ||
+            (b.rarity || 0) - (a.rarity || 0) ||
+            a.name.localeCompare(b.name, "ja"),
+        )
+        .map((v) => [
+          v.id,
+          (fav.has(v.id) ? "おすすめ　" : "") +
+            (v.rarity ? "★" + v.rarity + " " : "") +
+            v.name,
+        ]),
+    ]);
+  }
+  function weaponTab(r) {
+    const w = r.w;
+    let html = equipmentList(
+      "weapon",
+      x.weapon + "のみ表示",
+      db.weapons.filter((v) => v.type === x.weapon),
+      "weapons",
+    );
+    if (w) {
+      const count = w.effects.length;
+      html += row(
+        sel(
+          "wl",
+          "レベル（突破後）",
+          record(range(db.weaponStats.items[w.id].promotion.at(-1).maxlevel)),
+        ),
+        count ? sel("refine", "精錬ランク", record(range(count))) : "",
+      );
+      html +=
+        '<div class="row">' +
+        portrait(w.icon?.url, w.name) +
+        "<div><b>" +
+        esc(w.name) +
+        "</b><br>基礎攻撃力 " +
+        fmt(r.ws.atk, 1) +
+        "<br>" +
+        esc(w.substat || "") +
+        " " +
+        (r.ws.key ? fmt(r.ws.bonus, 1) + (r.ws.key === "em" ? "" : "%") : "") +
+        "</div></div>";
+      if (weaponConditions[w.id])
+        html += check("weaponOn", weaponConditions[w.id]);
+      if (stackRules[w.id]) html += stack("stacks", ...stackRules[w.id]);
+      html +=
+        text("追加反映　" + buffs(r.effects), "ok") +
+        text(r.ref) +
+        note(
+          "基礎値・サブステータスと「追加反映」に表示された効果を計算。残りは戦闘条件から手動加算できます。",
+        );
+    }
+    return section("武器と精錬", html);
+  }
+  function artifactTab(r) {
+    let sets = row(
+      equipmentList("setA", "セットA（2点）", db.sets, "artifacts"),
+      equipmentList("setB", "セットB（2点）", db.sets, "artifacts"),
+    );
+    if (b.setA) sets += "<button data-four>同じセットを4点装備</button>";
+    const single = [...new Set(r.art.filter(Boolean))];
+    if ([15006, 15031].includes(r.set))
+      sets += stack(
+        "artifactStacks",
+        r.set === 15006 ? "スキル使用回数" : "HP変動回数",
+        3,
+      );
+    if (r.set === 15021) sets += stack("artifactStacks", "問答の層数", 4);
+    if (r.set === 15035)
+      sets += stack("artifactStacks", "命の契約の増減回数", 3);
+    if (r.set === 15026)
+      sets += check("artifactOn", "元素反応を起こしてから8秒以内");
+    if (single.some((v) => v.id === 15038))
+      sets += check("nightsoul", "夜魂の加護状態で出場中");
+    if (r.set === 15038)
+      sets += check("artifactOn", "出場中に夜魂値を消費後6秒以内");
+    if (r.set === 15032) sets += check("offField", "待機中の追加効果あり");
+    if ([15019, 15016].includes(r.set))
+      sets += check("artifactOn", "スキル使用後の4セット効果が発動中");
+    if (r.set === 14001) sets += auraSelect();
+    if (r.set === 15015) sets += check("shield", "シールドあり");
+    sets +=
+      text("追加反映　" + buffs(r.setEffects), "ok") +
+      single
+        .map(
+          (a) =>
+            "<details><summary>" +
+            esc(a.name) +
+            (r.set ? " ×4" : " ×2") +
+            "</summary>" +
+            portrait(a.pieces[0]?.icon.url, a.name) +
+            text(a.effect2) +
+            (r.set ? text(a.effect4) : "") +
+            "</details>",
+        )
+        .join("") +
+      note(
+        "同じセットをA・Bに入れると4点。効果文のうち追加反映欄と戦闘条件で有効にしたものを計算します。",
+      );
+    const main = Object.entries(pieces).map(([k, [name, ...opts]]) =>
+      sel(k, name, [
+        ["", "未設定"],
+        ...opts.map((key) => [
+          key,
+          (fields[key]?.[0] || key + "ダメージ %") + " +" + mainStats[key],
+        ]),
+      ]),
+    );
+    return (
+      section("セット効果", sets) +
+      section(
+        "メインステータス",
+        note(
+          "★5・強化+20の表示値を使う簡易設定。別の強化値は未設定にして下の合計欄に入力できます。",
+        ) + row(...main),
+      ) +
+      section(
+        "サブステータス・補正の合計",
+        note(
+          "上で設定したメインやセット効果は除きます。数値は5部位分の合計です。",
+        ) +
+          row(
+            ...[
+              "hpFlat",
+              "hpPct",
+              "atkFlat",
+              "atkPct",
+              "defFlat",
+              "defPct",
+              "em",
+              "er",
+              "cr",
+              "cd",
+            ].map(num),
+            sel("panelElement", "追加属性", record(damageTypes)),
+            num("panelBonus"),
+          ),
+      )
+    );
+  }
+  function auraSelect() {
+    return sel("aura", "氷付着・凍結状態", [
+      ["", "なし"],
+      ...record(["氷", "凍結"]),
+    ]);
+  }
+  function battle(r) {
+    const members = team().filter(Boolean),
+      get = (n) => members.find((y) => y.n === n),
+      set = (id) => members.some((y) => four(y === x ? b : y.build) === id);
+    let conditions = [];
+    if (r.keys.includes("氷") || r.set === 14001) conditions.push(auraSelect());
+    if (r.keys.includes("岩") || r.set === 15015)
+      conditions.push(check("shield", "シールドあり"));
+    if (r.keys.includes("岩"))
+      conditions.push(check("geoHit", "岩共鳴の耐性低下が発動済み"));
+    if (r.keys.includes("草"))
+      conditions.push(
+        check("grass1", "草共鳴 ＋30 発動中"),
+        check("grass2", "草共鳴 ＋20 発動中"),
+      );
+    if (get(32))
+      conditions.push(check("bennett", "ベネットの領域内・攻撃力バフ有効"));
+    if (get(89))
+      conditions.push(
+        num("fan") + note("テンション上限は無凸300、1凸以上400。0は爆発なし。"),
+      );
+    if (get(30)) conditions.push(check("jade", "鍾離の玉璋シールドで敵に接近"));
+    if (get(112))
+      conditions.push(check("chef", "エスコフィエの耐性低下が発動中"));
+    if (get(90))
+      conditions.push(
+        check("chev", "シュヴルーズの過負荷後・元素条件を満たす時"),
+      );
+    if (get(25)?.c >= 2)
+      conditions.push(check("waterSword", "行秋2凸・剣雨命中後"));
+    if (members.some((y) => y !== x && y.build?.weapon === 14302))
+      conditions.push(check("dragon", "龍殺しの英傑譚から交代"));
+    if (set(15007)) conditions.push(check("noble", "旧貴族4・爆発後"));
+    if (set(15017)) conditions.push(check("mill", "千岩4・スキル命中後"));
+    if (set(15025)) conditions.push(check("deep", "深林4・草耐性低下中"));
+    if (set(15002)) conditions.push(check("vv", "翠緑4・対象元素を拡散済み"));
+    if (x.n === 46)
+      conditions.push(
+        check("huTao", "胡桃のスキル発動中"),
+        check("low", "胡桃のHPが50%以下"),
+      );
+    if (x.n === 2)
+      conditions.push(
+        check("ayaka", "霰歩で敵に氷を付着した後"),
+        check("ayakaSkill", "スキル後6秒以内・通常と重撃を強化"),
+      );
+    if (x.n === 52) conditions.push(stack("resolve", "願力（元素爆発）", 60));
+    if (x.n === 114)
+      conditions.push(stack("skirk", "死川渡り（通常・元素爆発）", 3));
+    if (x.n === 87)
+      conditions.push(check("fullHp", "HP80%以上で水元素ダメージ+30%"));
+    if (x.n === 87)
+      conditions.push(
+        stack("dragonLayers", "遺龍の栄光・反応で獲得した層数", 3),
+      );
+    const options = compatible(r.type);
+    return (
+      section(
+        "敵と反応",
+        row(
+          num("enemy"),
+          num("res"),
+          sel(
+            "reaction",
+            "反応を起こす一撃",
+            [["", "なし"], ...record(options)],
+            r.rx,
+          ),
+        ) +
+          note(
+            "選択した属性で起こせる増幅・激化を試算。敵への事前付着を仮定し、編成外の元素も指定できます。",
+          ) +
+          (r.rx && !inspect(team()).rx.some((v) => v.name === r.rx)
+            ? text(
+                "現在の4枠だけではこの反応に必要な元素が揃いません。",
+                "warn",
+              )
+            : "") +
+          row(num("shred"), num("reduce"), num("ignore")),
+      ) +
+      section(
+        "共鳴・天賦・装備の発動条件",
+        note(
+          "自動適用される常時効果は計算内訳に表示。未設定の仲間はLv.90、天賦8、武器なしで参照します。",
+        ) +
+          conditions.join("") +
+          (!conditions.length ? note("切替対象の条件なし") : ""),
+      ) +
+      section(
+        "追加の補正",
+        row(num("dmg"), num("flat"), num("reactionBonus")) +
+          note(
+            "計算内訳にない効果だけを入力。攻撃力や熟知などは聖遺物タブの合計欄で補えます。",
+          ),
+      )
+    );
+  }
+  function explanation(r) {
+    const v = r.value;
+    const data = v
+      ? [
+          [
+            "基礎値",
+            formula(r) +
+              " ＋ 加算 " +
+              fmt(
+                v.base -
+                  r.hit.terms.reduce((s, t) => s + t.ratio * r.stats[t.key], 0),
+                2,
+              ) +
+              " → " +
+              fmt(v.base, 2),
+          ],
+          ["激化加算", "＋" + fmt(v.extra, 2)],
+          ["ダメージバフ", "×" + fmt(1 + r.bonus / 100, 4)],
+          ["蒸発・溶解", "×" + fmt(v.amp, 4)],
+          [
+            "防御補正",
+            "×" + fmt(v.defense, 4) + "（防御無視 " + r.ignore + "%）",
+          ],
+          [
+            "耐性補正",
+            "×" +
+              fmt(v.resist, 4) +
+              "（実効耐性 " +
+              fmt(b.res - r.shred, 1) +
+              "%）",
+          ],
+          [
+            "会心期待補正",
+            "×" +
+              fmt(
+                1 +
+                  (Math.max(0, Math.min(100, r.stats.cr)) * r.stats.cd) / 10000,
+                4,
+              ),
+          ],
+        ]
+          .map(
+            ([k, t]) =>
+              '<div class="b-factor"><b>' +
+              k +
+              "</b><span>" +
+              t +
+              "</span></div>",
+          )
+          .join("")
+      : "基礎値か天賦倍率が未設定です。";
+    const reactions = inspect(team())
+      .rx.map((v) => v.name)
+      .filter((n) => transform[n]);
+    const extra = reactions
+      .map((n) => {
+        const el = transform[n][1];
+        const bonus =
+          (r.set === 15006 && ["過負荷", "燃焼", "烈開花"].includes(n)) ||
+          (r.set === 15005 &&
+            ["過負荷", "感電", "超電導", "超開花"].includes(n))
+            ? 40
+            : r.set === 15002 && n.endsWith("拡散")
+              ? 60
+              : 0;
+        return (
+          '<div class="line">' +
+          n +
+          "（" +
+          el +
+          "）<b>" +
+          fmt(
+            transformative(
+              n,
+              b.level,
+              r.stats.em,
+              b.res - b.shred,
+              bonus + b.reactionBonus,
+            ),
+          ) +
+          "</b></div>"
+        );
+      })
+      .join("");
+    return (
+      section(
+        "1ヒットの計算過程",
+        data +
+          note(
+            "（基礎値＋激化加算）× バフ × 増幅反応 × 防御補正 × 耐性補正。会心率は0〜100%に制限。会心不可の場合は会心値を表示しません。",
+          ),
+      ) +
+      section(
+        "反映した補正",
+        text(equipment(r, b)) +
+          text("武器追加効果　" + buffs(r.effects)) +
+          text("セット追加効果　" + buffs(r.setEffects)) +
+          text("共鳴・天賦・チーム効果　" + list(r.notes), "ok") +
+          note(
+            "キャラ・武器の基礎値と突破、武器サブ、選択した聖遺物ステータスと手入力値を含みます。未表示のパッシブ・凸・装備効果は未計算。",
+          ),
+      ) +
+      (extra
+        ? section(
+            "劇変反応の単発参考値",
+            note(
+              "編成で可能な反応に、選択中のレベルと熟知を当てた別計算です。実際の起爆可否は未判定。各反応の耐性には手動入力の初期耐性と低下量だけを使い、直接攻撃には合算しません。",
+            ) + extra,
+          )
+        : "") +
+      section(
+        "計算範囲と資料",
+        note(
+          "月反応・星反応専用ダメージ、複数体、ローテーション、特殊な会心や個別の別枠倍率は未対応。実測DPSではありません。",
+        ) +
+          '<div class="row"><a target="_blank" rel="noopener" href="https://library.keqingmains.com/combat-mechanics/damage/damage-formula">KQM Damage Formula</a><a target="_blank" rel="noopener" href="https://wikiwiki.jp/genshinwiki/ダメージ計算式">原神 Wiki* 計算式</a><a target="_blank" rel="noopener" href="https://kamigame.jp/genshin/page/127720787359581690.html">元素共鳴一覧</a></div>',
+      )
+    );
+  }
+  function render(reset = false) {
+    const r = evaluate();
+    header(r);
+    const y = body.scrollTop;
+    body.innerHTML = [skillTab, weaponTab, artifactTab, battle, explanation][
+      tab
+    ](r);
+    body.scrollTop = reset ? 0 : y;
+    body
+      .querySelectorAll("img")
+      .forEach((img) => (img.onerror = () => (img.hidden = true)));
+    $("b-tabs").innerHTML = typeLabels
+      .map(
+        (v, j) =>
+          '<button data-btab="' +
+          j +
+          '" aria-pressed="' +
+          (j === tab) +
+          '">' +
+          v +
+          "</button>",
+      )
+      .join("");
+  }
+  function update(e) {
+    const el = e.target,
+      k = el.dataset.b;
+    if (!k) return;
+    const value =
+      el.type === "checkbox"
+        ? el.checked
+        : typeof b[k] === "number" || k === "c"
+          ? Number(el.value)
+          : el.value;
+    if (el.type === "number" && !el.validity.valid) {
+      if (e.type === "change") el.reportValidity();
+      return;
+    }
+    if (k === "c") x = { ...x, c: value };
+    else b[k] = value;
+    if (k === "weapon") {
+      b.refine = 1;
+      b.stacks = 0;
+      b.weaponOn = false;
+      b.wl = db.weaponStats.items[value]?.promotion.at(-1).maxlevel || 90;
+    }
+    if (k === "setA" || k === "setB") {
+      b.artifactOn = false;
+      b.nightsoul = false;
+      b.artifactStacks = 0;
+      b.offField = false;
+    }
+    if (k === "hit") {
+      b.type = "";
+      b.kind = "";
+    }
+    if (k === "hit" || k === "type") b.reaction = "";
+    if (k === "level")
+      for (let v of ["normal", "skill", "burst"])
+        b[v] = Math.min(b[v], cap(b.level));
+    if (k === "fan") b.fan = Math.round(value);
+    if (el.type === "number") {
+      if (e.type === "change") el.value = b[k];
+      header(evaluate());
+    } else render();
+  }
+  body.oninput = update;
+  body.onchange = (e) => {
+    if (e.target.type === "number") update(e);
+  };
+  dialog.onclick = (e) => {
+    const el = e.target.closest("button");
+    if (!el) return;
+    if (body.querySelector(":invalid")) {
+      body.querySelector(":invalid").reportValidity();
+      return;
+    }
+    if (el.dataset.btab != null) {
+      tab = +el.dataset.btab;
+      render(true);
+    }
+    if (el.hasAttribute("data-four")) {
+      b.setB = b.setA;
+      b.artifactOn = false;
+      b.artifactStacks = 0;
+      render();
+    }
+    if (el.id === "b-reset") {
+      b = { ...defaults };
+      render(true);
+    }
+    if (el.id === "b-apply") {
+      const validated = sanitize(b);
+      dialog.close();
+      apply({ ...x, build: validated });
+    }
+  };
+  render(true);
+  dialog.showModal();
+}

@@ -1,3 +1,4 @@
+import { sanitize } from "./build.mjs?v=0.17";
 // Numeric keys are Enka avatar IDs minus 10000000. Tags describe typical uses,
 // not exclusive builds. Conditional roles are evaluated in rules.mjs.
 export const elements = [..."炎水風雷草氷岩"];
@@ -120,7 +121,16 @@ export function profiles(chars, meta) {
   });
 }
 export const stateOf = (p) =>
-  p.map((x) => x && { id: x.id, element: x.e, c: x.c, lock: x.lock });
+  p.map(
+    (x) =>
+      x && {
+        id: x.id,
+        element: x.e,
+        c: x.c,
+        lock: x.lock,
+        ...(x.build ? { build: sanitize(x.build) } : {}),
+      },
+  );
 export function decode(raw, all) {
   if (!Array.isArray(raw) || raw.length !== 4)
     throw Error("4枠の編成が必要です");
@@ -141,6 +151,11 @@ export function decode(raw, all) {
     )
       throw Error("未登録のキャラ・元素、重複、または凸数を確認してください");
     used.add(x.unit);
-    return { ...x, c, lock: m.lock === true };
+    return {
+      ...x,
+      c,
+      lock: m.lock === true,
+      ...(m.build != null ? { build: sanitize(m.build) } : {}),
+    };
   });
 }

@@ -194,3 +194,24 @@ assert.equal(run([k1],ke,kq,ke).rows[2].delay,0);
 assert(run([k0],ke,kq,ke).rows[2].delay>0);
 assert.equal(run([k1],ke,kq,ke).rows[0].cd,5.4);
 console.log("PASS extended charge coverage");
+
+// Explicit hit events, no automatic extrapolation from a preview hit.
+const grp=(hit,count=1,offset=0,interval=1,reaction="")=>({hit,count,offset,interval,reaction});
+const solo=[by(32),null,null,null];
+let e={...make(32,"E",4),events:[grp("2-0-0",2,0,1)]};
+let dv=run(solo,e);
+assert.equal(dv.damage.hits.length,2);
+assert.equal(dv.damage.complete,true);
+assert(Math.abs(dv.damage.total-2*dv.rows[0].result.value.avg)<1e-8);
+assert.equal(dv.damage.dps,dv.damage.total/4);
+assert.equal(run(solo,make(32,"E")).damage.dps,null);
+assert.equal(run(solo,{...e,events:[grp("2-0-0",2,3,1)]}).damage.dps,null);
+assert.equal(run(solo,{...e,events:[grp("2-999-0")]}).damage.dps,null);
+assert.equal(run(solo,{...e,events:[]}).damage.dps,null);
+assert.equal(run(solo,e,make(32,"Q")).damage.dps,null);
+assert.throws(()=>planOf({auto:true,steps:[{...e,events:[grp("2-0-0",2,0,0)]}]},solo));
+assert.deepEqual(unpack(pack([{name:"DPS",p:solo,plan:{auto:true,steps:[e]}}]),all)[0].plan.steps[0].events,e.events);
+const naked=run([by(32),by(23),by(25),by(52)],make(32,"E")).rows[0].result;
+assert(Math.abs(naked.value.avg-242.64764967340798)<1e-6);
+assert(Math.abs(naked.value.normal-naked.value.base*(1+naked.bonus/100)*naked.value.defense*naked.value.resist*naked.value.amp)<1e-6);
+console.log("PASS explicit rotation damage and naked hit audit");

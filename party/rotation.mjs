@@ -7,6 +7,9 @@ import { energy } from "./weapons.mjs?v=0.20";
 
 export const actions = { N: "通常系", E: "スキル", Q: "爆発", W: "待機" };
 export const maxSteps = 48;
+export const maxGroups = 8;
+export const maxEvents = 600;
+const eventReactions = ["", "蒸発", "溶解", "草激化", "超激化"];
 export const fresh = () => ({ auto: true, steps: [] });
 export const step = (key, act = "E", span = 2) => ({
   key: act === "W" ? "" : key,
@@ -52,8 +55,19 @@ export function planOf(plan, p) {
       !/^(?:[123]-\d{1,3}-\d{1,2}|manual|-)?$/.test(s.hit)
     )
       fail();
+    let events;
+    if (s.events !== undefined) {
+      if (s.act === "W" || !Array.isArray(s.events) || s.events.length > maxGroups) fail();
+      events = s.events.map(g => {
+        if (!g || typeof g.hit !== "string" || !/^(?:[123]-\d{1,3}-\d{1,2}|manual)$/.test(g.hit) ||
+            !Number.isInteger(g.count) || g.count < 1 || g.count > 60 ||
+            !validSeconds(g.offset) || !validSeconds(g.interval) ||
+            (g.count > 1 && g.interval === 0) || !eventReactions.includes(g.reaction)) fail();
+        return {hit:g.hit,count:g.count,offset:g.offset,interval:g.interval,reaction:g.reaction};
+      });
+    }
     const { key, act, span, hit, mode, cd, duration, field } = s;
-    return { key, act, span, hit, mode, cd, duration, field, ...(s.release === undefined ? {} : { release: s.release }) };
+    return { key, act, span, hit, mode, cd, duration, field, ...(s.release === undefined ? {} : { release: s.release }), ...(events === undefined ? {} : {events}) };
   });
   return { auto: plan.auto, steps };
 }
@@ -235,12 +249,16 @@ function attackFor(meta, b, s) {
 }
 // The calculation samples one selected hit against effects from earlier casts.
 // It never assumes every proc hits or treats the reference hit as rotation DPS.
-function sample(db, p, x, b, s, hit, active, auto, now) {
+function sample(db, p, x, b, s, hit, active, auto, now, eventConfig = null) {
   const cfg = { ...b, hit: hit.id };
   if (hit.id !== b.hit) {
     cfg.type = "";
     cfg.kind = "";
     cfg.reaction = "";
+  }
+  if (eventConfig) {
+    cfg.offField = eventConfig.offField;
+    cfg.reaction = eventConfig.reaction;
   }
   if (auto) {
     const up = (k) => active.find((a) => a.tag === k);
@@ -248,7 +266,7 @@ function sample(db, p, x, b, s, hit, active, auto, now) {
     cfg.noble = !!up("noble");
     cfg.jade = !!up("jade") && s.field;
     if (cfg.jade) cfg.shield = true;
-    cfg.yelanTime = up("yelan")
+    cfg.yelanTime = !eventConfig?.offField && up("yelan")
       ? Math.min(15, 1 + Math.floor(round(now - up("yelan").start)))
       : 0;
     if (!up("furina")) cfg.fan = 0;
@@ -258,6 +276,52 @@ function sample(db, p, x, b, s, hit, active, auto, now) {
       cfg.anchor = cfg.anchor && !!up("10000147/E");
   }
   return buildStats(db, x, p, cfg);
+}
+// Explicit hit events: no guessed hit counts, automatic aura, snapshots or energy.
+function rotationDamage(db, p, plan, rows, effects, length, extra) {
+  const hits=[], members=new Map(), issues=[], configured=rows.filter(r=>r.x && r.s.events!==undefined).length;
+  const actions=rows.filter(r=>r.x);
+  const totalRequested=actions.reduce((n,r)=>n+(r.s.events||[]).reduce((a,g)=>a+g.count,0),0);
+  const builds=p.filter(x=>x&&!x.special);
+  const bare=builds.filter(x=>!x.build?.weapon).map(x=>x.name);
+  const unbuilt=builds.filter(x=>!x.build).map(x=>x.name);
+  const opponents=new Set(builds.map(x=>[(x.build||defaults).enemy,(x.build||defaults).res].join("/")));
+  if (opponents.size>1) issues.push("敵レベル・耐性を全員で統一してください。");
+  if (totalRequested>maxEvents) issues.push("1周の登録ヒットは600回までです。");
+  for (const r of actions) {
+    r.eventDamage=0;
+    r.eventIssues=[];
+    if (r.s.events===undefined) continue;
+    if (r.delay || r.condition || r.unknown) {r.eventIssues.push("行動条件・CTを確認してください。");continue;}
+    if (totalRequested>maxEvents) continue;
+    for (const g of r.s.events) {
+      const hit=r.meta.hits.find(h=>h.id===g.hit);
+      if (!hit) {r.eventIssues.push("指定した倍率は未収録です。");continue;}
+      if (hit.reaction && g.reaction) {r.eventIssues.push("専用反応の一撃に別の反応は指定できません。");continue;}
+      for (let i=0;i<g.count;i++) {
+        const t=round(r.start+g.offset+i*g.interval);
+        if (t>=length) {r.eventIssues.push("1周の終了以降のヒットは集計外です。");break;}
+        // Direct cast hit excludes buffs created by that cast. Later hits
+        // sample the timeline at their explicit timestamp (dynamic only).
+        const active=effects.filter(a=>a.start<=t&&t<a.end&&!(t===r.start&&a.i===r.i));
+        const current=rows.find(q=>q.start<=t&&t<q.end);
+        const offField=current?.x?.key!==r.x.key;
+        const cfg={...r.s,field:r.s.field&&!offField};
+        const calc=sample(db,p,r.x,r.x.build||defaults,cfg,hit,active,plan.auto,t,{offField,reaction:g.reaction});
+        if (g.reaction && calc.rx!==g.reaction) {r.eventIssues.push("指定反応と攻撃元素が一致しません。");continue;}
+        const value=calc.value?.avg;
+        if (!Number.isFinite(value)||value<0) {r.eventIssues.push("計算できないヒットがあります。");continue;}
+        hits.push({time:t,key:r.x.key,name:r.x.name,hit:hit.name,value,row:r.i});
+        r.eventDamage+=value;
+        members.set(r.x.key,{key:r.x.key,name:r.x.name,total:(members.get(r.x.key)?.total||0)+value});
+      }
+    }
+    r.eventIssues=[...new Set(r.eventIssues)];
+  }
+  const total=hits.reduce((a,h)=>a+h.value,0);
+  const failures=actions.filter(r=>r.delay||r.condition||r.unknown||r.eventIssues.length).length;
+  const complete=actions.length>0 && configured===actions.length && !issues.length && !failures && hits.length>0;
+  return {total,hits:hits.sort((a,b)=>a.time-b.time||a.row-b.row),members:[...members.values()].sort((a,b)=>b.total-a.total),configured,actions:actions.length,issues,bare,unbuilt,failures,complete,dps:complete&&length>0?total/length:null,cycleDps:complete&&length+extra>0?total/(length+extra):null};
 }
 export function simulate(db, p, plan) {
   const table = catalog(db, p),
@@ -408,6 +472,7 @@ export function simulate(db, p, plan) {
     length,
     extra,
     wind,
+    damage: rotationDamage(db,p,plan,rows,effects,length,extra),
     activeAt,
     unmet: rows.filter((r) => r.condition).length,
     conflicts: rows.filter((r) => r.delay).length,

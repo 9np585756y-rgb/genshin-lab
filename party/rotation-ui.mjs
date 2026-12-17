@@ -4,12 +4,13 @@ import {
   fresh,
   keepMembers,
   maxSteps,
+  maxGroups,
   planOf,
   simulate,
   step,
   usable,
   lengthOf,
-} from "./rotation.mjs?v=0.21";
+} from "./rotation.mjs?v=0.22";
 const seconds = (v) => (v == null ? "未収録" : v + "秒");
 const val = (n) => (n == null ? "—" : Math.round(n).toLocaleString("ja-JP"));
 export const outline = (plan) =>
@@ -126,7 +127,7 @@ export function rotationEditor(
       picker +
       '<div class="line"><small>タップで末尾に追加。間隔の初期値2秒は仮置きです。</small><button data-rot="wait">＋ 待機</button></div>';
     const rules =
-      '<details class="rt-guide"><summary>時間とダメージの読み方</summary><p>間隔は次の行動までの時間です。最後の間隔も1周に含めます。例は支援役から順にスキルと爆発を並べた編集用の案です。実際の動作時間や交代時間に合わせて調整してください。</p><p>タイムラインのNは通常系、Eは元素スキル、Qは元素爆発、CTはクールタイムです。魈・クレー・八重神子・ナヴィア・ヴァレサと、夜蘭・スクロース・アンバー・甘雨・申鶴・白朮・リネット・閑雲・藍硯の凸チャージを反映します。回復は順番に進みます。未対応キャラは1回分の近似です。2周目は1周目と同じCTで全行動を再確認します。未収録は判定外です。風共鳴とベネットの固有天賦、香菱4凸と行秋2凸の継続延長を反映します。長押しなど発動終了後から始まるCTは、CT開始までの秒数を入力してください（例：夜蘭の疾走終了時）。タルタリヤは近接継続時間でCTを試算します。アンバー4凸と万葉1凸のCT短縮、万葉1凸の爆発によるスキルCTリセットにも対応。祭礼等の確率リセット、連続再発動やその他の特殊短縮は未対応です。爆発のエネルギーは必要量のみで、粒子回収は判定しません。</p><p>育成の設定を使い、各行動の開始時に選んだ一撃が当たると仮定します。継続攻撃や追撃の実際の発生回数、敵の付着、ヒット時刻、スナップショットは未判定です。手動の属性・バフ区分・蒸発や激化は育成と同じ一撃のときに引き継ぎます。違う一撃は自動属性・反応指定なしです。</p><p>時間連動を有効にすると、ベネットの攻撃力支援、夜蘭の出場バフ、鍾離の長押しシールドと耐性低下、フリーナの設定済みテンション、先行収録のアナスターシャの慈愛爆発、ダニカの設定済みの錨、旧貴族4の効果を後続の行動に適用します。発動の瞬間を含む最初の一撃は対象外です。その他の条件は育成の設定を使用します。表示する継続時間は天賦上の参考値で、交代や被弾による解除は含みません。</p><a href="https://library.keqingmains.com/combat-mechanics/cooldowns" target="_blank" rel="noopener">KQM・クールタイムの資料 ↗</a></details>';
+      '<details class="rt-guide"><summary>時間とダメージの読み方</summary><p>間隔は次の行動までの時間です。最後の間隔も1周に含めます。例は支援役から順にスキルと爆発を並べた編集用の案です。実際の動作時間や交代時間に合わせて調整してください。</p><p>タイムラインのNは通常系、Eは元素スキル、Qは元素爆発、CTはクールタイムです。魈・クレー・八重神子・ナヴィア・ヴァレサと、夜蘭・スクロース・アンバー・甘雨・申鶴・白朮・リネット・閑雲・藍硯の凸チャージを反映します。回復は順番に進みます。未対応キャラは1回分の近似です。2周目は1周目と同じCTで全行動を再確認します。未収録は判定外です。風共鳴とベネットの固有天賦、香菱4凸と行秋2凸の継続延長を反映します。長押しなど発動終了後から始まるCTは、CT開始までの秒数を入力してください（例：夜蘭の疾走終了時）。タルタリヤは近接継続時間でCTを試算します。アンバー4凸と万葉1凸のCT短縮、万葉1凸の爆発によるスキルCTリセットにも対応。祭礼等の確率リセット、連続再発動やその他の特殊短縮は未対応です。爆発のエネルギーは必要量のみで、粒子回収は判定しません。</p><p>育成の設定を使い、各行動の開始時に選んだ一撃が当たると仮定します。登録したヒットは指定時刻に動的バフを再計算します。継続攻撃や追撃の実際の発生回数、敵の付着、スナップショットは未自動化です。手動の属性・バフ区分・蒸発や激化は育成と同じ一撃のときに引き継ぎます。違う一撃は自動属性・反応指定なしです。</p><p>時間連動を有効にすると、ベネットの攻撃力支援、夜蘭の出場バフ、鍾離の長押しシールドと耐性低下、フリーナの設定済みテンション、先行収録のアナスターシャの慈愛爆発、ダニカの設定済みの錨、旧貴族4の効果を後続の行動に適用します。発動の瞬間を含む最初の一撃は対象外です。その他の条件は育成の設定を使用します。表示する継続時間は天賦上の参考値で、交代や被弾による解除は含みません。</p><a href="https://library.keqingmains.com/combat-mechanics/cooldowns" target="_blank" rel="noopener">KQM・クールタイムの資料 ↗</a></details>';
     let content = '<div class="panel">' + add + "</div>";
     if (r) {
       const board =
@@ -187,7 +188,7 @@ export function rotationEditor(
           .join("") +
         "</div></div>";
       content +=
-        board +
+        board + damageSummary(result) +
         '<div class="rt-edit">' +
         queue +
         inspector(r, team, p) +
@@ -204,6 +205,8 @@ export function rotationEditor(
         ".rt-list",
         ".rt-inspector h3",
         ".rt-times",
+        ".rt-dmg-summary",
+        ".rt-group-note",
       ]) {
         const replacement = next.content.querySelector(selector);
         if (replacement) $(selector)?.replaceWith(replacement);
@@ -212,6 +215,10 @@ export function rotationEditor(
       if (releaseInput) {
         releaseInput.max = r.x?.n === 33 && r.s.act === "E" ? Math.min(30,r.s.span) : r.s.span;
         if (document.activeElement !== releaseInput) releaseInput.value = r.s.release ?? "";
+      }
+      for (const [i,g] of (r.s.events||[]).entries()) {
+        const el=$('[data-field="event-'+i+'-interval"]');
+        if(el&&document.activeElement!==el) el.value=g.interval;
       }
       for (const k of ["cd", "duration"]) {
         const input = $('[data-field="' + k + '"]');
@@ -291,6 +298,35 @@ export function rotationEditor(
     '" placeholder="' +
     esc(hint || "") +
     '"></label>';
+  function damageSummary(v) {
+    const d=v.damage;
+    const show=d.dps!==null;
+    const messages=[...d.issues];
+    if(d.bare.length) messages.push("武器未設定："+d.bare.join("・"));
+    if(d.unbuilt.length) messages.push("育成未設定："+d.unbuilt.join("・"));
+    if(d.failures) messages.push("CT・入力・倍率に要確認の行動："+d.failures+"件");
+    if(d.configured<d.actions) messages.push("未設定の行動があります。全行動でヒットを登録、またはダメージなしを指定してください。");
+    return '<div class="panel rt-dmg-summary"><div class="line"><h3>1ローテーション火力</h3><small>入力したヒットの参考値</small></div><div class="rt-dmg-metrics"><div><small>'+ (show?"登録ヒット総ダメージ":"集計済みの部分ダメージ") +'</small><strong>'+val(d.hits.length?d.total:null)+'</strong></div><div><small>参考DPS（1周）</small><strong>'+val(d.dps)+'</strong></div><div><small>CT待機込み参考DPS</small><strong>'+val(d.cycleDps)+'</strong></div><div><small>設定済み行動 / 登録ヒット</small><strong>'+d.configured+'/'+d.actions+' ／ '+d.hits.length+'</strong></div></div>'+
+      messages.map(m=>'<p class="warn">'+esc(m)+'</p>').join("")+
+      '<small>単体・会心期待値。入力した命中時刻と回数のみ。エネルギー、付着、反応発生数、スナップショット、実際の攻撃回数は未自動化。</small>'+
+      (d.total>0?'<div class="rt-dmg-bars">'+d.members.map(m=>'<div><div class="line"><b>'+esc(m.name)+'</b><span>'+val(m.total)+' ／ '+(100*m.total/d.total).toFixed(1)+'%</span></div><div class="rt-dmg-bar"><i style="width:'+100*m.total/d.total+'%"></i></div></div>').join("")+'</div>':"")+'</div>';
+  }
+  function groups(r) {
+    const gs=r.s.events;
+    const opts=r.meta.hits.map(h=>[h.id,h.name]);
+    const html=(gs||[]).map((g,i)=>{
+      const k="event-"+i+"-";
+      const options=opts.some(([id])=>id===g.hit)?opts:[...opts,[g.hit,"倍率未収録"]];
+      const numeric=(prop,label,value,max,step,min=0)=>'<label>'+label+'<input type="number" inputmode="decimal" data-field="'+k+prop+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"></label>';
+      return '<div class="rt-dmg-group"><div class="line"><b>ヒット '+(i+1)+'</b><button data-rot="event-remove" data-i="'+i+'">削除</button></div>'+
+        select(k+"hit","使用する倍率",options,g.hit)+
+        '<div class="rt-fields">'+numeric("count","命中回数",g.count,60,1,1)+numeric("offset","発動から何秒後",g.offset,120,.001)+numeric("interval","命中間隔（秒）",g.interval,120,.001)+'</div>'+
+        select(k+"reaction","反応（手動）",[["","なし"],["蒸発","蒸発"],["溶解","溶解"],["草激化","草激化"],["超激化","超激化"]],g.reaction)+'</div>';
+    }).join("");
+    return '<div class="rt-dmg-editor"><h3>ローテーションに加えるヒット</h3><small>発動後の秒数は次の行動を越えても可。命中回数・間隔を実際の回しに合わせて入力。倍率の異なる攻撃は別々に登録します。</small>'+
+      html+'<div class="row"><button data-rot="event-add" '+(!opts.length||(gs||[]).length>=maxGroups?"disabled":"")+'>＋ ヒット登録</button><button data-rot="event-none">ダメージなし</button><button data-rot="event-clear">未設定に戻す</button></div>'+
+      '<div class="rt-group-note"><small>'+(gs===undefined?"未設定":gs.length===0?"ダメージなしを指定済み":"この行動の登録ダメージ："+val(r.eventDamage))+'</small>'+ (r.eventIssues||[]).map(m=>'<p class="warn">'+esc(m)+'</p>').join("")+'</div></div>';
+  }
   function inspector(r, team, p) {
     const { x, s, meta, hit, result: calc } = r;
     const controls =
@@ -412,8 +448,8 @@ export function rotationEditor(
           val(calc.value.normal) +
           "　会心 " +
           val(calc.value.crit) +
-          (calc.w ? "" : " ／ 武器なし") +
-          "</small>" +
+          (calc.w ? " ／ "+esc(calc.w.name) : " ／ 武器なし") +
+          "</small><small>攻撃力 "+val(calc.stats.atk)+" ／ HP "+val(calc.stats.hp)+" ／ 防御力 "+val(calc.stats.def)+" ／ 会心率 "+Number(calc.stats.cr.toFixed(1))+"% ／ 会心ダメージ "+Number(calc.stats.cd.toFixed(1))+"%</small>" + (!x.build ? '<p class="warn">育成未設定：武器・聖遺物なしの基礎値です。「育成」で装備を設定してください。</p>' : "") +
           (calc.notes.length
             ? "<details><summary>反映した効果</summary>" +
               calc.notes.map((n) => "<p>" + esc(n) + "</p>").join("") +
@@ -424,6 +460,7 @@ export function rotationEditor(
         html +=
           '<p class="warn">試算保留。対象の一撃、基礎値、発動条件を確認してください。</p>';
     }
+    if (x) html += groups(r);
     return '<div class="panel rt-inspector">' + html + "</div>";
   }
   function seek(t) {
@@ -491,6 +528,13 @@ export function rotationEditor(
       return;
     edit((draft, steps) => {
       const s = steps[selected];
+      const group = k.match(/^event-(\d+)-(count|offset|interval)$/);
+      if (group) {
+        if (el.value==="") return;
+        s.events[+group[1]][group[2]]=+el.value;
+        if (group[2]==="count"&&+el.value>1&&!s.events[+group[1]].interval) s.events[+group[1]].interval=1;
+        return;
+      }
       if (k === "release" && el.value === "") delete s.release;
       else s[k] = el.value === "" ? null : +el.value;
       if (k === "span" && s.release > s.span) s.release = s.span;
@@ -508,7 +552,9 @@ export function rotationEditor(
     if (el.type === "number") return;
     edit((draft, steps) => {
       const s = steps[selected];
-      if (k === "auto") draft.auto = el.checked;
+      const group=k.match(/^event-(\d+)-(hit|reaction)$/);
+      if (group) s.events[+group[1]][group[2]]=el.value;
+      else if (k === "auto") draft.auto = el.checked;
       else if (k === "key" || k === "act")
         steps[selected] = step(
           k === "key" ? el.value : s.key,
@@ -523,6 +569,7 @@ export function rotationEditor(
           s.cd = s.duration = null;
           delete s.release;
           s.hit = "";
+          delete s.events;
         }
       }
     });
@@ -560,6 +607,14 @@ export function rotationEditor(
     }
     edit((draft, steps) => {
       const r = result.rows[selected];
+      if (rot === "event-add") {
+        const hit=r.hit||r.meta?.hits[0];
+        if(!hit) throw Error("倍率が未収録です。");
+        (steps[selected].events??=[]).push({hit:hit.id,count:1,offset:0,interval:1,reaction:""});
+      }
+      if(rot==="event-remove") steps[selected].events.splice(+i,1);
+      if(rot==="event-none") steps[selected].events=[];
+      if(rot==="event-clear") delete steps[selected].events;
       if (rot === "pick") selected = +i;
       if (rot === "add" || rot === "wait" || rot === "extend") {
         if (rot === "wait" && !steps.length)

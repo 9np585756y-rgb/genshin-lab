@@ -88,3 +88,9 @@ for test in tests/*.mjs; do node "$test" || exit 1; done
 ### 自動テスト
 
 GitHub Actions で全6個のNode.jsテストとChromiumによる画面幅320・768・1280pxの編成・スキル回し編集・保存再読込・おすすめ編成連携の検査を実行します。ローカルでもブラウザ用の依存関係を導入後、HTTPサーバーを起動して `node tests/browser-smoke.cjs` で実行できます。外部画像の実配信やSafariの表示は別途確認が必要です。
+
+## Ver.0.22 — ローテーション火力（手動ヒット入力・試算）
+
+スキル回しの各行動に倍率、命中回数、発動からの時刻、間隔、増幅・加算反応の指定を登録します。行動を越える継続ヒットも同一周内なら集計。動的効果は命中時刻で再評価し、会心期待値を合算します。未設定や計算不能の行動がある間は部分合計のみで、全行動を指定した場合のみ参考DPSを表示します。CT待機込みDPSは同じダメージを延長時間で割った参考値で、待機中の追撃は再計算しません。武器未設定・育成未設定の警告を表示。従来のJSONは互換です。敵条件の不一致はDPS保留。エネルギー収支、敵付着、追撃回数の自動推定、スナップショット、複数敵・実戦再現は未対応。gcsimと同等のシミュレーションではありません。
+
+参考：[KQM damage formula](https://library.keqingmains.com/combat-mechanics/damage/damage-formula)、[gcsim](https://docs.gcsim.app/)。

@@ -32,7 +32,7 @@ export const types = [
   "ストーリー",
 ];
 export const versionSeries = v => typeof v === "string" && /^\d+\.\d+$/.test(v) ? v.split(".")[0]+".x" : "";
-export const versionMatches = (version,filter) => !filter || version===filter || versionSeries(version)===filter;
+export const versionMatches = (version,filter) => !filter || (filter==="unknown" ? !version : version===filter || versionSeries(version)===filter);
 export function makeIndex(videos, characters, debut = {}) {
   const byId = new Map(characters.map((c) => [c.id, c]));
   const people = new Map(characters.map((c) => [c.id, []]));

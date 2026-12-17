@@ -60,7 +60,7 @@ async function init() {
         categories.filter(k=>videos.some(v=>matchesType(v,k)))
           .map((k) => option(k, k))
           .join("") +
-        "</select></label>" + '<label id="series-field">シリーズ<select id="ms">'+option("","全シリーズ")+series.map(s=>option(s,seriesLabel(s))).join("")+'</select></label><label id="version-field"><span id="version-label">実装バージョン</span><select id="mv">'+option("","全バージョン")+'</select></label></div><p id="version-note" class="film-note"></p>' +
+        "</select></label>" + '<label id="series-field">シリーズ<select id="ms">'+option("","全シリーズ")+series.map(s=>option(s,seriesLabel(s))).join("")+option("unknown","実装時期未確認")+'</select></label><label id="version-field"><span id="version-label">実装バージョン</span><select id="mv">'+option("","全バージョン")+'</select></label></div><p id="version-note" class="film-note"></p>' +
         '<div class="film-line"><div id="film-tabs">' +
         ["", "キャラトレーラー", "エピソード", "公式PV", "チュートリアル"]
           .map(
@@ -109,7 +109,7 @@ async function init() {
                 "</a>"
               : "") +
             "<div><small>" +
-            esc(tag(v)) + (v.version ? " · Ver."+esc(v.version) : c && debut[c.id]?.version ? " · 実装 Ver."+esc(debut[c.id].version) : "") + (v.characters?.length ? " · "+esc([...new Set(v.characters.map(k=>index.byId.get(k)?.rarity).filter(Boolean))].sort((a,b)=>b-a).map(n=>"★"+n).join(" / ")) : "") +
+            esc(tag(v)) + (v.version ? " · Ver."+esc(v.version) : c && debut[c.id]?.version ? " · 実装 Ver."+esc(debut[c.id].version) : c ? " · 実装時期未確認" : "") + (v.characters?.length ? " · "+esc([...new Set(v.characters.map(k=>index.byId.get(k)?.rarity).filter(Boolean))].sort((a,b)=>b-a).map(n=>"★"+n).join(" / ")) : "") +
             "</small><b>" +
             esc(v.title) +
             '</b>' +

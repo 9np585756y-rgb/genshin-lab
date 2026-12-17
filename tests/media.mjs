@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import assert from "node:assert/strict";
-import { makeIndex, types, dedicated } from "../labs/film-index.mjs";
+import { makeIndex, types, dedicated, trailer, episode, officialPV } from "../labs/film-index.mjs";
 const load = (k) =>
   JSON.parse(
     fs.readFileSync(new URL("../data/" + k + ".json", import.meta.url)),
@@ -67,3 +67,12 @@ console.log(
   idx.featured.length,
   "including demos",
 );
+
+assert.equal(videos.filter(trailer).length,111);
+assert.equal(videos.filter(episode).length,67);
+for (const rarity of [4,5]) for(const v of idx.search({type:"キャラトレーラー",rarity})) assert(v.characters.some(k=>idx.byId.get(k).rarity===rarity));
+assert(idx.search({type:"キャラトレーラー",id:"10000026"}).some(v=>v.id==="-tCIg3NQh6Y"));
+assert(idx.search({type:"エピソード",id:"10000026"}).some(v=>v.id==="qgIVrMfs-r4"));
+assert(idx.search({type:"公式PV"}).every(v=>officialPV(v)&&!v.short));
+assert(idx.search({type:"公式PV"}).some(v=>v.id==="7FEl4aRKtOE"));
+assert(!idx.search({type:"公式PV",rarity:5}).length);

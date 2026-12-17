@@ -1,5 +1,5 @@
 import { $, get, esc, option, image, images } from "./common.mjs";
-import { makeIndex, types, dedicated, channel } from "./film-index.mjs?v=44a";
+import { makeIndex, types, dedicated, trailer, episode, officialPV, categories, matchesType, channel } from "./film-index.mjs?v=45";
 const watch = (v) =>
   '<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' +
   esc(v.id) +
@@ -8,7 +8,7 @@ const library = (c) => "media.html?character=" + encodeURIComponent(c.id);
 const detail = (c) =>
   "character.html?id=" + encodeURIComponent(c.id) + "#media";
 const tag = (v) => (v.short ? "ショート" : v.format || v.type);
-const rank = (v) => (v.short ? 100 : types.indexOf(v.type));
+const rank = (v) => v.short ? 100 : trailer(v) ? 0 : episode(v) ? 1 : officialPV(v) ? 2 : 3 + types.indexOf(v.type);
 async function init() {
   const root = $("media");
   if (!root) return;
@@ -24,42 +24,39 @@ async function init() {
     root.textContent = "キャラクターを選んでください。";
     return;
   }
-  const pvCount = videos.filter(dedicated).length;
+  const pvCount = videos.filter(trailer).length;
   const choices = [...characters].sort((a, b) =>
     a.name.localeCompare(b.name, "ja"),
   );
   const missing = choices.filter(
-    (c) => !index.people.get(c.id).some(dedicated),
+    (c) => !index.people.get(c.id).some(v=>trailer(v)||episode(v)),
   );
   root.innerHTML =
     (isDetail
       ? '<div class="film-line"><h2>公式映像・ボイス</h2><a href="' +
         library(person) +
         '">映像室で見る ↗</a></div>'
-      : '<section class="reel"><div><small>CHARACTER FILMS</small><h2>キャラPV <strong>' +
+      : '<section class="reel"><div><small>CHARACTER FILMS</small><h2>キャラトレーラー <strong>' +
         pvCount +
-        "</strong> 本</h2><p>トレーラー・エピソードの本編を " +
-        index.full.length +
-        " 人分収録。実戦紹介も含めると " +
+        "</strong> 本</h2><p>旧・実戦紹介を統合。エピソードと合わせて " +
         index.featured.length +
-        ' 人分。</p></div><a href="' +
+        " 人分。全体公式PV " + videos.filter(v=>matchesType(v,"公式PV")).length +
+        ' 本。</p></div><a href="' +
         channel +
         '" target="_blank" rel="noopener">原神公式チャンネル ↗</a></section>' +
         '<div class="fields film-fields"><label>キャラを選択<select id="mc">' +
         option("", "全キャラ（" + characters.length + "人）") +
         choices.map((c) => option(c.id, c.name)).join("") +
         "</select></label>" +
+        '<label>レアリティ<select id="mr">'+option("","すべて")+option("5","★5")+option("4","★4")+'</select></label>' +
         '<label>名前・タイトル検索<input type="search" placeholder="例　フリーナ、劇中人" id="mq"></label><label>映像の種類<select id="mt">' +
         option("", "すべて") +
-        [...types, "ショート"]
-          .filter((k) =>
-            videos.some((v) => (k === "ショート" ? v.short : v.type === k)),
-          )
+        categories.filter(k=>videos.some(v=>matchesType(v,k)))
           .map((k) => option(k, k))
           .join("") +
         "</select></label></div>" +
         '<div class="film-line"><div id="film-tabs">' +
-        ["", "キャラPV", "実戦紹介", "チュートリアル"]
+        ["", "キャラトレーラー", "エピソード", "公式PV", "チュートリアル"]
           .map(
             (t) =>
               '<button data-genre="' +
@@ -74,9 +71,9 @@ async function init() {
     '<p class="film-note">再生を選ぶとYouTubeに接続します。再生できない場合は「YouTubeで見る」からご覧ください。</p>' +
     (isDetail
       ? ""
-      : '<details class="panel"><summary>専用PVの本編が未確認のキャラ（' +
+      : '<details class="panel"><summary>トレーラー・エピソードが未確認のキャラ（' +
         missing.length +
-        '人）</summary><p>公式トレーラーとエピソードの本編が対象です。実戦紹介・衣装PV・記念映像などは別に掲載しています。</p><div class="missing-films">' +
+        '人）</summary><p>旧実戦紹介を含めたトレーラーとエピソードの本編が対象です。衣装PV・記念映像は別分類です。</p><div class="missing-films">' +
         missing
           .map((c) => '<a href="' + library(c) + '">' + esc(c.name) + "</a>")
           .join("") +
@@ -104,7 +101,7 @@ async function init() {
                 "</a>"
               : "") +
             "<div><small>" +
-            esc(tag(v)) +
+            esc(tag(v)) + (v.characters?.length ? " · "+esc([...new Set(v.characters.map(k=>index.byId.get(k)?.rarity).filter(Boolean))].sort((a,b)=>b-a).map(n=>"★"+n).join(" / ")) : "") +
             "</small><b>" +
             esc(v.title) +
             '</b>' +
@@ -130,24 +127,24 @@ async function init() {
     player.replaceChildren();
     const id = isDetail ? person.id : $("mc").value,
       query = isDetail ? "" : $("mq").value.trim(),
-      type = isDetail ? "" : $("mt").value;
+      type = isDetail ? "" : $("mt").value, rarity = isDetail ? "" : $("mr").value;
     const exact = index.findCharacters(query);
     const c = index.byId.get(id) || (exact.length === 1 ? exact[0] : undefined);
-    rows = index.search({ id, type, query }).sort((a, b) => rank(a) - rank(b));
+    rows = index.search({ id, type, query, rarity }).sort((a, b) => rank(a) - rank(b) || (officialPV(a)&&officialPV(b) ? Number(b.version||0)-Number(a.version||0) : 0));
     position = 0;
     root
       .querySelectorAll("[data-genre]")
       .forEach((b) => b.setAttribute("aria-pressed", b.dataset.genre === type));
-    if (!isDetail) $("mreset").disabled = !id && !type && !query;
-    const pv = c && index.people.get(c.id).filter(dedicated);
+    if (!isDetail) $("mreset").disabled = !id && !type && !query && !rarity;
+    const pv = c && index.people.get(c.id).filter(v=>trailer(v)||episode(v));
     $("film-status").innerHTML =
       (c
         ? (isDetail
             ? ""
             : '<a href="' + detail(c) + '">' + esc(c.name) + "の図鑑 ↗</a>　") +
           (pv.length
-            ? "専用PV " + pv.length + "本"
-            : "専用PVの本編は未確認です。") +
+            ? "トレーラー・エピソード " + pv.length + "本"
+            : "トレーラー・エピソードは未確認です。") +
           "　"
         : "") +
       (rows.length ? "該当 " + rows.length + "本" : "該当映像は未収録です。") +
@@ -157,6 +154,12 @@ async function init() {
     grid.replaceChildren();
     more();
   }
+  function refreshChoices() {
+      const selected = $("mc").value, rarity = $("mr").value;
+      const list = choices.filter(c=>!rarity || String(c.rarity)===rarity);
+      $("mc").innerHTML = option("","全キャラ（"+list.length+"人）")+list.map(c=>option(c.id,c.name)).join("");
+      $("mc").value = list.some(c=>c.id===selected)?selected:"";
+    }
   if (!isDetail) {
     $("loading").hidden = true;
     $("mc").value = person?.id || "";
@@ -165,10 +168,12 @@ async function init() {
       $("mt").value = "";
       render();
     };
+    $("mr").onchange = () => { refreshChoices(); render(); };
     $("mq").oninput = render;
-    $("mt").onchange = render;
+    $("mt").onchange = () => { if ($("mt").value === "公式PV") { $("mr").value = $("mc").value = $("mq").value = ""; refreshChoices(); } render(); };
     $("mreset").onclick = () => {
-      $("mc").value = $("mt").value = $("mq").value = "";
+      $("mc").value = $("mt").value = $("mq").value = $("mr").value = "";
+      refreshChoices();
       render();
     };
   }
@@ -178,6 +183,7 @@ async function init() {
     if (!button) return;
     if (button.hasAttribute("data-genre")) {
       $("mt").value = button.dataset.genre;
+      if (button.dataset.genre === "公式PV") { $("mr").value = $("mc").value = $("mq").value = ""; refreshChoices(); }
       render();
       return;
     }

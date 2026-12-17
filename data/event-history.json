@@ -1,7 +1,7 @@
 {
   "cutoff": "2026-12-17",
   "source": "https://wikiwiki.jp/genshinwiki/%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E4%B8%80%E8%A6%A7",
-  "scope": "期間限定イベント一覧のシーズン別収録。恒常・プラットフォーム限定、祈願履歴は別扱い。日程不明は原文のみ。画像は名前と開始日が一致した掲載資料のみ。",
+  "scope": "期間限定イベント一覧のシーズン別収録。恒常・プラットフォーム限定、祈願履歴は別扱い。日程不明は原文のみ。画像は名前と開始日が一致した掲載資料のみ。 画像は告知・イベントタイトル・ゲーム内イベント画面を区別し、同名の別開催回は流用しない。",
   "versions": [
     {
       "version": "7.3",
@@ -531,7 +531,10 @@
       "period": "2026/11/27 11:00 ~ 2026/12/07 04:59",
       "start": "2026-11-27",
       "end": "2026-12-07",
-      "source": "https://wikiwiki.jp/genshinwiki/%E5%87%9B%E5%BD%B1%E3%81%AE%E8%A8%98%E9%8C%B2"
+      "source": "https://wikiwiki.jp/genshinwiki/%E5%87%9B%E5%BD%B1%E3%81%AE%E8%A8%98%E9%8C%B2",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E5%87%9B%E5%BD%B1%E3%81%AE%E8%A8%98%E9%8C%B2/::ref/%E5%87%9B%E5%BD%B1%E3%81%AE%E8%A8%98%E9%8C%B2.webp?rev=70f7ad0054cd3d701f4f9d55c0b67f8d&t=20261129151851",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E5%87%9B%E5%BD%B1%E3%81%AE%E8%A8%98%E9%8C%B2",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-54-19",
@@ -553,7 +556,10 @@
       "period": "2026/11/20 11:00 ~ 2026/11/30 04:59",
       "start": "2026-11-20",
       "end": "2026-11-30",
-      "source": "https://wikiwiki.jp/genshinwiki/%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%E3%82%B9%E3%83%9E%E3%83%83%E3%82%B7%E3%83%A5%E3%83%BB%E3%83%AA%E3%83%95%E3%83%AC%E3%83%83%E3%82%B7%E3%83%A5"
+      "source": "https://wikiwiki.jp/genshinwiki/%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%E3%82%B9%E3%83%9E%E3%83%83%E3%82%B7%E3%83%A5%E3%83%BB%E3%83%AA%E3%83%95%E3%83%AC%E3%83%83%E3%82%B7%E3%83%A5",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%E3%82%B9%E3%83%9E%E3%83%83%E3%82%B7%E3%83%A5%E3%83%BB%E3%83%AA%E3%83%95%E3%83%AC%E3%83%83%E3%82%B7%E3%83%A5/::ref/%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%E3%82%B9%E3%83%9E%E3%83%83%E3%82%B7%E3%83%A5%E3%83%BB%E3%83%AA%E3%83%95%E3%83%AC%E3%83%83%E3%82%B7%E3%83%A5.webp?rev=8d27b57c5f85473636e263192a8d3692&t=20261120093812",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%E3%82%B9%E3%83%9E%E3%83%83%E3%82%B7%E3%83%A5%E3%83%BB%E3%83%AA%E3%83%95%E3%83%AC%E3%83%83%E3%82%B7%E3%83%A5",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-54-21",
@@ -564,7 +570,10 @@
       "period": "Ver.7.2アプデ後 ~ 2026/12/16 04:59",
       "start": "2026-11-04",
       "end": "2026-12-16",
-      "source": "https://wikiwiki.jp/genshinwiki/%E5%85%A8%E5%9F%9F%E9%98%B2%E8%A1%9B%E3%83%BB%E4%B8%8D%E5%BD%93%E3%81%AA%E3%82%8B%E8%A3%81%E3%81%8D%E3%81%B8%E3%81%AE%E5%8F%9B%E9%80%86"
+      "source": "https://wikiwiki.jp/genshinwiki/%E5%85%A8%E5%9F%9F%E9%98%B2%E8%A1%9B%E3%83%BB%E4%B8%8D%E5%BD%93%E3%81%AA%E3%82%8B%E8%A3%81%E3%81%8D%E3%81%B8%E3%81%AE%E5%8F%9B%E9%80%86",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E5%85%A8%E5%9F%9F%E9%98%B2%E8%A1%9B%E3%83%BB%E4%B8%8D%E5%BD%93%E3%81%AA%E3%82%8B%E8%A3%81%E3%81%8D%E3%81%B8%E3%81%AE%E5%8F%9B%E9%80%86/::ref/%E5%85%A8%E5%9F%9F%E9%98%B2%E8%A1%9B%E3%83%BB%E4%B8%8D%E5%BD%93%E3%81%AA%E3%82%8B%E8%A3%81%E3%81%8D%E3%81%B8%E3%81%AE%E5%8F%9B%E9%80%86.webp?rev=31e869dcaa0301863188f185b54cba63&t=20261106012325",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E5%85%A8%E5%9F%9F%E9%98%B2%E8%A1%9B%E3%83%BB%E4%B8%8D%E5%BD%93%E3%81%AA%E3%82%8B%E8%A3%81%E3%81%8D%E3%81%B8%E3%81%AE%E5%8F%9B%E9%80%86",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-54-22",
@@ -674,7 +683,10 @@
       "period": "2026/10/21 11:00 ~ 2026/11/02 04:59",
       "start": "2026-10-21",
       "end": "2026-11-02",
-      "source": "https://wikiwiki.jp/genshinwiki/%E8%87%AA%E7%94%B1%E6%B0%97%E3%81%BE%E3%81%BE%E3%81%AA%E9%9B%AA%E5%90%88%E6%88%A6"
+      "source": "https://wikiwiki.jp/genshinwiki/%E8%87%AA%E7%94%B1%E6%B0%97%E3%81%BE%E3%81%BE%E3%81%AA%E9%9B%AA%E5%90%88%E6%88%A6",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E8%87%AA%E7%94%B1%E6%B0%97%E3%81%BE%E3%81%BE%E3%81%AA%E9%9B%AA%E5%90%88%E6%88%A6/::ref/%E8%87%AA%E7%94%B1%E6%B0%97%E3%81%BE%E3%81%BE%E3%81%AA%E9%9B%AA%E5%90%88%E6%88%A6.webp?rev=caffbed261e64901110795546abb0ed5&t=20261024220647",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E8%87%AA%E7%94%B1%E6%B0%97%E3%81%BE%E3%81%BE%E3%81%AA%E9%9B%AA%E5%90%88%E6%88%A6",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-53-32",
@@ -685,7 +697,10 @@
       "period": "2026/10/12 11:00 ~ 2026/10/20 04:59",
       "start": "2026-10-12",
       "end": "2026-10-20",
-      "source": "https://wikiwiki.jp/genshinwiki/%E5%8B%9D%E8%80%85%E3%81%AF%E8%AA%B0%E3%81%A0%EF%BC%81%EF%BC%9F"
+      "source": "https://wikiwiki.jp/genshinwiki/%E5%8B%9D%E8%80%85%E3%81%AF%E8%AA%B0%E3%81%A0%EF%BC%81%EF%BC%9F",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E5%8B%9D%E8%80%85%E3%81%AF%E8%AA%B0%E3%81%A0%EF%BC%81%EF%BC%9F/::ref/%E5%8B%9D%E8%80%85%E3%81%AF%E8%AA%B0%E3%81%A0%EF%BC%81%EF%BC%9F.webp?rev=53b4f4a22e23b516a6c2f9c2db30f3ba&t=20261012173613",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E5%8B%9D%E8%80%85%E3%81%AF%E8%AA%B0%E3%81%A0%EF%BC%81%EF%BC%9F",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-53-33",
@@ -729,7 +744,10 @@
       "period": "2026/09/24 11:00 ~ 2026/10/12 04:59",
       "start": "2026-09-24",
       "end": "2026-10-12",
-      "source": "https://wikiwiki.jp/genshinwiki/%E9%8A%80%E7%BF%8E%E6%9C%88%E3%82%92%E9%81%A1%E3%82%8A%E3%81%A6%E3%80%81%E7%8E%84%E9%B3%A5%E7%85%8C%E3%82%81%E3%81%8D%E3%82%92%E7%B5%90%E3%81%B6"
+      "source": "https://wikiwiki.jp/genshinwiki/%E9%8A%80%E7%BF%8E%E6%9C%88%E3%82%92%E9%81%A1%E3%82%8A%E3%81%A6%E3%80%81%E7%8E%84%E9%B3%A5%E7%85%8C%E3%82%81%E3%81%8D%E3%82%92%E7%B5%90%E3%81%B6",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E9%8A%80%E7%BF%8E%E6%9C%88%E3%82%92%E9%81%A1%E3%82%8A%E3%81%A6%E3%80%81%E7%8E%84%E9%B3%A5%E7%85%8C%E3%82%81%E3%81%8D%E3%82%92%E7%B5%90%E3%81%B6/::ref/%E9%8A%80%E7%BF%8E%E6%9C%88%E3%82%92%E9%81%A1%E3%82%8A%E3%81%A6%E3%80%81%E7%8E%84%E9%B3%A5%E7%85%8C%E3%82%81%E3%81%8D%E3%82%92%E7%B5%90%E3%81%B6.webp?rev=cdc7108ee22b90582f87e710a3b86f2d&t=20260922200051",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E9%8A%80%E7%BF%8E%E6%9C%88%E3%82%92%E9%81%A1%E3%82%8A%E3%81%A6%E3%80%81%E7%8E%84%E9%B3%A5%E7%85%8C%E3%82%81%E3%81%8D%E3%82%92%E7%B5%90%E3%81%B6",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-53-37",
@@ -850,7 +868,10 @@
       "period": "2026/09/07 11:00 ~ 2026/09/17 04:59",
       "start": "2026-09-07",
       "end": "2026-09-17",
-      "source": "https://wikiwiki.jp/genshinwiki/%E7%A6%81%E5%9F%9F%E9%99%A3%E5%8F%96%E3%82%8A%E5%90%88%E6%88%A6"
+      "source": "https://wikiwiki.jp/genshinwiki/%E7%A6%81%E5%9F%9F%E9%99%A3%E5%8F%96%E3%82%8A%E5%90%88%E6%88%A6",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E7%A6%81%E5%9F%9F%E9%99%A3%E5%8F%96%E3%82%8A%E5%90%88%E6%88%A6/::ref/%E7%A6%81%E5%9F%9F%E9%99%A3%E5%8F%96%E3%82%8A%E5%90%88%E6%88%A6.webp?rev=50393981cd2c1b4e58cd01e5d290b132&t=20260913023437",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E7%A6%81%E5%9F%9F%E9%99%A3%E5%8F%96%E3%82%8A%E5%90%88%E6%88%A6",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-52-48",
@@ -872,7 +893,10 @@
       "period": "2026/08/28 11:00 ~ 2026/09/14 04:59",
       "start": "2026-08-28",
       "end": "2026-09-14",
-      "source": "https://wikiwiki.jp/genshinwiki/%E5%86%92%E9%99%BA%E8%80%85%E7%AB%B6%E6%8A%80%E5%A4%A7%E4%BC%9A"
+      "source": "https://wikiwiki.jp/genshinwiki/%E5%86%92%E9%99%BA%E8%80%85%E7%AB%B6%E6%8A%80%E5%A4%A7%E4%BC%9A",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E5%86%92%E9%99%BA%E8%80%85%E7%AB%B6%E6%8A%80%E5%A4%A7%E4%BC%9A/::ref/%E5%86%92%E9%99%BA%E8%80%85%E7%AB%B6%E6%8A%80%E5%A4%A7%E4%BC%9A.webp?rev=460f9ac97b5ff45e5dce596f66cb6336&t=20260902011919",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E5%86%92%E9%99%BA%E8%80%85%E7%AB%B6%E6%8A%80%E5%A4%A7%E4%BC%9A",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-52-50",
@@ -905,7 +929,10 @@
       "period": "Ver.7.0アプデ後 ~ 2026/08/24 04:59",
       "start": "2026-08-12",
       "end": "2026-08-24",
-      "source": "https://wikiwiki.jp/genshinwiki/%E8%8B%A5%E8%91%89%E3%81%AE%E5%8A%A9%E3%81%91%E5%90%88%E3%81%84%EF%BD%9E%E5%88%9D%E3%82%81%E3%81%A6%E3%81%AE%E9%9B%AA%E5%8E%9F%EF%BD%9E"
+      "source": "https://wikiwiki.jp/genshinwiki/%E8%8B%A5%E8%91%89%E3%81%AE%E5%8A%A9%E3%81%91%E5%90%88%E3%81%84%EF%BD%9E%E5%88%9D%E3%82%81%E3%81%A6%E3%81%AE%E9%9B%AA%E5%8E%9F%EF%BD%9E",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E8%8B%A5%E8%91%89%E3%81%AE%E5%8A%A9%E3%81%91%E5%90%88%E3%81%84%EF%BD%9E%E5%88%9D%E3%82%81%E3%81%A6%E3%81%AE%E9%9B%AA%E5%8E%9F%EF%BD%9E/::ref/%E8%8B%A5%E8%91%89%E3%81%AE%E5%8A%A9%E3%81%91%E5%90%88%E3%81%84%EF%BD%9E%E5%88%9D%E3%82%81%E3%81%A6%E3%81%AE%E9%9B%AA%E5%8E%9F%EF%BD%9E.webp?rev=dd6a659aa8dc5321faa38191f7bb2d23&t=20260813015241",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E8%8B%A5%E8%91%89%E3%81%AE%E5%8A%A9%E3%81%91%E5%90%88%E3%81%84%EF%BD%9E%E5%88%9D%E3%82%81%E3%81%A6%E3%81%AE%E9%9B%AA%E5%8E%9F%EF%BD%9E",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-52-53",
@@ -1026,7 +1053,10 @@
       "period": "2026/07/24 11:00 ~ 2026/08/03 04:59",
       "start": "2026-07-24",
       "end": "2026-08-03",
-      "source": "https://wikiwiki.jp/genshinwiki/%E3%81%BE%E3%81%A3%E3%81%9F%E3%82%8A%E3%83%AA%E3%82%BA%E3%83%A0%E3%83%93%E3%83%BC%E3%83%88%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%83%BC"
+      "source": "https://wikiwiki.jp/genshinwiki/%E3%81%BE%E3%81%A3%E3%81%9F%E3%82%8A%E3%83%AA%E3%82%BA%E3%83%A0%E3%83%93%E3%83%BC%E3%83%88%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%83%BC",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E3%81%BE%E3%81%A3%E3%81%9F%E3%82%8A%E3%83%AA%E3%82%BA%E3%83%A0%E3%83%93%E3%83%BC%E3%83%88%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%83%BC/::ref/%E3%81%BE%E3%81%A3%E3%81%9F%E3%82%8A%E3%83%AA%E3%82%BA%E3%83%A0%E3%83%93%E3%83%BC%E3%83%88%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%83%BC.webp?rev=d45b499618d0ae8183fadd2737278fd2&t=20260724233517",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E3%81%BE%E3%81%A3%E3%81%9F%E3%82%8A%E3%83%AA%E3%82%BA%E3%83%A0%E3%83%93%E3%83%BC%E3%83%88%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%83%BC",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-51-64",
@@ -1048,7 +1078,10 @@
       "period": "2026/07/17 11:00 ~ 2026/07/27 04:59",
       "start": "2026-07-17",
       "end": "2026-07-27",
-      "source": "https://wikiwiki.jp/genshinwiki/%E7%8B%99%E3%81%88%EF%BC%81%E3%83%AD%E3%83%B3%E3%82%B0%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88"
+      "source": "https://wikiwiki.jp/genshinwiki/%E7%8B%99%E3%81%88%EF%BC%81%E3%83%AD%E3%83%B3%E3%82%B0%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E7%8B%99%E3%81%88%EF%BC%81%E3%83%AD%E3%83%B3%E3%82%B0%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88/::ref/%E7%8B%99%E3%81%88%EF%BC%81%E3%83%AD%E3%83%B3%E3%82%B0%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88.webp?rev=3670b88ede2af12c0dba491050bd01f3&t=20260722033658",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E7%8B%99%E3%81%88%EF%BC%81%E3%83%AD%E3%83%B3%E3%82%B0%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-51-66",
@@ -1070,7 +1103,10 @@
       "period": "Luna Ⅷアプデ後 ~ 2026/08/11 04:59",
       "start": "2026-07-01",
       "end": "2026-08-11",
-      "source": "https://wikiwiki.jp/genshinwiki/%E5%B8%B0%E5%A4%8F%EF%BC%81%E6%98%A0%E5%BD%B1%EF%BC%9F%E5%8D%83%E9%9C%8A%E7%A5%AD%EF%BC%81"
+      "source": "https://wikiwiki.jp/genshinwiki/%E5%B8%B0%E5%A4%8F%EF%BC%81%E6%98%A0%E5%BD%B1%EF%BC%9F%E5%8D%83%E9%9C%8A%E7%A5%AD%EF%BC%81",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E5%B8%B0%E5%A4%8F%EF%BC%81%E6%98%A0%E5%BD%B1%EF%BC%9F%E5%8D%83%E9%9C%8A%E7%A5%AD%EF%BC%81/::ref/%E5%B8%B0%E5%A4%8F%EF%BC%81%E6%98%A0%E5%BD%B1%EF%BC%9F%E5%8D%83%E9%9C%8A%E7%A5%AD%EF%BC%81.webp?rev=2b6119c70d72c7050d493460e4805915&t=20260702224302",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E5%B8%B0%E5%A4%8F%EF%BC%81%E6%98%A0%E5%BD%B1%EF%BC%9F%E5%8D%83%E9%9C%8A%E7%A5%AD%EF%BC%81",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-51-68",
@@ -1147,7 +1183,10 @@
       "period": "2026/06/18 11:00 ~ 2026/06/29 04:59",
       "start": "2026-06-18",
       "end": "2026-06-29",
-      "source": "https://wikiwiki.jp/genshinwiki/%E3%82%AB%E3%83%A9%E3%83%95%E3%83%AB%E8%BF%BD%E6%92%83%E6%88%A6"
+      "source": "https://wikiwiki.jp/genshinwiki/%E3%82%AB%E3%83%A9%E3%83%95%E3%83%AB%E8%BF%BD%E6%92%83%E6%88%A6",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E3%82%AB%E3%83%A9%E3%83%95%E3%83%AB%E8%BF%BD%E6%92%83%E6%88%A6/::ref/%E3%82%AB%E3%83%A9%E3%83%95%E3%83%AB%E8%BF%BD%E6%92%83%E6%88%A6.webp?rev=68b2b923184e13bebc3d58a6febb4fca&t=20260617005329",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E3%82%AB%E3%83%A9%E3%83%95%E3%83%AB%E8%BF%BD%E6%92%83%E6%88%A6",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-50-75",
@@ -1202,7 +1241,10 @@
       "period": "2026/06/08 11:00 ~ 2026/06/18 04:59",
       "start": "2026-06-08",
       "end": "2026-06-18",
-      "source": "https://wikiwiki.jp/genshinwiki/%E5%8B%87%E7%8C%9B%E3%81%AA%E3%82%8B%E6%88%A6%E5%A3%AB%E3%81%AE%E8%A9%A6%E7%B7%B4"
+      "source": "https://wikiwiki.jp/genshinwiki/%E5%8B%87%E7%8C%9B%E3%81%AA%E3%82%8B%E6%88%A6%E5%A3%AB%E3%81%AE%E8%A9%A6%E7%B7%B4",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E5%8B%87%E7%8C%9B%E3%81%AA%E3%82%8B%E6%88%A6%E5%A3%AB%E3%81%AE%E8%A9%A6%E7%B7%B4/::ref/%E5%8B%87%E7%8C%9B%E3%81%AA%E3%82%8B%E6%88%A6%E5%A3%AB%E3%81%AE%E8%A9%A6%E7%B7%B4.webp?rev=a2208e7f060e616745ec8de8298b6802&t=20260610012008",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E5%8B%87%E7%8C%9B%E3%81%AA%E3%82%8B%E6%88%A6%E5%A3%AB%E3%81%AE%E8%A9%A6%E7%B7%B4",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-50-80",
@@ -1224,7 +1266,10 @@
       "period": "2026/05/22 11:00 ~ 2026/06/08 04:59",
       "start": "2026-05-22",
       "end": "2026-06-08",
-      "source": "https://wikiwiki.jp/genshinwiki/%E7%A9%BA%E6%83%B3%E3%81%AE%E5%8F%8B%E3%81%A8%E5%B7%A1%E3%82%8B%E6%97%85"
+      "source": "https://wikiwiki.jp/genshinwiki/%E7%A9%BA%E6%83%B3%E3%81%AE%E5%8F%8B%E3%81%A8%E5%B7%A1%E3%82%8B%E6%97%85",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E7%A9%BA%E6%83%B3%E3%81%AE%E5%8F%8B%E3%81%A8%E5%B7%A1%E3%82%8B%E6%97%85/::ref/%E7%A9%BA%E6%83%B3%E3%81%AE%E5%8F%8B%E3%81%A8%E5%B7%A1%E3%82%8B%E6%97%85.webp?rev=af80573e7102e6cc4dbc2c7f56bb0ecb&t=20260524034615",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E7%A9%BA%E6%83%B3%E3%81%AE%E5%8F%8B%E3%81%A8%E5%B7%A1%E3%82%8B%E6%97%85",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-50-82",
@@ -1334,7 +1379,10 @@
       "period": "2026/05/06 11:00 ~ 2026/05/18 04:59",
       "start": "2026-05-06",
       "end": "2026-05-18",
-      "source": "https://wikiwiki.jp/genshinwiki/%E3%83%95%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5%E3%83%BB%E3%82%AD%E3%83%A3%E3%83%97%E3%83%81%E3%83%A3%E3%83%BC%EF%BC%81"
+      "source": "https://wikiwiki.jp/genshinwiki/%E3%83%95%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5%E3%83%BB%E3%82%AD%E3%83%A3%E3%83%97%E3%83%81%E3%83%A3%E3%83%BC%EF%BC%81",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E3%83%95%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5%E3%83%BB%E3%82%AD%E3%83%A3%E3%83%97%E3%83%81%E3%83%A3%E3%83%BC%EF%BC%81/::ref/%E3%83%95%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5%E3%83%BB%E3%82%AD%E3%83%A3%E3%83%97%E3%83%81%E3%83%A3%E3%83%BC%EF%BC%81.webp?rev=0113a55ae0fd02de25bce9dcb1325aab&t=20260508021814",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E3%83%95%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5%E3%83%BB%E3%82%AD%E3%83%A3%E3%83%97%E3%83%81%E3%83%A3%E3%83%BC%EF%BC%81",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-49-92",
@@ -1356,7 +1404,10 @@
       "period": "2026/04/27 11:00 ~ 2026/05/14 04:59",
       "start": "2026-04-27",
       "end": "2026-05-14",
-      "source": "https://wikiwiki.jp/genshinwiki/%E6%B3%A2%E3%81%A8%E5%B2%A9%E7%A4%81%E3%81%AE%E9%82%82%E9%80%85"
+      "source": "https://wikiwiki.jp/genshinwiki/%E6%B3%A2%E3%81%A8%E5%B2%A9%E7%A4%81%E3%81%AE%E9%82%82%E9%80%85",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E6%B3%A2%E3%81%A8%E5%B2%A9%E7%A4%81%E3%81%AE%E9%82%82%E9%80%85/::ref/%E6%B3%A2%E3%81%A8%E5%B2%A9%E7%A4%81%E3%81%AE%E9%82%82%E9%80%85.webp?rev=db8f7ced2e6829fabbace81cd89f804b&t=20260426231746",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E6%B3%A2%E3%81%A8%E5%B2%A9%E7%A4%81%E3%81%AE%E9%82%82%E9%80%85",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-49-94",
@@ -1378,7 +1429,10 @@
       "period": "2026/04/10 11:00 ~ 2026/04/20 04:59",
       "start": "2026-04-10",
       "end": "2026-04-20",
-      "source": "https://wikiwiki.jp/genshinwiki/%E6%B8%AC%E9%87%8F%EF%BC%86%E3%82%B9%E3%82%B1%E3%83%83%E3%83%81%E7%A0%94%E4%BF%AE"
+      "source": "https://wikiwiki.jp/genshinwiki/%E6%B8%AC%E9%87%8F%EF%BC%86%E3%82%B9%E3%82%B1%E3%83%83%E3%83%81%E7%A0%94%E4%BF%AE",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E6%B8%AC%E9%87%8F%EF%BC%86%E3%82%B9%E3%82%B1%E3%83%83%E3%83%81%E7%A0%94%E4%BF%AE/::ref/%E6%B8%AC%E9%87%8F%EF%BC%86%E3%82%B9%E3%82%B1%E3%83%83%E3%83%81%E7%A0%94%E4%BF%AE.webp?rev=773cb9b6d7a3be91d99e6fd9d3d0568c&t=20260412015531",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E6%B8%AC%E9%87%8F%EF%BC%86%E3%82%B9%E3%82%B1%E3%83%83%E3%83%81%E7%A0%94%E4%BF%AE",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-49-96",
@@ -1477,7 +1531,10 @@
       "period": "2026/03/23 11:00 ~ 2026/04/02 04:59",
       "start": "2026-03-23",
       "end": "2026-04-02",
-      "source": "https://wikiwiki.jp/genshinwiki/%E6%8B%A0%E7%82%B9%E9%98%B2%E8%A1%9B%E6%88%A6"
+      "source": "https://wikiwiki.jp/genshinwiki/%E6%8B%A0%E7%82%B9%E9%98%B2%E8%A1%9B%E6%88%A6",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E6%8B%A0%E7%82%B9%E9%98%B2%E8%A1%9B%E6%88%A6/::ref/%E6%8B%A0%E7%82%B9%E9%98%B2%E8%A1%9B%E6%88%A6.webp?rev=92604d5e5bf2a18e1e0bb5a24660df23&t=20260323152459",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E6%8B%A0%E7%82%B9%E9%98%B2%E8%A1%9B%E6%88%A6",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-48-105",
@@ -1499,7 +1556,10 @@
       "period": "2026/03/16 11:00 ~ 2026/03/26 04:59",
       "start": "2026-03-16",
       "end": "2026-03-26",
-      "source": "https://wikiwiki.jp/genshinwiki/%E3%83%81%E3%82%A8%E3%82%AD%E3%83%8E%E3%82%B3%E3%83%B3%E3%81%AE%E6%97%85%E6%97%A5%E8%A8%98"
+      "source": "https://wikiwiki.jp/genshinwiki/%E3%83%81%E3%82%A8%E3%82%AD%E3%83%8E%E3%82%B3%E3%83%B3%E3%81%AE%E6%97%85%E6%97%A5%E8%A8%98",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E3%83%81%E3%82%A8%E3%82%AD%E3%83%8E%E3%82%B3%E3%83%B3%E3%81%AE%E6%97%85%E6%97%A5%E8%A8%98/::ref/%E3%83%81%E3%82%A8%E3%82%AD%E3%83%8E%E3%82%B3%E3%83%B3%E3%81%AE%E6%97%85%E6%97%A5%E8%A8%98.webp?rev=aa050a3e67999138f80b995e29f747c4&t=20260314152446",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E3%83%81%E3%82%A8%E3%82%AD%E3%83%8E%E3%82%B3%E3%83%B3%E3%81%AE%E6%97%85%E6%97%A5%E8%A8%98",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-48-107",
@@ -1521,7 +1581,10 @@
       "period": "2026/02/27 11:00 ~ 2026/03/16 04:59",
       "start": "2026-02-27",
       "end": "2026-03-16",
-      "source": "https://wikiwiki.jp/genshinwiki/%E9%A2%A8%E3%82%92%E6%8D%95%E3%81%BE%E3%81%88%E3%82%8B%E5%B8%B0%E9%83%B7%E8%80%85"
+      "source": "https://wikiwiki.jp/genshinwiki/%E9%A2%A8%E3%82%92%E6%8D%95%E3%81%BE%E3%81%88%E3%82%8B%E5%B8%B0%E9%83%B7%E8%80%85",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E9%A2%A8%E3%82%92%E6%8D%95%E3%81%BE%E3%81%88%E3%82%8B%E5%B8%B0%E9%83%B7%E8%80%85/::ref/%E9%A2%A8%E3%82%92%E6%8D%95%E3%81%BE%E3%81%88%E3%82%8B%E5%B8%B0%E9%83%B7%E8%80%85.webp?rev=cbd539ea86462a8cea66d2e4acbcc663&t=20260225220317",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E9%A2%A8%E3%82%92%E6%8D%95%E3%81%BE%E3%81%88%E3%82%8B%E5%B8%B0%E9%83%B7%E8%80%85",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-48-109",
@@ -1620,7 +1683,10 @@
       "period": "2026/02/09 11:00 ~ 2026/02/23 04:59",
       "start": "2026-02-09",
       "end": "2026-02-23",
-      "source": "https://wikiwiki.jp/genshinwiki/%E5%B7%A1%E6%9C%88%E6%BC%94%E7%BF%92"
+      "source": "https://wikiwiki.jp/genshinwiki/%E5%B7%A1%E6%9C%88%E6%BC%94%E7%BF%92",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E5%B7%A1%E6%9C%88%E6%BC%94%E7%BF%92/::ref/%E5%B7%A1%E6%9C%88%E6%BC%94%E7%BF%92.webp?rev=23b813b57abdb327a48a35681dd1dd9c&t=20260209172638",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E5%B7%A1%E6%9C%88%E6%BC%94%E7%BF%92",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-47-118",
@@ -1653,7 +1719,10 @@
       "period": "2026/01/30 11:00 ~ 2026/02/23 04:59",
       "start": "2026-01-30",
       "end": "2026-02-23",
-      "source": "https://wikiwiki.jp/genshinwiki/%E5%A4%A9%E3%82%92%E7%BF%94%E3%81%91%E3%82%8B%E7%8E%89%E8%BC%AA%E3%81%AE%E8%BB%8C%E8%B7%A1"
+      "source": "https://wikiwiki.jp/genshinwiki/%E5%A4%A9%E3%82%92%E7%BF%94%E3%81%91%E3%82%8B%E7%8E%89%E8%BC%AA%E3%81%AE%E8%BB%8C%E8%B7%A1",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E5%A4%A9%E3%82%92%E7%BF%94%E3%81%91%E3%82%8B%E7%8E%89%E8%BC%AA%E3%81%AE%E8%BB%8C%E8%B7%A1/::ref/%E5%A4%A9%E3%82%92%E7%BF%94%E3%81%91%E3%82%8B%E7%8E%89%E8%BC%AA%E3%81%AE%E8%BB%8C%E8%B7%A1.webp?rev=f78dc0c0c8b6c1902a89f326a74864ee&t=20260130121354",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E5%A4%A9%E3%82%92%E7%BF%94%E3%81%91%E3%82%8B%E7%8E%89%E8%BC%AA%E3%81%AE%E8%BB%8C%E8%B7%A1",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-47-121",
@@ -1664,7 +1733,10 @@
       "period": "2026/01/16 11:00 ~ 2026/01/26 04:59",
       "start": "2026-01-16",
       "end": "2026-01-26",
-      "source": "https://wikiwiki.jp/genshinwiki/%E4%B8%80%E7%9E%AC%E4%B8%80%E7%9E%AC%E3%81%8C%E6%9C%80%E9%AB%98%E3%81%AE%E6%80%9D%E3%81%84%E5%87%BA%EF%BC%81"
+      "source": "https://wikiwiki.jp/genshinwiki/%E4%B8%80%E7%9E%AC%E4%B8%80%E7%9E%AC%E3%81%8C%E6%9C%80%E9%AB%98%E3%81%AE%E6%80%9D%E3%81%84%E5%87%BA%EF%BC%81",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E4%B8%80%E7%9E%AC%E4%B8%80%E7%9E%AC%E3%81%8C%E6%9C%80%E9%AB%98%E3%81%AE%E6%80%9D%E3%81%84%E5%87%BA%EF%BC%81/::ref/%E4%B8%80%E7%9E%AC%E4%B8%80%E7%9E%AC%E3%81%8C%E6%9C%80%E9%AB%98%E3%81%AE%E6%80%9D%E3%81%84%E5%87%BA%EF%BC%81.webp?rev=e9723daa436b84ed6dbc533b591189c1&t=20260116111140",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E4%B8%80%E7%9E%AC%E4%B8%80%E7%9E%AC%E3%81%8C%E6%9C%80%E9%AB%98%E3%81%AE%E6%80%9D%E3%81%84%E5%87%BA%EF%BC%81",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-47-122",
@@ -1785,7 +1857,10 @@
       "period": "2025/12/29 11:00 ~ 2026/01/07 04:59",
       "start": "2025-12-29",
       "end": "2026-01-07",
-      "source": "https://wikiwiki.jp/genshinwiki/%E5%8B%87%E6%B0%97%E3%82%92%E7%AB%B6%E3%81%88%EF%BC%81%E7%AB%9C%E3%83%90%E3%83%88%E3%83%AB"
+      "source": "https://wikiwiki.jp/genshinwiki/%E5%8B%87%E6%B0%97%E3%82%92%E7%AB%B6%E3%81%88%EF%BC%81%E7%AB%9C%E3%83%90%E3%83%88%E3%83%AB",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E5%8B%87%E6%B0%97%E3%82%92%E7%AB%B6%E3%81%88%EF%BC%81%E7%AB%9C%E3%83%90%E3%83%88%E3%83%AB/::ref/%E5%8B%87%E6%B0%97%E3%82%92%E7%AB%B6%E3%81%88%EF%BC%81%E7%AB%9C%E3%83%90%E3%83%88%E3%83%AB.webp?rev=0f85d0b08e8ebc0d4775f0a6cc66ea03&t=20251231193137",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E5%8B%87%E6%B0%97%E3%82%92%E7%AB%B6%E3%81%88%EF%BC%81%E7%AB%9C%E3%83%90%E3%83%88%E3%83%AB",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-46-133",
@@ -1807,7 +1882,10 @@
       "period": "2025/12/19 11:00 ~ 2026/01/05 04:59",
       "start": "2025-12-19",
       "end": "2026-01-05",
-      "source": "https://wikiwiki.jp/genshinwiki/%E9%AD%82%E3%82%92%E7%82%8E%E3%82%84%E3%81%99%E6%88%A6%E5%A3%AB%E3%81%AE%E9%9B%AA%E3%81%AE%E6%97%85"
+      "source": "https://wikiwiki.jp/genshinwiki/%E9%AD%82%E3%82%92%E7%82%8E%E3%82%84%E3%81%99%E6%88%A6%E5%A3%AB%E3%81%AE%E9%9B%AA%E3%81%AE%E6%97%85",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E9%AD%82%E3%82%92%E7%82%8E%E3%82%84%E3%81%99%E6%88%A6%E5%A3%AB%E3%81%AE%E9%9B%AA%E3%81%AE%E6%97%85/::ref/%E9%AD%82%E3%82%92%E7%82%8E%E3%82%84%E3%81%99%E6%88%A6%E5%A3%AB%E3%81%AE%E9%9B%AA%E3%81%AE%E6%97%85.webp?rev=4cb9c14a0b9b748cc40eb2c39527ae26&t=20251220021902",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E9%AD%82%E3%82%92%E7%82%8E%E3%82%84%E3%81%99%E6%88%A6%E5%A3%AB%E3%81%AE%E9%9B%AA%E3%81%AE%E6%97%85",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-46-135",
@@ -1818,7 +1896,10 @@
       "period": "2025/12/05 11:00 ~ 2025/12/15 04:59",
       "start": "2025-12-05",
       "end": "2025-12-15",
-      "source": "https://wikiwiki.jp/genshinwiki/%E3%82%AB%E3%83%A9%E3%82%B3%E3%83%AD%EF%BC%81%E3%83%81%E3%83%A5%E3%83%B3%E3%83%9C%E3%83%BC%E3%83%AB%28Luna%E2%85%A2%29"
+      "source": "https://wikiwiki.jp/genshinwiki/%E3%82%AB%E3%83%A9%E3%82%B3%E3%83%AD%EF%BC%81%E3%83%81%E3%83%A5%E3%83%B3%E3%83%9C%E3%83%BC%E3%83%AB%28Luna%E2%85%A2%29",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E3%82%AB%E3%83%A9%E3%82%B3%E3%83%AD%EF%BC%81%E3%83%81%E3%83%A5%E3%83%B3%E3%83%9C%E3%83%BC%E3%83%AB%28Luna%E2%85%A2%29/::ref/%E3%82%AB%E3%83%A9%E3%82%B3%E3%83%AD%EF%BC%81%E3%83%81%E3%83%A5%E3%83%B3%E3%83%9C%E3%83%BC%E3%83%AB%28Luna%E2%85%A2%29.webp?rev=5c983d4f5d71339e7baa750e3dd66909&t=20251206225115",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E3%82%AB%E3%83%A9%E3%82%B3%E3%83%AD%EF%BC%81%E3%83%81%E3%83%A5%E3%83%B3%E3%83%9C%E3%83%BC%E3%83%AB%28Luna%E2%85%A2%29",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-46-136",
@@ -1895,7 +1976,10 @@
       "period": "2025/11/17 11:00 ~ 2025/11/26 04:59",
       "start": "2025-11-17",
       "end": "2025-11-26",
-      "source": "https://wikiwiki.jp/genshinwiki/%E3%83%AA%E3%82%BA%E3%83%A0%E3%83%93%E3%83%BC%E3%83%88%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%83%BC"
+      "source": "https://wikiwiki.jp/genshinwiki/%E3%83%AA%E3%82%BA%E3%83%A0%E3%83%93%E3%83%BC%E3%83%88%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%83%BC",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E3%83%AA%E3%82%BA%E3%83%A0%E3%83%93%E3%83%BC%E3%83%88%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%83%BC/::ref/%E3%83%AA%E3%82%BA%E3%83%A0%E3%83%93%E3%83%BC%E3%83%88%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%83%BC.webp?rev=2070a24f5f181bb187394da71e369681&t=20251117122928",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E3%83%AA%E3%82%BA%E3%83%A0%E3%83%93%E3%83%BC%E3%83%88%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%83%BC",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-45-143",
@@ -1917,7 +2001,10 @@
       "period": "2025/11/07 11:00 ~ 2025/11/24 04:59",
       "start": "2025-11-07",
       "end": "2025-11-24",
-      "source": "https://wikiwiki.jp/genshinwiki/%E9%81%BA%E8%B7%A1%E3%82%92%E6%8E%A2%E6%A4%9C%EF%BC%9F%E7%9F%A5%E8%A1%8C%E5%90%88%E4%B8%80%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%EF%BC%81"
+      "source": "https://wikiwiki.jp/genshinwiki/%E9%81%BA%E8%B7%A1%E3%82%92%E6%8E%A2%E6%A4%9C%EF%BC%9F%E7%9F%A5%E8%A1%8C%E5%90%88%E4%B8%80%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%EF%BC%81",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E9%81%BA%E8%B7%A1%E3%82%92%E6%8E%A2%E6%A4%9C%EF%BC%9F%E7%9F%A5%E8%A1%8C%E5%90%88%E4%B8%80%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%EF%BC%81/::ref/%E9%81%BA%E8%B7%A1%E3%82%92%E6%8E%A2%E6%A4%9C%EF%BC%9F%E7%9F%A5%E8%A1%8C%E5%90%88%E4%B8%80%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%EF%BC%81.webp?rev=c6124918a26dedc152a18661bbb98ac7&t=20251108021605",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E9%81%BA%E8%B7%A1%E3%82%92%E6%8E%A2%E6%A4%9C%EF%BC%9F%E7%9F%A5%E8%A1%8C%E5%90%88%E4%B8%80%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%EF%BC%81",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-45-145",
@@ -2038,7 +2125,10 @@
       "period": "2025/09/29 11:00 ~ 2025/10/13 04:59",
       "start": "2025-09-29",
       "end": "2025-10-13",
-      "source": "https://wikiwiki.jp/genshinwiki/%E3%83%89%E3%83%89%E3%82%B3%E3%83%89%E3%83%83%E3%82%AB%E3%83%B3%E5%A4%A7%E4%B9%B1%E9%97%98"
+      "source": "https://wikiwiki.jp/genshinwiki/%E3%83%89%E3%83%89%E3%82%B3%E3%83%89%E3%83%83%E3%82%AB%E3%83%B3%E5%A4%A7%E4%B9%B1%E9%97%98",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E3%83%89%E3%83%89%E3%82%B3%E3%83%89%E3%83%83%E3%82%AB%E3%83%B3%E5%A4%A7%E4%B9%B1%E9%97%98/::ref/%E3%83%89%E3%83%89%E3%82%B3%E3%83%89%E3%83%83%E3%82%AB%E3%83%B3%E5%A4%A7%E4%B9%B1%E9%97%98.webp?rev=bd6fe893b5d75aaf6663dee06c48d1df&t=20251001175750",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E3%83%89%E3%83%89%E3%82%B3%E3%83%89%E3%83%83%E3%82%AB%E3%83%B3%E5%A4%A7%E4%B9%B1%E9%97%98",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-44-156",
@@ -2071,7 +2161,10 @@
       "period": "2025/09/12 11:00 ~ 2025/09/29 04:59",
       "start": "2025-09-12",
       "end": "2025-09-29",
-      "source": "https://wikiwiki.jp/genshinwiki/%E3%82%AB%E3%83%81%E3%83%A3%E3%82%AB%E3%83%81%E3%83%A3%E5%A4%A7%E4%BD%9C%E6%88%A6"
+      "source": "https://wikiwiki.jp/genshinwiki/%E3%82%AB%E3%83%81%E3%83%A3%E3%82%AB%E3%83%81%E3%83%A3%E5%A4%A7%E4%BD%9C%E6%88%A6",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E3%82%AB%E3%83%81%E3%83%A3%E3%82%AB%E3%83%81%E3%83%A3%E5%A4%A7%E4%BD%9C%E6%88%A6/::ref/%E3%82%AB%E3%83%81%E3%83%A3%E3%82%AB%E3%83%81%E3%83%A3%E5%A4%A7%E4%BD%9C%E6%88%A6.webp.webp?rev=b6d9e8523084cf951f863fe5c8007a32&t=20250912163424",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E3%82%AB%E3%83%81%E3%83%A3%E3%82%AB%E3%83%81%E3%83%A3%E5%A4%A7%E4%BD%9C%E6%88%A6",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-44-159",
@@ -2192,7 +2285,10 @@
       "period": "2025/08/21 11:00 ~ 2025/09/01 04:59",
       "start": "2025-08-21",
       "end": "2025-09-01",
-      "source": "https://wikiwiki.jp/genshinwiki/%E3%83%86%E3%82%A4%E3%83%AF%E3%83%83%E3%83%88%E3%81%AE%E6%80%9D%E3%81%84%E5%87%BA%E3%83%BB%E9%8A%80%E4%B8%96%E7%95%8C%E3%81%B8%E3%81%AE%E3%83%97%E3%83%AC%E3%83%AA%E3%83%A5%E3%83%BC%E3%83%89"
+      "source": "https://wikiwiki.jp/genshinwiki/%E3%83%86%E3%82%A4%E3%83%AF%E3%83%83%E3%83%88%E3%81%AE%E6%80%9D%E3%81%84%E5%87%BA%E3%83%BB%E9%8A%80%E4%B8%96%E7%95%8C%E3%81%B8%E3%81%AE%E3%83%97%E3%83%AC%E3%83%AA%E3%83%A5%E3%83%BC%E3%83%89",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E3%83%86%E3%82%A4%E3%83%AF%E3%83%83%E3%83%88%E3%81%AE%E6%80%9D%E3%81%84%E5%87%BA%E3%83%BB%E9%8A%80%E4%B8%96%E7%95%8C%E3%81%B8%E3%81%AE%E3%83%97%E3%83%AC%E3%83%AA%E3%83%A5%E3%83%BC%E3%83%89/::ref/%E3%83%86%E3%82%A4%E3%83%AF%E3%83%83%E3%83%88%E3%81%AE%E6%80%9D%E3%81%84%E5%87%BA%E3%83%BB%E9%8A%80%E4%B8%96%E7%95%8C%E3%81%B8%E3%81%AE%E3%83%97%E3%83%AC%E3%83%AA%E3%83%A5%E3%83%BC%E3%83%89.webp?rev=5f3bf5d672309f970c52afe2edcc11c8&t=20250821165109",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E3%83%86%E3%82%A4%E3%83%AF%E3%83%83%E3%83%88%E3%81%AE%E6%80%9D%E3%81%84%E5%87%BA%E3%83%BB%E9%8A%80%E4%B8%96%E7%95%8C%E3%81%B8%E3%81%AE%E3%83%97%E3%83%AC%E3%83%AA%E3%83%A5%E3%83%BC%E3%83%89",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-43-170",
@@ -2214,7 +2310,10 @@
       "period": "2025/08/14 11:00 ~ 2025/08/25 04:59",
       "start": "2025-08-14",
       "end": "2025-08-25",
-      "source": "https://wikiwiki.jp/genshinwiki/%E5%AF%86%E3%81%8B%E3%81%AA%E8%BF%BD%E8%B7%A1"
+      "source": "https://wikiwiki.jp/genshinwiki/%E5%AF%86%E3%81%8B%E3%81%AA%E8%BF%BD%E8%B7%A1",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E5%AF%86%E3%81%8B%E3%81%AA%E8%BF%BD%E8%B7%A1/::ref/%E5%AF%86%E3%81%8B%E3%81%AA%E8%BF%BD%E8%B7%A1.webp?rev=381b818e7cc244d46460db69d53de7a6&t=20250814141502",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E5%AF%86%E3%81%8B%E3%81%AA%E8%BF%BD%E8%B7%A1",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-43-172",
@@ -2225,7 +2324,10 @@
       "period": "Ver.5.8アプデ後 ~ 2025/08/18 04:59",
       "start": "2025-07-30",
       "end": "2025-08-18",
-      "source": "https://wikiwiki.jp/genshinwiki/%E6%9F%93%E5%A4%8F%EF%BC%81%E7%83%88%E6%97%A5%EF%BC%9F%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88%E6%BA%80%E5%96%AB%EF%BC%81"
+      "source": "https://wikiwiki.jp/genshinwiki/%E6%9F%93%E5%A4%8F%EF%BC%81%E7%83%88%E6%97%A5%EF%BC%9F%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88%E6%BA%80%E5%96%AB%EF%BC%81",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E6%9F%93%E5%A4%8F%EF%BC%81%E7%83%88%E6%97%A5%EF%BC%9F%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88%E6%BA%80%E5%96%AB%EF%BC%81/::ref/%E6%9F%93%E5%A4%8F%EF%BC%81%E7%83%88%E6%97%A5%EF%BC%9F%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88%E6%BA%80%E5%96%AB%EF%BC%81.webp?rev=fbc0960c99a40e8f7cdc89ac365ea734&t=20250730095331",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E6%9F%93%E5%A4%8F%EF%BC%81%E7%83%88%E6%97%A5%EF%BC%9F%E3%83%AA%E3%82%BE%E3%83%BC%E3%83%88%E6%BA%80%E5%96%AB%EF%BC%81",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-43-173",
@@ -2337,7 +2439,10 @@
       "period": "2025/06/20 11:00 ~ 2025/07/07 04:59",
       "start": "2025-06-20",
       "end": "2025-07-07",
-      "source": "https://wikiwiki.jp/genshinwiki/%E7%9F%A5%E7%95%A5%E3%83%90%E3%83%88%E3%83%AB%E5%A4%A7%E4%BD%9C%E6%88%A6"
+      "source": "https://wikiwiki.jp/genshinwiki/%E7%9F%A5%E7%95%A5%E3%83%90%E3%83%88%E3%83%AB%E5%A4%A7%E4%BD%9C%E6%88%A6",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E7%9F%A5%E7%95%A5%E3%83%90%E3%83%88%E3%83%AB%E5%A4%A7%E4%BD%9C%E6%88%A6/::ref/%E7%9F%A5%E7%95%A5%E3%83%90%E3%83%88%E3%83%AB%E5%A4%A7%E4%BD%9C%E6%88%A6.webp?rev=f48ae7fefc4d806e093c6ac12ddadff7&t=20250620142116",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E7%9F%A5%E7%95%A5%E3%83%90%E3%83%88%E3%83%AB%E5%A4%A7%E4%BD%9C%E6%88%A6",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-42-183",
@@ -2372,7 +2477,10 @@
       "period": "Ver.5.7アプデ後 ~ 2025/07/29 15:59",
       "start": "2025-06-18",
       "end": "2025-07-29",
-      "source": "https://wikiwiki.jp/genshinwiki/%E3%81%AE%E3%82%93%E3%81%B3%E3%82%8A%E6%97%85%E8%A1%8C%E8%A8%98%E3%83%BB%E9%87%91%E3%83%A1%E3%83%83%E3%82%AD%E3%81%AE%E7%AB%A0"
+      "source": "https://wikiwiki.jp/genshinwiki/%E3%81%AE%E3%82%93%E3%81%B3%E3%82%8A%E6%97%85%E8%A1%8C%E8%A8%98%E3%83%BB%E9%87%91%E3%83%A1%E3%83%83%E3%82%AD%E3%81%AE%E7%AB%A0",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E3%81%AE%E3%82%93%E3%81%B3%E3%82%8A%E6%97%85%E8%A1%8C%E8%A8%98%E3%83%BB%E9%87%91%E3%83%A1%E3%83%83%E3%82%AD%E3%81%AE%E7%AB%A0/::ref/%E3%81%AE%E3%82%93%E3%81%B3%E3%82%8A%E6%97%85%E8%A1%8C%E8%A8%98%E3%83%BB%E9%87%91%E3%83%A1%E3%83%83%E3%82%AD%E3%81%AE%E7%AB%A0.webp?rev=5faf783be6b45f8f75882285d16a8ad2&t=20250618193933",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E3%81%AE%E3%82%93%E3%81%B3%E3%82%8A%E6%97%85%E8%A1%8C%E8%A8%98%E3%83%BB%E9%87%91%E3%83%A1%E3%83%83%E3%82%AD%E3%81%AE%E7%AB%A0",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-42-186",
@@ -2438,7 +2546,10 @@
       "period": "2025/05/19 11:00 ~ 2025/06/03 04:59",
       "start": "2025-05-19",
       "end": "2025-06-03",
-      "source": "https://wikiwiki.jp/genshinwiki/%E8%B1%AA%E9%9B%A8%E6%BC%94%E7%BF%92"
+      "source": "https://wikiwiki.jp/genshinwiki/%E8%B1%AA%E9%9B%A8%E6%BC%94%E7%BF%92",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E8%B1%AA%E9%9B%A8%E6%BC%94%E7%BF%92/::ref/%E8%B1%AA%E9%9B%A8%E6%BC%94%E7%BF%92.webp?rev=bdd58eb17407ada047da991d99e93517&t=20250519103847",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E8%B1%AA%E9%9B%A8%E6%BC%94%E7%BF%92",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-41-192",
@@ -2460,7 +2571,10 @@
       "period": "2025/05/09 11:00 ~ 2025/05/26 04:59",
       "start": "2025-05-09",
       "end": "2025-05-26",
-      "source": "https://wikiwiki.jp/genshinwiki/%E3%83%8F%E3%83%BC%E3%83%A2%E3%83%8B%E3%83%83%E3%82%AF%E3%83%BB%E3%83%AF%E3%83%AB%E3%83%84"
+      "source": "https://wikiwiki.jp/genshinwiki/%E3%83%8F%E3%83%BC%E3%83%A2%E3%83%8B%E3%83%83%E3%82%AF%E3%83%BB%E3%83%AF%E3%83%AB%E3%83%84",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E3%83%8F%E3%83%BC%E3%83%A2%E3%83%8B%E3%83%83%E3%82%AF%E3%83%BB%E3%83%AF%E3%83%AB%E3%83%84/::ref/%E3%83%8F%E3%83%BC%E3%83%A2%E3%83%8B%E3%83%83%E3%82%AF%E3%83%BB%E3%83%AF%E3%83%AB%E3%83%84_2.webp?rev=df329b17911e0bb028187537afbc55a8&t=20250511230056",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E3%83%8F%E3%83%BC%E3%83%A2%E3%83%8B%E3%83%83%E3%82%AF%E3%83%BB%E3%83%AF%E3%83%AB%E3%83%84",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-41-194",
@@ -2504,7 +2618,10 @@
       "period": "2025/04/28 11:00 ~ 2025/05/06 04:59",
       "start": "2025-04-28",
       "end": "2025-05-06",
-      "source": "https://wikiwiki.jp/genshinwiki/%E3%83%93%E3%83%BC%E3%83%88%E3%83%9C%E3%83%BC%E3%83%AB%E3%83%BB%E3%83%A1%E3%83%84%E3%83%88%E3%83%AA%E7%B7%A8"
+      "source": "https://wikiwiki.jp/genshinwiki/%E3%83%93%E3%83%BC%E3%83%88%E3%83%9C%E3%83%BC%E3%83%AB%E3%83%BB%E3%83%A1%E3%83%84%E3%83%88%E3%83%AA%E7%B7%A8",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E3%83%93%E3%83%BC%E3%83%88%E3%83%9C%E3%83%BC%E3%83%AB%E3%83%BB%E3%83%A1%E3%83%84%E3%83%88%E3%83%AA%E7%B7%A8/::ref/%E3%83%93%E3%83%BC%E3%83%88%E3%83%9C%E3%83%BC%E3%83%AB%E3%83%BB%E3%83%A1%E3%83%84%E3%83%88%E3%83%AA%E7%B7%A8.webp?rev=0202e561d5e2319ce780a5d39a18f56e&t=20250428142214",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E3%83%93%E3%83%BC%E3%83%88%E3%83%9C%E3%83%BC%E3%83%AB%E3%83%BB%E3%83%A1%E3%83%84%E3%83%88%E3%83%AA%E7%B7%A8",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-40-198",
@@ -2515,7 +2632,10 @@
       "period": "2025/04/21 11:00 ~ 2025/05/02 04:59",
       "start": "2025-04-21",
       "end": "2025-05-02",
-      "source": "https://wikiwiki.jp/genshinwiki/%E3%81%9F%E3%81%8E%E3%82%8C%EF%BC%81%E5%A5%87%E5%A6%99%E3%81%AA%E7%AB%B6%E6%8A%80%E5%A0%B4"
+      "source": "https://wikiwiki.jp/genshinwiki/%E3%81%9F%E3%81%8E%E3%82%8C%EF%BC%81%E5%A5%87%E5%A6%99%E3%81%AA%E7%AB%B6%E6%8A%80%E5%A0%B4",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E3%81%9F%E3%81%8E%E3%82%8C%EF%BC%81%E5%A5%87%E5%A6%99%E3%81%AA%E7%AB%B6%E6%8A%80%E5%A0%B4/::ref/%E3%81%9F%E3%81%8E%E3%82%8C%EF%BC%81%E5%A5%87%E5%A6%99%E3%81%AA%E7%AB%B6%E6%8A%80%E5%A0%B4.webp?rev=9a9d993bcd80fa9fae2c9da7bb85513d&t=20250421104643",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E3%81%9F%E3%81%8E%E3%82%8C%EF%BC%81%E5%A5%87%E5%A6%99%E3%81%AA%E7%AB%B6%E6%8A%80%E5%A0%B4",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-40-199",
@@ -2537,7 +2657,10 @@
       "period": "2025/04/07 11:00 ~ 2025/04/21 04:59",
       "start": "2025-04-07",
       "end": "2025-04-21",
-      "source": "https://wikiwiki.jp/genshinwiki/%E7%84%A1%E5%B7%AE%E5%88%A5%E6%A0%BC%E9%97%98%E3%83%88%E3%83%BC%E3%83%8A%E3%83%A1%E3%83%B3%E3%83%88"
+      "source": "https://wikiwiki.jp/genshinwiki/%E7%84%A1%E5%B7%AE%E5%88%A5%E6%A0%BC%E9%97%98%E3%83%88%E3%83%BC%E3%83%8A%E3%83%A1%E3%83%B3%E3%83%88",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E7%84%A1%E5%B7%AE%E5%88%A5%E6%A0%BC%E9%97%98%E3%83%88%E3%83%BC%E3%83%8A%E3%83%A1%E3%83%B3%E3%83%88/::ref/%E7%84%A1%E5%B7%AE%E5%88%A5%E6%A0%BC%E9%97%98%E3%83%88%E3%83%BC%E3%83%8A%E3%83%A1%E3%83%B3%E3%83%88.webp?rev=a8f3804a2ec67c5c3ffa58406bb7855c&t=20250407172914",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E7%84%A1%E5%B7%AE%E5%88%A5%E6%A0%BC%E9%97%98%E3%83%88%E3%83%BC%E3%83%8A%E3%83%A1%E3%83%B3%E3%83%88",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-40-201",
@@ -2559,7 +2682,10 @@
       "period": "2025/03/28 11:00 ~ 2025/04/14 04:59",
       "start": "2025-03-28",
       "end": "2025-04-14",
-      "source": "https://wikiwiki.jp/genshinwiki/%E6%A0%84%E8%8F%AF%E3%81%AE%E3%83%90%E3%83%88%E3%83%AB%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A"
+      "source": "https://wikiwiki.jp/genshinwiki/%E6%A0%84%E8%8F%AF%E3%81%AE%E3%83%90%E3%83%88%E3%83%AB%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E6%A0%84%E8%8F%AF%E3%81%AE%E3%83%90%E3%83%88%E3%83%AB%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A/::ref/%E6%A0%84%E8%8F%AF%E3%81%AE%E3%83%90%E3%83%88%E3%83%AB%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A_0.webp?rev=14566a1212ead8253dbe528b77c836ca&t=20250407173410",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E6%A0%84%E8%8F%AF%E3%81%AE%E3%83%90%E3%83%88%E3%83%AB%E3%82%A2%E3%83%AA%E3%83%BC%E3%83%8A",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-40-203",
@@ -2638,7 +2764,10 @@
       "period": "2025/03/12 11:00 ~ 2025/03/24 04:59",
       "start": "2025-03-12",
       "end": "2025-03-24",
-      "source": "https://wikiwiki.jp/genshinwiki/%E3%83%97%E3%83%AD%E3%83%A2%E3%83%BB%E3%82%A2%E3%83%89%E3%83%BB%E3%83%99%E3%83%B3%E3%83%81%E3%83%A3%E3%83%BC"
+      "source": "https://wikiwiki.jp/genshinwiki/%E3%83%97%E3%83%AD%E3%83%A2%E3%83%BB%E3%82%A2%E3%83%89%E3%83%BB%E3%83%99%E3%83%B3%E3%83%81%E3%83%A3%E3%83%BC",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E3%83%97%E3%83%AD%E3%83%A2%E3%83%BB%E3%82%A2%E3%83%89%E3%83%BB%E3%83%99%E3%83%B3%E3%83%81%E3%83%A3%E3%83%BC/::ref/%E3%83%97%E3%83%AD%E3%83%A2%E3%83%BB%E3%82%A2%E3%83%89%E3%83%BB%E3%83%99%E3%83%B3%E3%83%81%E3%83%A3%E3%83%BC.webp?rev=5e097fc5408eff8607d88d5d0494dde9&t=20250310160715",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E3%83%97%E3%83%AD%E3%83%A2%E3%83%BB%E3%82%A2%E3%83%89%E3%83%BB%E3%83%99%E3%83%B3%E3%83%81%E3%83%A3%E3%83%BC",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-39-210",
@@ -2660,7 +2789,10 @@
       "period": "2025/03/05 11:00 ~ 2025/03/17 04:59",
       "start": "2025-03-05",
       "end": "2025-03-17",
-      "source": "https://wikiwiki.jp/genshinwiki/%E5%A4%96%E6%9D%A5%E9%AD%9A%E3%82%AA%E3%82%B5%E3%83%A9%E3%83%90%E5%A4%A7%E4%BD%9C%E6%88%A6"
+      "source": "https://wikiwiki.jp/genshinwiki/%E5%A4%96%E6%9D%A5%E9%AD%9A%E3%82%AA%E3%82%B5%E3%83%A9%E3%83%90%E5%A4%A7%E4%BD%9C%E6%88%A6",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E5%A4%96%E6%9D%A5%E9%AD%9A%E3%82%AA%E3%82%B5%E3%83%A9%E3%83%90%E5%A4%A7%E4%BD%9C%E6%88%A6/::ref/%E5%A4%96%E6%9D%A5%E9%AD%9A%E3%82%AA%E3%82%B5%E3%83%A9%E3%83%90%E5%A4%A7%E4%BD%9C%E6%88%A6.webp?rev=2b62c0bd442260aa03cb0b3cd3058028&t=20250304191309",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E5%A4%96%E6%9D%A5%E9%AD%9A%E3%82%AA%E3%82%B5%E3%83%A9%E3%83%90%E5%A4%A7%E4%BD%9C%E6%88%A6",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-39-212",
@@ -2671,7 +2803,10 @@
       "period": "2025/02/24 11:00 ~ 2025/03/10 04:59",
       "start": "2025-02-24",
       "end": "2025-03-10",
-      "source": "https://wikiwiki.jp/genshinwiki/%E5%BE%81%E3%81%91%EF%BC%81%E7%B7%B4%E6%AD%A6%E3%81%AE%E5%9C%B0"
+      "source": "https://wikiwiki.jp/genshinwiki/%E5%BE%81%E3%81%91%EF%BC%81%E7%B7%B4%E6%AD%A6%E3%81%AE%E5%9C%B0",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E5%BE%81%E3%81%91%EF%BC%81%E7%B7%B4%E6%AD%A6%E3%81%AE%E5%9C%B0/::ref/%E5%BE%81%E3%81%91%EF%BC%81%E7%B7%B4%E6%AD%A6%E3%81%AE%E5%9C%B0.webp?rev=79ca1ea886c3ba158a6c0001b2510695&t=20250224123520",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E5%BE%81%E3%81%91%EF%BC%81%E7%B7%B4%E6%AD%A6%E3%81%AE%E5%9C%B0",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-39-213",
@@ -2693,7 +2828,10 @@
       "period": "2025/02/14 11:00 ~ 2025/03/03 04:59",
       "start": "2025-02-14",
       "end": "2025-03-03",
-      "source": "https://wikiwiki.jp/genshinwiki/%E4%B8%89%E5%B7%9D%E9%81%8A%E8%8A%B8%E5%A4%A2%E7%B6%BA%E8%AD%9A"
+      "source": "https://wikiwiki.jp/genshinwiki/%E4%B8%89%E5%B7%9D%E9%81%8A%E8%8A%B8%E5%A4%A2%E7%B6%BA%E8%AD%9A",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E4%B8%89%E5%B7%9D%E9%81%8A%E8%8A%B8%E5%A4%A2%E7%B6%BA%E8%AD%9A/::ref/%E4%B8%89%E5%B7%9D%E9%81%8A%E8%8A%B8%E5%A4%A2%E7%B6%BA%E8%AD%9A.webp.webp?rev=7d3881c6e37c227c2b61ca573e60e6fc&t=20250213144917",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E4%B8%89%E5%B7%9D%E9%81%8A%E8%8A%B8%E5%A4%A2%E7%B6%BA%E8%AD%9A",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-39-215",
@@ -2704,7 +2842,10 @@
       "period": "Ver.5.4アプデ後 ~ 2025/03/25 15:59",
       "start": "2025-02-12",
       "end": "2025-03-25",
-      "source": "https://wikiwiki.jp/genshinwiki/%E3%81%AE%E3%82%93%E3%81%B3%E3%82%8A%E6%97%85%E8%A1%8C%E8%A8%98%E3%83%BB%E9%9B%86%E3%81%86%E8%A9%A9%E3%81%AE%E7%AB%A0"
+      "source": "https://wikiwiki.jp/genshinwiki/%E3%81%AE%E3%82%93%E3%81%B3%E3%82%8A%E6%97%85%E8%A1%8C%E8%A8%98%E3%83%BB%E9%9B%86%E3%81%86%E8%A9%A9%E3%81%AE%E7%AB%A0",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E3%81%AE%E3%82%93%E3%81%B3%E3%82%8A%E6%97%85%E8%A1%8C%E8%A8%98%E3%83%BB%E9%9B%86%E3%81%86%E8%A9%A9%E3%81%AE%E7%AB%A0/::ref/%E3%81%AE%E3%82%93%E3%81%B3%E3%82%8A%E6%97%85%E8%A1%8C%E8%A8%98%E3%83%BB%E9%9B%86%E3%81%86%E8%A9%A9%E3%81%AE%E7%AB%A0.webp?rev=343a97d25f883d322167bb96410e4ee7&t=20250212141942",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E3%81%AE%E3%82%93%E3%81%B3%E3%82%8A%E6%97%85%E8%A1%8C%E8%A8%98%E3%83%BB%E9%9B%86%E3%81%86%E8%A9%A9%E3%81%AE%E7%AB%A0",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-39-216",
@@ -2953,7 +3094,10 @@
       "period": "2024/12/18 11:00 ~ 2024/12/30 04:59",
       "start": "2024-12-18",
       "end": "2024-12-30",
-      "source": "https://wikiwiki.jp/genshinwiki/%E7%83%88%E9%A2%A8%E6%BC%94%E7%BF%92"
+      "source": "https://wikiwiki.jp/genshinwiki/%E7%83%88%E9%A2%A8%E6%BC%94%E7%BF%92",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E7%83%88%E9%A2%A8%E6%BC%94%E7%BF%92/::ref/%E7%83%88%E9%A2%A8%E6%BC%94%E7%BF%92.webp?rev=6029f38b92561a06330064a36d145474&t=20241218131835",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E7%83%88%E9%A2%A8%E6%BC%94%E7%BF%92",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-37-237",
@@ -2964,7 +3108,10 @@
       "period": "2024/12/11 11:00 ~ 2024/12/23 04:59",
       "start": "2024-12-11",
       "end": "2024-12-23",
-      "source": "https://wikiwiki.jp/genshinwiki/%E5%86%92%E9%99%BA%E8%80%85%E8%A9%A6%E7%B7%B4%E3%83%BB%E9%80%B2%E5%8C%96%E7%B7%A8"
+      "source": "https://wikiwiki.jp/genshinwiki/%E5%86%92%E9%99%BA%E8%80%85%E8%A9%A6%E7%B7%B4%E3%83%BB%E9%80%B2%E5%8C%96%E7%B7%A8",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E5%86%92%E9%99%BA%E8%80%85%E8%A9%A6%E7%B7%B4%E3%83%BB%E9%80%B2%E5%8C%96%E7%B7%A8/::ref/%E5%86%92%E9%99%BA%E8%80%85%E8%A9%A6%E7%B7%B4%E3%83%BB%E9%80%B2%E5%8C%96%E7%B7%A8.webp?rev=acc68b0fb374847ce0eca3de5cc52dac&t=20241211165218",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E5%86%92%E9%99%BA%E8%80%85%E8%A9%A6%E7%B7%B4%E3%83%BB%E9%80%B2%E5%8C%96%E7%B7%A8",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-37-238",
@@ -2975,7 +3122,10 @@
       "period": "2024/11/28 11:00 ~ 2024/12/16 04:59",
       "start": "2024-11-28",
       "end": "2024-12-16",
-      "source": "https://wikiwiki.jp/genshinwiki/%E3%82%B9%E3%83%94%E3%83%AA%E3%83%83%E3%83%88%E3%82%92%E6%B1%82%E3%82%81%E3%81%97%E3%82%A6%E3%82%A9%E3%83%BC%E3%83%99%E3%83%B3"
+      "source": "https://wikiwiki.jp/genshinwiki/%E3%82%B9%E3%83%94%E3%83%AA%E3%83%83%E3%83%88%E3%82%92%E6%B1%82%E3%82%81%E3%81%97%E3%82%A6%E3%82%A9%E3%83%BC%E3%83%99%E3%83%B3",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E3%82%B9%E3%83%94%E3%83%AA%E3%83%83%E3%83%88%E3%82%92%E6%B1%82%E3%82%81%E3%81%97%E3%82%A6%E3%82%A9%E3%83%BC%E3%83%99%E3%83%B3/::ref/%E3%82%B9%E3%83%94%E3%83%AA%E3%83%83%E3%83%88%E3%82%92%E6%B1%82%E3%82%81%E3%81%97%E3%82%A6%E3%82%A9%E3%83%BC%E3%83%99%E3%83%B3.webp?rev=882b8695d8072393a76e108c350f2399&t=20241201115308",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E3%82%B9%E3%83%94%E3%83%AA%E3%83%83%E3%83%88%E3%82%92%E6%B1%82%E3%82%81%E3%81%97%E3%82%A6%E3%82%A9%E3%83%BC%E3%83%99%E3%83%B3",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-37-239",
@@ -3078,7 +3228,10 @@
       "period": "2024/11/01 11:00 ~ 2024/11/15 04:59",
       "start": "2024-11-01",
       "end": "2024-11-15",
-      "source": "https://wikiwiki.jp/genshinwiki/%E4%BA%89%E8%A6%87%E3%81%AE%E5%AE%B4"
+      "source": "https://wikiwiki.jp/genshinwiki/%E4%BA%89%E8%A6%87%E3%81%AE%E5%AE%B4",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E4%BA%89%E8%A6%87%E3%81%AE%E5%AE%B4/::ref/%E4%BA%89%E8%A6%87%E3%81%AE%E5%AE%B4.webp?rev=39e4b3c946371c8cad4310706a63fb1e&t=20241101114034",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E4%BA%89%E8%A6%87%E3%81%AE%E5%AE%B4",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-36-248",
@@ -3113,7 +3266,10 @@
       "period": "2024/10/17 11:00 ~ 2024/10/28 04:59",
       "start": "2024-10-17",
       "end": "2024-10-28",
-      "source": "https://wikiwiki.jp/genshinwiki/%E8%BF%BD%E6%86%B6%E7%B7%B4%E8%A1%8C%E3%83%BB%E3%82%B9%E3%83%AA%E3%83%AB%E7%B7%A8"
+      "source": "https://wikiwiki.jp/genshinwiki/%E8%BF%BD%E6%86%B6%E7%B7%B4%E8%A1%8C%E3%83%BB%E3%82%B9%E3%83%AA%E3%83%AB%E7%B7%A8",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E8%BF%BD%E6%86%B6%E7%B7%B4%E8%A1%8C%E3%83%BB%E3%82%B9%E3%83%AA%E3%83%AB%E7%B7%A8/::ref/%E8%BF%BD%E6%86%B6%E7%B7%B4%E8%A1%8C%E3%83%BB%E3%82%B9%E3%83%AA%E3%83%AB%E7%B7%A8.webp?rev=93633b2eacd41d8307c303905b9eff13&t=20241016000458",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E8%BF%BD%E6%86%B6%E7%B7%B4%E8%A1%8C%E3%83%BB%E3%82%B9%E3%83%AA%E3%83%AB%E7%B7%A8",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-36-251",
@@ -3124,7 +3280,10 @@
       "period": "2024/10/10 11:00 ~ 2024/10/21 04:59",
       "start": "2024-10-10",
       "end": "2024-10-21",
-      "source": "https://wikiwiki.jp/genshinwiki/%E8%BF%BD%E3%81%88%EF%BC%81%E3%83%9F%E3%83%84%E3%83%A0%E3%82%B7%E3%81%AE%E3%81%8A%E5%AE%9D"
+      "source": "https://wikiwiki.jp/genshinwiki/%E8%BF%BD%E3%81%88%EF%BC%81%E3%83%9F%E3%83%84%E3%83%A0%E3%82%B7%E3%81%AE%E3%81%8A%E5%AE%9D",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E8%BF%BD%E3%81%88%EF%BC%81%E3%83%9F%E3%83%84%E3%83%A0%E3%82%B7%E3%81%AE%E3%81%8A%E5%AE%9D/::ref/%E8%BF%BD%E3%81%88%EF%BC%81%E3%83%9F%E3%83%84%E3%83%A0%E3%82%B7%E3%81%AE%E3%81%8A%E5%AE%9D.webp?rev=4887a4dbac95d32ae224acff87f511f2&t=20241010102743",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E8%BF%BD%E3%81%88%EF%BC%81%E3%83%9F%E3%83%84%E3%83%A0%E3%82%B7%E3%81%AE%E3%81%8A%E5%AE%9D",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-36-252",
@@ -3251,7 +3410,10 @@
       "period": "2024/09/20 11:00 ~ 2024/09/30 04:59",
       "start": "2024-09-20",
       "end": "2024-09-30",
-      "source": "https://wikiwiki.jp/genshinwiki/%E3%81%84%E3%81%B0%E3%82%89%E3%81%A8%E6%A0%84%E5%86%A0"
+      "source": "https://wikiwiki.jp/genshinwiki/%E3%81%84%E3%81%B0%E3%82%89%E3%81%A8%E6%A0%84%E5%86%A0",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E3%81%84%E3%81%B0%E3%82%89%E3%81%A8%E6%A0%84%E5%86%A0/::ref/%E3%81%84%E3%81%B0%E3%82%89%E3%81%A8%E6%A0%84%E5%86%A0.webp?rev=56330deb959f66cfe9447343cdbdc0da&t=20240920133643",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E3%81%84%E3%81%B0%E3%82%89%E3%81%A8%E6%A0%84%E5%86%A0",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-35-263",
@@ -3297,7 +3459,10 @@
       "period": "2024/09/09 11:00 ~ 2024/09/23 04:59",
       "start": "2024-09-09",
       "end": "2024-09-23",
-      "source": "https://wikiwiki.jp/genshinwiki/%E3%83%89%E3%83%89%E3%82%B3%E3%83%90%E3%83%B3%E3%83%90%E3%83%B3%E5%86%92%E9%99%BA%E8%A8%98"
+      "source": "https://wikiwiki.jp/genshinwiki/%E3%83%89%E3%83%89%E3%82%B3%E3%83%90%E3%83%B3%E3%83%90%E3%83%B3%E5%86%92%E9%99%BA%E8%A8%98",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E3%83%89%E3%83%89%E3%82%B3%E3%83%90%E3%83%B3%E3%83%90%E3%83%B3%E5%86%92%E9%99%BA%E8%A8%98/::ref/%E3%83%89%E3%83%89%E3%82%B3%E3%83%90%E3%83%B3%E3%83%90%E3%83%B3%E5%86%92%E9%99%BA%E8%A8%98.webp?rev=2597b2630bc4ad83d686a1ff379c812f&t=20240909184628",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E3%83%89%E3%83%89%E3%82%B3%E3%83%90%E3%83%B3%E3%83%90%E3%83%B3%E5%86%92%E9%99%BA%E8%A8%98",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-35-267",
@@ -3354,7 +3519,10 @@
       "period": "Ver.5.0アプデ後 ~ 2024/09/16 04:59",
       "start": "2024-08-28",
       "end": "2024-09-16",
-      "source": "https://wikiwiki.jp/genshinwiki/%E5%B7%A1%E3%82%8C%EF%BC%81%E3%83%AF%E3%83%B3%E3%83%80%E3%83%95%E3%83%AB%E3%82%B0%E3%83%A9%E3%83%95%E3%82%A3%E3%83%86%E3%82%A3"
+      "source": "https://wikiwiki.jp/genshinwiki/%E5%B7%A1%E3%82%8C%EF%BC%81%E3%83%AF%E3%83%B3%E3%83%80%E3%83%95%E3%83%AB%E3%82%B0%E3%83%A9%E3%83%95%E3%82%A3%E3%83%86%E3%82%A3",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E5%B7%A1%E3%82%8C%EF%BC%81%E3%83%AF%E3%83%B3%E3%83%80%E3%83%95%E3%83%AB%E3%82%B0%E3%83%A9%E3%83%95%E3%82%A3%E3%83%86%E3%82%A3/::ref/%E5%B7%A1%E3%82%8C%EF%BC%81%E3%83%AF%E3%83%B3%E3%83%80%E3%83%95%E3%83%AB%E3%82%B0%E3%83%A9%E3%83%95%E3%82%A3%E3%83%86%E3%82%A3.webp?rev=9cacee7175e4031aca9c522b643c4894&t=20240828124505",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E5%B7%A1%E3%82%8C%EF%BC%81%E3%83%AF%E3%83%B3%E3%83%80%E3%83%95%E3%83%AB%E3%82%B0%E3%83%A9%E3%83%95%E3%82%A3%E3%83%86%E3%82%A3",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-35-272",
@@ -3455,7 +3623,10 @@
       "period": "2024/08/12 11:00 ~ 2024/08/26 04:59",
       "start": "2024-08-12",
       "end": "2024-08-26",
-      "source": "https://wikiwiki.jp/genshinwiki/%E3%82%A8%E3%83%8D%E3%83%AB%E3%82%AE%E3%83%BC%E5%8E%9F%E7%9B%A4%E3%83%BB%E8%A3%9C%E9%A1%8C"
+      "source": "https://wikiwiki.jp/genshinwiki/%E3%82%A8%E3%83%8D%E3%83%AB%E3%82%AE%E3%83%BC%E5%8E%9F%E7%9B%A4%E3%83%BB%E8%A3%9C%E9%A1%8C",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E3%82%A8%E3%83%8D%E3%83%AB%E3%82%AE%E3%83%BC%E5%8E%9F%E7%9B%A4%E3%83%BB%E8%A3%9C%E9%A1%8C/::ref/%E3%82%A8%E3%83%8D%E3%83%AB%E3%82%AE%E3%83%BC%E5%8E%9F%E7%9B%A4%E3%83%BB%E8%A3%9C%E9%A1%8C.webp?rev=3999736e04acbc69c52f0ad529ee5575&t=20240812095531",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E3%82%A8%E3%83%8D%E3%83%AB%E3%82%AE%E3%83%BC%E5%8E%9F%E7%9B%A4%E3%83%BB%E8%A3%9C%E9%A1%8C",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-34-281",
@@ -3466,7 +3637,10 @@
       "period": "2024/08/06 11:00 ~ 2024/08/19 04:59",
       "start": "2024-08-06",
       "end": "2024-08-19",
-      "source": "https://wikiwiki.jp/genshinwiki/%E3%82%AB%E3%83%A9%E3%82%B3%E3%83%AD%EF%BC%81%E3%83%81%E3%83%A5%E3%83%B3%E3%83%9C%E3%83%BC%E3%83%AB"
+      "source": "https://wikiwiki.jp/genshinwiki/%E3%82%AB%E3%83%A9%E3%82%B3%E3%83%AD%EF%BC%81%E3%83%81%E3%83%A5%E3%83%B3%E3%83%9C%E3%83%BC%E3%83%AB",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E3%82%AB%E3%83%A9%E3%82%B3%E3%83%AD%EF%BC%81%E3%83%81%E3%83%A5%E3%83%B3%E3%83%9C%E3%83%BC%E3%83%AB/::ref/%E3%82%AB%E3%83%A9%E3%82%B3%E3%83%AD%EF%BC%81%E3%83%81%E3%83%A5%E3%83%B3%E3%83%9C%E3%83%BC%E3%83%AB.webp?rev=0398be3b5d1b303fc41b0dd7e1ec8c1f&t=20240806193855",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E3%82%AB%E3%83%A9%E3%82%B3%E3%83%AD%EF%BC%81%E3%83%81%E3%83%A5%E3%83%B3%E3%83%9C%E3%83%BC%E3%83%AB",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-34-282",
@@ -3490,7 +3664,10 @@
       "period": "2024/07/29 11:00 ~ 2024/08/08 04:59",
       "start": "2024-07-29",
       "end": "2024-08-08",
-      "source": "https://wikiwiki.jp/genshinwiki/%E6%97%85%E3%81%AE%E5%86%99%E7%9C%9F%E3%81%AB%E9%96%83%E3%81%8D%E3%82%92%E3%83%BB%E9%9B%AB%E3%81%AE%E7%AB%A0"
+      "source": "https://wikiwiki.jp/genshinwiki/%E6%97%85%E3%81%AE%E5%86%99%E7%9C%9F%E3%81%AB%E9%96%83%E3%81%8D%E3%82%92%E3%83%BB%E9%9B%AB%E3%81%AE%E7%AB%A0",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E6%97%85%E3%81%AE%E5%86%99%E7%9C%9F%E3%81%AB%E9%96%83%E3%81%8D%E3%82%92%E3%83%BB%E9%9B%AB%E3%81%AE%E7%AB%A0/::ref/%E6%97%85%E3%81%AE%E5%86%99%E7%9C%9F%E3%81%AB%E9%96%83%E3%81%8D%E3%82%92%E3%83%BB%E9%9B%AB%E3%81%AE%E7%AB%A0.webp?rev=64fd30c892878875d42001cb9e1a1cd0&t=20240729123039",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E6%97%85%E3%81%AE%E5%86%99%E7%9C%9F%E3%81%AB%E9%96%83%E3%81%8D%E3%82%92%E3%83%BB%E9%9B%AB%E3%81%AE%E7%AB%A0",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-34-284",
@@ -3558,7 +3735,10 @@
       "period": "2024/07/02 11:00 ~ 2024/07/08 04:59",
       "start": "2024-07-02",
       "end": "2024-07-08",
-      "source": "https://wikiwiki.jp/genshinwiki/%E3%82%B9%E3%83%97%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5%E3%83%BB%E3%83%87%E3%83%A5%E3%82%A8%E3%83%83%E3%83%88"
+      "source": "https://wikiwiki.jp/genshinwiki/%E3%82%B9%E3%83%97%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5%E3%83%BB%E3%83%87%E3%83%A5%E3%82%A8%E3%83%83%E3%83%88",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E3%82%B9%E3%83%97%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5%E3%83%BB%E3%83%87%E3%83%A5%E3%82%A8%E3%83%83%E3%83%88/::ref/%E3%82%B9%E3%83%97%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5%E3%83%BB%E3%83%87%E3%83%A5%E3%82%A8%E3%83%83%E3%83%88.webp?rev=7eb30a2c8756c16abe7ca0119b612ceb&t=20240702223011",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E3%82%B9%E3%83%97%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5%E3%83%BB%E3%83%87%E3%83%A5%E3%82%A8%E3%83%83%E3%83%88",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-33-290",
@@ -3569,7 +3749,10 @@
       "period": "2024/06/25 11:00 ~ 2024/07/01 04:59",
       "start": "2024-06-25",
       "end": "2024-07-01",
-      "source": "https://wikiwiki.jp/genshinwiki/%E5%8D%83%E5%A4%89%E4%B8%87%E5%8C%96%E3%81%AE%E8%B1%AA%E5%82%91%E8%AD%9A"
+      "source": "https://wikiwiki.jp/genshinwiki/%E5%8D%83%E5%A4%89%E4%B8%87%E5%8C%96%E3%81%AE%E8%B1%AA%E5%82%91%E8%AD%9A",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E5%8D%83%E5%A4%89%E4%B8%87%E5%8C%96%E3%81%AE%E8%B1%AA%E5%82%91%E8%AD%9A/::ref/%E5%8D%83%E5%A4%89%E4%B8%87%E5%8C%96%E3%81%AE%E8%B1%AA%E5%82%91%E8%AD%9A.webp?rev=bceda911ef0600fa3ad350546763e584&t=20240625105124",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E5%8D%83%E5%A4%89%E4%B8%87%E5%8C%96%E3%81%AE%E8%B1%AA%E5%82%91%E8%AD%9A",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-33-291",
@@ -3593,7 +3776,10 @@
       "period": "2024/06/18 11:00 ~ 2024/06/24 04:59",
       "start": "2024-06-18",
       "end": "2024-06-24",
-      "source": "https://wikiwiki.jp/genshinwiki/%E3%83%9A%E3%83%B3%E3%81%A8%E7%A9%BA%E6%83%B3%E3%81%AE%E6%97%85"
+      "source": "https://wikiwiki.jp/genshinwiki/%E3%83%9A%E3%83%B3%E3%81%A8%E7%A9%BA%E6%83%B3%E3%81%AE%E6%97%85",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E3%83%9A%E3%83%B3%E3%81%A8%E7%A9%BA%E6%83%B3%E3%81%AE%E6%97%85/::ref/%E3%83%9A%E3%83%B3%E3%81%A8%E7%A9%BA%E6%83%B3%E3%81%AE%E6%97%85.webp?rev=22a4581a371024641e960504e8ac07b5&t=20240618091030",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E3%83%9A%E3%83%B3%E3%81%A8%E7%A9%BA%E6%83%B3%E3%81%AE%E6%97%85",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-33-293",
@@ -3615,7 +3801,10 @@
       "period": "2024/06/07 11:00 ~ 2024/06/17 04:59",
       "start": "2024-06-07",
       "end": "2024-06-17",
-      "source": "https://wikiwiki.jp/genshinwiki/%E5%A0%85%E5%AE%88%E6%BC%94%E7%BF%92"
+      "source": "https://wikiwiki.jp/genshinwiki/%E5%A0%85%E5%AE%88%E6%BC%94%E7%BF%92",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E5%A0%85%E5%AE%88%E6%BC%94%E7%BF%92/::ref/%E5%A0%85%E5%AE%88%E6%BC%94%E7%BF%92.webp?rev=03e69f71f7ccd2b025bfab81a5dfff76&t=20240607084112",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E5%A0%85%E5%AE%88%E6%BC%94%E7%BF%92",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-33-295",
@@ -3672,7 +3861,10 @@
       "period": "2024/05/22 11:00 ~ 2024/06/03 04:59",
       "start": "2024-05-22",
       "end": "2024-06-03",
-      "source": "https://wikiwiki.jp/genshinwiki/%E7%95%B0%E7%A8%AE%E3%82%B5%E3%82%A6%E3%83%AA%E3%82%A2%E3%83%B3%E5%B7%A1%E8%A8%AA%E6%88%A6%E8%A8%98"
+      "source": "https://wikiwiki.jp/genshinwiki/%E7%95%B0%E7%A8%AE%E3%82%B5%E3%82%A6%E3%83%AA%E3%82%A2%E3%83%B3%E5%B7%A1%E8%A8%AA%E6%88%A6%E8%A8%98",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E7%95%B0%E7%A8%AE%E3%82%B5%E3%82%A6%E3%83%AA%E3%82%A2%E3%83%B3%E5%B7%A1%E8%A8%AA%E6%88%A6%E8%A8%98/::ref/%E7%95%B0%E7%A8%AE%E3%82%B5%E3%82%A6%E3%83%AA%E3%82%A2%E3%83%B3%E5%B7%A1%E8%A8%AA%E6%88%A6%E8%A8%98.webp?rev=b1e0d2ed0e9a7223bb249b6079fb2a44&t=20240521200239",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E7%95%B0%E7%A8%AE%E3%82%B5%E3%82%A6%E3%83%AA%E3%82%A2%E3%83%B3%E5%B7%A1%E8%A8%AA%E6%88%A6%E8%A8%98",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-32-300",
@@ -3683,7 +3875,10 @@
       "period": "2024/05/14 11:00 ~ 2024/05/27 04:59",
       "start": "2024-05-14",
       "end": "2024-05-27",
-      "source": "https://wikiwiki.jp/genshinwiki/%E9%A2%A8%E3%81%AE%E8%A1%8C%E6%96%B9%E3%83%BB%E5%A6%99%E7%AD%96%E3%81%AE%E9%99%A3"
+      "source": "https://wikiwiki.jp/genshinwiki/%E9%A2%A8%E3%81%AE%E8%A1%8C%E6%96%B9%E3%83%BB%E5%A6%99%E7%AD%96%E3%81%AE%E9%99%A3",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E9%A2%A8%E3%81%AE%E8%A1%8C%E6%96%B9%E3%83%BB%E5%A6%99%E7%AD%96%E3%81%AE%E9%99%A3/::ref/%E9%A2%A8%E3%81%AE%E8%A1%8C%E6%96%B9%E3%83%BB%E5%A6%99%E7%AD%96%E3%81%AE%E9%99%A3.webp?rev=51033c262101d3f407254763740a44e7&t=20240514004118",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E9%A2%A8%E3%81%AE%E8%A1%8C%E6%96%B9%E3%83%BB%E5%A6%99%E7%AD%96%E3%81%AE%E9%99%A3",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-32-301",
@@ -3705,7 +3900,10 @@
       "period": "2024/05/06 11:00 ~ 2024/05/27 04:59",
       "start": "2024-05-06",
       "end": "2024-05-27",
-      "source": "https://wikiwiki.jp/genshinwiki/%E8%8D%92%E7%80%A7%E3%83%BB%E7%94%9F%E5%91%BD%E3%81%AE%E3%83%AD%E3%83%83%E3%82%AF%E3%82%A4%E3%83%AA%E3%83%87%E3%83%83%E3%82%BB%E3%83%B3%E3%82%B9%E3%83%93%E3%83%83%E3%82%B0%E3%83%84%E3%82%A2%E3%83%BC"
+      "source": "https://wikiwiki.jp/genshinwiki/%E8%8D%92%E7%80%A7%E3%83%BB%E7%94%9F%E5%91%BD%E3%81%AE%E3%83%AD%E3%83%83%E3%82%AF%E3%82%A4%E3%83%AA%E3%83%87%E3%83%83%E3%82%BB%E3%83%B3%E3%82%B9%E3%83%93%E3%83%83%E3%82%B0%E3%83%84%E3%82%A2%E3%83%BC",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E8%8D%92%E7%80%A7%E3%83%BB%E7%94%9F%E5%91%BD%E3%81%AE%E3%83%AD%E3%83%83%E3%82%AF%E3%82%A4%E3%83%AA%E3%83%87%E3%83%83%E3%82%BB%E3%83%B3%E3%82%B9%E3%83%93%E3%83%83%E3%82%B0%E3%83%84%E3%82%A2%E3%83%BC/::ref/%E8%8D%92%E7%80%A7%E3%83%BB%E7%94%9F%E5%91%BD%E3%81%AE%E3%83%AD%E3%83%83%E3%82%AF%E3%82%A4%E3%83%AA%E3%83%87%E3%83%83%E3%82%BB%E3%83%B3%E3%82%B9%E3%83%93%E3%83%83%E3%82%B0%E3%83%84%E3%82%A2%E3%83%BC.webp?rev=b4b84b821f0530d6befe564b62f3df77&t=20240505211547",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E8%8D%92%E7%80%A7%E3%83%BB%E7%94%9F%E5%91%BD%E3%81%AE%E3%83%AD%E3%83%83%E3%82%AF%E3%82%A4%E3%83%AA%E3%83%87%E3%83%83%E3%82%BB%E3%83%B3%E3%82%B9%E3%83%93%E3%83%83%E3%82%B0%E3%83%84%E3%82%A2%E3%83%BC",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-32-303",
@@ -3738,7 +3936,10 @@
       "period": "2024/04/28 11:00 ~ 2024/05/09 04:59",
       "start": "2024-04-28",
       "end": "2024-05-09",
-      "source": "https://wikiwiki.jp/genshinwiki/%E6%8C%AF%E6%99%B6%E3%81%AE%E5%BF%9C%E7%94%A8%E7%A0%94%E7%A9%B6"
+      "source": "https://wikiwiki.jp/genshinwiki/%E6%8C%AF%E6%99%B6%E3%81%AE%E5%BF%9C%E7%94%A8%E7%A0%94%E7%A9%B6",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E6%8C%AF%E6%99%B6%E3%81%AE%E5%BF%9C%E7%94%A8%E7%A0%94%E7%A9%B6/::ref/%E6%8C%AF%E6%99%B6%E3%81%AE%E5%BF%9C%E7%94%A8%E7%A0%94%E7%A9%B6.webp?rev=64677e2716e5498c0b0d70850a115971&t=20240430142437",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E6%8C%AF%E6%99%B6%E3%81%AE%E5%BF%9C%E7%94%A8%E7%A0%94%E7%A9%B6",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-32-306",
@@ -3797,7 +3998,10 @@
       "period": "2024/04/08 11:00 ~ 2024/04/18 04:59",
       "start": "2024-04-08",
       "end": "2024-04-18",
-      "source": "https://wikiwiki.jp/genshinwiki/%E3%83%A2%E3%83%95%E3%83%A2%E3%83%95%E3%81%AE%E5%9F%8E%E3%80%81%E3%81%AB%E3%82%83%E3%82%93%E5%86%92%E9%99%BA%EF%BC%81"
+      "source": "https://wikiwiki.jp/genshinwiki/%E3%83%A2%E3%83%95%E3%83%A2%E3%83%95%E3%81%AE%E5%9F%8E%E3%80%81%E3%81%AB%E3%82%83%E3%82%93%E5%86%92%E9%99%BA%EF%BC%81",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E3%83%A2%E3%83%95%E3%83%A2%E3%83%95%E3%81%AE%E5%9F%8E%E3%80%81%E3%81%AB%E3%82%83%E3%82%93%E5%86%92%E9%99%BA%EF%BC%81/::ref/%E3%83%A2%E3%83%95%E3%83%A2%E3%83%95%E3%81%AE%E5%9F%8E%E3%80%81%E3%81%AB%E3%82%83%E3%82%93%E5%86%92%E9%99%BA%EF%BC%81.webp.webp?rev=b091ff4d9815420070563457f58e0758&t=20240407222300",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E3%83%A2%E3%83%95%E3%83%A2%E3%83%95%E3%81%AE%E5%9F%8E%E3%80%81%E3%81%AB%E3%82%83%E3%82%93%E5%86%92%E9%99%BA%EF%BC%81",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-31-311",
@@ -3808,7 +4012,10 @@
       "period": "2024/04/01 11:00 ~ 2024/04/11 04:59",
       "start": "2024-04-01",
       "end": "2024-04-11",
-      "source": "https://wikiwiki.jp/genshinwiki/%E3%83%9D%E3%83%A8%E3%82%B3%E3%83%AD%E3%83%BB%E3%82%AF%E3%83%AD%E3%82%B9%E3%83%95%E3%82%A1%E3%82%A4%E3%82%A2"
+      "source": "https://wikiwiki.jp/genshinwiki/%E3%83%9D%E3%83%A8%E3%82%B3%E3%83%AD%E3%83%BB%E3%82%AF%E3%83%AD%E3%82%B9%E3%83%95%E3%82%A1%E3%82%A4%E3%82%A2",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E3%83%9D%E3%83%A8%E3%82%B3%E3%83%AD%E3%83%BB%E3%82%AF%E3%83%AD%E3%82%B9%E3%83%95%E3%82%A1%E3%82%A4%E3%82%A2/::ref/%E3%83%9D%E3%83%A8%E3%82%B3%E3%83%AD%E3%83%BB%E3%82%AF%E3%83%AD%E3%82%B9%E3%83%95%E3%82%A1%E3%82%A4%E3%82%A2.webp?rev=86387f2a83e0837b0ea33698bb4bf81b&t=20240401125815",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E3%83%9D%E3%83%A8%E3%82%B3%E3%83%AD%E3%83%BB%E3%82%AF%E3%83%AD%E3%82%B9%E3%83%95%E3%82%A1%E3%82%A4%E3%82%A2",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-31-312",
@@ -3830,7 +4037,10 @@
       "period": "2024/03/22 11:00 ~ 2024/04/03 04:59",
       "start": "2024-03-22",
       "end": "2024-04-03",
-      "source": "https://wikiwiki.jp/genshinwiki/%E9%9B%84%E5%BC%81%E3%81%AA%E3%83%95%E3%82%A7%E3%83%BC%E3%82%A4%E3%82%BA%E4%BD%9C%E7%94%A8"
+      "source": "https://wikiwiki.jp/genshinwiki/%E9%9B%84%E5%BC%81%E3%81%AA%E3%83%95%E3%82%A7%E3%83%BC%E3%82%A4%E3%82%BA%E4%BD%9C%E7%94%A8",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E9%9B%84%E5%BC%81%E3%81%AA%E3%83%95%E3%82%A7%E3%83%BC%E3%82%A4%E3%82%BA%E4%BD%9C%E7%94%A8/::ref/%E9%9B%84%E5%BC%81%E3%81%AA%E3%83%95%E3%82%A7%E3%83%BC%E3%82%A4%E3%82%BA%E4%BD%9C%E7%94%A8.webp?rev=2e6da50be60e9c0edda8335f4f603607&t=20240320180210",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E9%9B%84%E5%BC%81%E3%81%AA%E3%83%95%E3%82%A7%E3%83%BC%E3%82%A4%E3%82%BA%E4%BD%9C%E7%94%A8",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-31-314",
@@ -3854,7 +4064,10 @@
       "period": "2024/03/14 11:00 ~ 2024/04/01 04:59",
       "start": "2024-03-14",
       "end": "2024-04-01",
-      "source": "https://wikiwiki.jp/genshinwiki/%E5%B7%A7%E3%81%BF%E3%81%AA%E3%82%8B%E9%8C%AC%E9%87%91%E7%B5%8C%E5%96%B6"
+      "source": "https://wikiwiki.jp/genshinwiki/%E5%B7%A7%E3%81%BF%E3%81%AA%E3%82%8B%E9%8C%AC%E9%87%91%E7%B5%8C%E5%96%B6",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E5%B7%A7%E3%81%BF%E3%81%AA%E3%82%8B%E9%8C%AC%E9%87%91%E7%B5%8C%E5%96%B6/::ref/%E5%B7%A7%E3%81%BF%E3%81%AA%E3%82%8B%E9%8C%AC%E9%87%91%E7%B5%8C%E5%96%B6.webp.webp?rev=7de13f758f15571e43f1da5537713641&t=20240312200408",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E5%B7%A7%E3%81%BF%E3%81%AA%E3%82%8B%E9%8C%AC%E9%87%91%E7%B5%8C%E5%96%B6",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-31-316",
@@ -4066,7 +4279,10 @@
       "period": "2024/01/17 11:00 ~ 2024/01/29 04:59",
       "start": "2024-01-17",
       "end": "2024-01-29",
-      "source": "https://wikiwiki.jp/genshinwiki/%E8%8D%92%E7%80%A7%E7%85%8C%E3%80%85%E8%99%AB%E7%9B%B8%E6%92%B2%E5%A4%A7%E4%BF%AE%E8%A1%8C"
+      "source": "https://wikiwiki.jp/genshinwiki/%E8%8D%92%E7%80%A7%E7%85%8C%E3%80%85%E8%99%AB%E7%9B%B8%E6%92%B2%E5%A4%A7%E4%BF%AE%E8%A1%8C",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E8%8D%92%E7%80%A7%E7%85%8C%E3%80%85%E8%99%AB%E7%9B%B8%E6%92%B2%E5%A4%A7%E4%BF%AE%E8%A1%8C/::ref/%E8%8D%92%E7%80%A7%E7%85%8C%E3%80%85%E8%99%AB%E7%9B%B8%E6%92%B2%E5%A4%A7%E4%BF%AE%E8%A1%8C.webp.webp?rev=0490e84a10f460ae721ba97821a14ede&t=20240115203717",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E8%8D%92%E7%80%A7%E7%85%8C%E3%80%85%E8%99%AB%E7%9B%B8%E6%92%B2%E5%A4%A7%E4%BF%AE%E8%A1%8C",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-29-334",
@@ -4077,7 +4293,10 @@
       "period": "2024/01/10 11:00 ~ 2024/01/22 04:59",
       "start": "2024-01-10",
       "end": "2024-01-22",
-      "source": "https://wikiwiki.jp/genshinwiki/%E6%B7%B1%E5%BF%B5%E9%8B%AD%E6%B0%97%E3%81%AE%E6%97%8B%E8%88%9E"
+      "source": "https://wikiwiki.jp/genshinwiki/%E6%B7%B1%E5%BF%B5%E9%8B%AD%E6%B0%97%E3%81%AE%E6%97%8B%E8%88%9E",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E6%B7%B1%E5%BF%B5%E9%8B%AD%E6%B0%97%E3%81%AE%E6%97%8B%E8%88%9E/::ref/%E6%B7%B1%E5%BF%B5%E9%8B%AD%E6%B0%97%E3%81%AE%E6%97%8B%E8%88%9E.webp?rev=cc30d51cc2d3bd6f450120707958973d&t=20240110045230",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E6%B7%B1%E5%BF%B5%E9%8B%AD%E6%B0%97%E3%81%AE%E6%97%8B%E8%88%9E",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-29-335",
@@ -4132,7 +4351,10 @@
       "period": "2023/12/21 11:00 ~ 2024/01/08 04:59",
       "start": "2023-12-21",
       "end": "2024-01-08",
-      "source": "https://wikiwiki.jp/genshinwiki/%E8%96%94%E8%96%87%E3%81%A8%E9%8A%83%E5%A3%AB"
+      "source": "https://wikiwiki.jp/genshinwiki/%E8%96%94%E8%96%87%E3%81%A8%E9%8A%83%E5%A3%AB",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E8%96%94%E8%96%87%E3%81%A8%E9%8A%83%E5%A3%AB/::ref/%E8%96%94%E8%96%87%E3%81%A8%E9%8A%83%E5%A3%AB.webp?rev=aa2b3c30c4edc8f4f7210a25b6cbfc39&t=20231219193806",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E8%96%94%E8%96%87%E3%81%A8%E9%8A%83%E5%A3%AB",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-29-340",
@@ -4222,7 +4444,10 @@
       "period": "2023/11/23 11:00 ~ 2023/12/11 04:59",
       "start": "2023-11-23",
       "end": "2023-12-11",
-      "source": "https://wikiwiki.jp/genshinwiki/%E3%83%88%E3%83%AB%E3%82%AF%E3%82%B7%E3%83%BC%E3%81%AE%E4%B8%8D%E6%80%9D%E8%AD%B0%E3%81%AA%E5%86%92%E9%99%BA"
+      "source": "https://wikiwiki.jp/genshinwiki/%E3%83%88%E3%83%AB%E3%82%AF%E3%82%B7%E3%83%BC%E3%81%AE%E4%B8%8D%E6%80%9D%E8%AD%B0%E3%81%AA%E5%86%92%E9%99%BA",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E3%83%88%E3%83%AB%E3%82%AF%E3%82%B7%E3%83%BC%E3%81%AE%E4%B8%8D%E6%80%9D%E8%AD%B0%E3%81%AA%E5%86%92%E9%99%BA/::ref/%E3%83%88%E3%83%AB%E3%82%AF%E3%82%B7%E3%83%BC%E3%81%AE%E4%B8%8D%E6%80%9D%E8%AD%B0%E3%81%AA%E5%86%92%E9%99%BA.webp?rev=068629f054e5e00069a5e7eeb646335f&t=20231122182932",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E3%83%88%E3%83%AB%E3%82%AF%E3%82%B7%E3%83%BC%E3%81%AE%E4%B8%8D%E6%80%9D%E8%AD%B0%E3%81%AA%E5%86%92%E9%99%BA",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-28-348",
@@ -4334,7 +4559,10 @@
       "period": "2023/10/12 11:00 ~ 2023/10/30 04:59",
       "start": "2023-10-12",
       "end": "2023-10-30",
-      "source": "https://wikiwiki.jp/genshinwiki/%E6%B5%81%E3%82%8C%E3%82%86%E3%81%8F%E6%B0%B4%E3%81%AB%E8%A9%A9%E3%82%92%E7%B4%A1%E3%81%84%E3%81%A7"
+      "source": "https://wikiwiki.jp/genshinwiki/%E6%B5%81%E3%82%8C%E3%82%86%E3%81%8F%E6%B0%B4%E3%81%AB%E8%A9%A9%E3%82%92%E7%B4%A1%E3%81%84%E3%81%A7",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E6%B5%81%E3%82%8C%E3%82%86%E3%81%8F%E6%B0%B4%E3%81%AB%E8%A9%A9%E3%82%92%E7%B4%A1%E3%81%84%E3%81%A7/::ref/%E6%B5%81%E3%82%8C%E3%82%86%E3%81%8F%E6%B0%B4%E3%81%AB%E8%A9%A9%E3%82%92%E7%B4%A1%E3%81%84%E3%81%A7.jpg?rev=fc333988e1b2420ec76bb46cba61a141&t=20231018215900",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E6%B5%81%E3%82%8C%E3%82%86%E3%81%8F%E6%B0%B4%E3%81%AB%E8%A9%A9%E3%82%92%E7%B4%A1%E3%81%84%E3%81%A7",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-27-358",
@@ -4637,7 +4865,10 @@
       "period": "Ver.3.8期間中",
       "start": "2023-07-05",
       "end": null,
-      "source": "https://wikiwiki.jp/genshinwiki/%E6%B6%BC%E5%A4%8F%EF%BC%81%E6%A5%BD%E5%9C%92%EF%BC%9F%E5%A4%A7%E7%A7%98%E5%A2%83%EF%BC%81"
+      "source": "https://wikiwiki.jp/genshinwiki/%E6%B6%BC%E5%A4%8F%EF%BC%81%E6%A5%BD%E5%9C%92%EF%BC%9F%E5%A4%A7%E7%A7%98%E5%A2%83%EF%BC%81",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E6%B6%BC%E5%A4%8F%EF%BC%81%E6%A5%BD%E5%9C%92%EF%BC%9F%E5%A4%A7%E7%A7%98%E5%A2%83%EF%BC%81/::ref/%E6%B6%BC%E5%A4%8F%EF%BC%81%E6%A5%BD%E5%9C%92%EF%BC%9F%E5%A4%A7%E7%A7%98%E5%A2%83%EF%BC%81_0.jpg.webp?rev=62fd61bf84cbf85050c3f44784214970&t=20230705142131",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E6%B6%BC%E5%A4%8F%EF%BC%81%E6%A5%BD%E5%9C%92%EF%BC%9F%E5%A4%A7%E7%A7%98%E5%A2%83%EF%BC%81",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-25-385",
@@ -4714,7 +4945,10 @@
       "period": "2023/05/25 11:00 ~ 2023/06/19 04:59",
       "start": "2023-05-25",
       "end": "2023-06-19",
-      "source": "https://wikiwiki.jp/genshinwiki/%E6%B1%BA%E9%97%98%EF%BC%81%E5%8F%AC%E5%96%9A%E3%81%AE%E9%A0%82%EF%BC%81"
+      "source": "https://wikiwiki.jp/genshinwiki/%E6%B1%BA%E9%97%98%EF%BC%81%E5%8F%AC%E5%96%9A%E3%81%AE%E9%A0%82%EF%BC%81",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E6%B1%BA%E9%97%98%EF%BC%81%E5%8F%AC%E5%96%9A%E3%81%AE%E9%A0%82%EF%BC%81/::ref/%E6%B1%BA%E9%97%98%EF%BC%81%E5%8F%AC%E5%96%9A%E3%81%AE%E9%A0%82%EF%BC%81.webp.webp?rev=777a8ddfa3ea3858df24768056af85f4&t=20230524192033",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E6%B1%BA%E9%97%98%EF%BC%81%E5%8F%AC%E5%96%9A%E3%81%AE%E9%A0%82%EF%BC%81",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-24-392",
@@ -4802,7 +5036,10 @@
       "period": "2023/04/27 11:00 ~ 2023/05/15 04:59",
       "start": "2023-04-27",
       "end": "2023-05-15",
-      "source": "https://wikiwiki.jp/genshinwiki/%E7%9B%9B%E5%85%B8%E3%81%A8%E6%85%A7%E6%A5%AD"
+      "source": "https://wikiwiki.jp/genshinwiki/%E7%9B%9B%E5%85%B8%E3%81%A8%E6%85%A7%E6%A5%AD",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E7%9B%9B%E5%85%B8%E3%81%A8%E6%85%A7%E6%A5%AD/::ref/%E7%9B%9B%E5%85%B8%E3%81%A8%E6%85%A7%E6%A5%AD.jpg.webp?rev=283d17fcb6a5ee6b5c137cf5ca68fa80&t=20230427121034",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E7%9B%9B%E5%85%B8%E3%81%A8%E6%85%A7%E6%A5%AD",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-23-400",
@@ -4934,7 +5171,10 @@
       "period": "2023/03/03 11:00 ~ 2023/03/20 04:59",
       "start": "2023-03-03",
       "end": "2023-03-20",
-      "source": "https://wikiwiki.jp/genshinwiki/%E9%A2%A8%E8%8A%B1%E3%81%AE%E5%90%90%E6%81%AF"
+      "source": "https://wikiwiki.jp/genshinwiki/%E9%A2%A8%E8%8A%B1%E3%81%AE%E5%90%90%E6%81%AF",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E9%A2%A8%E8%8A%B1%E3%81%AE%E5%90%90%E6%81%AF/::ref/%E9%A2%A8%E8%8A%B1%E3%81%AE%E5%90%90%E6%81%AF.jpg?rev=b67c7999a88b3fdbd2498ca3f21d6421&t=20230303045112",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E9%A2%A8%E8%8A%B1%E3%81%AE%E5%90%90%E6%81%AF",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-22-412",
@@ -5066,7 +5306,10 @@
       "period": "2023/01/19 11:00 ~ 2023/02/06 04:59",
       "start": "2023-01-19",
       "end": "2023-02-06",
-      "source": "https://wikiwiki.jp/genshinwiki/%E8%8F%AF%E8%88%9E%E3%81%86%E5%A4%9C%E3%81%AE%E6%97%8B%E5%BE%8B"
+      "source": "https://wikiwiki.jp/genshinwiki/%E8%8F%AF%E8%88%9E%E3%81%86%E5%A4%9C%E3%81%AE%E6%97%8B%E5%BE%8B",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E8%8F%AF%E8%88%9E%E3%81%86%E5%A4%9C%E3%81%AE%E6%97%8B%E5%BE%8B/::ref/%E8%8F%AF%E8%88%9E%E3%81%86%E5%A4%9C%E3%81%AE%E6%97%8B%E5%BE%8B.webp.webp?rev=8453350ca23f7836d9795232bb4352ff&t=20230119075644",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E8%8F%AF%E8%88%9E%E3%81%86%E5%A4%9C%E3%81%AE%E6%97%8B%E5%BE%8B",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-21-424",
@@ -5187,7 +5430,10 @@
       "period": "2022/12/15 11:00 ～ 2023/01/02 04:59",
       "start": "2022-12-15",
       "end": "2023-01-02",
-      "source": "https://wikiwiki.jp/genshinwiki/%E7%A7%8B%E6%B4%A5%E3%83%8E%E5%A4%9C%E6%A3%AE%E8%82%9D%E8%A9%A6%E3%81%97%E5%A4%A7%E4%BC%9A"
+      "source": "https://wikiwiki.jp/genshinwiki/%E7%A7%8B%E6%B4%A5%E3%83%8E%E5%A4%9C%E6%A3%AE%E8%82%9D%E8%A9%A6%E3%81%97%E5%A4%A7%E4%BC%9A",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E7%A7%8B%E6%B4%A5%E3%83%8E%E5%A4%9C%E6%A3%AE%E8%82%9D%E8%A9%A6%E3%81%97%E5%A4%A7%E4%BC%9A/::ref/%E7%A7%8B%E6%B4%A5%E3%83%8E%E5%A4%9C%E6%A3%AE%E8%82%9D%E8%A9%A6%E3%81%97%E5%A4%A7%E4%BC%9A.webp.webp?rev=12ca336fb4875348600579195fc0bc5b&t=20221213202122",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E7%A7%8B%E6%B4%A5%E3%83%8E%E5%A4%9C%E6%A3%AE%E8%82%9D%E8%A9%A6%E3%81%97%E5%A4%A7%E4%BC%9A",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-20-435",
@@ -5429,7 +5675,10 @@
       "period": "2022/09/29 11:00 ～ 2022/10/17 04:59",
       "start": "2022-09-29",
       "end": "2022-10-17",
-      "source": "https://wikiwiki.jp/genshinwiki/%E6%9D%AF%E3%81%AE%E4%B8%AD%E3%81%AE%E3%83%90%E3%83%A9%E3%83%83%E3%83%89"
+      "source": "https://wikiwiki.jp/genshinwiki/%E6%9D%AF%E3%81%AE%E4%B8%AD%E3%81%AE%E3%83%90%E3%83%A9%E3%83%83%E3%83%89",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E6%9D%AF%E3%81%AE%E4%B8%AD%E3%81%AE%E3%83%90%E3%83%A9%E3%83%83%E3%83%89/::ref/%E6%9D%AF%E3%81%AE%E4%B8%AD%E3%81%AE%E3%83%90%E3%83%A9%E3%83%83%E3%83%89.jpg.webp?rev=71b7315d06a30bb6aa8377d4d26f0db0&t=20221003155047",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E6%9D%AF%E3%81%AE%E4%B8%AD%E3%81%AE%E3%83%90%E3%83%A9%E3%83%83%E3%83%89",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-18-457",
@@ -5694,7 +5943,10 @@
       "period": "2022/07/15 11:00 ～ Ver2.8期間中",
       "start": "2022-07-15",
       "end": "2022-07-15",
-      "source": "https://wikiwiki.jp/genshinwiki/%E3%82%B5%E3%83%9E%E3%83%BC%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%AA%E3%83%87%E3%83%83%E3%82%BB%E3%82%A4"
+      "source": "https://wikiwiki.jp/genshinwiki/%E3%82%B5%E3%83%9E%E3%83%BC%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%AA%E3%83%87%E3%83%83%E3%82%BB%E3%82%A4",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E3%82%B5%E3%83%9E%E3%83%BC%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%AA%E3%83%87%E3%83%83%E3%82%BB%E3%82%A4/::ref/%E3%82%B5%E3%83%9E%E3%83%BC%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%AA%E3%83%87%E3%83%83%E3%82%BB%E3%82%A4.jpg.webp?rev=5acbcada78b9573d9f737320b6999b26&t=20220714000057",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E3%82%B5%E3%83%9E%E3%83%BC%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%AA%E3%83%87%E3%83%83%E3%82%BB%E3%82%A4",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-16-480",
@@ -5932,7 +6184,10 @@
       "period": "2022/04/07 11:00 ～ 2022/04/25 04:59",
       "start": "2022-04-07",
       "end": "2022-04-25",
-      "source": "https://wikiwiki.jp/genshinwiki/%E8%8F%AF%E3%82%84%E3%81%90%E7%B4%AB%E8%8B%91%E3%81%AE%E5%BA%AD"
+      "source": "https://wikiwiki.jp/genshinwiki/%E8%8F%AF%E3%82%84%E3%81%90%E7%B4%AB%E8%8B%91%E3%81%AE%E5%BA%AD",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E8%8F%AF%E3%82%84%E3%81%90%E7%B4%AB%E8%8B%91%E3%81%AE%E5%BA%AD/::ref/%E8%8F%AF%E3%82%84%E3%81%90%E7%B4%AB%E8%8B%91%E3%81%AE%E5%BA%AD_2.jpg?rev=4e7a165fac75464853591ab26dd81c0d&t=20220407003610",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E8%8F%AF%E3%82%84%E3%81%90%E7%B4%AB%E8%8B%91%E3%81%AE%E5%BA%AD",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-14-500",
@@ -6106,7 +6361,10 @@
       "period": "2022/01/25 11:00 ～ 2022/02/12 04:59",
       "start": "2022-01-25",
       "end": "2022-02-12",
-      "source": "https://wikiwiki.jp/genshinwiki/%E8%8F%AF%E3%80%85%E3%81%97%E3%81%8D%E6%B5%81%E5%B9%B4"
+      "source": "https://wikiwiki.jp/genshinwiki/%E8%8F%AF%E3%80%85%E3%81%97%E3%81%8D%E6%B5%81%E5%B9%B4",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E8%8F%AF%E3%80%85%E3%81%97%E3%81%8D%E6%B5%81%E5%B9%B4/::ref/%E8%8F%AF%E3%80%85%E3%81%97%E3%81%8D%E6%B5%81%E5%B9%B4.jpg?rev=9b5096b01d1585379aed035fe5f144ab&t=20220124133542",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E8%8F%AF%E3%80%85%E3%81%97%E3%81%8D%E6%B5%81%E5%B9%B4",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-12-514",
@@ -6472,7 +6730,10 @@
       "period": "2021/09/27 11:00 ～ 2021/10/11 04:59",
       "start": "2021-09-27",
       "end": "2021-10-11",
-      "source": "https://wikiwiki.jp/genshinwiki/%E9%9F%B6%E5%85%89%E6%92%AB%E6%9C%88"
+      "source": "https://wikiwiki.jp/genshinwiki/%E9%9F%B6%E5%85%89%E6%92%AB%E6%9C%88",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E9%9F%B6%E5%85%89%E6%92%AB%E6%9C%88/::ref/%E9%9F%B6%E5%85%89%E6%92%AB%E6%9C%88.jpg.webp?rev=2c215eebeda9b5bb3ba068f5b0133084&t=20210925223509",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E9%9F%B6%E5%85%89%E6%92%AB%E6%9C%88",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-9-544",
@@ -6884,7 +7145,10 @@
       "period": "2021/03/19 11:00 ～ 2021/04/05 04:59",
       "start": "2021-03-19",
       "end": "2021-04-05",
-      "source": "https://wikiwiki.jp/genshinwiki/%E9%A2%A8%E8%8A%B1%E3%81%AE%E6%8B%9B%E5%BE%85"
+      "source": "https://wikiwiki.jp/genshinwiki/%E9%A2%A8%E8%8A%B1%E3%81%AE%E6%8B%9B%E5%BE%85",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E9%A2%A8%E8%8A%B1%E3%81%AE%E6%8B%9B%E5%BE%85/::ref/2021031714552356519.jpg.webp?rev=4f3a800a89029db149f40ca91ff6b913&t=20210402141420",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E9%A2%A8%E8%8A%B1%E3%81%AE%E6%8B%9B%E5%BE%85",
+      "bannerKind": "イベントタイトル画像"
     },
     {
       "id": "ev-5-580",
@@ -7115,7 +7379,10 @@
       "period": "2020/11/16 11:00 ～ 11/29 04:59",
       "start": "2020-11-16",
       "end": "2020-11-29",
-      "source": "https://wikiwiki.jp/genshinwiki/%E5%B8%B0%E3%82%89%E3%81%AC%E7%86%84%E6%98%9F"
+      "source": "https://wikiwiki.jp/genshinwiki/%E5%B8%B0%E3%82%89%E3%81%AC%E7%86%84%E6%98%9F",
+      "banner": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E5%B8%B0%E3%82%89%E3%81%AC%E7%86%84%E6%98%9F/::ref/%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B.png.webp?rev=befc2d1d2197b56e60efcf914bdab59a&t=20201205000713",
+      "bannerSource": "https://wikiwiki.jp/genshinwiki/%E5%B8%B0%E3%82%89%E3%81%AC%E7%86%84%E6%98%9F",
+      "bannerKind": "告知画像"
     },
     {
       "id": "ev-2-601",

@@ -1,5 +1,6 @@
 (() => {
   const labs = [
+    ["voices.html", "VOICE LAB", "フリーナのボイス資料", "♪"],
     ["npcs.html", "NPC図鑑", "未プレイアブル人物", "✦"],
     ["wish.html", "GACHA LAB", "祈願を試す", "✧"],
     ["party.html", "PARTY LAB", "編成と育成", "◇"],
@@ -32,6 +33,7 @@
         ["world.html", "WORLD LAB"],
         ["relation.html", "RELATION LAB"],
         ["media.html", "公式映像室"],
+        ["voices.html", "VOICE LAB"],
       ],
     ],
     [

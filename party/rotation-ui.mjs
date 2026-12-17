@@ -6,12 +6,13 @@ import {
   maxSteps,
   maxGroups,
   comparisonTeam,
+  nationalExample,
   planOf,
   simulate,
   step,
   usable,
   lengthOf,
-} from "./rotation.mjs?v=0.22";
+} from "./rotation.mjs?v=0.23";
 const seconds = (v) => (v == null ? "未収録" : v + "秒");
 const val = (n) => (n == null ? "—" : Math.round(n).toLocaleString("ja-JP"));
 export const outline = (plan) =>
@@ -90,6 +91,7 @@ export function rotationEditor(
     const toolbar =
       '<div class="line"><h2>スキル回し</h2><div class="row"><button data-rot="sample">順番の例を作る</button>' +
       (r ? '<button data-rot="clear">消去</button>' : "") +
+      (nationalExample(p)?'<button data-rot="national">雷電ナショナル参考ローテ</button>':"") +
       "</div></div>";
     const picker =
       '<div class="rt-pick">' +
@@ -158,7 +160,7 @@ export function rotationEditor(
         '" step="0.001" aria-label="経過時間"><output id="rt-now"></output></div><div id="rt-live"></div>' +
         '<label class="rt-check"><input type="checkbox" data-field="auto" ' +
         (plan.auto ? "checked" : "") +
-        "> 効果時間を一撃の試算に反映</label><small>ベネット・夜蘭・鍾離・フリーナ・先行収録のアナスターシャ・旧貴族4に対応。その他は育成で設定。</small></div>";
+        "> 効果時間を一撃の試算に反映</label><label class=\"rt-check\"><input type=\"checkbox\" data-field=\"autoHits\" "+(plan.autoHits?"checked":"")+"> 未設定の攻撃を自動推定</label><small>ベネット・夜蘭・鍾離・フリーナ・先行収録のアナスターシャ・旧貴族4に対応。その他は育成で設定。</small></div>";
       const queue =
         '<div class="panel rt-list"><h3>行動順</h3><div class="rt-scroll">' +
         rows
@@ -306,14 +308,16 @@ export function rotationEditor(
     if(d.bare.length) messages.push("武器未設定："+d.bare.join("・"));
     if(d.unbuilt.length) messages.push("育成未設定："+d.unbuilt.join("・"));
     if(d.failures) messages.push("CT・入力・倍率に要確認の行動："+d.failures+"件");
-    if(d.configured<d.actions) messages.push("未設定の行動があります。全行動でヒットを登録、またはダメージなしを指定してください。");
-    return '<div class="panel rt-dmg-summary"><div class="line"><h3>1ローテーション火力</h3><small>入力したヒットの参考値</small></div><div class="rt-dmg-metrics"><div><small>'+ (show?"登録ヒット総ダメージ":"集計済みの部分ダメージ") +'</small><strong>'+val(d.hits.length?d.total:null)+'</strong></div><div><small>参考DPS（1周）</small><strong>'+val(d.dps)+'</strong></div><div><small>CT待機込み参考DPS</small><strong>'+val(d.cycleDps)+'</strong></div><div><small>設定済み行動 / 登録ヒット</small><strong>'+d.configured+'/'+d.actions+' ／ '+d.hits.length+'</strong></div></div>'+
+    if(d.configured<d.actions) messages.push("未設定・要確認の行動があります。部分DPSを表示し、全体DPSは保留します。");
+    if(d.autoCount) messages.push("自動候補 "+d.autoCount+"行動 ／ 要確認 "+d.reviewCount+"行動。全命中・時刻近似のシナリオです。");
+    return '<div class="panel rt-dmg-summary"><div class="line"><h3>1ローテーション火力</h3><small>入力したヒットの参考値</small></div><div class="rt-dmg-metrics"><div><small>'+ (show?"登録ヒット総ダメージ":"集計済みの部分ダメージ") +'</small><strong>'+val(d.hits.length?d.total:null)+'</strong></div><div><small>参考DPS（1周）</small><strong>'+val(d.dps)+'</strong>'+(d.dps===null&&d.partialDps!==null?'<small>集計分DPS '+val(d.partialDps)+'</small>':"")+'</div><div><small>CT待機込み参考DPS</small><strong>'+val(d.cycleDps)+'</strong></div><div><small>設定済み行動 / 登録ヒット</small><strong>'+d.configured+'/'+d.actions+' ／ '+d.hits.length+'</strong></div></div>'+
       messages.map(m=>'<p class="warn">'+esc(m)+'</p>').join("")+
-      '<small>単体・会心期待値。入力した命中時刻と回数のみ。比較用装備のサブステータスは0。エネルギー、付着、反応発生数、スナップショット、実際の攻撃回数は未自動化。</small>'+
+      '<small>単体・会心期待値。登録または自動推定した命中を集計。比較用装備のサブステータスは0。エネルギー、元素付着・反応発生数、スナップショット、未対応追撃は未自動化。</small>'+
       (d.total>0?'<div class="rt-dmg-bars">'+d.members.map(m=>'<div><div class="line"><b>'+esc(m.name)+'</b><span>'+val(m.total)+' ／ '+(100*m.total/d.total).toFixed(1)+'%</span></div><div class="rt-dmg-bar"><i style="width:'+100*m.total/d.total+'%"></i></div></div>').join("")+'</div>':"")+'</div>';
   }
   function groups(r) {
     const gs=r.s.events;
+    const suggestion=r.proposal;
     const opts=r.meta.hits.map(h=>[h.id,h.name]);
     const html=(gs||[]).map((g,i)=>{
       const k="event-"+i+"-";
@@ -325,8 +329,9 @@ export function rotationEditor(
         select(k+"reaction","反応（手動）",[["","なし"],["蒸発","蒸発"],["溶解","溶解"],["草激化","草激化"],["超激化","超激化"]],g.reaction)+'</div>';
     }).join("");
     return '<div class="rt-dmg-editor"><h3>ローテーションに加えるヒット</h3><small>発動後の秒数は次の行動を越えても可。命中回数・間隔を実際の回しに合わせて入力。倍率の異なる攻撃は別々に登録します。</small>'+
+      (suggestion?'<div class="rt-group-note"><p><small>'+esc(suggestion.note)+'</small></p><small>候補 '+suggestion.groups.reduce((n,g)=>n+g.count,0)+'ヒット'+(suggestion.review?' ／ 要確認':'')+'</small><button data-rot="accept-proposal">候補を手動欄にコピー</button></div>':"")+
       html+'<div class="row"><button data-rot="event-add" '+(!opts.length||(gs||[]).length>=maxGroups?"disabled":"")+'>＋ ヒット登録</button><button data-rot="event-none">ダメージなし</button><button data-rot="event-clear">未設定に戻す</button></div>'+
-      '<div class="rt-group-note"><small>'+(gs===undefined?"未設定":gs.length===0?"ダメージなしを指定済み":"この行動の登録ダメージ："+val(r.eventDamage))+'</small>'+ (r.eventIssues||[]).map(m=>'<p class="warn">'+esc(m)+'</p>').join("")+'</div></div>';
+      '<div class="rt-group-note"><small>'+(gs===undefined?(r.generated?"自動集計："+val(r.eventDamage):"未設定"):gs.length===0?"ダメージなしを指定済み":"この行動の登録ダメージ："+val(r.eventDamage))+'</small>'+ (r.eventIssues||[]).map(m=>'<p class="warn">'+esc(m)+'</p>').join("")+'</div></div>';
   }
   function inspector(r, team, p) {
     const { x, s, meta, hit, result: calc } = r;
@@ -556,6 +561,7 @@ export function rotationEditor(
       const group=k.match(/^event-(\d+)-(hit|reaction)$/);
       if (group) s.events[+group[1]][group[2]]=el.value;
       else if (k === "auto") draft.auto = el.checked;
+      else if(k==="autoHits")draft.autoHits=el.checked;
       else if (k === "key" || k === "act")
         steps[selected] = step(
           k === "key" ? el.value : s.key,
@@ -596,6 +602,10 @@ export function rotationEditor(
       }, 100);
       return;
     }
+    if(rot==="national"){
+      if(plan.steps.length&&!confirm("現在の回しを参考ローテーションで置き換えますか？"))return;
+      reset(nationalExample(members()));render();return;
+    }
     if (rot === "clear" || rot === "sample") {
       if (
         plan.steps.length &&
@@ -613,6 +623,9 @@ export function rotationEditor(
     }
     edit((draft, steps) => {
       const r = result.rows[selected];
+      if(rot==="accept-proposal"&&r.proposal){
+        steps[selected].events=r.proposal.groups.map(g=>({...g}));
+      }
       if (rot === "event-add") {
         const hit=r.hit||r.meta?.hits[0];
         if(!hit) throw Error("倍率が未収録です。");

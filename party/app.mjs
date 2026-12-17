@@ -1,20 +1,20 @@
-import { rotationEditor, outline } from "./rotation-ui.mjs?v=0.22";
+import { rotationEditor, outline } from "./rotation-ui.mjs?v=0.23";
 import {
   prepare,
   openEditor,
   results,
   resonance,
-} from "./workbench.mjs?v=0.22";
+} from "./workbench.mjs?v=0.23";
 import {
   profiles,
   elements,
   roleNames,
   decode,
   conversions,
-} from "./profiles.mjs?v=0.22";
-import { inspect, reactions, names } from "./rules.mjs?v=0.22";
-import { roll, modes, suggest } from "./planner.mjs?v=0.22";
-import { collection, pack, unpack } from "./storage.mjs?v=0.22";
+} from "./profiles.mjs?v=0.23";
+import { inspect, reactions, names } from "./rules.mjs?v=0.23";
+import { roll, modes, suggest } from "./planner.mjs?v=0.23";
+import { collection, pack, unpack } from "./storage.mjs?v=0.23";
 const $ = (id) => document.getElementById(id);
 const esc = (s) =>
   String(s).replace(
@@ -42,7 +42,7 @@ const options = (obj, first) =>
     .join("");
 const dict = (arr) => Object.fromEntries([...arr].map((k) => [k, k]));
 const load = async (path) => {
-  const r = await fetch(path + "?v=0.22", { cache: "no-cache" });
+  const r = await fetch(path + "?v=0.23", { cache: "no-cache" });
   if (!r.ok) throw Error(path);
   return r.json();
 };
@@ -532,7 +532,7 @@ function detail(x) {
     (items.length ? "" : "詳細未収録・読込前") +
     '<p><a href="character.html?id=' +
     x.id +
-    '&v=0.22" target="_blank" rel="noopener">図鑑を別タブで開く</a></p></details>'
+    '&v=0.23" target="_blank" rel="noopener">図鑑を別タブで開く</a></p></details>'
   );
 }
 function choose() {

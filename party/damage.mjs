@@ -199,7 +199,8 @@ export function attacks(x, ts) {
               : "";
           if (term.includes("×"))
             suffix += "（" + term.split("×")[1] + "回中の1回）";
-          list.push({ id, name: label + suffix, kind, type, terms, index: i });
+          const multiplicity=term.match(/×(\d+)$/);
+          list.push({ id, name: label + suffix, kind, type, terms, index: i, sourceLabel:label, sourceRow:j, alternative:expr.includes("/"), multiplicity:multiplicity?Number(multiplicity[1]):1 });
         }
       }
     });

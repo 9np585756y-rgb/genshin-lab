@@ -2,12 +2,13 @@ import { preview } from "./preview.mjs?v=0.20";
 // Time is kept in seconds to 3 decimal places. Effects use half-open intervals.
 // Cooldown sources: https://library.keqingmains.com/combat-mechanics/cooldowns
 import { defaults, resonanceKeys, sanitize, pieces } from "./build.mjs?v=0.20";
-import { talents, attacks, buildStats, four } from "./damage.mjs?v=0.20";
+import { talents, attacks, buildStats, four } from "./damage.mjs?v=0.23";
 import { energy } from "./weapons.mjs?v=0.20";
+import { autoHitPlan } from "./auto-hits.mjs?v=0.23";
 
 export const actions = { N: "通常系", E: "スキル", Q: "爆発", W: "待機" };
 export const maxSteps = 48;
-export const maxGroups = 8;
+export const maxGroups = 32;
 export const maxEvents = 600;
 const eventReactions = ["", "蒸発", "溶解", "草激化", "超激化"];
 export const fresh = () => ({ auto: true, steps: [] });
@@ -31,6 +32,7 @@ export function planOf(plan, p) {
   };
   if (
     typeof plan?.auto !== "boolean" ||
+    (plan.autoHits !== undefined && typeof plan.autoHits !== "boolean") ||
     !Array.isArray(plan.steps) ||
     plan.steps.length > maxSteps
   )
@@ -69,7 +71,7 @@ export function planOf(plan, p) {
     const { key, act, span, hit, mode, cd, duration, field } = s;
     return { key, act, span, hit, mode, cd, duration, field, ...(s.release === undefined ? {} : { release: s.release }), ...(events === undefined ? {} : {events}) };
   });
-  return { auto: plan.auto, steps };
+  return { auto: plan.auto, steps, ...(plan.autoHits===undefined?{}:{autoHits:plan.autoHits}) };
 }
 // Compare against a transparent equipment baseline: actual catalogue items and
 // Lv20 artifact main stats, never guessed substats or guaranteed energy.
@@ -169,6 +171,19 @@ function repeatCharges(rows,length,pools) {
 const idx = { N: 0, E: 1, Q: 2 };
 export const lengthOf = (steps) => round(steps.reduce((a, s) => a + s.span, 0));
 export const usable = (p) => p.filter((x) => x && !x.special);
+export function nationalExample(p) {
+  const get=n=>usable(p).find(x=>x.n===n);
+  if(![52,23,25,32].every(n=>get(n)))return null;
+  const s=(n,a,span)=>step(get(n).key,a,span);
+  const q=s(52,"Q",8);
+  // Explicit 20s example, not an optimized or measured combo: 2N3C + N3.
+  q.events=[{hit:"3-0-0",count:1,offset:.7,interval:0,reaction:""}];
+  for(const start of [1.4,3.6,5.8]){
+    for(const [i,t] of [[3,0],[4,.4],[5,.8]])q.events.push({hit:"3-"+i+"-0",count:1,offset:round(start+t),interval:0,reaction:""});
+    if(start<5)for(const id of ["3-8-0","3-8-1"])q.events.push({hit:id,count:1,offset:round(start+1.2),interval:0,reaction:""});
+  }
+  return {auto:true,autoHits:true,steps:[s(52,"E",1),s(25,"Q",2),s(25,"E",1.5),s(32,"Q",1.5),s(32,"E",1),s(23,"Q",2),s(23,"E",1),q,step("","W",2)]};
+}
 export function example(p) {
   const team = usable(p);
   const main = team.find((x) => x.roles.includes("main")) || team[0];
@@ -306,9 +321,18 @@ function sample(db, p, x, b, s, hit, active, auto, now, eventConfig = null) {
 }
 // Explicit hit events: no guessed hit counts, automatic aura, snapshots or energy.
 function rotationDamage(db, p, plan, rows, effects, length, extra) {
-  const hits=[], members=new Map(), issues=[], configured=rows.filter(r=>r.x && r.s.events!==undefined).length;
+  const proposals=autoHitPlan(rows,length);
+  const hits=[], members=new Map(), issues=[];
   const actions=rows.filter(r=>r.x);
-  const totalRequested=actions.reduce((n,r)=>n+(r.s.events||[]).reduce((a,g)=>a+g.count,0),0);
+  for(const r of actions){
+    r.proposal=proposals.get(r.i);
+    r.generated=plan.autoHits&&r.s.events===undefined?r.proposal:null;
+    r.eventGroups=r.s.events??r.generated?.groups;
+  }
+  const configured=actions.filter(r=>r.eventGroups!==undefined&&!r.generated?.review).length;
+  const autoCount=actions.filter(r=>r.generated).length;
+  const reviewCount=actions.filter(r=>r.generated?.review).length;
+  const totalRequested=actions.reduce((n,r)=>n+(r.eventGroups||[]).reduce((a,g)=>a+g.count,0),0);
   const builds=p.filter(x=>x&&!x.special);
   const bare=builds.filter(x=>!db.weapons.some(w=>w.id===x.build?.weapon&&w.type===x.weapon&&db.weaponStats.items[w.id])).map(x=>x.name);
   const unbuilt=builds.filter(x=>!x.build).map(x=>x.name);
@@ -318,10 +342,10 @@ function rotationDamage(db, p, plan, rows, effects, length, extra) {
   for (const r of actions) {
     r.eventDamage=0;
     r.eventIssues=[];
-    if (r.s.events===undefined) continue;
+    if (r.eventGroups===undefined) continue;
     if (r.delay || r.condition || r.unknown) {r.eventIssues.push("行動条件・CTを確認してください。");continue;}
     if (totalRequested>maxEvents) continue;
-    for (const g of r.s.events) {
+    for (const g of r.eventGroups) {
       const hit=r.meta.hits.find(h=>h.id===g.hit);
       if (!hit) {r.eventIssues.push("指定した倍率は未収録です。");continue;}
       if (hit.reaction && g.reaction) {r.eventIssues.push("専用反応の一撃に別の反応は指定できません。");continue;}
@@ -349,7 +373,7 @@ function rotationDamage(db, p, plan, rows, effects, length, extra) {
   const total=hits.reduce((a,h)=>a+h.value,0);
   const failures=actions.filter(r=>r.delay||r.condition||r.unknown||r.eventIssues.length).length;
   const complete=actions.length>0 && configured===actions.length && !issues.length && !failures && hits.length>0;
-  return {total,hits:hits.sort((a,b)=>a.time-b.time||a.row-b.row),members:[...members.values()].sort((a,b)=>b.total-a.total),configured,actions:actions.length,issues,bare,unbuilt,failures,complete,dps:complete&&length>0?total/length:null,cycleDps:complete&&length+extra>0?total/(length+extra):null};
+  return {total,autoCount,reviewCount,partialDps:hits.length&&length>0?total/length:null,hits:hits.sort((a,b)=>a.time-b.time||a.row-b.row),members:[...members.values()].sort((a,b)=>b.total-a.total),configured,actions:actions.length,issues,bare,unbuilt,failures,complete,dps:complete&&length>0?total/length:null,cycleDps:complete&&length+extra>0?total/(length+extra):null};
 }
 export function simulate(db, p, plan) {
   const table = catalog(db, p),

@@ -98,3 +98,9 @@ GitHub Actions で全6個のNode.jsテストとChromiumによる画面幅320・7
 「比較用装備を一括設定」は図鑑登録の最初のおすすめビルドから★4優先・R1・武器最大レベル、対応する聖遺物セットとLv20メインステータスだけを採用し、既存育成を上書きしません。サブステータス、武器効果の条件、元素チャージの必要値は自動推定しません。未収録の装備や未対応メインステータスは空欄。これは実際の所持装備ではありません。
 
 比較用の自動装備では、所持数が不明なため既存装備も含め同じ武器を別キャラへ重複割当しません（実際に複数本所持している場合は手動設定可能）。
+
+## Ver.0.23 — 自動ヒット候補
+
+全収録キャラの天賦倍率から選択した行の複数倍率と明示された×回数を展開。スラッシュ区分、特殊反応や未確認の継続攻撃は候補に留め、未確定の行動があれば部分DPSを表示します。個別モデルは香菱、行秋、夜蘭、雷電将軍、神里綾華、ヌヴィレット、フィッシュル、ナヒーダなど。通常攻撃連携は登録された通常系命中時刻をトリガーの近似に使用し、同時刻の多段は1回の機会とします。連鎖追撃・長い通常攻撃の追加波、敵付着、エネルギー、スナップショット、特殊凸、攻撃の当たり判定は未自動化。時間は近似、全命中の単体シナリオであり実測・gcsim相当ではありません。自動候補は再計算され、手動設定は優先されます。雷電ナショナルの参考回しは20秒の編集用シナリオ（雷電の爆発内攻撃を明示登録）。
+
+参照：[香菱](https://library.keqingmains.com/characters/pyro/xiangling)、[行秋](https://library.keqingmains.com/characters/hydro/xingqiu)、[夜蘭](https://library.keqingmains.com/characters/hydro/yelan)、[雷電](https://library.keqingmains.com/raiden/)、[綾華](https://library.keqingmains.com/kamisato-ayaka/)、[ヌヴィレット](https://library.keqingmains.com/characters/hydro/neuvillette)、[フィッシュル](https://library.keqingmains.com/fischl/)。

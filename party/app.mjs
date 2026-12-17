@@ -4,7 +4,8 @@ import {
   openEditor,
   results,
   resonance,
-} from "./workbench.mjs?v=0.27";
+  slotGear,
+} from "./workbench.mjs?v=0.28";
 import {
   profiles,
   elements,
@@ -229,7 +230,7 @@ function slot(x, i) {
       : '<button class="setup" data-build="' +
         i +
         '">' +
-        (x.build ? "育成 Lv." + x.build.level : "育成") +
+        (x.build ? "育成 Lv." + x.build.level : "育成を設定") + slotGear(x) +
         "</button>") +
     '<div class="ops"><button data-move="' +
     i +

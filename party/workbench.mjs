@@ -153,6 +153,35 @@ export function resonance(p, colors) {
     "</div>"
   );
 }
+function gearThumb(icon, rarity=0) {
+  const url=icon?.url || "";
+  return '<span class="gear-frame gear-r'+(Number(rarity)||0)+'" aria-hidden="true"><span class="gear-placeholder">◇</span>'+
+    (url?'<img class="gear-art" loading="lazy" decoding="async" alt="" data-gear-url="'+esc(url)+'" data-gear-fallback="'+esc(icon.fallback||"")+'" src="'+esc(url)+'">':"")+'</span>';
+}
+if(typeof document!=="undefined")document.addEventListener("error",e=>{
+  const img=e.target;
+  if(!img?.matches?.("img[data-gear-url]"))return;
+  const urls=window.LabImages?.candidates(img.dataset.gearUrl,img.dataset.gearFallback)||[img.dataset.gearUrl,img.dataset.gearFallback].filter(Boolean);
+  const next=Number(img.dataset.gearAttempt||0)+1;
+  img.dataset.gearAttempt=String(next);
+  if(urls[next])img.src=urls[next];else img.hidden=true;
+},true);
+const gearRarity=v=>v?.rarity||Math.max(0,...(v?.rarities||[]));
+const gearIcon=v=>v?.icon||v?.pieces?.[0]?.icon;
+function gearItem(v,label,extra=""){
+  return '<span class="gear-item">'+gearThumb(gearIcon(v),gearRarity(v))+
+    '<span class="gear-copy"><b>'+esc(v?.name||label)+'</b><small>'+esc(v?extra:"未設定")+'</small></span></span>';
+}
+function equipmentVisual(r,b){
+  const [a,z]=r.art;
+  return '<div class="gear-summary">'+gearItem(r.w,"武器なし",r.w?"Lv."+r.ws.level+" ・ R"+b.refine:"")+
+    (r.set?gearItem(a,"聖遺物","4セット"):gearItem(a,"セットAなし","2セット")+gearItem(z,"セットBなし","2セット"))+'</div>';
+}
+export function slotGear(x){
+  if(!db||!x?.build)return "";
+  const b=x.build,w=db.weapons.find(v=>v.id===b.weapon),a=db.sets.find(v=>v.id===b.setA),z=db.sets.find(v=>v.id===b.setB);
+  return '<span class="slot-gear" aria-label="装備概要">'+[[w,w?"R"+b.refine:"武器なし"],[a,a&&a.id===z?.id?"4点":"2点"],...(a&&a.id===z?.id?[]:[[z,"2点"]])].map(([v,label])=>'<span title="'+esc((v?.name||"未設定")+" "+label)+'">'+gearThumb(gearIcon(v),gearRarity(v))+'<small>'+esc(v?label:"未設定")+'</small></span>').join("")+'</span>';
+}
 function equipment(r, b) {
   const parts = r.art.filter(Boolean);
   return list([
@@ -182,7 +211,7 @@ export function results(p, compact = false) {
           "</strong><small>天賦 " +
           r.ts.map((t) => t.lv).join(" / ") +
           "　" +
-          esc(equipment(r, b)) +
+          "</small>" + equipmentVisual(r, b) + "<small>" +
           "</small><small>" +
           esc(r.hit.name) +
           " ・ " +
@@ -204,7 +233,7 @@ export function results(p, compact = false) {
     "<small>選択した攻撃1ヒットの試算。キャラごとの敵条件と発動設定を使います。</small></div>"
   );
 }
-const typeLabels = ["天賦", "武器", "聖遺物", "戦闘条件", "計算内訳"];
+const typeLabels = ["キャラ・天賦", "武器", "聖遺物", "戦闘条件", "計算内訳"];
 export function openEditor(p, i, apply, descriptions = {}) {
   const original = p[i],
     dialog = $("bench"),
@@ -279,6 +308,8 @@ export function openEditor(p, i, apply, descriptions = {}) {
       ? '<img src="' + esc(url) + '" alt="' + esc(name) + '" class="gear">'
       : "";
   function header(r) {
+    const overview=$("b-gear-overview"),gearHtml=equipmentVisual(r,b);
+    if(overview.dataset.gearHtml!==gearHtml){overview.innerHTML=gearHtml;overview.dataset.gearHtml=gearHtml;}
     const diff = r.value && before != null ? r.value.avg - before : 0;
     $("b-name").textContent = x.name + "　" + cn[x.c] + " ・ Lv." + b.level;
     $("b-numbers").innerHTML = [
@@ -493,25 +524,16 @@ export function openEditor(p, i, apply, descriptions = {}) {
         .filter((v) => !x.trav || v.role.startsWith(x.e))
         .flatMap((v) => v[field].map((u) => u[0])),
     );
-  function equipmentList(key, label, items, field) {
-    let fav = rec(field);
-    return sel(key, label, [
-      [0, "なし"],
-      ...items
-        .slice()
-        .sort(
-          (a, b) =>
-            Number(fav.has(b.id)) - Number(fav.has(a.id)) ||
-            (b.rarity || 0) - (a.rarity || 0) ||
-            a.name.localeCompare(b.name, "ja"),
-        )
-        .map((v) => [
-          v.id,
-          (fav.has(v.id) ? "おすすめ　" : "") +
-            (v.rarity ? "★" + v.rarity + " " : "") +
-            v.name,
-        ]),
-    ]);
+  function equipmentList(key,label,items,field){
+    const fav=rec(field),ordered=items.slice().sort((a,b)=>Number(fav.has(b.id))-Number(fav.has(a.id))||gearRarity(b)-gearRarity(a)||a.name.localeCompare(b.name,"ja"));
+    const selected=ordered.find(v=>v.id===b[key]);
+    const caption=v=>(fav.has(v.id)?"おすすめ ・ ":"")+"★"+gearRarity(v)+(v.substat?" ・ "+v.substat:"");
+    return '<div class="gear-picker"><div class="gear-label">'+esc(label)+'</div>'+gearItem(selected,"未装備",selected?caption(selected):"")+
+      '<details><summary>画像から選ぶ・変更する</summary><label>装備を検索<input type="search" data-gear-search placeholder="名前・おすすめ・会心など" autocomplete="off"></label><div class="gear-options" role="group" aria-label="'+esc(label)+'">'+
+      [null,...ordered].map(v=>{
+        const id=v?.id||0,name=v?.name||"なし（装備を外す）",sub=v?caption(v):"";
+        return '<button type="button" class="gear-option" data-gear-key="'+key+'" data-gear-id="'+id+'" data-gear-match="'+esc(name+" "+sub)+'" aria-pressed="'+(b[key]===id)+'">'+gearItem(v,name,sub)+'</button>';
+      }).join("")+'</div><small class="gear-empty" hidden>該当する装備がありません。</small></details></div>';
   }
   function weaponTab(r) {
     const w = r.w;
@@ -533,7 +555,7 @@ export function openEditor(p, i, apply, descriptions = {}) {
       );
       html +=
         '<div class="row">' +
-        portrait(w.icon?.url, w.name) +
+        gearThumb(w.icon,gearRarity(w)) +
         "<div><b>" +
         esc(w.name) +
         "</b><br>基礎攻撃力 " +
@@ -649,7 +671,7 @@ export function openEditor(p, i, apply, descriptions = {}) {
             esc(a.name) +
             (r.set ? " ×4" : " ×2") +
             "</summary>" +
-            portrait(a.pieces[0]?.icon.url, a.name) +
+            gearThumb(gearIcon(a),gearRarity(a)) +
             text(a.effect2) +
             (r.set ? text(a.effect4) : "") +
             "</details>",
@@ -658,22 +680,19 @@ export function openEditor(p, i, apply, descriptions = {}) {
       note(
         "同じセットをA・Bに入れると4点。効果文のうち追加反映欄と戦闘条件で有効にしたものを計算します。",
       );
-    const main = Object.entries(pieces).map(([k, [name, ...opts]]) =>
-      sel(k, name, [
-        ["", "未設定"],
-        ...opts.map((key) => [
-          key,
-          (fields[key]?.[0] || key + "ダメージ %") + " +" + mainStats[key],
-        ]),
-      ]),
-    );
+    const referenceSet=r.art.find(Boolean),pieceKeys={cup:"goblet",hat:"circlet"};
+    const main=Object.entries(pieces).map(([k,[name,...opts]])=>{
+      const piece=referenceSet?.pieces?.find(v=>v.key===(pieceKeys[k]||k));
+      return '<div class="piece-card">'+gearThumb(piece?.icon,gearRarity(referenceSet))+sel(k,name,[["","未設定"],...opts.map(key=>[key,(fields[key]?.[0]||key+"ダメージ %")+" +"+mainStats[key]])])+'</div>';
+    });
     return (
       section("セット効果", sets) +
       section(
         "メインステータス",
         note(
           "★5・強化+20の表示値を使う簡易設定。別の強化値は未設定にして下の合計欄に入力できます。",
-        ) + row(...main),
+        ) + note("部位画像は選択中のセットの参考です。各部位のセット所属は指定しません。") +
+        '<button type="button" data-basic-main>花・羽を★5 +20に設定</button><div class="piece-list">'+main.join("")+'</div>',
       ) +
       section(
         "サブステータス・補正の合計",
@@ -1117,7 +1136,7 @@ export function openEditor(p, i, apply, descriptions = {}) {
       section(
         "計算範囲と資料",
         note(
-          "月開花と星電導の反応単独にはダメージがありません。専用天賦は攻撃一覧から選択。複数体・ローテーション・一部の固有効果は未対応。実測DPSではありません。",
+          "月開花と星電導の反応単独にはダメージがありません。専用天賦は攻撃一覧から選択。この画面は単発試算です。1周の火力は編成の「スキル回し」で確認できます。複数体・一部固有効果は未対応。実測DPSではありません。",
         ) +
           '<div class="row"><a target="_blank" rel="noopener" href="https://library.keqingmains.com/combat-mechanics/damage/damage-formula">KQM Damage Formula</a><a target="_blank" rel="noopener" href="https://wikiwiki.jp/genshinwiki/ダメージ計算式">原神 Wiki* 計算式</a><a target="_blank" rel="noopener" href="https://kamigame.jp/genshin/page/127720787359581690.html">元素共鳴一覧</a></div>',
       )
@@ -1132,7 +1151,7 @@ export function openEditor(p, i, apply, descriptions = {}) {
     ](r);
     body.scrollTop = reset ? 0 : y;
     body
-      .querySelectorAll("img")
+      .querySelectorAll("img:not([data-gear-url])")
       .forEach((img) => (img.onerror = () => (img.hidden = true)));
     $("b-tabs").innerHTML = typeLabels
       .map(
@@ -1148,6 +1167,16 @@ export function openEditor(p, i, apply, descriptions = {}) {
       .join("");
   }
   function update(e) {
+    if(e.target.hasAttribute?.("data-gear-search")){
+      const q=e.target.value.normalize("NFKC").toLocaleLowerCase("ja").trim(),picker=e.target.closest(".gear-picker");
+      let count=0;
+      picker.querySelectorAll(".gear-option").forEach(button=>{
+        button.hidden=!button.dataset.gearMatch.normalize("NFKC").toLocaleLowerCase("ja").includes(q);
+        if(!button.hidden)count++;
+      });
+      picker.querySelector(".gear-empty").hidden=count!==0;
+      return;
+    }
     const el = e.target,
       k = el.dataset.b;
     if (!k) return;
@@ -1207,6 +1236,13 @@ export function openEditor(p, i, apply, descriptions = {}) {
     if (body.querySelector(":invalid")) {
       body.querySelector(":invalid").reportValidity();
       return;
+    }
+    if(el.dataset.gearKey){
+      update({target:{dataset:{b:el.dataset.gearKey},type:"select-one",value:el.dataset.gearId}});
+      return;
+    }
+    if(el.hasAttribute("data-basic-main")){
+      b.flower="hpFlat";b.plume="atkFlat";render();return;
     }
     if (el.dataset.rx) {
       const h = evaluate().hits.find((h) => h.reaction === el.dataset.rx);

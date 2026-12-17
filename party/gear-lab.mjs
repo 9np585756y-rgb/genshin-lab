@@ -44,10 +44,10 @@ export function recommendTeam(db,party,mode="rank"){
 export function scoreWeights(profile,mode="auto",weaponName=""){
   const w=Object.fromEntries(subKeys.map(k=>[k,0]));
   if(mode==="crit")return {...w,cr:1,cd:1};
-  if(mode==="atk")return {...w,cr:1,cd:1,atkPct:1,er:1};
-  if(mode==="hp")return {...w,cr:1,cd:1,hpPct:1,er:1};
-  if(mode==="def")return {...w,cr:1,cd:1,defPct:1,er:1};
-  if(mode==="em")return {...w,em:1,er:1};
+  if(mode==="atk")return {...w,cr:1,cd:1,atkPct:1};
+  if(mode==="hp")return {...w,cr:1,cd:1,hpPct:1};
+  if(mode==="def")return {...w,cr:1,cd:1,defPct:1};
+  if(mode==="em")return {...w,em:1};
   if(mode==="er")return {...w,er:1};
   const s=profile?.sub||"";
   if(!s)return {...w,cr:1,cd:1};
@@ -58,7 +58,7 @@ export function scoreWeights(profile,mode="auto",weaponName=""){
   if(/HP[%％]/i.test(s))w.hpPct=1;
   if(/防御力[%％]/.test(s))w.defPct=1;
   if(/熟知/.test(s))w.em=1;
-  if(/チャージ/.test(s))w.er=1;
+  // ER is scored only in the explicitly selected ER mode.
   return w;
 }
 // User-selected score coefficients; flat stats are not scored.

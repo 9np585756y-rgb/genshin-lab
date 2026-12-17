@@ -6,7 +6,7 @@ import {
   resonance,
   slotGear,
   autoGearTeam,
-} from "./workbench.mjs?v=0.30";
+} from "./workbench.mjs?v=0.31";
 import {
   profiles,
   elements,

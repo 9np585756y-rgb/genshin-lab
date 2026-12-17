@@ -23,3 +23,5 @@ for (const [a, b, t, description, title, sp] of rows) {
 }
 assert(edges(nodes.get("10000002"), "家族").length);
 console.log("PASS relationship sources", rows.length);
+
+const npcs=get("npcs").characters,detail=get("relation-details").edges,combined=network(get("characters").characters,get("ja-characters"),rows,npcs,detail);assert.equal(combined.size,176);assert.equal(detail.length,49);for(const e of detail){assert(combined.has(e.from)&&combined.has(e.to)&&colors[e.type]&&e.label.length<=12&&e.sourceUrl.startsWith("https://"));assert(edges(combined.get(e.from),e.type,true).some(x=>x.id===e.to&&x.label===e.label));if(e.spoiler)assert(!edges(combined.get(e.from),e.type,false).some(x=>x.id===e.to&&x.label===e.label));}assert(edges(combined.get("npc-alice"),"家族").some(e=>e.id==="10000029"&&e.label==="母娘"));assert(edges(combined.get("10000029"),"家族").some(e=>e.id==="npc-alice"));assert(edges(combined.get("npc-vedrfolnir"),"家族",true).some(e=>e.id==="npc-dainsleif"));assert(!edges(combined.get("npc-vedrfolnir"),"家族").length);console.log("PASS combined NPC network",combined.size,detail.length);

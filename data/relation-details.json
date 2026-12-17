@@ -1,0 +1,496 @@
+{
+  "version": "50",
+  "scope": "公式任務・プロフィール・公開資料で確認できる関係を個別登録。所属表記からの自動生成とは別。執行官の所属は登場時点の関係であり現在の地位とは限らない。",
+  "edges": [
+    {
+      "from": "npc-paimon",
+      "to": "10000005",
+      "type": "仲間",
+      "label": "旅の同行者",
+      "text": "旅の案内役として主人公と行動する。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC%E8%A6%81%E7%B4%84/%E9%AD%94%E7%A5%9E%E4%BB%BB%E5%8B%99",
+      "spoiler": false
+    },
+    {
+      "from": "npc-paimon",
+      "to": "10000007",
+      "type": "仲間",
+      "label": "旅の同行者",
+      "text": "蛍を主人公に選んだ場合の旅の同行者。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC%E8%A6%81%E7%B4%84/%E9%AD%94%E7%A5%9E%E4%BB%BB%E5%8B%99",
+      "spoiler": false
+    },
+    {
+      "from": "npc-dainsleif",
+      "to": "10000005",
+      "type": "協力",
+      "label": "任務で共闘",
+      "text": "主人公として選択した場合、カーンルイアを巡る任務で協力する。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC%E8%A6%81%E7%B4%84/%E9%AD%94%E7%A5%9E%E4%BB%BB%E5%8B%99",
+      "spoiler": false
+    },
+    {
+      "from": "npc-dainsleif",
+      "to": "10000007",
+      "type": "協力",
+      "label": "任務で共闘",
+      "text": "主人公として選択した場合、カーンルイアを巡る任務で協力する。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC%E8%A6%81%E7%B4%84/%E9%AD%94%E7%A5%9E%E4%BB%BB%E5%8B%99",
+      "spoiler": false
+    },
+    {
+      "from": "10000005",
+      "to": "10000007",
+      "type": "家族",
+      "label": "双子",
+      "text": "世界を旅する双子。どちらが主人公かは選択による。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC%E8%A6%81%E7%B4%84/%E9%AD%94%E7%A5%9E%E4%BB%BB%E5%8B%99",
+      "spoiler": false
+    },
+    {
+      "from": "npc-alice",
+      "to": "10000029",
+      "type": "家族",
+      "label": "母娘",
+      "text": "アリスはクレーの実母。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AF%E3%83%AC%E3%83%BC",
+      "spoiler": false
+    },
+    {
+      "from": "npc-alice",
+      "to": "10000038",
+      "type": "家族",
+      "label": "母親代わり",
+      "text": "アルベドを家族として迎え、クレーを託した。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%A2%E3%83%AB%E3%83%99%E3%83%89",
+      "spoiler": false
+    },
+    {
+      "from": "npc-rhinedottir",
+      "to": "10000038",
+      "type": "師弟",
+      "label": "師匠・創造者",
+      "text": "錬金術によってアルベドを生み出し、師として導いた。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%A2%E3%83%AB%E3%83%99%E3%83%89",
+      "spoiler": true
+    },
+    {
+      "from": "npc-alice",
+      "to": "npc-rhinedottir",
+      "type": "友人",
+      "label": "魔女会の旧友",
+      "text": "アルベドの物語でアリスはレインドットの旧友とされる。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E7%89%A9%E8%AA%9E/%E7%89%A9%E8%AA%9E_%E3%82%A2",
+      "spoiler": true
+    },
+    {
+      "from": "npc-surtalogi",
+      "to": "10000114",
+      "type": "師弟",
+      "label": "師匠と弟子",
+      "text": "スカークの師は極悪騎スルトロッチ。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://game8.jp/genshin/366282",
+      "spoiler": true
+    },
+    {
+      "from": "npc-vedrfolnir",
+      "to": "npc-dainsleif",
+      "type": "家族",
+      "label": "実の兄弟",
+      "text": "五大罪人の予言者はダインスレイヴの実兄。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://ghost.mwb.moe/ja/genshin/main_quest/8020",
+      "spoiler": true
+    },
+    {
+      "from": "npc-dainsleif",
+      "to": "npc-vedrfolnir",
+      "type": "敵対",
+      "label": "復讐対象",
+      "text": "ダインスレイヴは国を裏切った五大罪人への復讐を誓っている。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://gamewith.jp/genshin/article/show/527979",
+      "spoiler": true
+    },
+    {
+      "from": "npc-dainsleif",
+      "to": "npc-rhinedottir",
+      "type": "敵対",
+      "label": "復讐対象",
+      "text": "五大罪人への復讐を誓っている。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://ghost.mwb.moe/ja/genshin/main_quest/8020",
+      "spoiler": true
+    },
+    {
+      "from": "npc-dainsleif",
+      "to": "npc-surtalogi",
+      "type": "敵対",
+      "label": "復讐対象",
+      "text": "五大罪人への復讐を誓っている。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://ghost.mwb.moe/ja/genshin/main_quest/8020",
+      "spoiler": true
+    },
+    {
+      "from": "npc-dainsleif",
+      "to": "npc-hroptatyr",
+      "type": "敵対",
+      "label": "復讐対象",
+      "text": "五大罪人への復讐を誓っている。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://ghost.mwb.moe/ja/genshin/main_quest/8020",
+      "spoiler": true
+    },
+    {
+      "from": "npc-dainsleif",
+      "to": "npc-rerir",
+      "type": "敵対",
+      "label": "復讐対象",
+      "text": "五大罪人への復讐を誓っている。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://ghost.mwb.moe/ja/genshin/main_quest/8020",
+      "spoiler": true
+    },
+    {
+      "from": "npc-crepus",
+      "to": "10000016",
+      "type": "家族",
+      "label": "父子",
+      "text": "クリプスはディルックの実父。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%AF%E3%83%AA%E3%83%97%E3%82%B9",
+      "spoiler": false
+    },
+    {
+      "from": "npc-crepus",
+      "to": "10000015",
+      "type": "家族",
+      "label": "養父と養子",
+      "text": "クリプスはガイアの養父。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%AF%E3%83%AA%E3%83%97%E3%82%B9",
+      "spoiler": false
+    },
+    {
+      "from": "10000016",
+      "to": "10000015",
+      "type": "家族",
+      "label": "義兄弟",
+      "text": "クリプスの家で兄弟として育った。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%AF%E3%83%AA%E3%83%97%E3%82%B9",
+      "spoiler": false
+    },
+    {
+      "from": "npc-guizhong",
+      "to": "10000030",
+      "type": "協力",
+      "label": "盟友",
+      "text": "帰終とモラクスは同盟を結んだ。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E5%B8%B0%E7%B5%82",
+      "spoiler": true
+    },
+    {
+      "from": "npc-makoto",
+      "to": "10000052",
+      "type": "家族",
+      "label": "双子の姉妹",
+      "text": "眞は影の双子の姉。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E9%9B%B7%E9%9B%BB%E5%B0%86%E8%BB%8D",
+      "spoiler": true
+    },
+    {
+      "from": "npc-kitsune-saiguu",
+      "to": "10000052",
+      "type": "友人",
+      "label": "旧友",
+      "text": "稲妻の過去に影と友人として交流した。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E9%9B%B7%E9%9B%BB%E5%B0%86%E8%BB%8D",
+      "spoiler": true
+    },
+    {
+      "from": "npc-focalors",
+      "to": "10000089",
+      "type": "その他",
+      "label": "神格と人性",
+      "text": "フォカロルスが人性を分離してフリーナとなった。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC%E8%A6%81%E7%B4%84/%E9%AD%94%E7%A5%9E%E4%BB%BB%E5%8B%99",
+      "spoiler": true
+    },
+    {
+      "from": "npc-focalors",
+      "to": "10000087",
+      "type": "協力",
+      "label": "大権の返還",
+      "text": "神座を破壊して水龍に古龍の大権を返した。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC%E8%A6%81%E7%B4%84/%E9%AD%94%E7%A5%9E%E4%BB%BB%E5%8B%99",
+      "spoiler": true
+    },
+    {
+      "from": "10000052",
+      "to": "10000058",
+      "type": "友人",
+      "label": "旧友",
+      "text": "影と八重神子は長い付き合いがある。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E9%9B%B7%E9%9B%BB%E5%B0%86%E8%BB%8D",
+      "spoiler": true
+    },
+    {
+      "from": "npc-pierro",
+      "to": "npc-capitano",
+      "type": "所属組織",
+      "label": "執行官",
+      "text": "ファデュイの執行官を統括する道化と第一位。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://closedalpha.com/genshin/important-existence/",
+      "spoiler": false
+    },
+    {
+      "from": "npc-pierro",
+      "to": "npc-dottore",
+      "type": "所属組織",
+      "label": "執行官",
+      "text": "ファデュイの執行官を統括する道化と博士。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://closedalpha.com/genshin/important-existence/",
+      "spoiler": false
+    },
+    {
+      "from": "npc-pierro",
+      "to": "npc-pulcinella",
+      "type": "所属組織",
+      "label": "執行官",
+      "text": "同じ執行官の組織。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://closedalpha.com/genshin/important-existence/",
+      "spoiler": false
+    },
+    {
+      "from": "npc-pierro",
+      "to": "npc-pantalone",
+      "type": "所属組織",
+      "label": "執行官",
+      "text": "同じ執行官の組織。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://closedalpha.com/genshin/important-existence/",
+      "spoiler": false
+    },
+    {
+      "from": "npc-pierro",
+      "to": "npc-signora",
+      "type": "所属組織",
+      "label": "執行官",
+      "text": "同じ執行官の組織に属した。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://closedalpha.com/genshin/important-existence/",
+      "spoiler": false
+    },
+    {
+      "from": "npc-pierro",
+      "to": "10000033",
+      "type": "所属組織",
+      "label": "執行官",
+      "text": "同じ執行官の組織。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://closedalpha.com/genshin/important-existence/",
+      "spoiler": false
+    },
+    {
+      "from": "npc-pierro",
+      "to": "10000096",
+      "type": "所属組織",
+      "label": "執行官",
+      "text": "同じ執行官の組織。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://closedalpha.com/genshin/important-existence/",
+      "spoiler": false
+    },
+    {
+      "from": "npc-pierro",
+      "to": "10000133",
+      "type": "所属組織",
+      "label": "執行官",
+      "text": "執行官として登場した人物同士。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://closedalpha.com/genshin/important-existence/",
+      "spoiler": false
+    },
+    {
+      "from": "npc-pierro",
+      "to": "10000125",
+      "type": "所属組織",
+      "label": "執行官",
+      "text": "執行官として登場した人物同士。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://closedalpha.com/genshin/important-existence/",
+      "spoiler": false
+    },
+    {
+      "from": "npc-alice",
+      "to": "10000131",
+      "type": "所属組織",
+      "label": "魔女会",
+      "text": "魔女会の一員として知られる。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://gamewith.jp/genshin/article/show/392082",
+      "spoiler": false
+    },
+    {
+      "from": "npc-rhinedottir",
+      "to": "10000131",
+      "type": "所属組織",
+      "label": "魔女会",
+      "text": "魔女会の一員として知られる。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://gamewith.jp/genshin/article/show/392082",
+      "spoiler": true
+    },
+    {
+      "from": "npc-unknown-god",
+      "to": "10000005",
+      "type": "敵対",
+      "label": "旅を阻む者",
+      "text": "物語の冒頭で双子の前に立ちはだかる。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC%E8%A6%81%E7%B4%84/%E9%AD%94%E7%A5%9E%E4%BB%BB%E5%8B%99",
+      "spoiler": false
+    },
+    {
+      "from": "npc-unknown-god",
+      "to": "10000007",
+      "type": "敵対",
+      "label": "旅を阻む者",
+      "text": "物語の冒頭で双子の前に立ちはだかる。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC%E8%A6%81%E7%B4%84/%E9%AD%94%E7%A5%9E%E4%BB%BB%E5%8B%99",
+      "spoiler": false
+    },
+    {
+      "from": "npc-dvalin",
+      "to": "10000022",
+      "type": "友人",
+      "label": "風神と眷属",
+      "text": "風神と四風守護の東風の龍。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC%E8%A6%81%E7%B4%84/%E9%AD%94%E7%A5%9E%E4%BB%BB%E5%8B%99",
+      "spoiler": true
+    },
+    {
+      "from": "10000026",
+      "to": "npc-bosacius",
+      "type": "仲間",
+      "label": "護法夜叉",
+      "text": "璃月を守った五人の夜叉の仲間。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://ghost.mwb.moe/ja/genshin/main_quest/1031",
+      "spoiler": true
+    },
+    {
+      "from": "10000026",
+      "to": "npc-bonanus",
+      "type": "仲間",
+      "label": "護法夜叉",
+      "text": "璃月を守った五人の夜叉の仲間。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://ghost.mwb.moe/ja/genshin/main_quest/1031",
+      "spoiler": true
+    },
+    {
+      "from": "10000026",
+      "to": "npc-menogias",
+      "type": "仲間",
+      "label": "護法夜叉",
+      "text": "璃月を守った五人の夜叉の仲間。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://ghost.mwb.moe/ja/genshin/main_quest/1031",
+      "spoiler": true
+    },
+    {
+      "from": "10000026",
+      "to": "npc-indarias",
+      "type": "仲間",
+      "label": "護法夜叉",
+      "text": "璃月を守った五人の夜叉の仲間。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://ghost.mwb.moe/ja/genshin/main_quest/1031",
+      "spoiler": true
+    },
+    {
+      "from": "npc-bosacius",
+      "to": "npc-bonanus",
+      "type": "仲間",
+      "label": "護法夜叉",
+      "text": "璃月を守った五人の夜叉の仲間。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://ghost.mwb.moe/ja/genshin/main_quest/1031",
+      "spoiler": true
+    },
+    {
+      "from": "npc-bosacius",
+      "to": "npc-menogias",
+      "type": "仲間",
+      "label": "護法夜叉",
+      "text": "璃月を守った五人の夜叉の仲間。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://ghost.mwb.moe/ja/genshin/main_quest/1031",
+      "spoiler": true
+    },
+    {
+      "from": "npc-bosacius",
+      "to": "npc-indarias",
+      "type": "仲間",
+      "label": "護法夜叉",
+      "text": "璃月を守った五人の夜叉の仲間。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://ghost.mwb.moe/ja/genshin/main_quest/1031",
+      "spoiler": true
+    },
+    {
+      "from": "npc-bonanus",
+      "to": "npc-menogias",
+      "type": "仲間",
+      "label": "護法夜叉",
+      "text": "璃月を守った五人の夜叉の仲間。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://ghost.mwb.moe/ja/genshin/main_quest/1031",
+      "spoiler": true
+    },
+    {
+      "from": "npc-bonanus",
+      "to": "npc-indarias",
+      "type": "仲間",
+      "label": "護法夜叉",
+      "text": "璃月を守った五人の夜叉の仲間。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://ghost.mwb.moe/ja/genshin/main_quest/1031",
+      "spoiler": true
+    },
+    {
+      "from": "npc-menogias",
+      "to": "npc-indarias",
+      "type": "仲間",
+      "label": "護法夜叉",
+      "text": "璃月を守った五人の夜叉の仲間。",
+      "source": "任務・プロフィール・人物資料",
+      "sourceUrl": "https://ghost.mwb.moe/ja/genshin/main_quest/1031",
+      "spoiler": true
+    }
+  ]
+}

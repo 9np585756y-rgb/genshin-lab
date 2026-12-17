@@ -6,21 +6,21 @@
     <title>RELATION LAB | GENSHIN LAB</title>
     <link rel="stylesheet" href="labs/base.css" />
     <link rel="stylesheet" href="labs/nav.css?v=43" />
-    <link rel="stylesheet" href="labs/relation.css" />
+    <link rel="stylesheet" href="labs/relation.css?v=50" />
     <script src="images.js" defer></script>
     <script src="labs/nav.js?v=49" defer></script>
-    <script type="module" src="labs/relation.mjs"></script>
+    <script type="module" src="labs/relation.mjs?v=50"></script>
   </head>
   <body>
     <header>
-      <a class="brand" href="./">GENSHIN LAB</a><small>Ver.0.43</small>
+      <a class="brand" href="./">GENSHIN LAB</a><small>Ver.50</small>
     </header>
     <main>
       <div id="warning" role="alert"></div>
       <div id="notice" role="status"></div>
       <div class="line">
         <h1>RELATION LAB</h1>
-        <small>名前からたどる人物相関図</small>
+        <small>プレイアブル・未プレイアブル人物をつなぐ</small>
       </div>
       <p id="loading">読み込み中…</p>
       <div id="relations" hidden>
@@ -29,14 +29,14 @@
             >名前で検索<input id="find" type="search" placeholder="例　神里"
           /></label>
           <label>地域<select id="region"></select></label
-          ><label>所属<select id="org"></select></label>
+          ><label>人物区分<select id="kind"><option value="">全人物</option><option value="playable">プレイアブル</option><option value="npc">未プレイアブル</option></select></label><label>組織グループ<select id="org-group"></select></label><label>組織名検索<input id="org-find" type="search" placeholder="例 ファデュイ"></label><label>詳細組織<select id="org"></select></label>
           <label>関係<select id="type"></select></label>
         </div>
         <div class="line">
           <label
             ><input type="checkbox" id="spoiler" />
             物語のネタバレを含める</label
-          ><button id="reset">条件クリア</button>
+          ><label><input type="checkbox" id="labels" checked> 関係ラベル</label><label><input type="checkbox" id="mentions" checked> ボイス言及</label><button id="reset">条件クリア</button>
         </div>
         <div id="faces" class="row"></div>
         <div class="line">
@@ -47,9 +47,9 @@
             ><button id="plus" aria-label="拡大">＋</button>
           </div>
         </div>
-        <div id="stage"><div id="scene"></div></div>
+        <div class="line rel-page"><small id="graph-count"></small><div class="row"><button id="prev" aria-label="前の人物群">‹ 前</button><button id="next" aria-label="次の人物群">次 ›</button></div></div><div id="stage"><div id="scene"></div></div><div id="edge-focus" class="panel" hidden aria-live="polite"></div>
         <p class="hint">
-          ドラッグで移動・人物を押すとその人が中心に。地域と所属は中心人物の候補を絞ります。「その他」の言及は親交を意味しません。
+          ドラッグ・拡大で移動、人物を押すと中心を変更。線のラベルを押すと出典・関係の詳細を表示。関係が多い場合はグループを切替。地域・組織・人物区分は中心人物の候補を絞ります。言及・同一所属は親交を意味しません。
         </p>
         <div id="edges"></div>
       </div>

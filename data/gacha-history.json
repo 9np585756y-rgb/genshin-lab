@@ -33,6 +33,14 @@
       ],
       "newCharacters": [
         "10000022"
+      ],
+      "banners": [
+        {
+          "character": "10000022",
+          "title": "盃に注がれた詩",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2020-09-28-character-302-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -57,6 +65,14 @@
       ],
       "newCharacters": [
         "10000029"
+      ],
+      "banners": [
+        {
+          "character": "10000029",
+          "title": "フレアの訪れ",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2020-10-20-character-300-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -82,6 +98,14 @@
       "newCharacters": [
         "10000033",
         "10000039"
+      ],
+      "banners": [
+        {
+          "character": "10000033",
+          "title": "冬国との別れ",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2020-11-11-character-298-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -107,6 +131,14 @@
       "newCharacters": [
         "10000030",
         "10000044"
+      ],
+      "banners": [
+        {
+          "character": "10000030",
+          "title": "大隠朝市",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2020-12-01-character-296-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -129,6 +161,14 @@
       ],
       "newCharacters": [
         "10000038"
+      ],
+      "banners": [
+        {
+          "character": "10000038",
+          "title": "深秘の生息",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2020-12-23-character-294-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -150,6 +190,14 @@
       ],
       "newCharacters": [
         "10000037"
+      ],
+      "banners": [
+        {
+          "character": "10000037",
+          "title": "逸俗逡巡",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2021-01-12-character-292-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -171,6 +219,14 @@
       ],
       "newCharacters": [
         "10000026"
+      ],
+      "banners": [
+        {
+          "character": "10000026",
+          "title": "灯宴の招き",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2021-02-03-character-290-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -190,7 +246,15 @@
       "first": [
         "10000042"
       ],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000042",
+          "title": "魚龍灯昼",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2021-02-17-character-289-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v1.3-p3",
@@ -211,6 +275,14 @@
       ],
       "newCharacters": [
         "10000046"
+      ],
+      "banners": [
+        {
+          "character": "10000046",
+          "title": "彼岸満開",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2021-03-02-character-287-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -228,7 +300,15 @@
         "10000034"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000022",
+          "title": "杯に注がれた詩",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2021-03-17-character-285-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v1.4-p2",
@@ -249,6 +329,14 @@
       ],
       "newCharacters": [
         "10000045"
+      ],
+      "banners": [
+        {
+          "character": "10000033",
+          "title": "冬国との別れ",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2021-04-06-character-283-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -270,6 +358,14 @@
       ],
       "newCharacters": [
         "10000048"
+      ],
+      "banners": [
+        {
+          "character": "10000030",
+          "title": "大隠朝市",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2021-04-28-character-281-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -291,6 +387,14 @@
       ],
       "newCharacters": [
         "10000051"
+      ],
+      "banners": [
+        {
+          "character": "10000051",
+          "title": "波折りの刹那",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2021-05-18-character-279-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -308,7 +412,15 @@
         "10000014"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000029",
+          "title": "フレアの訪れ",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2021-06-09-character-277-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v1.6-p2",
@@ -329,6 +441,14 @@
       ],
       "newCharacters": [
         "10000047"
+      ],
+      "banners": [
+        {
+          "character": "10000047",
+          "title": "辻風に舞う落葉",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2021-06-29-character-275-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -350,6 +470,14 @@
       ],
       "newCharacters": [
         "10000002"
+      ],
+      "banners": [
+        {
+          "character": "10000002",
+          "title": "白鷺の庭",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2021-07-21-character-273-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -373,6 +501,14 @@
       "newCharacters": [
         "10000049",
         "10000053"
+      ],
+      "banners": [
+        {
+          "character": "10000049",
+          "title": "天の川に咲きし大輪",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2021-08-10-character-271-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -396,6 +532,14 @@
       "newCharacters": [
         "10000052",
         "10000056"
+      ],
+      "banners": [
+        {
+          "character": "10000052",
+          "title": "影寂の天下人",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2021-09-01-character-269-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -417,6 +561,14 @@
       ],
       "newCharacters": [
         "10000054"
+      ],
+      "banners": [
+        {
+          "character": "10000054",
+          "title": "海原に浮かぶ虹珠",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2021-09-21-character-267-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -434,7 +586,15 @@
         "10000048"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000033",
+          "title": "冬国との別れ",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2021-10-13-character-265-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v2.2-p2",
@@ -455,6 +615,14 @@
       ],
       "newCharacters": [
         "10000050"
+      ],
+      "banners": [
+        {
+          "character": "10000046",
+          "title": "彼岸満開",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2021-11-02-character-263-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -473,7 +641,21 @@
         "10000032"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000038",
+          "title": "深秘の生息",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2021-11-24-character-261-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000051",
+          "title": "波折りの刹那",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2021-11-24-character-260-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v2.3-p2",
@@ -496,6 +678,14 @@
       "newCharacters": [
         "10000057",
         "10000055"
+      ],
+      "banners": [
+        {
+          "character": "10000057",
+          "title": "鬼門闘宴",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2021-12-14-character-258-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -520,6 +710,20 @@
       "newCharacters": [
         "10000063",
         "10000064"
+      ],
+      "banners": [
+        {
+          "character": "10000063",
+          "title": "塵世に戻りし一鶴",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-01-05-character-256-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000026",
+          "title": "灯宴の招き",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-01-05-character-255-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -538,7 +742,21 @@
         "10000048"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000030",
+          "title": "大隠朝市",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-01-25-character-253-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000037",
+          "title": "逸俗逡巡",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-01-25-character-252-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v2.5-p1",
@@ -559,6 +777,14 @@
       ],
       "newCharacters": [
         "10000058"
+      ],
+      "banners": [
+        {
+          "character": "10000058",
+          "title": "華紫櫻緋",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-02-16-character-250-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -577,7 +803,21 @@
         "10000056"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000052",
+          "title": "影寂の天下人",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-03-08-character-248-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000054",
+          "title": "海原に浮かぶ虹珠",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-03-08-character-247-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v2.6-p1",
@@ -599,6 +839,20 @@
       ],
       "newCharacters": [
         "10000066"
+      ],
+      "banners": [
+        {
+          "character": "10000066",
+          "title": "花踏み歩む蒼流",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-03-30-character-244-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000022",
+          "title": "杯に注がれた詩",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-03-30-character-245-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -616,7 +870,15 @@
         "10000045"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000002",
+          "title": "白鷺の庭",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-04-19-character-242-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v2.7-p1",
@@ -638,6 +900,20 @@
       ],
       "newCharacters": [
         "10000060"
+      ],
+      "banners": [
+        {
+          "character": "10000060",
+          "title": "天を諜知せし白袖",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-05-31-character-239-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000026",
+          "title": "灯宴の招き",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-05-31-character-240-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -659,6 +935,14 @@
       ],
       "newCharacters": [
         "10000065"
+      ],
+      "banners": [
+        {
+          "character": "10000057",
+          "title": "鬼門闘宴",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-06-21-character-237-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -681,6 +965,20 @@
       ],
       "newCharacters": [
         "10000059"
+      ],
+      "banners": [
+        {
+          "character": "10000047",
+          "title": "辻風に舞う落葉",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-07-13-character-234-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000029",
+          "title": "フレアの訪れ",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-07-13-character-235-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -698,7 +996,15 @@
         "10000032"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000049",
+          "title": "天の川に咲きし大輪",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-08-02-character-232-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v3.0-p1",
@@ -722,6 +1028,20 @@
       "newCharacters": [
         "10000069",
         "10000067"
+      ],
+      "banners": [
+        {
+          "character": "10000069",
+          "title": "深き森の巡回者",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-08-24-character-230-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000030",
+          "title": "大隠朝市",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-08-24-character-229-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -744,6 +1064,20 @@
       ],
       "newCharacters": [
         "10000068"
+      ],
+      "banners": [
+        {
+          "character": "10000037",
+          "title": "逸俗逡巡",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-09-09-character-226-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000054",
+          "title": "海原に浮かぶ虹珠",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-09-09-character-227-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -768,6 +1102,20 @@
       "newCharacters": [
         "10000071",
         "10000072"
+      ],
+      "banners": [
+        {
+          "character": "10000071",
+          "title": "冥昼の裁定",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-09-28-character-224-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000022",
+          "title": "杯に注がれた詩",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-09-28-character-223-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -790,6 +1138,20 @@
       ],
       "newCharacters": [
         "10000070"
+      ],
+      "banners": [
+        {
+          "character": "10000070",
+          "title": "優々たる蓮歌の舞",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-10-14-character-221-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000038",
+          "title": "深秘の生息",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-10-14-character-220-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -812,6 +1174,20 @@
       ],
       "newCharacters": [
         "10000073"
+      ],
+      "banners": [
+        {
+          "character": "10000073",
+          "title": "叡智を恵む月見草",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-11-02-character-218-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000049",
+          "title": "天の川に咲きし大輪",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-11-02-character-217-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -834,6 +1210,20 @@
       ],
       "newCharacters": [
         "10000074"
+      ],
+      "banners": [
+        {
+          "character": "10000058",
+          "title": "華紫櫻緋",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-11-18-character-214-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000033",
+          "title": "冬国との別れ",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-11-18-character-215-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -858,6 +1248,20 @@
       "newCharacters": [
         "10000075",
         "10000076"
+      ],
+      "banners": [
+        {
+          "character": "10000075",
+          "title": "残火変相",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-12-07-character-211-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000057",
+          "title": "鬼門闘宴",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-12-07-character-212-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -876,7 +1280,21 @@
         "10000056"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000052",
+          "title": "影寂の天下人",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-12-27-character-209-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000066",
+          "title": "花踏み歩む蒼流",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2022-12-27-character-208-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v3.4-p1",
@@ -900,6 +1318,20 @@
       "newCharacters": [
         "10000078",
         "10000077"
+      ],
+      "banners": [
+        {
+          "character": "10000078",
+          "title": "戒勅枢策",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-01-18-character-205-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000026",
+          "title": "灯宴の招き",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-01-18-character-206-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -918,7 +1350,21 @@
         "10000025"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000046",
+          "title": "彼岸満開",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-02-07-character-203-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000060",
+          "title": "天を諜知せし白袖",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-02-07-character-202-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v3.5-p1",
@@ -940,6 +1386,20 @@
       ],
       "newCharacters": [
         "10000079"
+      ],
+      "banners": [
+        {
+          "character": "10000079",
+          "title": "黄金を熔かす烈日",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-03-01-character-199-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000071",
+          "title": "冥昼の裁定",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-03-01-character-200-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -962,6 +1422,20 @@
       ],
       "newCharacters": [
         "10000080"
+      ],
+      "banners": [
+        {
+          "character": "10000063",
+          "title": "塵世に戻りし一鶴",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-03-21-character-197-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000002",
+          "title": "白鷺の庭",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-03-21-character-196-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -980,7 +1454,21 @@
         "10000074"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000073",
+          "title": "叡智を恵む月見草",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-04-12-character-193-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000070",
+          "title": "優々たる蓮歌の舞",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-04-12-character-194-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v3.6-p2",
@@ -1004,6 +1492,20 @@
       "newCharacters": [
         "10000082",
         "10000081"
+      ],
+      "banners": [
+        {
+          "character": "10000082",
+          "title": "心珠循琅",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-05-02-character-191-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000037",
+          "title": "逸俗逡巡",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-05-02-character-190-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1026,6 +1528,20 @@
       ],
       "newCharacters": [
         "10000061"
+      ],
+      "banners": [
+        {
+          "character": "10000049",
+          "title": "天の川に咲きし大輪",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-05-24-character-188-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000058",
+          "title": "華紫櫻緋",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-05-24-character-187-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1044,7 +1560,21 @@
         "10000023"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000078",
+          "title": "戒勅枢策",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-06-13-character-184-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000047",
+          "title": "辻風に舞う落葉",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-06-13-character-185-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v3.8-p1",
@@ -1062,7 +1592,21 @@
         "10000050"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000051",
+          "title": "波折りの刹那",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-07-05-character-181-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000029",
+          "title": "フレアの訪れ",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-07-05-character-182-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v3.8-p2",
@@ -1080,7 +1624,21 @@
         "10000045"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000054",
+          "title": "海原に浮かぶ虹珠",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-07-25-character-178-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000075",
+          "title": "残火変相",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-07-25-character-179-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v4.0-p1",
@@ -1104,6 +1662,20 @@
       "newCharacters": [
         "10000084",
         "10000083"
+      ],
+      "banners": [
+        {
+          "character": "10000084",
+          "title": "光と影のトリック",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-08-16-character-175-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000060",
+          "title": "天を諜知せし白袖",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-08-16-character-176-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1126,6 +1698,20 @@
       ],
       "newCharacters": [
         "10000085"
+      ],
+      "banners": [
+        {
+          "character": "10000033",
+          "title": "冬国との別れ",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-09-05-character-172-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000030",
+          "title": "大隠朝市",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-09-05-character-173-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1148,6 +1734,20 @@
       ],
       "newCharacters": [
         "10000087"
+      ],
+      "banners": [
+        {
+          "character": "10000087",
+          "title": "淵海に令する者",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-09-27-character-169-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000046",
+          "title": "彼岸満開",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-09-27-character-170-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1170,6 +1770,20 @@
       ],
       "newCharacters": [
         "10000086"
+      ],
+      "banners": [
+        {
+          "character": "10000086",
+          "title": "万劫に渡る氾濫",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-10-17-character-167-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000022",
+          "title": "杯に注がれた詩",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-10-17-character-166-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1194,6 +1808,20 @@
       "newCharacters": [
         "10000089",
         "10000088"
+      ],
+      "banners": [
+        {
+          "character": "10000089",
+          "title": "衆の水の頌歌",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-11-08-character-163-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000082",
+          "title": "心珠循琅",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-11-08-character-164-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1212,7 +1840,21 @@
         "10000061"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000071",
+          "title": "冥昼の裁定",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-11-28-character-161-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000066",
+          "title": "花踏み歩む蒼流",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-11-28-character-160-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v4.3-p1",
@@ -1234,6 +1876,20 @@
       ],
       "newCharacters": [
         "10000091"
+      ],
+      "banners": [
+        {
+          "character": "10000091",
+          "title": "棘薔薇の誓い",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-12-20-character-157-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000002",
+          "title": "白鷺の庭",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2023-12-20-character-158-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1256,6 +1912,20 @@
       ],
       "newCharacters": [
         "10000090"
+      ],
+      "banners": [
+        {
+          "character": "10000052",
+          "title": "影寂の天下人",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-01-09-character-154-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000049",
+          "title": "天の川に咲きし大輪",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-01-09-character-155-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1280,6 +1950,20 @@
       "newCharacters": [
         "10000093",
         "10000092"
+      ],
+      "banners": [
+        {
+          "character": "10000093",
+          "title": "雲府飛鶴",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-01-31-character-151-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000073",
+          "title": "叡智を恵む月見草",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-01-31-character-152-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1298,7 +1982,21 @@
         "10000027"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000026",
+          "title": "灯宴の招き",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-02-20-character-149-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000058",
+          "title": "華紫櫻緋",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-02-20-character-148-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v4.5-p1",
@@ -1320,6 +2018,20 @@
       ],
       "newCharacters": [
         "10000094"
+      ],
+      "banners": [
+        {
+          "character": "10000094",
+          "title": "千の雲で彩なす羽織",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-03-13-character-144-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000057",
+          "title": "鬼門闘宴",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-03-13-character-145-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1338,7 +2050,21 @@
         "10000048"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000087",
+          "title": "淵海に令する者",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-04-02-character-141-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000047",
+          "title": "辻風に舞う落葉",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-04-02-character-142-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v4.6-p1",
@@ -1360,6 +2086,20 @@
       ],
       "newCharacters": [
         "10000096"
+      ],
+      "banners": [
+        {
+          "character": "10000096",
+          "title": "炉傍の残影",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-04-24-character-139-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000084",
+          "title": "光と影のトリック",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-04-24-character-138-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1378,7 +2118,21 @@
         "10000024"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000075",
+          "title": "残火変相",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-05-14-character-135-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000082",
+          "title": "心珠循琅",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-05-14-character-136-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v4.7-p1",
@@ -1402,6 +2156,20 @@
       "newCharacters": [
         "10000098",
         "10000097"
+      ],
+      "banners": [
+        {
+          "character": "10000098",
+          "title": "夜を穿つ流霆",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-06-05-character-133-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000078",
+          "title": "戒勅枢策",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-06-05-character-132-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1424,6 +2192,20 @@
       ],
       "newCharacters": [
         "10000095"
+      ],
+      "banners": [
+        {
+          "character": "10000095",
+          "title": "ロマリタイムハート",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-06-25-character-130-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000089",
+          "title": "衆の水の頌歌",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-06-25-character-129-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1442,7 +2224,21 @@
         "10000027"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000091",
+          "title": "棘薔薇の誓い",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-07-17-character-126-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000070",
+          "title": "優々たる蓮歌の舞",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-07-17-character-127-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v4.8-p2",
@@ -1464,6 +2260,20 @@
       ],
       "newCharacters": [
         "10000099"
+      ],
+      "banners": [
+        {
+          "character": "10000099",
+          "title": "ひとしずくの馨香",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-08-06-character-123-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000060",
+          "title": "天を諜知せし白袖",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-08-06-character-124-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1488,6 +2298,20 @@
       "newCharacters": [
         "10000102",
         "10000100"
+      ],
+      "banners": [
+        {
+          "character": "10000102",
+          "title": "波追いのサメ",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-08-28-character-121-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000047",
+          "title": "辻風に舞う落葉",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-08-28-character-120-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1510,6 +2334,20 @@
       ],
       "newCharacters": [
         "10000101"
+      ],
+      "banners": [
+        {
+          "character": "10000101",
+          "title": "火を巡る秘の狩り人",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-09-17-character-118-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000052",
+          "title": "影寂の天下人",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-09-17-character-117-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1532,6 +2370,20 @@
       ],
       "newCharacters": [
         "10000103"
+      ],
+      "banners": [
+        {
+          "character": "10000103",
+          "title": "鍛火の祝福",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-10-09-character-114-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000094",
+          "title": "千の雲で彩なす羽織",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-10-09-character-115-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1550,7 +2402,21 @@
         "10000065"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000073",
+          "title": "叡智を恵む月見草",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-10-29-character-112-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000046",
+          "title": "彼岸満開",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-10-29-character-111-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v5.2-p1",
@@ -1574,6 +2440,20 @@
       "newCharacters": [
         "10000104",
         "10000105"
+      ],
+      "banners": [
+        {
+          "character": "10000104",
+          "title": "紅を散らす矢羽",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-11-20-character-109-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000084",
+          "title": "光と影のトリック",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-11-20-character-108-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1592,7 +2472,21 @@
         "10000077"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000087",
+          "title": "淵海に令する者",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-12-10-character-105-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000030",
+          "title": "大隠朝市",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-12-10-character-106-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v5.3-p1",
@@ -1616,6 +2510,20 @@
       "newCharacters": [
         "10000106",
         "10000107"
+      ],
+      "banners": [
+        {
+          "character": "10000106",
+          "title": "古に宿る烈炎",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-01-01-character-102-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000107",
+          "title": "星夜のささやき",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-01-01-character-103-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1638,6 +2546,20 @@
       ],
       "newCharacters": [
         "10000108"
+      ],
+      "banners": [
+        {
+          "character": "10000096",
+          "title": "炉傍の残影",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-01-21-character-99-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000098",
+          "title": "夜を穿つ流霆",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-01-21-character-98-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1660,6 +2582,20 @@
       ],
       "newCharacters": [
         "10000109"
+      ],
+      "banners": [
+        {
+          "character": "10000109",
+          "title": "枕に夢む朝顔",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-02-12-character-95-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000095",
+          "title": "ロマリタイムハート",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-02-12-character-96-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1678,7 +2614,21 @@
         "10000080"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000086",
+          "title": "万劫に渡る氾濫",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-03-04-character-93-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000089",
+          "title": "衆の水の頌歌",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-03-04-character-92-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v5.5-p1",
@@ -1702,6 +2652,20 @@
       "newCharacters": [
         "10000111",
         "10000110"
+      ],
+      "banners": [
+        {
+          "character": "10000111",
+          "title": "競争と饗宴",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-03-26-character-89-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000093",
+          "title": "雲府飛鶴",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-03-26-character-90-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1720,7 +2684,21 @@
         "10000048"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000103",
+          "title": "鍛火の祝福",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-04-15-character-87-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000022",
+          "title": "杯に注がれた詩",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-04-15-character-86-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v5.6-p1",
@@ -1744,6 +2722,20 @@
       "newCharacters": [
         "10000112",
         "10000113"
+      ],
+      "banners": [
+        {
+          "character": "10000112",
+          "title": "苺色のシャンソン",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-05-07-character-84-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000091",
+          "title": "棘薔薇の誓い",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-05-07-character-83-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1762,7 +2754,21 @@
         "10000083"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000101",
+          "title": "火を巡る秘の狩り人",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-05-27-character-80-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000052",
+          "title": "影寂の天下人",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-05-27-character-79-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v5.7-p1",
@@ -1786,6 +2792,20 @@
       "newCharacters": [
         "10000114",
         "10000115"
+      ],
+      "banners": [
+        {
+          "character": "10000114",
+          "title": "虚星の来臨",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-06-18-character-77-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000063",
+          "title": "塵世に戻りし一鶴",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-06-18-character-76-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1804,7 +2824,21 @@
         "10000023"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000106",
+          "title": "古に宿る烈炎",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-07-08-character-74-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000099",
+          "title": "ひとしずくの馨香",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-07-08-character-73-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v5.8-p1",
@@ -1826,6 +2860,20 @@
       ],
       "newCharacters": [
         "10000116"
+      ],
+      "banners": [
+        {
+          "character": "10000116",
+          "title": "新星の駆動",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-07-30-character-70-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000107",
+          "title": "星夜のささやき",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-07-30-character-71-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1844,7 +2892,21 @@
         "10000032"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000102",
+          "title": "波追いのサメ",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-08-19-character-68-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000104",
+          "title": "紅を散らす矢羽",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-08-19-character-67-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v6.0-p1",
@@ -1866,6 +2928,20 @@
       ],
       "newCharacters": [
         "10000119"
+      ],
+      "banners": [
+        {
+          "character": "10000119",
+          "title": "月に祈る蒼樹",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-09-10-character-63-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000073",
+          "title": "叡智を恵む月見草",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-09-10-character-64-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1890,6 +2966,20 @@
       "newCharacters": [
         "10000120",
         "10000121"
+      ],
+      "banners": [
+        {
+          "character": "10000120",
+          "title": "夜に訪う孤灯",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-09-30-character-60-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000060",
+          "title": "天を諜知せし白袖",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-09-30-character-61-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1912,6 +3002,20 @@
       ],
       "newCharacters": [
         "10000122"
+      ],
+      "banners": [
+        {
+          "character": "10000122",
+          "title": "赤砂の誘惑",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-10-22-character-57-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000089",
+          "title": "衆の水の頌歌",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-10-22-character-58-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1930,7 +3034,21 @@
         "10000064"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000096",
+          "title": "炉傍の残影",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-11-11-character-54-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000030",
+          "title": "大隠朝市",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-11-11-character-55-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v6.2-p1",
@@ -1954,6 +3072,20 @@
       "newCharacters": [
         "10000123",
         "10000124"
+      ],
+      "banners": [
+        {
+          "character": "10000123",
+          "title": "白より生まれ出づる赤",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-12-03-character-51-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000022",
+          "title": "杯に注がれた詩",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-12-03-character-52-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -1972,7 +3104,21 @@
         "10000092"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000111",
+          "title": "競争と饗宴",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-12-23-character-49-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000103",
+          "title": "鍛火の祝福",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-12-23-character-48-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v6.3-p1",
@@ -1994,6 +3140,20 @@
       ],
       "newCharacters": [
         "10000125"
+      ],
+      "banners": [
+        {
+          "character": "10000125",
+          "title": "月と共に眠る",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-01-14-character-45-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000116",
+          "title": "新星の駆動",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-01-14-character-46-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -2018,6 +3178,20 @@
       "newCharacters": [
         "10000126",
         "10000127"
+      ],
+      "banners": [
+        {
+          "character": "10000126",
+          "title": "豊穣の要",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-02-03-character-42-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000087",
+          "title": "淵海に令する者",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-02-03-character-43-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -2040,6 +3214,20 @@
       ],
       "newCharacters": [
         "10000128"
+      ],
+      "banners": [
+        {
+          "character": "10000128",
+          "title": "北風の凱旋歌",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-02-25-character-38-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000120",
+          "title": "夜に訪う孤灯",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-02-25-character-39-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -2058,7 +3246,21 @@
         "10000088"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000114",
+          "title": "虚星の来臨",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-03-17-character-36-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000112",
+          "title": "苺色のシャンソン",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-03-17-character-35-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v6.5-p1",
@@ -2080,6 +3282,20 @@
       ],
       "newCharacters": [
         "10000130"
+      ],
+      "banners": [
+        {
+          "character": "10000130",
+          "title": "やっふー博物誌",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-04-08-character-32-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000104",
+          "title": "紅を散らす矢羽",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-04-08-character-33-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -2098,7 +3314,21 @@
         "10000124"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000119",
+          "title": "月に祈る蒼樹",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-04-28-character-28-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000122",
+          "title": "赤砂の誘惑",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-04-28-character-29-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v6.6-p1",
@@ -2122,6 +3352,20 @@
       "newCharacters": [
         "10000131",
         "10000132"
+      ],
+      "banners": [
+        {
+          "character": "10000131",
+          "title": "さざめく熾天の黙想曲",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-05-20-character-25-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000123",
+          "title": "白より生まれ出づる赤",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-05-20-character-26-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -2144,6 +3388,20 @@
       ],
       "newCharacters": [
         "10000129"
+      ],
+      "banners": [
+        {
+          "character": "10000129",
+          "title": "夜を裂く霜刃の煌き",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-06-09-character-22-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000106",
+          "title": "古に宿る烈炎",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-06-09-character-23-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -2166,6 +3424,20 @@
       ],
       "newCharacters": [
         "10000133"
+      ],
+      "banners": [
+        {
+          "character": "10000133",
+          "title": "鏡の国のお茶会",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-07-01-character-19-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000107",
+          "title": "星夜のささやき",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-07-01-character-20-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -2184,7 +3456,21 @@
         "10000097"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000125",
+          "title": "月と共に眠る",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-07-21-character-16-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000052",
+          "title": "影寂の天下人",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-07-21-character-17-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v7.0-p1",
@@ -2208,6 +3494,20 @@
       "newCharacters": [
         "10000150",
         "10000148"
+      ],
+      "banners": [
+        {
+          "character": "10000150",
+          "title": "氷紗に映る雪鳥の影",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-08-12-character-13-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000096",
+          "title": "炉傍の残影",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-08-12-character-14-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -2226,7 +3526,21 @@
         "10000108"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000120",
+          "title": "夜に訪う孤灯",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-09-01-character-11-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000116",
+          "title": "新星の駆動",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-09-01-character-10-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v7.1-p1",
@@ -2250,6 +3564,20 @@
       "newCharacters": [
         "10000143",
         "10000140"
+      ],
+      "banners": [
+        {
+          "character": "10000143",
+          "title": "花風にひらめく歓び",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-09-23-character-7-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000140",
+          "title": "波の叙情歌",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-09-23-character-8-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -2268,7 +3596,21 @@
         "10000080"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000114",
+          "title": "虚星の来臨",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-10-13-character-4-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000112",
+          "title": "苺色のシャンソン",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-10-13-character-5-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v7.2-p1",
@@ -2292,6 +3634,20 @@
       "newCharacters": [
         "10000136",
         "10000137"
+      ],
+      "banners": [
+        {
+          "character": "10000136",
+          "title": "万物に通ずる理",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-11-04-character-1-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000089",
+          "title": "衆の水の頌歌",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-11-04-character-2-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
       ]
     },
     {
@@ -2310,7 +3666,21 @@
         "10000027"
       ],
       "first": [],
-      "newCharacters": []
+      "newCharacters": [],
+      "banners": [
+        {
+          "character": "10000126",
+          "title": "豊穣の要",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-7-2-shihaku-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        },
+        {
+          "character": "10000130",
+          "title": "やっふー博物誌",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-7-2-linnea-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "v7.3-p1",
@@ -2366,7 +3736,14 @@
         "10000016",
         "10000003"
       ],
-      "name": "Ode to the Dawn Breeze"
+      "name": "Ode to the Dawn Breeze",
+      "banners": [
+        {
+          "title": "暁風の詩",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2024-03-13-chronicled-147-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "cw-2",
@@ -2383,7 +3760,14 @@
         "10000033",
         "10000026"
       ],
-      "name": "Remembrance of Jade and Stone"
+      "name": "Remembrance of Jade and Stone",
+      "banners": [
+        {
+          "title": "玉岩の憶",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-01-21-chronicled-101-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "cw-3",
@@ -2401,7 +3785,14 @@
         "10000054",
         "10000047"
       ],
-      "name": "Thunder Rends the Plains on High"
+      "name": "Thunder Rends the Plains on High",
+      "banners": [
+        {
+          "title": "天を裂く雷鳴",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-05-27-chronicled-82-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "cw-4",
@@ -2417,7 +3808,14 @@
         "10000070",
         "10000069"
       ],
-      "name": "Roving Chalice of Dewgrass"
+      "name": "Roving Chalice of Dewgrass",
+      "banners": [
+        {
+          "title": "露と草の盃",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2025-09-10-chronicled-66-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "cw-5",
@@ -2434,7 +3832,14 @@
         "10000003"
       ],
       "name": "Ode to the Dawn Breeze",
-      "sourceVersion": "6.0"
+      "sourceVersion": "6.0",
+      "banners": [
+        {
+          "title": "暁風の詩",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-02-25-chronicled-41-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "cw-6",
@@ -2449,7 +3854,14 @@
         "10000091",
         "10000084"
       ],
-      "name": "Dewlit Tranquility"
+      "name": "Dewlit Tranquility",
+      "banners": [
+        {
+          "title": "ルキナのせせらぎ",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-2026-04-28-chronicled-31-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     },
     {
       "id": "cw-7",
@@ -2464,7 +3876,15 @@
         "10000058",
         "10000035"
       ],
-      "name": "Heavenlit Prophecy"
+      "name": "Heavenlit Prophecy",
+      "banners": [
+        {
+          "title": "空に輝く星のお告げ",
+          "url": "https://media.appbank.net/wp-content/uploads/2026/07/20260701_154217_077_09.webp",
+          "source": "https://www.appbank.net/2026/07/02/game/3045167.php",
+          "official": "https://genshin.hoyoverse.com/ja/news/detail/165007"
+        }
+      ]
     },
     {
       "id": "cw-8",
@@ -2479,7 +3899,14 @@
         "10000102",
         "10000101"
       ],
-      "name": "Names Forged Beneath Blazing Skies"
+      "name": "Names Forged Beneath Blazing Skies",
+      "banners": [
+        {
+          "title": "炎天に刻む名",
+          "url": "https://himapoke.com/wp-content/uploads/2026/12/genshin-wish-7-2-chronicled-ja.jpg",
+          "source": "https://himapoke.com/genshin/gacha-history"
+        }
+      ]
     }
   ],
   "debut": {

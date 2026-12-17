@@ -1,11 +1,11 @@
-import { preview } from "./preview.mjs?v=0.19";
-import { kinds } from "./reactions.mjs?v=0.19";
-import { setTriggers, setStacks, extraSetBonus } from "./sets.mjs?v=0.19";
+import { preview } from "./preview.mjs?v=0.20";
+import { kinds } from "./reactions.mjs?v=0.20";
+import { setTriggers, setStacks, extraSetBonus } from "./sets.mjs?v=0.20";
 import {
   secondConditions,
   secondStacks,
   shieldWeapons,
-} from "./weapons.mjs?v=0.19";
+} from "./weapons.mjs?v=0.20";
 import {
   defaults,
   scales,
@@ -19,7 +19,7 @@ import {
   sanitize,
   resonanceKeys,
   resonanceData,
-} from "./build.mjs?v=0.19";
+} from "./build.mjs?v=0.20";
 import {
   buildStats,
   eventEstimates,
@@ -29,8 +29,8 @@ import {
   transform,
   transformative,
   four,
-} from "./damage.mjs?v=0.19";
-import { inspect } from "./rules.mjs?v=0.19";
+} from "./damage.mjs?v=0.20";
+import { inspect } from "./rules.mjs?v=0.20";
 const $ = (id) => document.getElementById(id);
 const esc = (s) =>
   String(s)
@@ -102,6 +102,7 @@ export function prepare(load) {
           consts: c,
           builds: builds.characters,
         };
+        return db;
       })
       .catch((e) => {
         request = null;
@@ -899,7 +900,7 @@ export function openEditor(p, i, apply, descriptions = {}) {
           ? num("reactionBonus")
           : row(num("dmg"), num("flat"), num("reactionBonus"))) +
           note(
-            "Ver.0.19で自動反映する効果が増えました。以前の編成で手動加算した効果が「計算内訳」にもある場合は、重複する分を手入力から除いてください。",
+            "Ver.0.20で自動反映する効果が増えました。以前の編成で手動加算した効果が「計算内訳」にもある場合は、重複する分を手入力から除いてください。",
           ),
       )
     );

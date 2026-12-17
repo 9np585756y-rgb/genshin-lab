@@ -1,10 +1,15 @@
-import { decode, stateOf } from "./profiles.mjs?v=0.19";
+import { planOf } from "./rotation.mjs?v=0.20";
+import { decode, stateOf } from "./profiles.mjs?v=0.20";
 const key = "genshin-lab/parties/v1";
 export function pack(records) {
   return JSON.stringify(
     {
       version: 1,
-      parties: records.map((r) => ({ name: r.name, members: stateOf(r.p) })),
+      parties: records.map((r) => ({
+        name: r.name,
+        members: stateOf(r.p),
+        ...(r.plan?.steps?.length ? { rotation: planOf(r.plan, r.p) } : {}),
+      })),
     },
     null,
     2,
@@ -19,7 +24,11 @@ export function unpack(data, all) {
       throw Error("編成名は1〜60文字です。");
     const p = decode(r.members, all);
     if (!p.some(Boolean)) throw Error("空の編成は登録できません。");
-    return { name: r.name.trim(), p };
+    return {
+      name: r.name.trim(),
+      p,
+      ...(r.rotation === undefined ? {} : { plan: planOf(r.rotation, p) }),
+    };
   });
 }
 export function collection(all, report) {

@@ -1,19 +1,20 @@
+import { rotationEditor, outline } from "./rotation-ui.mjs?v=0.20";
 import {
   prepare,
   openEditor,
   results,
   resonance,
-} from "./workbench.mjs?v=0.19";
+} from "./workbench.mjs?v=0.20";
 import {
   profiles,
   elements,
   roleNames,
   decode,
   conversions,
-} from "./profiles.mjs?v=0.19";
-import { inspect, reactions, names } from "./rules.mjs?v=0.19";
-import { roll, modes, suggest } from "./planner.mjs?v=0.19";
-import { collection, pack, unpack } from "./storage.mjs?v=0.19";
+} from "./profiles.mjs?v=0.20";
+import { inspect, reactions, names } from "./rules.mjs?v=0.20";
+import { roll, modes, suggest } from "./planner.mjs?v=0.20";
+import { collection, pack, unpack } from "./storage.mjs?v=0.20";
 const $ = (id) => document.getElementById(id);
 const esc = (s) =>
   String(s).replace(
@@ -41,7 +42,7 @@ const options = (obj, first) =>
     .join("");
 const dict = (arr) => Object.fromEntries([...arr].map((k) => [k, k]));
 const load = async (path) => {
-  const r = await fetch(path + "?v=0.19", { cache: "no-cache" });
+  const r = await fetch(path + "?v=0.20", { cache: "no-cache" });
   if (!r.ok) throw Error(path);
   return r.json();
 };
@@ -249,7 +250,17 @@ function slot(x, i) {
     '">外す</button></div></div>'
   );
 }
+const rotation = rotationEditor($("rotation"), {
+  members: () => slots,
+  loadData: () => prepare(load),
+  display,
+  pic,
+  color,
+  esc,
+  notify,
+});
 function update() {
+  rotation.prune();
   $("title").textContent = title;
   $("count").textContent = slots.filter(Boolean).length + " / 4";
   $("save").disabled = $("clear").disabled = !slots.some(Boolean);
@@ -279,6 +290,8 @@ function pane() {
     btn.setAttribute("aria-pressed", active);
     $(btn.dataset.tab).hidden = !active;
   }
+  if (tab === "rotation") rotation.render();
+  else rotation.stop();
   if (tab === "analysis") analysis(inspect(slots));
   if (tab === "ideas") improve(inspect(slots));
   if (tab === "archive") archive();
@@ -513,7 +526,7 @@ function detail(x) {
     (items.length ? "" : "詳細未収録・読込前") +
     '<p><a href="character.html?id=' +
     x.id +
-    '&v=0.19" target="_blank" rel="noopener">図鑑を別タブで開く</a></p></details>'
+    '&v=0.20" target="_blank" rel="noopener">図鑑を別タブで開く</a></p></details>'
   );
 }
 function choose() {
@@ -660,6 +673,7 @@ function compare(a, b) {
       "</h3>" +
       mini(t.p) +
       results(t.p, true) +
+      (outline(t.plan) ? '<p class="gold">' + outline(t.plan) + "</p>" : "") +
       '<p class="gold">相手と異なる枠・凸・育成</p>' +
       esc(diff.map((x) => label(x) + " " + rank(x.c)).join("・") || "なし") +
       "<p>" +
@@ -691,7 +705,11 @@ function compare(a, b) {
   };
   return '<div class="duo compare">' + render(a, b) + render(b, a) + "</div>";
 }
-const current = () => ({ name: "編集中 · " + title, p: slots });
+const current = () => ({
+  name: "編集中 · " + title,
+  p: slots,
+  plan: rotation.get(),
+});
 function comparison() {
   const items = [current(), ...db.list];
   display(
@@ -712,6 +730,7 @@ function library() {
           esc(r.name) +
           "</strong>" +
           mini(r.p) +
+          (outline(r.plan) ? "<small>" + outline(r.plan) + "</small>" : "") +
           '<div class="row"><button data-use="' +
           i +
           '">呼出</button><button data-rename="' +
@@ -747,10 +766,11 @@ function commit(rows) {
   );
   if (tab === "library") library();
 }
-function replace(p, name) {
+function replace(p, name, plan) {
   slots = p.map((x) => x && { ...x });
   title = name;
-  tab = "analysis";
+  rotation.reset(plan);
+  tab = plan?.steps?.length ? "rotation" : "analysis";
   update();
 }
 function bind() {
@@ -800,7 +820,11 @@ function bind() {
     $("nameDialog").close();
     let next = db.list.slice();
     if (saveIndex < 0) {
-      next.push({ name, p: slots.map((x) => x && { ...x }) });
+      next.push({
+        name,
+        plan: rotation.get(),
+        p: slots.map((x) => x && { ...x }),
+      });
       title = name;
       $("title").textContent = name;
     } else next[saveIndex] = { ...next[saveIndex], name };
@@ -808,7 +832,8 @@ function bind() {
   };
   $("export").onclick = () => {
     let rows = db.list;
-    if (!rows.length && slots.some(Boolean)) rows = [{ name: title, p: slots }];
+    if (!rows.length && slots.some(Boolean))
+      rows = [{ name: title, p: slots, plan: rotation.get() }];
     if (!rows.length) return notify("書き出す編成がありません。");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(
@@ -923,7 +948,7 @@ function bind() {
       notify(label(x) + "を" + (i + 1) + "枠目に採用しました");
     } else if ("load" in d || "use" in d) {
       let r = "load" in d ? teams[d.load] : db.list[d.use];
-      replace(r.p, r.name);
+      replace(r.p, r.name, r.plan);
       notify(r.name + "を読み込みました");
       return;
     } else if ("diff" in d) {
@@ -1014,6 +1039,7 @@ async function init() {
       if (tab === "library") comparison();
     })
     .catch(() => {});
+  if (q.get("tab") === "rotation") tab = "rotation";
   bind();
   update();
   $("loading").hidden = true;

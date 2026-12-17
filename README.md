@@ -3,7 +3,7 @@
 
 ## PARTY LAB Ver.0.16
 
-Open [PARTY LAB](https://9np585756y-rgb.github.io/genshin-lab/party.html?v=0.19) on Pages or serve this directory over HTTP. No build is needed.
+Open [PARTY LAB](https://9np585756y-rgb.github.io/genshin-lab/party.html?v=0.20) on Pages or serve this directory over HTTP. No build is needed.
 
 - `party.html?team=team-001` loads an archive team. `party.html?character=10000002` starts with one member.
 - `data/characters.json` and `data/teams.json` remain the shared rosters. All selections use string avatar IDs. Traveler variants and dolls each share a duplicate-prevention key.
@@ -54,3 +54,19 @@ for test in intake party damage traits reactions; do node "tests/$test.mjs" || e
 ```
 
 Node.js 20以上を推奨。引数なしの監査は、先行値があっても正式な成長曲線や天賦等が欠けているキャラを報告します。既存の図鑑レコードや手動設定を保持し、欠けているレコードと画像URLを補います。既存倍率の訂正や効果の変更には別途レビューが必要です。外部データの自動巡回や無人公開は行いません。
+
+## Ver.0.20 — スキル回し
+
+[雷電ナショナルで開く](https://9np585756y-rgb.github.io/genshin-lab/party.html?v=0.20&team=team-027&tab=rotation) →「順番の例を作る」。最初の2秒間隔は編集用の仮置きです。キャラごとのボタンで行動を追加できます。行動をタップすると、次までの秒数・継続時間・再使用間隔・試算する一撃を調整できます。タイムラインを再生するか、スライダーで残り時間を確認してください。
+
+- `party/rotation.mjs` が天賦から時間を読み取り、開始時を含み終了時を含まない区間で判定します。使用不可の行動は効果を発生させません。2周目の待機秒数は、各行動の最終使用から次周の初使用までに足りない秒数の最大値です。CTは1回分として扱います。複数チャージ・祭礼のリセット・状態終了から数えるCTなどは手動調整が必要です。
+- `party/rotation-ui.mjs` と `party/rotation.css` が編集画面を担当します。1編成につき48行動まで。待機を含む行動の間隔は0.1〜120秒です。図鑑に時間のない行動はCT判定を保留します。手動で0秒を指定するとその制約を外せます。
+- `party/storage.mjs` は従来の保存形式の各編成に任意の rotation を追加します。新旧両方を読み込めます。キャラが編成から外れたときは、そのキャラの行動を編集中のプランから外します。枠の並べ替えでは維持します。
+- 一撃は既存の育成計算を呼び出します。支援は発動後の行動から有効です。ベネット、夜蘭、鍾離の長押し、フリーナ、旧貴族4、先行収録のダニカ・アナスターシャの一部に時間判定があります。対応外の条件は育成設定に従います。粒子、付着、交代制限、モーション、継続ヒットとスナップショットの再現、周回の総火力やDPSは未実装です。
+- 参照先は図鑑の天賦・凸・装備データ、[KQMのCT仕様](https://library.keqingmains.com/combat-mechanics/cooldowns)、[聖遺物](https://library.keqingmains.com/equipment/artifacts)、[ダニカ](https://gamewith.jp/genshin/article/show/565500)、[アナスターシャ](https://gamewith.jp/genshin/article/show/565492)です。
+
+開発を再開するときは main と公開中のバージョンを照合し、下記でテストを実行します。公開後に実際のブラウザでも操作と旧保存データの読み込みを確認してください。
+
+```sh
+for test in tests/*.mjs; do node "$test" || exit 1; done
+```

@@ -1,5 +1,5 @@
-import { limits, roleNames, conversions } from "./profiles.mjs?v=0.19";
-import { inspect, reactions } from "./rules.mjs?v=0.19";
+import { limits, roleNames, conversions } from "./profiles.mjs?v=0.20";
+import { inspect, reactions } from "./rules.mjs?v=0.20";
 const sample = (a) => a[Math.floor(Math.random() * a.length)];
 const unique = (a) => [...new Set(a)];
 export const modes = {

@@ -1,0 +1,340 @@
+import { preview } from "./preview.mjs?v=0.20";
+// Time is kept in seconds to 3 decimal places. Effects use half-open intervals.
+// Cooldown sources: https://library.keqingmains.com/combat-mechanics/cooldowns
+import { defaults, resonanceKeys } from "./build.mjs?v=0.20";
+import { talents, attacks, buildStats, four } from "./damage.mjs?v=0.20";
+import { energy } from "./weapons.mjs?v=0.20";
+
+export const actions = { N: "通常系", E: "スキル", Q: "爆発", W: "待機" };
+export const maxSteps = 48;
+export const fresh = () => ({ auto: true, steps: [] });
+export const step = (key, act = "E", span = 2) => ({
+  key: act === "W" ? "" : key,
+  act,
+  span,
+  hit: "",
+  mode: 0,
+  cd: null,
+  duration: null,
+  field: true,
+});
+const round = (v) => Math.round(v * 1000) / 1000;
+const validSeconds = (n, lo = 0) =>
+  Number.isFinite(n) && n >= lo && n <= 120 && round(n) === n;
+export function planOf(plan, p) {
+  if (plan === undefined) return fresh();
+  const fail = () => {
+    throw Error("スキル回しのキャラ・時間・行動を確認してください。");
+  };
+  if (
+    typeof plan?.auto !== "boolean" ||
+    !Array.isArray(plan.steps) ||
+    plan.steps.length > maxSteps
+  )
+    fail();
+  const steps = plan.steps.map((s) => {
+    if (
+      !s ||
+      !Object.hasOwn(actions, s.act) ||
+      typeof s.act !== "string" ||
+      typeof s.key !== "string" ||
+      (s.act === "W"
+        ? s.key !== ""
+        : !p.some((x) => x && !x.special && x.key === s.key)) ||
+      !validSeconds(s.span, 0.1) ||
+      ![s.cd, s.duration].every((n) => n === null || validSeconds(n)) ||
+      typeof s.field !== "boolean" ||
+      !Number.isInteger(s.mode) ||
+      s.mode < 0 ||
+      s.mode > 15 ||
+      typeof s.hit !== "string" ||
+      !/^(?:[123]-\d{1,3}-\d{1,2}|manual|-)?$/.test(s.hit)
+    )
+      fail();
+    const { key, act, span, hit, mode, cd, duration, field } = s;
+    return { key, act, span, hit, mode, cd, duration, field };
+  });
+  return { auto: plan.auto, steps };
+}
+export function keepMembers(plan, p) {
+  const steps = plan.steps.filter(
+    (s) => s.act === "W" || p.some((x) => x?.key === s.key),
+  );
+  return steps.some((s) => s.act !== "W") ? { ...plan, steps } : fresh();
+}
+const idx = { N: 0, E: 1, Q: 2 };
+export const lengthOf = (steps) => round(steps.reduce((a, s) => a + s.span, 0));
+export const usable = (p) => p.filter((x) => x && !x.special);
+export function example(p) {
+  const team = usable(p);
+  const main = team.find((x) => x.roles.includes("main")) || team[0];
+  const series = team
+    .filter((x) => x !== main)
+    .sort((a, b) => Number(b.n === 32) - Number(a.n === 32))
+    .concat(main || []);
+  return series.flatMap((x) => [step(x.key, "E"), step(x.key, "Q")]);
+}
+function timers(t, act, x, early) {
+  const info = early && preview[x.n]?.timing?.[act];
+  if (info)
+    return {
+      early: true,
+      cds: info.map(([label, value, duration]) => ({ label, value, duration })),
+      durationLabel: "継続時間",
+    };
+
+  const cds = [],
+    durations = [];
+  for (const line of t.skill?.labels || []) {
+    const [label, format = ""] = line.split("|");
+    const values = [...format.matchAll(/\{(param\d+):[^}]+\}/g)].map(
+      (m) => t.skill.parameters[m[1]]?.[t.lv - 1],
+    );
+    if (
+      !values.length ||
+      !values.every((n) => Number.isFinite(n) && n >= 0) ||
+      !format.endsWith("秒")
+    )
+      continue;
+    if (
+      [
+        "クールタイム",
+        "スキルクールタイム",
+        "スキルのクールタイム",
+        "一回押しクールタイム",
+        "長押しクールタイム",
+        "基本クールタイム",
+        "最大チャージクールタイム",
+      ].includes(label)
+    ) {
+      values.forEach((v, j) =>
+        cds.push({
+          value: v,
+          label:
+            values.length === 1
+              ? label.replace("クールタイム", "") || "基本"
+              : x.n === 32
+                ? ["一回押し", "1段チャージ", "2段チャージ"][j]
+                : format.includes("~")
+                  ? ["最短", "最長"][j]
+                  : "候補" + (j + 1),
+        }),
+      );
+    }
+    if (
+      !label.includes("裂晶の欠片") &&
+      /継続時間$/.test(label) &&
+      /^\{param\d+:[^}]+\}秒$/.test(format) &&
+      !label.includes("長押し最大")
+    )
+      durations.push({ label, value: values[0] });
+  }
+  const best =
+    durations.find((v) => v.label === "継続時間") ||
+    (durations.length === 1 ? durations[0] : null);
+  let duration = best?.value ?? null;
+  if (duration !== null && act === "Q") {
+    if (x.n === 23 && x.c >= 4) duration = round(duration * 1.4);
+    if (x.n === 25 && x.c >= 2) duration += 3;
+  }
+  return { cds, duration, durationLabel: best?.label || "継続時間" };
+}
+export function catalog(db, p) {
+  const table = new Map();
+  for (const x of usable(p)) {
+    const b = x.build || defaults,
+      ts = talents(db, x, p, b),
+      hits = attacks(x, ts);
+    const types = {};
+    for (const [act, i] of Object.entries(idx)) {
+      const t = ts[i];
+      const rows = hits.filter((h) => h.index === i);
+      if (b.hit === "manual" && b.ratio > 0)
+        rows.push({ id: "manual", name: "育成の手動倍率" });
+      types[act] = {
+        ...timers(t, act, x, !db.talents[x.talent]),
+        name: t.skill?.name || actions[act],
+        level: t.lv,
+        hits: rows,
+        energy: i === 2 ? energy(t) : 0,
+      };
+    }
+    table.set(x.key, { x, b, types });
+  }
+  return table;
+}
+function attackFor(meta, b, s) {
+  if (s.hit === "-") return null;
+  return s.hit
+    ? meta.hits.find((h) => h.id === s.hit)
+    : meta.hits.find((h) => h.id === b.hit && h.id !== "manual") ||
+        meta.hits.find((h) => h.id !== "manual");
+}
+// The calculation samples one selected hit against effects from earlier casts.
+// It never assumes every proc hits or treats the reference hit as rotation DPS.
+function sample(db, p, x, b, s, hit, active, auto, now) {
+  const cfg = { ...b, hit: hit.id };
+  if (hit.id !== b.hit) {
+    cfg.type = "";
+    cfg.kind = "";
+    cfg.reaction = "";
+  }
+  if (auto) {
+    const up = (k) => active.find((a) => a.tag === k);
+    cfg.bennett = !!up("bennett") && s.field;
+    cfg.noble = !!up("noble");
+    cfg.jade = !!up("jade") && s.field;
+    if (cfg.jade) cfg.shield = true;
+    cfg.yelanTime = up("yelan")
+      ? Math.min(15, 1 + Math.floor(round(now - up("yelan").start)))
+      : 0;
+    if (!up("furina")) cfg.fan = 0;
+    if (p.some((v) => v?.n === 149 && !db.talents[v.talent]))
+      cfg.annaBurst = !!up("annaBurst");
+    if (p.some((v) => v?.n === 147 && !db.talents[v.talent]))
+      cfg.anchor = cfg.anchor && !!up("10000147/E");
+  }
+  return buildStats(db, x, p, cfg);
+}
+export function simulate(db, p, plan) {
+  const table = catalog(db, p),
+    rows = [],
+    effects = [],
+    next = new Map(),
+    length = lengthOf(plan.steps);
+  let time = 0;
+  const wind = resonanceKeys(p).includes("風");
+  const activeAt = (t) => effects.filter((a) => a.start <= t && t < a.end);
+  for (const [i, s] of plan.steps.entries()) {
+    const start = time,
+      end = round(time + s.span);
+    time = end;
+    const active = activeAt(start),
+      row = { i, s, start, end, active, delay: 0, unknown: false, creates: [] };
+    rows.push(row);
+    if (s.act === "W") continue;
+    const { x, b, types } = table.get(s.key),
+      meta = { ...types[s.act] },
+      cast = s.act !== "N";
+    const id = s.key + "/" + s.act,
+      variant = meta.cds[s.mode] || meta.cds[0];
+    if (meta.early && x.n === 149)
+      meta.hits = meta.hits.filter(
+        (h) => h.id === "manual" || h.name.includes("聖冠") === !s.mode,
+      );
+    if (x.n === 30 && s.act === "E")
+      meta.hits = meta.hits.filter(
+        (h) => h.id === "manual" || h.name.includes("長押し") === !!s.mode,
+      );
+    if (x.n === 32 && s.act === "E") {
+      const names = ["一回押し", "1段チャージ", "2段チャージ"];
+      if (meta.hits.some((h) => h.name.includes(names[s.mode])))
+        meta.hits = meta.hits.filter(
+          (h) => h.id === "manual" || h.name.includes(names[s.mode]),
+        );
+    }
+    let cd = variant?.value ?? null;
+    if (cd !== null && wind) cd *= 0.95;
+    if (x.n === 32 && s.act === "E" && cd !== null) {
+      if (b.level >= 20) cd *= 0.8;
+      if (b.level >= 60 && s.field && active.some((a) => a.tag === "bennett"))
+        cd *= 0.5;
+    }
+    const shieldCast =
+      x.n === 30 && s.act === "E" && variant?.label === "長押し";
+    const duration = cast
+      ? (s.duration ??
+        variant?.duration ??
+        (x.n === 30 && s.act === "E" && !shieldCast ? null : meta.duration))
+      : null;
+    cd = cast ? (s.cd ?? (cd === null ? null : round(cd))) : 0;
+    const delay = Math.max(0, round((next.get(id) || 0) - start));
+    const hit = attackFor(meta, b, s);
+    if (meta.early && x.n === 149 && s.act === "Q") {
+      const required = s.mode ? "glory" : "mercy";
+      if (!active.some((a) => a.tag === required))
+        row.condition =
+          "先に" + variant.label + "の加護を得るスキルが必要です。";
+    }
+    Object.assign(row, {
+      x,
+      meta,
+      cd,
+      delay,
+      duration,
+      hit,
+      variant,
+      id,
+      unknown: cast && cd === null,
+      energy: meta.energy,
+    });
+    if (delay || row.condition) continue;
+    if (hit) row.result = sample(db, p, x, b, s, hit, active, plan.auto, start);
+    if (!cast) continue;
+    if (cd !== null) next.set(id, round(start + cd));
+    function add(tag, label, seconds) {
+      if (!seconds) return;
+      for (const prev of effects)
+        if (prev.tag === tag && prev.end > start) prev.end = start;
+      const effect = {
+        tag,
+        label,
+        start,
+        end: round(start + seconds),
+        key: x.key,
+        i,
+      };
+      effects.push(effect);
+      row.creates.push(effect);
+    }
+    if (x.n === 149 && meta.early && s.act === "E")
+      for (const a of active)
+        if (["glory", "mercy"].includes(a.tag)) a.end = start;
+    const source =
+      meta.early && x.n === 149
+        ? s.act === "E"
+          ? [s.mode ? "glory" : "mercy", "アナスターシャ・" + variant.label]
+          : [
+              s.mode ? "annaGlory" : "annaBurst",
+              "アナスターシャ爆発・" + variant.label,
+            ]
+        : s.act === "Q"
+          ? {
+              32: ["bennett", "鼓舞エリア"],
+              60: ["yelan", "玲瓏一擲"],
+              89: ["furina", "フリーナ爆発"],
+            }[x.n]
+          : shieldCast
+            ? ["jade", "玉璋シールド"]
+            : null;
+    if (source) add(...source, duration);
+    else
+      add(
+        id,
+        x.name + "・" + actions[s.act] + " " + meta.durationLabel,
+        duration,
+      );
+    if (s.act === "Q" && four(b) === 15007) add("noble", "旧貴族4", 12);
+  }
+  // A repeated cycle can start only after each action's last use is ready.
+  const first = new Set();
+  let extra = 0;
+  for (const r of rows) {
+    if (!r.id || r.delay || r.condition || first.has(r.id)) continue;
+    first.add(r.id);
+    r.nextGap = Math.max(0, round((next.get(r.id) || 0) - length - r.start));
+    extra = Math.max(extra, r.nextGap);
+  }
+  return {
+    table,
+    rows,
+    effects,
+    length,
+    extra,
+    wind,
+    activeAt,
+    unmet: rows.filter((r) => r.condition).length,
+    conflicts: rows.filter((r) => r.delay).length,
+    unknown: rows.filter((r) => r.unknown).length,
+  };
+}

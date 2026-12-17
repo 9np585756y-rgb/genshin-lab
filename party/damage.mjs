@@ -1,5 +1,5 @@
-import { previewSkills, previewStats } from "./preview.mjs?v=0.19";
-import { teamEffects, applySets } from "./sets.mjs?v=0.19";
+import { previewSkills, previewStats } from "./preview.mjs?v=0.20";
+import { teamEffects, applySets } from "./sets.mjs?v=0.20";
 import {
   specialHits,
   specialDamage,
@@ -7,8 +7,8 @@ import {
   reactionStats,
   events,
   combine,
-} from "./reactions.mjs?v=0.19";
-import { applyTraits, afterStats, share, infusion } from "./traits.mjs?v=0.19";
+} from "./reactions.mjs?v=0.20";
+import { applyTraits, afterStats, share, infusion } from "./traits.mjs?v=0.20";
 import {
   equipmentEffects,
   energy,
@@ -16,7 +16,7 @@ import {
   moreConditions,
   percentages,
   masteryValues,
-} from "./weapons.mjs?v=0.19";
+} from "./weapons.mjs?v=0.20";
 // References: KQM Damage Formula, 原神 Wiki* ダメージ計算式 (links in party.html).
 import {
   cap,
@@ -27,7 +27,7 @@ import {
   pieces,
   scales,
   damageTypes,
-} from "./build.mjs?v=0.19";
+} from "./build.mjs?v=0.20";
 export const statMap = {
   ATTACK_PERCENT: "atkPct",
   HP_PERCENT: "hpPct",

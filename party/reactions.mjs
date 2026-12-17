@@ -1,7 +1,7 @@
-import { preview } from "./preview.mjs?v=0.19";
+import { preview } from "./preview.mjs?v=0.20";
 // Sources: 原神 Wiki*「ダメージ計算式」, KQM Lunar Reaction Guide,
 // data/ja-talents.json and data/talent-stats.json. Values here are PER HIT.
-import { specialSetBonus } from "./sets.mjs?v=0.19";
+import { specialSetBonus } from "./sets.mjs?v=0.20";
 export const kinds = ["月感電", "月開花", "月結晶", "星電導", "星拡散"];
 const direct = [3, 1, 1.6, 1, 1];
 export const events = [

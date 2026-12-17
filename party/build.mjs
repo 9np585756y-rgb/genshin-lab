@@ -1,4 +1,4 @@
-import { traitDefaults, stacksMax } from "./traits.mjs?v=0.19";
+import { traitDefaults, stacksMax } from "./traits.mjs?v=0.20";
 // Persist only public build inputs. All derived values are recomputed on load.
 export const levelFactors = {
   1: 17.17,

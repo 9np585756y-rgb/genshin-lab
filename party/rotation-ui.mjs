@@ -1,0 +1,584 @@
+import {
+  actions,
+  example,
+  fresh,
+  keepMembers,
+  maxSteps,
+  planOf,
+  simulate,
+  step,
+  usable,
+  lengthOf,
+} from "./rotation.mjs?v=0.20";
+const seconds = (v) => (v == null ? "未収録" : v + "秒");
+const val = (n) => (n == null ? "—" : Math.round(n).toLocaleString("ja-JP"));
+export const outline = (plan) =>
+  plan?.steps?.length
+    ? "スキル回し　" +
+      plan.steps.length +
+      "行動 ／ " +
+      seconds(lengthOf(plan.steps))
+    : "";
+export function rotationEditor(
+  root,
+  { members, loadData, display, pic, color, esc, notify },
+) {
+  let plan = fresh(),
+    selected = 0,
+    data,
+    result,
+    cursor = 0,
+    clock = null;
+  const $ = (sel) => root.querySelector(sel);
+  function stop() {
+    clearInterval(clock);
+    clock = null;
+    if ($("[data-rot=play]")) $("[data-rot=play]").textContent = "▶ 再生";
+  }
+  function reset(value) {
+    stop();
+    plan = value ? planOf(value, members()) : fresh();
+    selected = cursor = 0;
+  }
+  function prune() {
+    const updated = keepMembers(plan, members());
+    if (updated.steps.length !== plan.steps.length) {
+      reset(updated);
+      notify("編成から外れたキャラの行動を取り除きました。");
+    }
+  }
+  function render(typing = false) {
+    stop();
+    if (root.hidden) return;
+    const p = members(),
+      team = usable(p);
+    if (!team.length)
+      return display(
+        root.id,
+        '<div class="panel"><h2>スキル回しを組む</h2><p>戦闘データのあるキャラを選択してください。</p><button data-open="archive">おすすめ編成から始める</button></div>',
+      );
+    if (!data) {
+      root.innerHTML =
+        '<p role="status">天賦の時間と育成設定を読み込んでいます…</p>';
+      loadData()
+        .then((d) => {
+          data = d;
+          render();
+        })
+        .catch(() => {
+          root.innerHTML =
+            '<button data-rot="retry">データの取得に失敗しました。再試行</button>';
+        });
+      return;
+    }
+    result = simulate(data, p, plan);
+    const { rows, length, extra, conflicts, unknown } = result;
+    selected = Math.min(Math.max(0, selected), Math.max(0, rows.length - 1));
+    const r = rows[selected];
+    cursor = r?.start || 0;
+    const status = result.unmet
+      ? "条件未達 " + result.unmet + "件"
+      : conflicts
+        ? "CT不足 " + conflicts + "件"
+        : extra
+          ? "次の周まで ＋" + seconds(extra)
+          : unknown
+            ? "CT未収録 " + unknown + "件"
+            : "次の周も再使用可";
+    const toolbar =
+      '<div class="line"><h2>スキル回し</h2><div class="row"><button data-rot="sample">順番の例を作る</button>' +
+      (r ? '<button data-rot="clear">消去</button>' : "") +
+      "</div></div>";
+    const picker =
+      '<div class="rt-pick">' +
+      team
+        .map(
+          (x) =>
+            "<div " +
+            color(x) +
+            '><div class="rt-who">' +
+            pic(x) +
+            "<b>" +
+            esc(x.name) +
+            '</b></div><div class="rt-actions">' +
+            ["N", "E", "Q"]
+              .map(
+                (a, i) =>
+                  '<button data-rot="add" data-actor="' +
+                  esc(x.key) +
+                  '" data-action="' +
+                  a +
+                  '" aria-label="' +
+                  esc(x.name) +
+                  "の" +
+                  actions[a] +
+                  'を追加">' +
+                  ["通常", "スキル", "爆発"][i] +
+                  "</button>",
+              )
+              .join("") +
+            "</div></div>",
+        )
+        .join("") +
+      "</div>";
+    const add =
+      toolbar +
+      picker +
+      '<div class="line"><small>タップで末尾に追加。間隔の初期値2秒は仮置きです。</small><button data-rot="wait">＋ 待機</button></div>';
+    const rules =
+      '<details class="rt-guide"><summary>時間とダメージの読み方</summary><p>間隔は次の行動までの時間です。最後の間隔も1周に含めます。例は支援役から順にスキルと爆発を並べた編集用の案です。実際の動作時間や交代時間に合わせて調整してください。</p><p>タイムラインのNは通常系、Eは元素スキル、Qは元素爆発、CTはクールタイムです。使用開始から1回分を数え、未収録は判定外です。風共鳴とベネットの固有天賦、香菱4凸と行秋2凸の継続延長を反映します。複数チャージ、発動後に始まるCT、短縮・リセット等は実際の再使用間隔を手入力してください。爆発のエネルギーは必要量のみで、粒子回収は判定しません。</p><p>育成の設定を使い、各行動の開始時に選んだ一撃が当たると仮定します。継続攻撃や追撃の実際の発生回数、敵の付着、ヒット時刻、スナップショットは未判定です。手動の属性・バフ区分・蒸発や激化は育成と同じ一撃のときに引き継ぎます。違う一撃は自動属性・反応指定なしです。</p><p>時間連動を有効にすると、ベネットの攻撃力支援、夜蘭の出場バフ、鍾離の長押しシールドと耐性低下、フリーナの設定済みテンション、先行収録のアナスターシャの慈愛爆発、ダニカの設定済みの錨、旧貴族4の効果を後続の行動に適用します。発動の瞬間を含む最初の一撃は対象外です。その他の条件は育成の設定を使用します。表示する継続時間は天賦上の参考値で、交代や被弾による解除は含みません。</p><a href="https://library.keqingmains.com/combat-mechanics/cooldowns" target="_blank" rel="noopener">KQM・クールタイムの資料 ↗</a></details>';
+    let content = '<div class="panel">' + add + "</div>";
+    if (r) {
+      const board =
+        '<div class="panel rt-board"><div class="line"><div><small>1周の計画　' +
+        rows.length +
+        '行動</small><strong class="rt-time">' +
+        seconds(length) +
+        '</strong></div><div class="rt-status"><b class="' +
+        (result.unmet || conflicts || extra || unknown ? "warn" : "ok") +
+        '">' +
+        status +
+        "</b>" +
+        (extra && !conflicts && !result.unmet
+          ? '<button data-rot="extend">末尾で待つ</button>'
+          : "") +
+        "</div></div>" +
+        (unknown
+          ? "<small>CT未収録の" +
+            unknown +
+            "件は再使用判定から除外しています。</small>"
+          : "") +
+        '<div class="rt-tracks">' +
+        team.map((x) => lane(x, rows, length)).join("") +
+        "</div>" +
+        '<div class="rt-transport"><button data-rot="play">▶ 再生</button><input type="range" id="rt-seek" min="0" max="' +
+        length +
+        '" step="0.001" aria-label="経過時間"><output id="rt-now"></output></div><div id="rt-live"></div>' +
+        '<label class="rt-check"><input type="checkbox" data-field="auto" ' +
+        (plan.auto ? "checked" : "") +
+        "> 効果時間を一撃の試算に反映</label><small>ベネット・夜蘭・鍾離・フリーナ・先行収録のアナスターシャ・旧貴族4に対応。その他は育成で設定。</small></div>";
+      const queue =
+        '<div class="panel rt-list"><h3>行動順</h3><div class="rt-scroll">' +
+        rows
+          .map(
+            (q) =>
+              '<button data-rot="pick" data-i="' +
+              q.i +
+              '" aria-pressed="' +
+              (q.i === selected) +
+              '" ' +
+              (q.x ? color(q.x) : "") +
+              "><small>" +
+              seconds(q.start) +
+              "</small><span>" +
+              esc(q.x?.name || "待機") +
+              "</span><b>" +
+              (q.x ? actions[q.s.act] : seconds(q.s.span)) +
+              "</b>" +
+              (q.condition
+                ? "<em>条件未達</em>"
+                : q.delay
+                  ? "<em>CTが" + seconds(q.delay) + "不足</em>"
+                  : q.nextGap
+                    ? "<em>次の周で" + seconds(q.nextGap) + "不足</em>"
+                    : "") +
+              "</button>",
+          )
+          .join("") +
+        "</div></div>";
+      content +=
+        board +
+        '<div class="rt-edit">' +
+        queue +
+        inspector(r, team, p) +
+        "</div><p><small>上の「編成を保存」で行動順と時間も保存されます。</small></p>";
+    } else
+      content +=
+        '<div class="panel"><h3>最初の行動を選びましょう</h3>スキルと爆発の順番、支援の残り時間、次の周までの待ち時間を確認できます。</div>';
+    // Replacing the focused field on blur cancels the next tap on touch devices.
+    if (typing && r) {
+      const next = document.createElement("template");
+      next.innerHTML = content;
+      for (const selector of [
+        ".rt-board",
+        ".rt-list",
+        ".rt-inspector h3",
+        ".rt-times",
+      ]) {
+        const replacement = next.content.querySelector(selector);
+        if (replacement) $(selector)?.replaceWith(replacement);
+      }
+      for (const k of ["cd", "duration"]) {
+        const input = $('[data-field="' + k + '"]');
+        if (input) input.placeholder = seconds(r[k]);
+      }
+    } else display(root.id, content + rules);
+    if (r) {
+      const sc = $(".rt-scroll"),
+        item = sc.querySelector("[aria-pressed=true]");
+      sc.scrollTop = item.offsetTop - (sc.clientHeight - item.offsetHeight) / 2;
+      seek(cursor);
+    }
+  }
+  function lane(x, rows, length) {
+    return (
+      '<div class="rt-lane" ' +
+      color(x) +
+      "><span>" +
+      esc(x.name) +
+      "</span><div>" +
+      rows
+        .filter((q) => q.x === x)
+        .map(
+          (q) =>
+            '<button data-rot="pick" data-i="' +
+            q.i +
+            '" aria-label="' +
+            esc(x.name) +
+            " " +
+            seconds(q.start) +
+            " " +
+            actions[q.s.act] +
+            '" aria-pressed="' +
+            (q.i === selected) +
+            '" class="' +
+            (q.condition ? "<em>条件未達</em>" : q.delay ? "rt-bad" : "") +
+            '" style="left:' +
+            (100 * q.start) / length +
+            "%;width:" +
+            (100 * q.s.span) / length +
+            '%">' +
+            q.s.act +
+            "</button>",
+        )
+        .join("") +
+      "<i></i></div></div>"
+    );
+  }
+  const select = (key, label, values, v) =>
+    "<label>" +
+    label +
+    '<select data-field="' +
+    key +
+    '">' +
+    values
+      .map(
+        ([id, name]) =>
+          '<option value="' +
+          esc(id) +
+          '" ' +
+          (v === id ? "selected" : "") +
+          ">" +
+          esc(name) +
+          "</option>",
+      )
+      .join("") +
+    "</select></label>";
+  const input = (key, label, value, hint) =>
+    "<label>" +
+    label +
+    '<input type="number" inputmode="decimal" data-field="' +
+    key +
+    '" min="' +
+    (key === "span" ? ".1" : "0") +
+    '" step="0.001" max="120" value="' +
+    (value ?? "") +
+    '" placeholder="' +
+    esc(hint || "") +
+    '"></label>';
+  function inspector(r, team, p) {
+    const { x, s, meta, hit, result: calc } = r;
+    const controls =
+      '<div class="rt-controls">' +
+      [
+        ["prev", "↑ 前へ", r.i === 0],
+        ["next", "↓ 後へ", r.i === result.rows.length - 1],
+        ["copy", "複製"],
+        ["delete", "削除"],
+      ]
+        .map(
+          ([key, label, disabled]) =>
+            '<button data-rot="' +
+            key +
+            '" ' +
+            (disabled ? "disabled" : "") +
+            ">" +
+            label +
+            "</button>",
+        )
+        .join("") +
+      "</div>";
+    let html =
+      '<div class="line"><h3>' +
+      (r.i + 1) +
+      "番目　" +
+      seconds(r.start) +
+      "〜" +
+      seconds(r.end) +
+      "</h3>" +
+      (x ? '<button data-build="' + p.indexOf(x) + '">育成</button>' : "") +
+      "</div>" +
+      controls;
+    if (r.condition)
+      html += '<div class="rt-error">' + esc(r.condition) + "</div>";
+    if (r.delay)
+      html +=
+        '<div class="rt-error">CTがあと' +
+        seconds(r.delay) +
+        '残るため、この行動の効果と試算を保留します。<button data-rot="fix">直前に待機を追加</button></div>';
+    html +=
+      '<div class="rt-fields">' +
+      (x
+        ? select(
+            "key",
+            "キャラ",
+            team.map((a) => [a.key, a.name]),
+            s.key,
+          ) + select("act", "行動", Object.entries(actions).slice(0, 3), s.act)
+        : "") +
+      input("span", "次までの間隔（秒）", s.span) +
+      (meta?.cds.length > 1
+        ? select(
+            "mode",
+            "発動の区分",
+            meta.cds.map((m, i) => [i, m.label + " " + seconds(m.value)]),
+            s.mode,
+          )
+        : "") +
+      "</div>";
+    if (x) {
+      html +=
+        "<small>" +
+        esc(meta.name) +
+        "　Lv." +
+        meta.level +
+        (r.energy ? " ／ 必要エネルギー " + r.energy : "") +
+        "</small>";
+      if (meta.early)
+        html +=
+          "<small>先行収録の時間です。特殊な時間停止や封印は未判定です。</small>";
+      if (s.act !== "N")
+        html +=
+          '<div class="rt-fields">' +
+          input("cd", "CT（秒）", s.cd, seconds(r.cd)) +
+          input("duration", "継続（秒）", s.duration, seconds(r.duration)) +
+          '</div><small class="rt-times">空欄は自動。CT ' +
+          seconds(r.cd) +
+          " ／ " +
+          esc(meta.durationLabel) +
+          " " +
+          seconds(r.duration) +
+          (result.wind ? " ／ 風共鳴あり" : "") +
+          "</small>";
+      if (plan.auto && team.some((a) => [30, 32].includes(a.n)))
+        html +=
+          '<label class="rt-check"><input data-field="field" type="checkbox" ' +
+          (s.field ? "checked" : "") +
+          "> 鼓舞エリア内・HP条件達成／玉璋シールドの範囲内</label>";
+      html += select(
+        "hit",
+        "試算する一撃",
+        [
+          ["", "自動" + (!s.hit && hit ? "・" + hit.name : "")],
+          ["-", "試算しない"],
+          ...meta.hits.map((h) => [
+            h.id,
+            (h.reaction ? "【" + h.reaction + "】" : "") + h.name,
+          ]),
+          ...(s.hit && s.hit !== "-" && !hit
+            ? [[s.hit, "選択した一撃は未収録"]]
+            : []),
+        ],
+        s.hit,
+      );
+      if (calc?.value) {
+        html +=
+          '<div class="rt-hit"><small>' +
+          esc(hit.name) +
+          " ／ " +
+          esc(calc.type) +
+          (calc.rx ? "・" + esc(calc.rx) : "") +
+          '</small><div class="line"><b>1ヒット期待値</b><strong>' +
+          val(calc.value.avg) +
+          "</strong></div><small>非会心 " +
+          val(calc.value.normal) +
+          "　会心 " +
+          val(calc.value.crit) +
+          (calc.w ? "" : " ／ 武器なし") +
+          "</small>" +
+          (calc.notes.length
+            ? "<details><summary>反映した効果</summary>" +
+              calc.notes.map((n) => "<p>" + esc(n) + "</p>").join("") +
+              "</details>"
+            : "") +
+          "</div>";
+      } else if (!r.delay && !r.condition && s.hit !== "-")
+        html +=
+          '<p class="warn">試算保留。対象の一撃、基礎値、発動条件を確認してください。</p>';
+    }
+    return '<div class="panel rt-inspector">' + html + "</div>";
+  }
+  function seek(t) {
+    cursor = Math.min(t, result.length);
+    const now = result.rows.find((r) => r.start <= cursor && cursor < r.end);
+    $("#rt-seek").value = cursor;
+    $("#rt-now").textContent = cursor.toFixed(1) + "秒";
+    $(".rt-tracks").style.setProperty(
+      "--pos",
+      (100 * cursor) / result.length + "%",
+    );
+    const effects = result.activeAt(cursor);
+    $("#rt-live").innerHTML =
+      "<strong>" +
+      esc(
+        now
+          ? now.x
+            ? now.x.name +
+              " ・ " +
+              actions[now.s.act] +
+              (now.condition ? "（条件未達）" : now.delay ? "（CT不足）" : "")
+            : "待機"
+          : "1周終了",
+      ) +
+      "</strong><div>" +
+      (effects
+        .map(
+          (a) =>
+            '<span class="tag">' +
+            esc(a.label) +
+            "　残り" +
+            Math.ceil((a.end - cursor) * 10 - 1e-7) / 10 +
+            "秒</span>",
+        )
+        .join("") || "<small>継続中の効果なし</small>") +
+      "</div>";
+  }
+  function edit(fn, typing = false) {
+    const draft = planOf(plan, members()),
+      old = selected;
+    try {
+      fn(draft, draft.steps);
+      if (draft.steps.length > maxSteps) throw Error("1周は48行動までです。");
+      plan = planOf(draft, members());
+    } catch (e) {
+      selected = old;
+      notify(e.message);
+    }
+    render(typing);
+  }
+  root.addEventListener("input", (e) => {
+    const el = e.target,
+      k = el.dataset.field;
+    if (el.id === "rt-seek") {
+      stop();
+      seek(+el.value);
+      return;
+    }
+    if (
+      el.type !== "number" ||
+      !k ||
+      !el.validity.valid ||
+      (k === "span" && !el.value)
+    )
+      return;
+    edit((draft, steps) => {
+      steps[selected][k] = el.value === "" ? null : +el.value;
+    }, true);
+  });
+  root.addEventListener("change", (e) => {
+    const el = e.target,
+      k = el.dataset.field;
+    if (!k) return;
+    if (!el.validity.valid || (k === "span" && !el.value)) {
+      notify("間隔は0.1〜120秒、CT・継続時間は0〜120秒で指定してください。");
+      render();
+      return;
+    }
+    if (el.type === "number") return;
+    edit((draft, steps) => {
+      const s = steps[selected];
+      if (k === "auto") draft.auto = el.checked;
+      else if (k === "key" || k === "act")
+        steps[selected] = step(
+          k === "key" ? el.value : s.key,
+          k === "act" ? el.value : s.act,
+          s.span,
+        );
+      else if (k === "field") s.field = el.checked;
+      else if (k === "hit") s.hit = el.value;
+      else {
+        s[k] = el.value === "" ? null : +el.value;
+        if (k === "mode") {
+          s.cd = s.duration = null;
+          s.hit = "";
+        }
+      }
+    });
+  });
+  root.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-rot]");
+    if (!btn) return;
+    const { rot, actor, action, i } = btn.dataset;
+    if (rot === "retry") return render();
+    if (rot === "play") {
+      if (clock) return stop();
+      if (cursor >= result.length) seek(0);
+      const origin = performance.now() - cursor * 1000;
+      btn.textContent = "Ⅱ 停止";
+      clock = setInterval(() => {
+        seek((performance.now() - origin) / 1000);
+        if (cursor >= result.length || root.hidden) stop();
+      }, 100);
+      return;
+    }
+    if (rot === "clear" || rot === "sample") {
+      if (
+        plan.steps.length &&
+        !confirm(
+          rot === "clear"
+            ? "スキル回しを消去しますか？"
+            : "現在のスキル回しを例で置き換えますか？",
+        )
+      )
+        return;
+      reset();
+      if (rot === "sample") plan.steps = example(members());
+      render();
+      return;
+    }
+    edit((draft, steps) => {
+      const r = result.rows[selected];
+      if (rot === "pick") selected = +i;
+      if (rot === "add" || rot === "wait" || rot === "extend") {
+        if (rot === "wait" && !steps.length)
+          throw Error("先にキャラの行動を追加してください。");
+        const span =
+          rot === "extend"
+            ? Math.max(0.1, result.extra)
+            : rot === "wait"
+              ? 1
+              : 2;
+        steps.push(step(actor, action || "W", span));
+        selected = steps.length - 1;
+      }
+      if (rot === "fix") {
+        steps.splice(selected, 0, step("", "W", Math.max(0.1, r.delay)));
+        selected++;
+      }
+      if (rot === "delete") {
+        steps.splice(selected, 1);
+        if (steps.every((s) => s.act === "W")) steps.length = 0;
+      }
+      if (rot === "copy") {
+        steps.splice(selected, 0, { ...steps[selected] });
+        selected++;
+      }
+      if (rot === "prev" || rot === "next") {
+        const j = selected + (rot === "prev" ? -1 : 1);
+        [steps[j], steps[selected]] = [steps[selected], steps[j]];
+        selected = j;
+      }
+    });
+  });
+  return { get: () => plan, render, reset, prune, stop };
+}

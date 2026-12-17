@@ -7,6 +7,10 @@ export const preview = {
     source: "https://gamewith.jp/genshin/article/show/565500",
     base: [13042, 337, 776, "atkPct", 28.8],
     burst: 60,
+    timing: {
+      E: [["雷の錨", 18, 25]],
+      Q: [["強化効果", 18, 20]],
+    },
     skills: [
       [],
       [],
@@ -36,6 +40,16 @@ export const preview = {
     source: "https://gamewith.jp/genshin/article/show/565492",
     base: [12736, 356, 779, "cd", 38.4],
     burst: 50,
+    timing: {
+      E: [
+        ["一回押し・慈愛", 15, 20],
+        ["長押し・栄光", 15, 15],
+      ],
+      Q: [
+        ["慈愛", 18, 20],
+        ["栄光", 18, 14],
+      ],
+    },
     starBoost: [
       16.5, 18, 19.5, 21, 22.5, 24, 25.5, 27, 28.5, 30, 31.8, 33.6, 35.4,
     ],

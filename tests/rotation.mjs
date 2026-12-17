@@ -1,0 +1,144 @@
+import { createRequire } from "node:module";
+import assert from "node:assert/strict";
+import { profiles, stateOf, decode } from "../party/profiles.mjs";
+import { pack, unpack } from "../party/storage.mjs";
+import { defaults, sanitize, resonanceKeys } from "../party/build.mjs";
+import {
+  calculate,
+  transformative,
+  resMult,
+  buildStats,
+  growth,
+} from "../party/damage.mjs";
+const require = createRequire(import.meta.url);
+const get = (k) => require("../data/" + k + ".json");
+const db = {
+  chars: get("character-stats"),
+  weaponStats: get("weapon-stats"),
+  weapons: get("weapons").items,
+  sets: get("artifacts").items.filter((s) => s.effect2),
+  talents: get("talent-stats").items,
+  consts: get("ja-constellations"),
+};
+const all = profiles(
+  get("characters").characters,
+  require("../party/performance.json"),
+);
+import {
+  step,
+  planOf,
+  keepMembers,
+  example,
+  simulate,
+  usable,
+} from "../party/rotation.mjs";
+const by = (n) => all.find((x) => x.n === n);
+const make = (n, act = "Q", span = 2) => step(by(n).key, act, span);
+const run = (p, ...steps) => simulate(db, p, { auto: true, steps });
+const p = [32, 23, 25, 52].map(by);
+let r = run(p, make(32), make(23), make(32, "E"), make(32, "E"), make(32, "Q"));
+assert.equal(r.rows[0].duration, 12);
+assert.equal(r.rows[0].energy, 60);
+assert.equal(r.rows[0].cd, 15);
+assert.equal(r.rows[2].cd, 2);
+assert.equal(r.rows[3].delay, 0);
+assert.equal(r.rows[4].delay, 7);
+assert.equal(r.conflicts, 1);
+assert.equal(r.rows[4].result, undefined);
+assert.equal(
+  r.activeAt(12).some((a) => a.tag === "bennett"),
+  false,
+);
+const inside = run(p, make(32, "Q", 11.9), make(23)).rows[1].result;
+const outside = run(p, make(32, "Q", 12), make(23)).rows[1].result;
+assert(inside.value.avg > outside.value.avg);
+assert.equal(
+  run(p, make(32, "Q", 2), { ...make(23), field: false }).rows[1].result.value
+    .avg,
+  outside.value.avg,
+);
+assert.equal(run(p, make(23, "Q", 1)).extra, 19);
+assert.equal(run(p, make(23, "Q", 20)).extra, 0);
+const c = p.map((x) => ({ ...x, c: 4 }));
+assert.deepEqual(
+  run(c, make(23), make(25)).rows.map((v) => v.duration),
+  [14, 18],
+);
+const noble = [
+  { ...by(32), build: sanitize({ setA: 15007, setB: 15007 }) },
+  ...p.slice(1),
+];
+assert(
+  run(noble, make(32), make(23)).rows[1].result.value.avg > inside.value.avg,
+);
+assert.equal(
+  run(noble, make(32, "Q", 12), make(23)).rows[1].result.value.avg,
+  outside.value.avg,
+);
+const jade = run([by(30), by(23)], { ...make(30, "E"), mode: 1 }, make(23));
+assert.equal(jade.rows[0].cd, 12);
+assert.equal(jade.rows[0].duration, 20);
+assert.equal(jade.rows[1].result.shred, 20);
+assert.equal(run([by(30)], make(30, "E")).rows[0].duration, null);
+assert.equal(run([by(23), by(25), by(43), by(47)], make(23)).rows[0].cd, 19);
+assert.equal(
+  run(p, { ...make(32), cd: 3, duration: 1 }, make(32)).rows[1].delay,
+  1,
+);
+const plan = { auto: true, steps: [make(32), step("", "W", 1.5), make(23)] };
+assert.deepEqual(unpack(pack([{ name: "検証", p, plan }]), all)[0].plan, plan);
+assert.deepEqual(keepMembers(plan, p.slice().reverse()), plan);
+assert.equal(keepMembers(plan, p.slice(1)).steps.length, 2);
+for (const v of [
+  { span: -1 },
+  { span: Infinity },
+  { span: null },
+  { act: "ZZ" },
+  { key: "bad" },
+  { mode: -1 },
+  { cd: 121 },
+  { hit: "<x>" },
+])
+  assert.throws(() =>
+    planOf({ auto: true, steps: [{ ...make(32), ...v }] }, p),
+  );
+assert.throws(() => planOf({ auto: true, steps: Array(49).fill(make(32)) }, p));
+let tested = 0,
+  timed = 0,
+  casts = 0;
+for (const x of usable(all)) {
+  const party = [x, null, null, null];
+  const v = run(party, ...["N", "E", "Q"].map((k) => step(x.key, k)));
+  for (const row of v.rows) {
+    if (row.cd > 0) timed++;
+    if (row.cd !== 0) casts++;
+    if (row.result?.value) assert(Number.isFinite(row.result.value.avg));
+  }
+}
+for (const t of get("teams").teams) {
+  const team = decode(t.members, all);
+  const v = run(team, ...example(team));
+  assert.equal(v.rows.length, 8);
+  assert(
+    v.rows.every(
+      (r) =>
+        !r.delay && (!r.result?.value || Number.isFinite(r.result.value.avg)),
+    ),
+    t.id,
+  );
+  tested++;
+}
+console.log("PASS rotation", { tested, timed, casts });
+assert.equal(run([by(147)], make(147, "E")).rows[0].duration, 25);
+const anna = run([by(149)], make(149, "Q"));
+assert.equal(anna.unmet, 1);
+assert.equal(anna.rows[0].result, undefined);
+const star = run([by(149), by(147)], make(149, "E"), make(149), make(147));
+assert.equal(star.unmet, 0);
+assert.equal(star.rows[1].cd, 18);
+assert(star.rows[2].result.value.bonus > 0);
+assert.equal(
+  run([by(149)], { ...make(149, "E"), mode: 1 }, { ...make(149), mode: 1 })
+    .rows[1].duration,
+  14,
+);

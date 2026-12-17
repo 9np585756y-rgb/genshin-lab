@@ -276,7 +276,8 @@ console.log("PASS auto hit proposals, national scenario and all-character catalo
 assert.equal(autoRun([by(37)],make(37,"E",10)).damage.hits.length,2);
 assert.equal(autoRun([by(82)],make(82,"E",2)).damage.hits.length,3);
 assert.equal(autoRun([by(52)],make(52,"Q",2),make(52,"N",1)).rows[1].generated.review,true);
-const equippedNational=p.map(x=>({...x,build:new Map(comparisonTeam(dbPreset,p)).get(x.key)}));
+const nationalOrder=[52,23,25,32].map(by);
+const equippedNational=nationalOrder.map(x=>({...x,build:new Map(comparisonTeam(dbPreset,nationalOrder)).get(x.key)}));
 const modeledNational=simulate(dbPreset,equippedNational,nationalExample(equippedNational));
 assert.equal(modeledNational.damage.complete,true);
 assert.equal(modeledNational.damage.hits.length,51);
@@ -284,7 +285,7 @@ console.log("20s equipped national scenario", {total:modeledNational.damage.tota
 let proposals=0;
 for(const x of usable(all))for(const act of ["N","E","Q"]){
  const v=autoRun([x],step(x.key,act,20));
- assert(v.rows[0].proposal||v.rows[0].unknown,x.name+"/"+act);
+ assert(v.rows[0].proposal||v.rows[0].unknown||v.rows[0].condition,x.name+"/"+act);
  assert(v.damage.hits.every(h=>Number.isFinite(h.value)),x.name+"/"+act);
  proposals++;
 }

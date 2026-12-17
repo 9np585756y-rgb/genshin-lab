@@ -1,5 +1,8 @@
 (() => {
   const labs = [
+    ["archive.html", "CHARACTER ARCHIVE", "人物・イラスト・名刺・祈願", "✦"],
+    ["org-chart.html", "国・組織相関図", "所属ごとに人物を配置", "◎"],
+    ["voice-index.html", "全キャラボイス索引", "台詞の資料・言及", "♪"],
     ["voices.html", "VOICE LAB", "フリーナのボイス資料", "♪"],
     ["npcs.html", "NPC図鑑", "未プレイアブル人物", "✦"],
     ["wish.html", "GACHA LAB", "祈願を試す", "✧"],
@@ -13,7 +16,9 @@
     [
       "図鑑",
       [
-        ["index.html", "キャラクター"],
+        ["index.html", "キャラクター性能"],
+        ["archive.html", "鑑賞用キャラ図鑑"],
+        ["voice-index.html", "全キャラボイス索引"],
         ["npcs.html", "未プレイアブルキャラ"],
         ["equipment.html?kind=weapons", "武器"],
         ["equipment.html?kind=artifacts", "聖遺物"],
@@ -31,7 +36,8 @@
       "世界探索",
       [
         ["world.html", "WORLD LAB"],
-        ["relation.html", "RELATION LAB"],
+        ["org-chart.html", "国・組織相関図"],
+        ["relation.html", "人物中心相関図"],
         ["media.html", "公式映像室"],
         ["voices.html", "VOICE LAB"],
       ],

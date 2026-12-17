@@ -208,6 +208,11 @@ export function rotationEditor(
         const replacement = next.content.querySelector(selector);
         if (replacement) $(selector)?.replaceWith(replacement);
       }
+      const releaseInput = $('[data-field="release"]');
+      if (releaseInput) {
+        releaseInput.max = r.s.span;
+        if (document.activeElement !== releaseInput) releaseInput.value = r.s.release ?? "";
+      }
       for (const k of ["cd", "duration"]) {
         const input = $('[data-field="' + k + '"]');
         if (input) input.placeholder = seconds(r[k]);
@@ -274,14 +279,14 @@ export function rotationEditor(
       )
       .join("") +
     "</select></label>";
-  const input = (key, label, value, hint) =>
+  const input = (key, label, value, hint, max = 120) =>
     "<label>" +
     label +
     '<input type="number" inputmode="decimal" data-field="' +
     key +
     '" min="' +
     (key === "span" ? ".1" : "0") +
-    '" step="0.001" max="120" value="' +
+    '" step="0.001" max="' + max + '" value="' +
     (value ?? "") +
     '" placeholder="' +
     esc(hint || "") +
@@ -362,7 +367,7 @@ export function rotationEditor(
           '<div class="rt-fields">' +
           input("cd", "CT（秒）", s.cd, seconds(r.cd)) +
           input("duration", "継続（秒）", s.duration, seconds(r.duration)) +
-          input("release", "CT開始まで（秒）", s.release, "0秒・即時近似") +
+          input("release", "CT開始まで（秒）", s.release, "0秒・即時近似", s.span) +
           '</div><small class="rt-times">空欄は自動。CT ' +
           seconds(r.cd) +
           " ／ " +

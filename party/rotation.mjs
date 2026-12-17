@@ -78,7 +78,7 @@ function spendCharge(pools, id, time, count, cd, release=0) {
 }
 
 function repeatCharges(rows,length,pools) {
-  const casts=rows.filter(r=>r.id && !r.delay && !r.condition && r.cd>0);
+  const casts=rows.filter(r=>r.id && r.s.act !== "N" && !r.delay && !r.condition && r.cd !== null);
   function replay(gap, annotate=false) {
     const copy=new Map([...pools].map(([id,q])=>[id,[...q]]));
     let ok=true;

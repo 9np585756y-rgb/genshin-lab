@@ -152,7 +152,11 @@ for (const [n, cd] of [[60,10],[43,15]]) {
   assert.equal(twice.conflicts,0);
   assert.deepEqual(twice.rows[1].charges.recovery,[cd,2*cd]);
   assert.equal(run(c1,e,e,e).rows[2].delay,cd-4);
-  assert.equal(twice.extra,2*cd-4);
+  assert.equal(twice.extra,2*cd-6);
+  const mid=run(c1,e,{...e,span:cd-2});
+  assert.equal(mid.rows[0].nextGap,0);
+  assert.equal(mid.rows[1].nextGap,cd-2);
+  assert.equal(mid.extra,cd-2);
   assert.equal(run(c1,e,{...e,span:2*cd-2}).extra,0);
   const plan={auto:true,steps:[{...e,release:1}]};
   assert.deepEqual(unpack(pack([{name:"CT開始",p:c1,plan}]),all)[0].plan,plan);

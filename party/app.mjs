@@ -5,7 +5,8 @@ import {
   results,
   resonance,
   slotGear,
-} from "./workbench.mjs?v=0.28";
+  autoGearTeam,
+} from "./workbench.mjs?v=0.29";
 import {
   profiles,
   elements,
@@ -909,6 +910,18 @@ function bind() {
       if (d.open) $("tabs").scrollIntoView({ block: "nearest" });
       return;
     }
+    if("autoGear" in d){
+      const snapshot=slots.slice(),mode=$("autoGearMode").value;
+      btn.disabled=true;
+      prepare(load).then(()=>{
+        if(snapshot.some((v,j)=>slots[j]!==v))return notify("編成が変わったため、もう一度実行してください。");
+        const changes=new Map(autoGearTeam(slots,mode));
+        slots=slots.map(x=>x&&changes.has(x.key)?{...x,build:changes.get(x.key)}:x);
+        update();
+        notify(changes.size?changes.size+"人におすすめ装備を設定しました。":"未育成・未固定で対応候補のあるキャラがいません。");
+      }).catch(()=>notify("育成データを取得できませんでした。")).finally(()=>btn.disabled=false);
+      return;
+    }
     if ("build" in d) {
       const i = +d.build,
         previous = slots[i];
@@ -1043,7 +1056,8 @@ async function init() {
   };
   prepare(shared)
     .then(() => {
-      if (tab === "library") comparison();
+      if(slots.some(x=>x?.build))update();
+      else if (tab === "library") comparison();
     })
     .catch(() => {});
   if (q.get("tab") === "rotation") tab = "rotation";

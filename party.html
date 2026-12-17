@@ -5,25 +5,25 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="color-scheme" content="dark" />
     <title>PARTY LAB | GENSHIN LAB</title>
-    <link rel="stylesheet" href="party/style.css?v=0.28" />
-    <link rel="stylesheet" href="party/workbench.css?v=0.28" />
-    <link rel="stylesheet" href="party/rotation.css?v=0.28" />
-    <script src="images.js?v=0.28" defer></script>
-    <script type="module" src="party/app.mjs?v=0.28"></script>
+    <link rel="stylesheet" href="party/style.css?v=0.29" />
+    <link rel="stylesheet" href="party/workbench.css?v=0.29" />
+    <link rel="stylesheet" href="party/rotation.css?v=0.29" />
+    <script src="images.js?v=0.29" defer></script>
+    <script type="module" src="party/app.mjs?v=0.29"></script>
   </head>
   <body>
     <header>
       <div class="wrap">
-        <a class="brand" href="./?v=0.28">GENSHIN LAB</a>
-        <small>Ver.0.28</small>
+        <a class="brand" href="./?v=0.29">GENSHIN LAB</a>
+        <small>Ver.0.29</small>
         <nav>
-          <a href="./?v=0.28">キャラクター図鑑</a
-          ><a href="equipment.html?kind=weapons&v=0.28">武器図鑑</a
-          ><a href="equipment.html?kind=artifacts&v=0.28">聖遺物図鑑</a
-          ><a href="teams.html?v=0.28">おすすめパーティ</a
+          <a href="./?v=0.29">キャラクター図鑑</a
+          ><a href="equipment.html?kind=weapons&v=0.29">武器図鑑</a
+          ><a href="equipment.html?kind=artifacts&v=0.29">聖遺物図鑑</a
+          ><a href="teams.html?v=0.29">おすすめパーティ</a
           ><a href="party.html" aria-current="page">PARTY LAB</a
-          ><a href="gacha.html?v=0.28">ガチャ履歴</a
-          ><a href="reruns.html?v=0.28">復刻統計</a>
+          ><a href="gacha.html?v=0.29">ガチャ履歴</a
+          ><a href="reruns.html?v=0.29">復刻統計</a>
         </nav>
       </div>
     </header>
@@ -45,6 +45,7 @@
           <strong id="title"></strong><small id="count"></small>
         </div>
         <section id="slots" aria-label="編成"></section>
+        <div class="auto-gear-bar"><strong>おすすめ装備</strong><div class="row"><select id="autoGearMode" aria-label="武器候補"><option value="rank">図鑑のおすすめ順</option><option value="four">★4・低レア優先</option></select><button class="primary" data-auto-gear>未育成に一括設定</button></div><small>設定済み・固定中のキャラは変更しません。聖遺物サブステータスは個別の育成画面から設定できます。</small></div>
         <small
           >顔で変更、育成で装備とダメージを設定。固定すると再抽選・改善候補の対象外になります。</small
         >

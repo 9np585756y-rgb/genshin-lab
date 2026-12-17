@@ -345,3 +345,13 @@
 .slot-gear .gear-frame{width:27px;height:27px;border-radius:5px}
 .slot-gear small{font-size:9px;white-space:nowrap;line-height:1.2;color:#d5e0eb}
 @media(max-width:560px){.gear-options{grid-template-columns:1fr;max-height:245px}.gear-option .gear-frame{width:34px;height:34px}.gear-option .gear-copy b{font-size:12px}.gear-option .gear-copy small{font-size:10px}#b-gear-overview .gear-frame{width:25px;height:25px}#b-gear-overview .gear-copy b{font-size:10px}#b-gear-overview .gear-copy small{font-size:9px}.slot-gear .gear-frame{width:20px;height:20px}.slot-gear small{font-size:8px}.piece-list{grid-template-columns:1fr}}
+
+/* 0.29 recommendation & artifact scores */
+.auto-gear-bar{display:grid;gap:6px;padding:10px 12px;margin:8px 0;border:1px solid #6f654c;border-radius:10px;background:#192b40}
+.auto-gear-bar strong{color:var(--gold)}
+.score-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0}
+.score-metrics>div{background:#102033;border-radius:8px;padding:8px;text-align:center;font-size:12px;color:#c5d5ea}
+.score-metrics strong{display:block;font-size:24px;color:var(--gold);font-variant-numeric:tabular-nums}
+.score-piece{margin:5px 0;padding:8px;background:#142438;border:1px solid #40516a}
+.score-piece summary{cursor:pointer;font-weight:600}
+.score-piece summary span{color:var(--gold);font-size:11px;margin-left:8px}

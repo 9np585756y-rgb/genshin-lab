@@ -1,3 +1,4 @@
+import {buildProfiles,recommendGear,recommendTeam,subKeys,subNames,scoreWeights,artifactScore,sumPieces} from "./gear-lab.mjs?v=0.29";
 import { preview } from "./preview.mjs?v=0.20";
 import { kinds } from "./reactions.mjs?v=0.20";
 import { setTriggers, setStacks, extraSetBonus } from "./sets.mjs?v=0.20";
@@ -182,6 +183,7 @@ export function slotGear(x){
   const b=x.build,w=db.weapons.find(v=>v.id===b.weapon),a=db.sets.find(v=>v.id===b.setA),z=db.sets.find(v=>v.id===b.setB);
   return '<span class="slot-gear" aria-label="装備概要">'+[[w,w?"R"+b.refine:"武器なし"],[a,a&&a.id===z?.id?"4点":"2点"],...(a&&a.id===z?.id?[]:[[z,"2点"]])].map(([v,label])=>'<span title="'+esc((v?.name||"未設定")+" "+label)+'">'+gearThumb(gearIcon(v),gearRarity(v))+'<small>'+esc(v?label:"未設定")+'</small></span>').join("")+'</span>';
 }
+export function autoGearTeam(p,mode){return db?recommendTeam(db,p,mode):[];}
 function equipment(r, b) {
   const parts = r.art.filter(Boolean);
   return list([
@@ -212,7 +214,6 @@ export function results(p, compact = false) {
           r.ts.map((t) => t.lv).join(" / ") +
           "　" +
           "</small>" + equipmentVisual(r, b) + "<small>" +
-          "</small><small>" +
           esc(r.hit.name) +
           " ・ " +
           r.type +
@@ -241,6 +242,7 @@ export function openEditor(p, i, apply, descriptions = {}) {
   let x = { ...original },
     b = { ...defaults, ...x.build },
     tab = 0;
+  let profileIndex=0,gearMode="rank",scoreMode="auto",scoreRows=Object.keys(pieces).map(()=>({})),scoreMessage="";
   const team = () => p.map((v, j) => (j === i ? x : v));
   const evaluate = () => buildStats(db, x, team(), b);
   const before = evaluate().value?.avg;
@@ -352,6 +354,40 @@ export function openEditor(p, i, apply, descriptions = {}) {
           ? "武器なしの試算です。武器タブで選択できます。"
           : "";
   }
+  function recommendPanel(){
+    const profiles=buildProfiles(db,x);
+    if(!profiles.length)return section("おすすめ装備",note("図鑑に運用別候補がありません。手動で設定してください。"));
+    return section("おすすめ装備を自動設定",
+      '<div class="bgrid">'+sel("recProfile","運用",profiles.map((p,i)=>[i,p.role]),profileIndex)+
+      sel("recMode","武器候補", [["rank","図鑑のおすすめ順"],["four","★4・低レア優先"]],gearMode)+'</div>'+
+      '<div class="row"><button type="button" class="primary" data-rec="all">武器＋聖遺物</button><button type="button" data-rec="weapon">武器だけ</button><button type="button" data-rec="artifact">聖遺物だけ</button></div>'+
+      note("図鑑候補から選択。武器は最大Lv.・R1、聖遺物は★5 +20のメイン。サブ数値・キャラLv・天賦は維持し、装備効果の発動は自動で仮定しません。最適DPSや所持品を保証する機能ではありません。")+
+      (scoreMessage?text(scoreMessage,"gold"):""));
+  }
+  function scorePanel(r){
+    const profile=buildProfiles(db,x)[profileIndex],weights=scoreWeights(profile,scoreMode,r.w?.name||"");
+    const total=artifactScore(b,weights);
+    const modes=[["auto","運用別（図鑑）"],["crit","会心のみ"],["atk","攻撃力型"],["hp","HP型"],["def","防御力型"],["em","熟知型"],["er","チャージ型"]];
+    const names=Object.values(pieces).map(v=>v[0]);
+    const bodyRows=scoreRows.map((v,i)=>'<details class="score-piece"><summary>'+names[i]+' <span data-score-piece="'+i+'"></span></summary><div class="bgrid">'+subKeys.map(k=>'<label>'+subNames[k]+'<input type="number" min="0" max="'+fields[k][1]+'" step="any" inputmode="decimal" data-score-row="'+i+'" data-score-key="'+k+'" value="'+esc(v[k]||"")+'" '+(b[Object.keys(pieces)[i]]===k?'disabled title="メインと同じステータスは入力不可"':'')+'></label>').join("")+'</div></details>').join("");
+    return section("聖遺物スコア計算機",
+      sel("scoreMode","評価方式",modes,scoreMode)+
+      '<p class="muted">評価対象：'+esc(subKeys.filter(k=>weights[k]).map(k=>subNames[k]).join("・")||"なし")+'</p>'+
+      '<div class="score-metrics"><div>現在の育成・会心スコア<strong id="score-current-cv">'+fmt(total.cv,1)+'</strong></div><div>運用別スコア<strong id="score-current-role">'+fmt(total.score,1)+'</strong></div></div>'+
+      note("会心スコア＝会心率×2＋会心ダメージ。運用別は評価対象サブステの平均強化回数相当×6.605。メイン・武器・セット効果は除外。実数は既定の評価対象外です。チャージ必要量や反応条件は未判定。")+
+      '<h4>部位ごとに計算（任意）</h4>'+note("ゲーム内のサブステータスを入力。数値は現在の画面内のみ保持し、反映すると5部位の合計で育成欄を置き換えます。")+
+      bodyRows+'<div class="score-metrics"><div>入力合計・会心<strong id="score-draft-cv">0</strong></div><div>入力合計・運用別<strong id="score-draft-role">0</strong></div></div>'+
+      '<button type="button" class="primary" data-score-apply>5部位の合計を育成に反映</button>');
+  }
+  function refreshScores(r=evaluate()){
+    const cv=body.querySelector("#score-current-cv");if(!cv)return;
+    const weights=scoreWeights(buildProfiles(db,x)[profileIndex],scoreMode,r.w?.name||"");
+    const current=artifactScore(b,weights);
+    cv.textContent=fmt(current.cv,1);body.querySelector("#score-current-role").textContent=fmt(current.score,1);
+    const clean=scoreRows.map((v,i)=>Object.fromEntries(subKeys.map(k=>[k,b[Object.keys(pieces)[i]]===k?0:v[k]||0])));
+    clean.forEach((v,i)=>{const q=artifactScore(v,weights);body.querySelector('[data-score-piece="'+i+'"]').textContent="会心 "+fmt(q.cv,1)+" / 運用 "+fmt(q.score,1);});
+    const q=artifactScore(sumPieces(clean),weights);body.querySelector("#score-draft-cv").textContent=fmt(q.cv,1);body.querySelector("#score-draft-role").textContent=fmt(q.score,1);
+  }
   function skillTab(r) {
     const opts = r.hits.map((h) => [
       h.id,
@@ -420,7 +456,7 @@ export function openEditor(p, i, apply, descriptions = {}) {
         "一部の元素付与は戦闘条件で自動切替。手動指定を優先します。連撃・持続は1回分です。月・星の専用倍率は【反応名】付きの攻撃です。特殊攻撃は属性と区分を確認してください。",
       );
     return (
-      section(
+      recommendPanel() + section(
         "キャラクター",
         row(
           sel(
@@ -603,7 +639,7 @@ export function openEditor(p, i, apply, descriptions = {}) {
           "基礎値・サブステータスと「追加反映」に表示された効果を計算。残りは戦闘条件から手動加算できます。",
         );
     }
-    return section("武器と精錬", html);
+    return recommendPanel()+section("武器と精錬", html);
   }
   function artifactTab(r) {
     let sets = row(
@@ -686,7 +722,7 @@ export function openEditor(p, i, apply, descriptions = {}) {
       return '<div class="piece-card">'+gearThumb(piece?.icon,gearRarity(referenceSet))+sel(k,name,[["","未設定"],...opts.map(key=>[key,(fields[key]?.[0]||key+"ダメージ %")+" +"+mainStats[key]])])+'</div>';
     });
     return (
-      section("セット効果", sets) +
+      recommendPanel()+section("セット効果", sets) +
       section(
         "メインステータス",
         note(
@@ -715,7 +751,7 @@ export function openEditor(p, i, apply, descriptions = {}) {
             sel("panelElement", "追加属性", record(damageTypes)),
             num("panelBonus"),
           ),
-      )
+      ) + scorePanel(r)
     );
   }
   function auraSelect() {
@@ -1149,6 +1185,7 @@ export function openEditor(p, i, apply, descriptions = {}) {
     body.innerHTML = [skillTab, weaponTab, artifactTab, battle, explanation][
       tab
     ](r);
+    refreshScores(r);
     body.scrollTop = reset ? 0 : y;
     body
       .querySelectorAll("img:not([data-gear-url])")
@@ -1177,9 +1214,17 @@ export function openEditor(p, i, apply, descriptions = {}) {
       picker.querySelector(".gear-empty").hidden=count!==0;
       return;
     }
-    const el = e.target,
-      k = el.dataset.b;
-    if (!k) return;
+    const el=e.target;
+    if(el.dataset.scoreRow!==undefined){
+      if(!el.validity.valid)return;
+      scoreRows[+el.dataset.scoreRow][el.dataset.scoreKey]=Number(el.value||0);
+      refreshScores();return;
+    }
+    const k=el.dataset.b;
+    if(!k)return;
+    if(k==="recProfile"){profileIndex=Number(el.value);scoreMessage="";render();return;}
+    if(k==="recMode"){gearMode=el.value;render();return;}
+    if(k==="scoreMode"){scoreMode=el.value;render();return;}
     const value =
       el.type === "checkbox"
         ? el.checked
@@ -1223,7 +1268,7 @@ export function openEditor(p, i, apply, descriptions = {}) {
     if (k === "fan") b.fan = Math.round(value);
     if (el.type === "number") {
       if (e.type === "change") el.value = b[k];
-      header(evaluate());
+      const r=evaluate();header(r);refreshScores(r);
     } else render();
   }
   body.oninput = update;
@@ -1236,6 +1281,20 @@ export function openEditor(p, i, apply, descriptions = {}) {
     if (body.querySelector(":invalid")) {
       body.querySelector(":invalid").reportValidity();
       return;
+    }
+    if(el.dataset.rec){
+      const used=new Set(p.filter((v,j)=>j!==i&&v?.build?.weapon).map(v=>v.build.weapon));
+      const r=recommendGear(db,x,{index:profileIndex,mode:gearMode,part:el.dataset.rec,current:b,used});
+      if(!r){scoreMessage="対応する候補がありません。";render();return;}
+      b=r.build;scoreMessage="おすすめ装備を設定しました。"+r.notes.join(" ");
+      render();return;
+    }
+    if(el.hasAttribute("data-score-apply")){
+      const clean=scoreRows.map((v,i)=>Object.fromEntries(subKeys.map(k=>[k,b[Object.keys(pieces)[i]]===k?0:v[k]||0])));
+      const sum=sumPieces(clean);
+      if(!Object.values(sum).some(Boolean)&&!confirm("すべて0の合計で現在のサブステータスを置き換えますか？"))return;
+      if(Object.entries(sum).some(([k,v])=>v>fields[k][1])){alert("合計が入力可能範囲を超えています。");return;}
+      Object.assign(b,sum);render();return;
     }
     if(el.dataset.gearKey){
       update({target:{dataset:{b:el.dataset.gearKey},type:"select-one",value:el.dataset.gearId}});

@@ -20,3 +20,11 @@ jobs:
             echo "Running $test"
             node "$test" || exit 1
           done
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --no-package-lock playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Test PARTY LAB in Chromium
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/genshin-server.log 2>&1 &
+          node tests/browser-smoke.cjs

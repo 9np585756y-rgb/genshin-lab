@@ -85,3 +85,14 @@ for(const ver of versionList){const v=versionPV.find(v=>v.version===ver.version)
 assert.equal(versionPV.find(v=>v.id==="wTL5hRtmWjM").version,"6.3");
 assert.equal(versionPV.find(v=>v.id==="V30u55XoYrE").version,"6.4");
 assert.equal(idx.search({type:"公式PV"}).length,57);
+
+const debut=load("gacha-history").debut, grouped=makeIndex(videos,characters,debut);
+assert.equal(characters.filter(c=>debut[c.id]?.version).length,126);
+assert.equal(characters.filter(c=>!debut[c.id]?.version).length,2);
+assert(grouped.search({version:"unknown",id:"10000117-11701"}).length>0);
+assert.equal(grouped.search({type:"公式PV",version:"5.x"}).length,9);
+assert.equal(grouped.search({type:"公式PV",version:"5.0"}).length,1);
+for(const v of grouped.search({type:"キャラトレーラー",version:"5.x",rarity:"4"}))assert(v.characters.some(id=>debut[id]?.version.startsWith("5.")&&idx.byId.get(id).rarity===4));
+assert(grouped.search({type:"キャラトレーラー",version:"5.x"}).length>0);
+assert(grouped.search({type:"キャラトレーラー",version:"1.x",id:"10000026"}).length>0);
+assert(!grouped.search({type:"キャラトレーラー",version:"5.x",id:"10000026"}).length);

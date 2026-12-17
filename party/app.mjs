@@ -4,16 +4,16 @@ import {
   openEditor,
   results,
   resonance,
-} from "./workbench.mjs?v=0.20";
+} from "./workbench.mjs?v=0.21";
 import {
   profiles,
   elements,
   roleNames,
   decode,
   conversions,
-} from "./profiles.mjs?v=0.20";
-import { inspect, reactions, names } from "./rules.mjs?v=0.20";
-import { roll, modes, suggest } from "./planner.mjs?v=0.20";
+} from "./profiles.mjs?v=0.21";
+import { inspect, reactions, names } from "./rules.mjs?v=0.21";
+import { roll, modes, suggest } from "./planner.mjs?v=0.21";
 import { collection, pack, unpack } from "./storage.mjs?v=0.21";
 const $ = (id) => document.getElementById(id);
 const esc = (s) =>
@@ -42,7 +42,7 @@ const options = (obj, first) =>
     .join("");
 const dict = (arr) => Object.fromEntries([...arr].map((k) => [k, k]));
 const load = async (path) => {
-  const r = await fetch(path + "?v=0.20", { cache: "no-cache" });
+  const r = await fetch(path + "?v=0.21", { cache: "no-cache" });
   if (!r.ok) throw Error(path);
   return r.json();
 };
@@ -526,7 +526,7 @@ function detail(x) {
     (items.length ? "" : "詳細未収録・読込前") +
     '<p><a href="character.html?id=' +
     x.id +
-    '&v=0.20" target="_blank" rel="noopener">図鑑を別タブで開く</a></p></details>'
+    '&v=0.21" target="_blank" rel="noopener">図鑑を別タブで開く</a></p></details>'
   );
 }
 function choose() {

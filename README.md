@@ -71,7 +71,7 @@ Node.js 20以上を推奨。引数なしの監査は、先行値があっても�
 for test in tests/*.mjs; do node "$test" || exit 1; done
 ```
 
-## Ver.0.21 — チャージ回復（検証ブランチ）
+## Ver.0.21 — チャージ回復
 
 夜蘭・スクロースの1凸は元素スキル2チャージ。使用した順に回復し、行動の詳細で使用前後の残数と回復予定を確認できます。CT開始までの秒数は任意入力（旧JSONでは即時の近似）。夜蘭の長押しなどは終了までの時間を指定します。2周目は1周目のCTを固定して再生し、必要な末尾待機を求めます。その他の複数チャージ、祭礼、短縮の特殊条件、エネルギー収支は未対応。
 
@@ -84,3 +84,7 @@ for test in tests/*.mjs; do node "$test" || exit 1; done
 - 出典： [KQM CT](https://library.keqingmains.com/combat-mechanics/cooldowns)、[魈](https://keqingmains.com/q/xiao-quickguide/)、[クレー](https://keqingmains.com/klee/)、[八重神子](https://keqingmains.com/q/yae-quickguide/)、[ナヴィア](https://keqingmains.com/q/navia-quickguide/)、[タルタリヤ](https://library.keqingmains.com/tartaglia/)、[夜蘭の実測](https://library.keqingmains.com/evidence/characters/hydro/yelan)、リポジトリの日本語凸・天賦データ。
 
 ヴァレサの基礎チャージ出典：[KQM TCL](https://library.keqingmains.com/characters/electro/varesa)。
+
+### 自動テスト
+
+GitHub Actions で全6個のNode.jsテストとChromiumによる画面幅320・768・1280pxの編成・スキル回し編集・保存再読込・おすすめ編成連携の検査を実行します。ローカルでもブラウザ用の依存関係を導入後、HTTPサーバーを起動して `node tests/browser-smoke.cjs` で実行できます。外部画像の実配信やSafariの表示は別途確認が必要です。

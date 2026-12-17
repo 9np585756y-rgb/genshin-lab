@@ -11,3 +11,9 @@
 ## 次のチャット用
 
 9np585756y-rgb/genshin-lab の main、公開サイト、Actions と docs/labs.md を確認し、最新の未完了項目から進めてください。各機能はデータとUIを分離し、不明情報は未収録扱いにしてください。全 tests/*.mjs を Node 22 で実行し、HTTP サーバーで tests/browser-smoke.cjs と新機能のスマホ・タブレット・PC操作を確認後、GitHubへ反映し、Pagesで再検証してください。保存キーと既存データを維持し、この文書と README を更新してください。
+
+## Ver.0.41　人物相関図
+
+- relation.html と character.html の小図で labs/links.mjs を共有。日本語プロフィールの所属表記が一致した場合は共通所属として表示。個人的な交流は推定しない。
+- data/relations.json の1行は発言者ID、相手ID、分類、要約、ゲーム内ボイスの題名、ネタバレフラグ。出典はゲーム内プロフィールと [genshin-db 5.2.15](https://www.npmjs.com/package/genshin-db/v/5.2.15) の日本語 voiceovers（licenses/genshin-db-MIT.txt）。音声データは含まない。題名の「○○について」が図鑑名と完全一致する組は重複を除き「その他」の言及に留め、初期非表示。556組のうち23組に個別説明あり。話の内容を確認してから分類を更新する。
+- tests/relations.mjs で参照ID、双方向の絞り込み、非表示を確認。更新時は小図でもネタバレが出ないことを確認。

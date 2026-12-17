@@ -1,5 +1,6 @@
 (() => {
   const labs = [
+    ["relation.html", "RELATION LAB", "人物相関図", "◎"],
     ["wish.html", "GACHA LAB", "祈願を試す", "✧"],
     ["party.html", "PARTY LAB", "編成と育成", "◇"],
     ["media.html", "映像室", "公式PV・ボイス", "▷"],
@@ -16,12 +17,18 @@
     [
       "研究室",
       [
-        [labs[0][0], "GACHA LAB"],
+        ["wish.html", "GACHA LAB"],
         ["party.html", "PARTY LAB"],
         ["teams.html", "おすすめ編成"],
       ],
     ],
-    ["世界探索", [["media.html", "公式映像室"]]],
+    [
+      "世界探索",
+      [
+        ["relation.html", "RELATION LAB"],
+        ["media.html", "公式映像室"],
+      ],
+    ],
     [
       "履歴",
       [

@@ -1,0 +1,102 @@
+#faces {
+  margin: 10px 0;
+  gap: 6px;
+}
+#faces button {
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+}
+#faces button[aria-pressed="true"] {
+  outline: 2px solid #f4d59c;
+}
+#stage {
+  position: relative;
+  height: clamp(360px, 55vh, 600px);
+  touch-action: none;
+  overflow: hidden;
+  cursor: grab;
+  border-radius: 18px;
+  margin: 14px 0;
+  background:
+    radial-gradient(circle, #2a425c, transparent 73%),
+    radial-gradient(#385575 1px, transparent 1px) 0 0/20px 20px #142235;
+  user-select: none;
+}
+#scene,
+#scene svg {
+  position: absolute;
+  overflow: visible;
+}
+#scene {
+  left: 50%;
+  top: 50%;
+}
+#scene button {
+  position: absolute;
+  width: 100px;
+  transform: translate(-50%, -50%);
+  padding: 3px;
+  font-size: 13px;
+}
+#scene button:last-child {
+  border: 2px solid #eac489;
+  color: #ffe0a8;
+}
+#scene .portrait {
+  width: 55px;
+  margin: auto;
+}
+#relations img {
+  pointer-events: none;
+}
+#edges .panel div {
+  flex: 1;
+  min-width: min(220px, 100%);
+}
+.rlabel {
+  font-weight: bold;
+  font-size: 13px;
+}
+.rel-mini,
+.rel-mini a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  margin-bottom: 8px;
+}
+.rel-mini > div:first-child {
+  max-width: 30%;
+  text-align: center;
+}
+.rel-mini a:before {
+  content: "";
+  width: clamp(14px, 4vw, 56px);
+  border-top: 2px solid var(--line);
+}
+.rel-mini .portrait {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  flex-shrink: 0;
+  margin: auto;
+  border-radius: 50%;
+  background: #2d435a;
+  overflow: hidden;
+}
+.rel-mini .portrait > * {
+  grid-area: 1/1;
+  align-self: center;
+  text-align: center;
+  width: 100%;
+}
+.rel-mini .portrait img {
+  z-index: 1;
+}
+.rel-mini .portrait:has(.ready) i {
+  visibility: hidden;
+}
+#scene .orbit {max-width:none}
+@media(max-width:580px){#relations .fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}}

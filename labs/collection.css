@@ -1,0 +1,94 @@
+#lineup {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 8px auto 14px;
+  max-width: 580px;
+}
+#lineup > * {
+  padding: 2px;
+  align-self: stretch;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #122235;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+#lineup .portrait {
+  width: min(100%, 80px);
+  margin: 0 auto;
+}
+#send {
+  display: block;
+  margin: auto;
+  width: min(100%, 560px);
+}
+#teams {
+  margin-top: 14px;
+}
+#teams summary {
+  color: var(--mint);
+}
+#matches button {
+  text-align: left;
+  display: block;
+  margin: 8px 0;
+  width: 100%;
+}
+#stock {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 305px), 1fr));
+  gap: 10px;
+  margin: 18px 0;
+}
+#stock .panel {
+  display: flex;
+  margin: 0;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+}
+#stock .portrait {
+  width: 65px;
+  flex-shrink: 0;
+}
+#stock .panel > div {
+  flex: 1;
+}
+#stock .panel.selected {
+  border-color: var(--gold);
+}
+#stock small {
+  display: block;
+}
+#stock button {
+  padding: 5px 10px;
+  margin: 4px 0;
+}
+#entry label,
+#entry .line {
+  margin: 10px 0;
+}
+#controls {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 10px;
+}
+#sub .fields {
+  grid-template-columns: 1.35fr 1fr;
+}
+#sub label {
+  margin: 0;
+}
+#error {
+  color: #ffbba4;
+}
+#scope {
+  color: var(--muted);
+}
+@media (max-width: 480px) {
+  #inventory .tabs button {
+    font-size: 12px;
+    padding: 8px 4px;
+  }
+}

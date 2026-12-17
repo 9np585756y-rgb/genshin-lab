@@ -1045,7 +1045,15 @@ async function init() {
     x = all.find(
       (x) => x.id === q.get("character") && (!x.trav || x.e === "風"),
     );
-  if (t) {
+  if (q.get("from") === "collection") {
+    try {
+      const snapshot = JSON.parse(sessionStorage.getItem("gl/party-transfer/v1"));
+      slots = decode(snapshot.members, all);
+      title = snapshot.virtual ? "ガチャ獲得品の仮想編成" : "手持ち編成";
+    } catch {
+      notify("編成を取得できません。COLLECTION LABで選び直してください。");
+    }
+  } else if (t) {
     slots = t.p.slice();
     title = t.name;
   } else if (x) slots[0] = x;

@@ -1,9 +1,10 @@
 (() => {
   const labs = [
-    ["world.html", "WORLD LAB", "地域と素材の逆引き", "◈"],
-    ["relation.html", "RELATION LAB", "人物相関図", "◎"],
     ["wish.html", "GACHA LAB", "祈願を試す", "✧"],
     ["party.html", "PARTY LAB", "編成と育成", "◇"],
+    ["collection.html", "COLLECTION LAB", "手持ちと育成", "◇"],
+    ["relation.html", "RELATION LAB", "人物相関図", "◎"],
+    ["world.html", "WORLD LAB", "地域と素材の逆引き", "◈"],
     ["media.html", "映像室", "公式PV・ボイス", "▷"],
   ];
   const pages = [
@@ -42,6 +43,7 @@
     [
       "マイデータ",
       [
+        ["collection.html", "COLLECTION LAB"],
         ["wish.html#bag", "仮想コレクション"],
         ["party.html?tab=library", "保存編成"],
         ["audit.html", "全キャラ確認"],

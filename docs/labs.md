@@ -23,3 +23,10 @@
 - world.html は地域一覧から[公式マップ](https://act.hoyolab.com/ys/app/interactive-map/index.html?lang=ja-jp)へ案内。[利用規約](https://genshin.hoyoverse.com/en/company/terms)から地図や座標一式の再配布許諾を確認できず、ピン、地下切替、ワープ、七天神像の詳細は公式側で参照。地理誌は収録されたエリア名。出身地の明記とプロフィール地域を分け、前者は明記のある4人から開始。
 - genshin-db 5.2.15 の日本語データから node scripts/world.cjs /path/to/genshin-db/src/min/data.min.json で data/world.json を生成。地理誌、素材の入手先、突破・天賦、秘境の報酬、ボス固有報酬をIDで対応。週ボスの判別には報酬の冒険経験300を使用。新規データは個別に確認すること。素材の名称だけで結び付けない。data/regions.json に都市と拠点を追記。
 - 9地域・特産品を含む510素材・ボス62項目・育成用秘境16件。聖遺物専用秘境、位置座標、ドロップ率は対象外。tests/world.mjs で神里綾華と赦罪からの逆引きを確認。
+
+## Ver.0.43　手持ち管理
+
+- collection.html で実際の手持ちを手入力。キャラ、武器複数本、聖遺物個体を別管理。gl/owned/v1 の JSON で退避・復元。仮想モードは gl/wish/v1 を読み取るだけで、凸数は最大6、武器は同種を1本にまとめ最大精錬5。試着はモード切替・再読込で破棄。
+- 手持ち4人が揃うおすすめを data/teams.json から抽出。選択した1〜4人だけを同一タブの sessionStorage（gl/party-transfer/v1）から party.html?from=collection に渡す。編集結果は元の手持ちへ書き戻さない。聖遺物は入力した現在値を合算し、2点・4点セットを反映。計算未対応のレベルは確認後に下位の対応レベルへ寄せる。与える治療効果は計算対象外。天賦は凸加算前。武器スキルやセットの発動条件はPARTY LABで調整。
+- 128人と205編成、装備と保存の境界は tests/owned.mjs で検証。Playwright を入れ、python3 -m http.server 8765 を別で起動し node tests/labs-browser.cjs を実行。LABS_BROWSER=webkit でWebKit、LABS_URL で末尾スラッシュ付きの検証先を指定できる。
+- 次の作業候補は公式映像と相関図の個別解説の拡張、入手地点の追加検証、実機の音量と通信速度の確認。新キャラは data/characters.json に追加し、性能や素材を確認後に既存の生成処理を実行する。未検証の数値・関係は補完しない。

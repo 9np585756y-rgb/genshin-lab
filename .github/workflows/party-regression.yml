@@ -35,7 +35,7 @@ jobs:
           PARTY_TEST_URL: https://9np585756y-rgb.github.io/genshin-lab/party.html
         run: |
           for i in {1..12}; do
-            if curl -fsS --max-time 10 "$PARTY_TEST_URL?v=0.25&check=$i" | grep -q 'Ver.0.25'; then
+            if curl -fsS --max-time 10 "$PARTY_TEST_URL?v=0.26&check=$i" | grep -q 'Ver.0.26'; then
               if node tests/browser-smoke.cjs; then exit 0; fi
               echo 'Pages assets or app not ready; retrying'
             fi

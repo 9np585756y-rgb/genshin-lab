@@ -12,7 +12,7 @@ import {
   step,
   usable,
   lengthOf,
-} from "./rotation.mjs?v=0.25";
+} from "./rotation.mjs?v=0.26";
 const seconds = (v) => (v == null ? "未収録" : v + "秒");
 const val = (n) => (n == null ? "—" : Math.round(n).toLocaleString("ja-JP"));
 export const outline = (plan) =>
@@ -319,10 +319,10 @@ export function rotationEditor(
     }
     if(d.snapshotHits||d.dynamicHits||d.unverifiedHits) messages.push("設置時保持 "+d.snapshotHits+"ヒット ／ 命中時更新 "+d.dynamicHits+"ヒット ／ 保持仕様未確認 "+d.unverifiedHits+"ヒット");
     if(d.autoCount) messages.push("自動候補 "+d.autoCount+"行動 ／ 要確認 "+d.reviewCount+"行動。全命中・時刻近似のシナリオです。");
-    return '<div class="panel rt-dmg-summary"><div class="line"><h3>1ローテーション火力</h3><small>直接攻撃の参考値</small></div><div class="rt-dmg-metrics"><div><small>'+ (show&&!d.autoReactions?"登録ヒット総ダメージ":"集計済みの部分ダメージ") +'</small><strong>'+val(d.hits.length?d.total:null)+'</strong></div><div><small>'+ (d.autoReactions?"直接攻撃＋対応反応の参考DPS":"参考DPS（1周）") +'</small><strong>'+val(d.dps)+'</strong>'+(d.dps===null&&d.partialDps!==null?'<small>集計分DPS '+val(d.partialDps)+'</small>':"")+'</div><div><small>CT待機込み参考DPS</small><strong>'+val(d.cycleDps)+'</strong></div><div><small>設定済み行動 / 登録ヒット</small><strong>'+d.configured+'/'+d.actions+' ／ '+d.hits.length+'</strong></div></div>'+
+    return '<div class="panel rt-dmg-summary"><div class="line"><h3>1ローテーション火力</h3><small>直接攻撃＋独立反応の参考値</small></div><div class="rt-dmg-metrics"><div><small>'+ (show&&!d.autoReactions?"登録ヒット総ダメージ":"集計済みの部分ダメージ") +'</small><strong>'+val(d.hits.length?d.total:null)+'</strong></div><div><small>'+ (d.autoReactions?"直接攻撃＋対応反応の参考DPS":"参考DPS（1周）") +'</small><strong>'+val(d.dps)+'</strong>'+(d.dps===null&&d.partialDps!==null?'<small>集計分DPS '+val(d.partialDps)+'</small>':"")+'</div><div><small>CT待機込み参考DPS</small><strong>'+val(d.cycleDps)+'</strong></div><div><small>設定済み行動 / 登録ヒット</small><strong>'+d.configured+'/'+d.actions+' ／ '+d.hits.length+'</strong></div></div>'+
       messages.map(m=>'<p class="warn">'+esc(m)+'</p>').join("")+
-      '<small>単体・会心期待値。登録または自動推定した命中を集計。比較用装備のサブステータスは0。エネルギー・未対応追撃は未自動化。反応自動は単体・近似。過負荷・感電・超電導・拡散・開花系の追加ダメージを集計。燃焼・凍結・特殊反応や未確認付着は未完全対応。設置時保持は対応済み攻撃のベネット・旧貴族のみ。</small>'+
-      (d.autoReactions?'<div class="rt-reactions"><h4>元素反応の内訳</h4><p>直接ダメージ '+val(d.directTotal)+' ／ 独立反応 '+val(d.reactionTotal)+'</p><p>草原核 '+d.coreStats.created+'個生成 ／ '+d.coreStats.converted+'個変換 ／ 残り '+d.coreStats.remaining+'個 ／ ダメージ上限 '+d.coreStats.suppressed+'回</p><p>'+esc(Object.entries(d.reactionDamageCounts).map(([n,v])=>n+" "+v+"ダメージ").join(" ／ ")||"独立反応なし")+'</p><details><summary>独立反応ダメージログ（'+d.reactionHits.length+'件）</summary><div class="rt-transform-log">'+d.reactionHits.map(h=>'<div>'+seconds(h.time)+' '+esc(h.name+" "+h.reaction)+' '+val(h.value)+'（熟知 '+val(h.em)+'）</div>').join("")+'</div></details><p>'+esc(Object.entries(d.reactionCounts).map(([n,v])=>n+" "+v+"回").join(" ／ ")||"反応なし")+'</p>'+d.reactionOwners.map(o=>'<small>'+esc(o.name+"・"+o.reaction+" "+o.count+"回")+'</small>').join(" ")+'<details><summary>命中順・付着ログ（'+d.hits.length+'件）</summary><div class="rt-aura-log">'+d.hits.map(h=>'<div><b>'+seconds(h.time)+' '+esc(h.name)+'</b><small>'+esc(h.hit+" ／ "+(h.reaction||"反応なし")+" ／ "+(h.aura?.status||"")+" ／ "+(h.aura?.before||"")+" → "+(h.aura?.after||""))+'</small></div>').join("")+'</div></details></div>':"")+
+      '<small>単体・会心期待値。登録または自動推定した命中を集計。比較用装備のサブステータスは0。エネルギー・未対応追撃は未自動化。反応自動は単体・近似。過負荷・感電・超電導・拡散・開花系の追加ダメージを集計。燃焼・凍結・特殊反応や未確認付着は未完全対応。設置時保持は対応済み攻撃のベネット・旧貴族のみ。草原核は範囲内、着弾即時の仮定。</small>'+
+      (d.autoReactions?'<div class="rt-reactions"><h4>元素反応の内訳</h4><p>直接ダメージ '+val(d.directTotal)+' ／ 独立反応 '+val(d.reactionTotal)+'</p><p>草原核 '+d.coreStats.created+'個生成 ／ '+d.coreStats.converted+'個変換 ／ 残り '+d.coreStats.remaining+'個 ／ ダメージ上限 '+d.coreStats.suppressed+'回</p><p>'+esc(Object.entries(d.reactionDamageCounts).map(([n,v])=>n+" "+v+"ヒット").join(" ／ ")||"独立反応なし")+'</p><details><summary>独立反応ダメージログ（'+d.reactionHits.length+'件）</summary><div class="rt-transform-log">'+d.reactionHits.map(h=>'<div>'+seconds(h.time)+' '+esc(h.name+" "+h.reaction)+' '+val(h.value)+'（熟知 '+val(h.em)+'）</div>').join("")+'</div></details><p>'+esc(Object.entries(d.reactionCounts).map(([n,v])=>n+" "+v+"回").join(" ／ ")||"反応なし")+'</p>'+d.reactionOwners.map(o=>'<small>'+esc(o.name+"・"+o.reaction+" "+o.count+"回")+'</small>').join(" ")+'<details><summary>命中順・付着ログ（'+d.hits.length+'件）</summary><div class="rt-aura-log">'+d.hits.map(h=>'<div><b>'+seconds(h.time)+' '+esc(h.name)+'</b><small>'+esc(h.hit+" ／ "+(h.reaction||"反応なし")+" ／ "+(h.aura?.status||"")+" ／ "+(h.aura?.before||"")+" → "+(h.aura?.after||""))+'</small></div>').join("")+'</div></details></div>':"")+
       (d.total>0?'<div class="rt-dmg-bars">'+d.members.map(m=>'<div><div class="line"><b>'+esc(m.name)+'</b><span>'+val(m.total)+' ／ '+(100*m.total/d.total).toFixed(1)+'%</span></div><div class="rt-dmg-bar"><i style="width:'+100*m.total/d.total+'%"></i></div></div>').join("")+'</div>':"")+'</div>';
   }
   function groups(r) {
@@ -515,7 +515,7 @@ export function rotationEditor(
         )
         .join("") || "<small>継続中の効果なし</small>") +
       "</div>" +
-      (result.damage.hits.length?'<small>経過ダメージ '+val(result.damage.hits.filter(h=>h.time<=cursor).reduce((n,h)=>n+h.value,0))+' ／ '+val(result.damage.total)+'</small>':"");
+      (result.damage.hits.length?'<small>経過ダメージ '+val([...result.damage.hits,...result.damage.reactionHits].filter(h=>h.time<=cursor).reduce((n,h)=>n+h.value,0))+' ／ '+val(result.damage.total)+'</small>':"");
   }
   function edit(fn, typing = false) {
     const draft = planOf(plan, members()),

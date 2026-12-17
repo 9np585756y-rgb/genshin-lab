@@ -380,3 +380,14 @@ assert(Math.abs(bloomV.damage.members.reduce((a,h)=>a+h.total,0)-bloomV.damage.t
 const kukiV=autoRun([ku],step(ku.key,"E",20));
 assert(kukiV.damage.hits.length>=9);
 console.log("PASS transformative reactions, bloom ownership and Kuki ring", {hyperbloom:bloomV.damage.reactionHits,core:bloomV.damage.coreStats});
+
+// Reactions are separately capped for each owner, including shared bloom family.
+let capCore=auraEngine("草",true);
+for(let i=0;i<3;i++){capCore.hit(i*.1,"hydro","水",app(1));capCore.hit(i*.1+.01,"dendro","草",app(1));}
+capCore.hit(.4,"kuki","雷",app(1),true);
+assert(capCore.drain().filter(e=>e.name==="超開花").length<=2);
+assert(capCore.metrics().converted>=2);
+const nv26=simulate(dbPreset,equippedNational,{...nationalExample(equippedNational),autoReactions:true});
+assert(nv26.damage.reactionHits.length>0);
+assert.equal(nv26.damage.total,nv26.damage.directTotal+nv26.damage.reactionTotal);
+console.log("Ver.0.26 national test",{total:nv26.damage.total,dps:nv26.damage.dps,direct:nv26.damage.directTotal,reaction:nv26.damage.reactionTotal,reactions:nv26.damage.reactionDamageCounts});

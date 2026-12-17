@@ -296,3 +296,5 @@
 .rt-snapshot{margin:10px 0;padding:10px;border:1px solid var(--edge);border-radius:10px;display:grid;gap:6px}.rt-snapshot label{min-width:0}.rt-snapshot input[type=number]{max-width:100%}.rt-snapshot h4,.rt-snapshot p{margin:0}
 
 .rt-reactions{border-top:1px solid var(--edge);padding-top:8px;display:grid;gap:6px}.rt-reactions h4,.rt-reactions p{margin:0}.rt-aura-log{max-height:280px;overflow:auto;display:grid;gap:5px;padding:4px}.rt-aura-log>div{display:grid;gap:2px;border-bottom:1px solid var(--edge);padding:4px;overflow-wrap:anywhere}.rt-aura-log small{white-space:normal}
+
+.rt-transform-log{max-height:240px;overflow:auto;display:grid;gap:4px;padding:4px}.rt-transform-log>div{padding:4px;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}

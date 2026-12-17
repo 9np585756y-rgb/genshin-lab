@@ -5,7 +5,7 @@ import { defaults, resonanceKeys, sanitize, pieces } from "./build.mjs?v=0.20";
 import { talents, attacks, buildStats, four, transformative, transform } from "./damage.mjs?v=0.23";
 import { energy } from "./weapons.mjs?v=0.20";
 import { autoHitPlan } from "./auto-hits.mjs?v=0.23";
-import { snapshotMode, snapshotSummary } from "./snapshot.mjs?v=0.25";
+import { snapshotMode, snapshotSummary } from "./snapshot.mjs?v=0.26";
 import { application, auraEngine, coreContact } from "./aura.mjs?v=0.26";
 
 export const actions = { N: "通常系", E: "スキル", Q: "爆発", W: "待機" };

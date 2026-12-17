@@ -1,0 +1,1164 @@
+{
+  "version": "49",
+  "cutoff": "2026-12-17",
+  "scope": "重要人物・主要NPC・歴史上の人物から段階収録。プレイアブル図鑑と別ID。リーク・実装予想なし。画像は実在するファイル名が一致したもののみ。関連キャラIDは今後の相関図用の参照候補（エッジではない）。",
+  "characters": [
+    {
+      "id": "npc-paimon",
+      "name": "パイモン",
+      "en": "Paimon",
+      "aliases": [
+        "旅人の同行者"
+      ],
+      "region": "不明",
+      "org": "",
+      "title": "旅人の同行者",
+      "category": "主要人物",
+      "description": "旅人とテイワットを巡る案内役。",
+      "cv": "古賀葵",
+      "playable": false,
+      "spoiler": false,
+      "relatedCharacterIds": [
+        "10000005",
+        "10000007"
+      ],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89",
+        "https://genshin-impact.fandom.com/ja/wiki/NPC"
+      ],
+      "portrait": {
+        "url": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E7%94%BB%E5%83%8F/::ref/%E3%83%91%E3%82%A4%E3%83%A2%E3%83%B3_0.webp?rev=66c49e23bf0732aa6c642b4fecbb9ba1&t=20240313101927",
+        "source": "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89"
+      }
+    },
+    {
+      "id": "npc-dainsleif",
+      "name": "ダインスレイヴ",
+      "en": "Dainsleif",
+      "aliases": [
+        "枝を拾う者"
+      ],
+      "region": "カーンルイア",
+      "org": "",
+      "title": "枝を拾う者",
+      "category": "主要人物",
+      "description": "滅びたカーンルイアにゆかりのある旅人。",
+      "cv": "津田健次郎",
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [
+        "10000005",
+        "10000007"
+      ],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89",
+        "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89/%E9%AD%94%E7%A5%9E%E4%BB%BB%E5%8B%99",
+        "https://seesaawiki.jp/gnsn_txt/d/NPC"
+      ],
+      "portrait": {
+        "url": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89/::ref/%E3%83%80%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%AC%E3%82%A4%E3%83%B4.webp?rev=62d8a8f50718b0a89b88b0e6c15c78d0&t=20240810030747",
+        "source": "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89"
+      }
+    },
+    {
+      "id": "npc-alice",
+      "name": "アリス",
+      "en": "Alice",
+      "aliases": [
+        "魔女A"
+      ],
+      "region": "不明",
+      "org": "魔女会",
+      "title": "魔女A",
+      "category": "主要人物",
+      "description": "魔女会の一員で、クレーの母。",
+      "cv": "井上喜久子",
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [
+        "10000029"
+      ],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89",
+        "https://closedalpha.com/genshin/important-existence/",
+        "https://game8.jp/genshin/343529"
+      ],
+      "portrait": {
+        "url": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89/::ref/%E3%82%A2%E3%83%AA%E3%82%B9.webp?rev=5d1286a930ad2eaa0cd4955f8f5ae9fb&t=20260111212831",
+        "source": "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89"
+      }
+    },
+    {
+      "id": "npc-pierro",
+      "name": "ピエロ",
+      "en": "Pierro",
+      "aliases": [
+        "道化"
+      ],
+      "region": "スネージナヤ",
+      "org": "ファデュイ",
+      "title": "道化",
+      "category": "ファデュイ",
+      "description": "ファデュイ執行官の統括官。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [],
+      "sources": [
+        "https://wiki.hoyolab.com/pc/genshin/entry/7106?lang=ja-jp",
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%82%B9%E3%83%8D%E3%83%BC%E3%82%B8%E3%83%8A%E3%83%A4",
+        "https://game8.jp/genshin/343529"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-capitano",
+      "name": "カピターノ",
+      "en": "Capitano",
+      "aliases": [
+        "隊長"
+      ],
+      "region": "スネージナヤ",
+      "org": "ファデュイ",
+      "title": "隊長",
+      "category": "ファデュイ",
+      "description": "ファトゥス第一位として登場した人物。",
+      "cv": "成田剣",
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89",
+        "https://wiki.hoyolab.com/pc/genshin/entry/7106?lang=ja-jp",
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%82%B9%E3%83%8D%E3%83%BC%E3%82%B8%E3%83%8A%E3%83%A4"
+      ],
+      "portrait": {
+        "url": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89/::ref/%E3%80%8C%E9%9A%8A%E9%95%B7%E3%80%8D.webp?rev=8386f8665997ca065b96b7ff5cbf65f3&t=20250511190459",
+        "source": "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89"
+      }
+    },
+    {
+      "id": "npc-dottore",
+      "name": "ドットーレ",
+      "en": "Dottore",
+      "aliases": [
+        "博士"
+      ],
+      "region": "スネージナヤ",
+      "org": "ファデュイ",
+      "title": "博士",
+      "category": "ファデュイ",
+      "description": "ファトゥス第二位として登場した研究者。",
+      "cv": "関俊彦",
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89",
+        "https://wiki.hoyolab.com/pc/genshin/entry/7106?lang=ja-jp",
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%82%B9%E3%83%8D%E3%83%BC%E3%82%B8%E3%83%8A%E3%83%A4"
+      ],
+      "portrait": {
+        "url": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89/::ref/%E5%8D%9A%E5%A3%AB.webp?rev=85091e4aa175e48e9ef3dc19916c5bab&t=20240810030435",
+        "source": "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89"
+      }
+    },
+    {
+      "id": "npc-pulcinella",
+      "name": "プルチネッラ",
+      "en": "Pulcinella",
+      "aliases": [
+        "雄鶏"
+      ],
+      "region": "スネージナヤ",
+      "org": "ファデュイ",
+      "title": "雄鶏",
+      "category": "ファデュイ",
+      "description": "ファデュイ執行官の一人。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [],
+      "sources": [
+        "https://wiki.hoyolab.com/pc/genshin/entry/7106?lang=ja-jp",
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%82%B9%E3%83%8D%E3%83%BC%E3%82%B8%E3%83%8A%E3%83%A4",
+        "https://game8.jp/genshin/343529"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-pantalone",
+      "name": "パンタローネ",
+      "en": "Pantalone",
+      "aliases": [
+        "富者"
+      ],
+      "region": "スネージナヤ",
+      "org": "ファデュイ",
+      "title": "富者",
+      "category": "ファデュイ",
+      "description": "ファデュイの経済活動に関わる執行官。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [],
+      "sources": [
+        "https://wiki.hoyolab.com/pc/genshin/entry/7106?lang=ja-jp",
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%82%B9%E3%83%8D%E3%83%BC%E3%82%B8%E3%83%8A%E3%83%A4",
+        "https://game8.jp/genshin/343529"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-signora",
+      "name": "シニョーラ",
+      "en": "Signora",
+      "aliases": [
+        "淑女"
+      ],
+      "region": "スネージナヤ",
+      "org": "ファデュイ",
+      "title": "淑女",
+      "category": "ファデュイ",
+      "description": "かつてファトゥス第八位だった人物。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89",
+        "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89/%E9%AD%94%E7%A5%9E%E4%BB%BB%E5%8B%99",
+        "https://wiki.hoyolab.com/pc/genshin/entry/7106?lang=ja-jp"
+      ],
+      "portrait": {
+        "url": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89/::ref/%E3%80%8C%E6%B7%91%E5%A5%B3%E3%80%8D.webp?rev=2b54a4eed4d05ee5473c1fb410462e56&t=20250511190155",
+        "source": "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89"
+      }
+    },
+    {
+      "id": "npc-rhinedottir",
+      "name": "レインドット",
+      "en": "Rhinedottir",
+      "aliases": [
+        "黄金"
+      ],
+      "region": "カーンルイア",
+      "org": "五大罪人",
+      "title": "黄金",
+      "category": "五大罪人",
+      "description": "錬金術に携わる五大罪人の一人。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [
+        "10000038"
+      ],
+      "sources": [
+        "https://ghost.mwb.moe/ja/genshin/main_quest/8020",
+        "https://closedalpha.com/genshin/important-existence/",
+        "https://wikiwiki.jp/genshinwiki/%E7%AC%AC%E4%B8%83%E7%AB%A0"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-vedrfolnir",
+      "name": "ヴェズルフェルニル",
+      "en": "Vedrfolnir",
+      "aliases": [
+        "予言者"
+      ],
+      "region": "カーンルイア",
+      "org": "五大罪人",
+      "title": "予言者",
+      "category": "五大罪人",
+      "description": "五大罪人の一人。ダインスレイヴの兄。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [],
+      "sources": [
+        "https://ghost.mwb.moe/ja/genshin/main_quest/8020",
+        "https://closedalpha.com/genshin/important-existence/"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-surtalogi",
+      "name": "スルトロッチ",
+      "en": "Surtalogi",
+      "aliases": [
+        "極悪騎"
+      ],
+      "region": "カーンルイア",
+      "org": "五大罪人",
+      "title": "極悪騎",
+      "category": "五大罪人",
+      "description": "五大罪人の一人で、スカークの師。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [
+        "10000114"
+      ],
+      "sources": [
+        "https://ghost.mwb.moe/ja/genshin/main_quest/8020",
+        "https://closedalpha.com/genshin/important-existence/",
+        "https://gamewith.jp/genshin/article/show/231192"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-hroptatyr",
+      "name": "フロプタチュール",
+      "en": "Hroptatyr",
+      "aliases": [
+        "賢者"
+      ],
+      "region": "カーンルイア",
+      "org": "五大罪人",
+      "title": "賢者",
+      "category": "五大罪人",
+      "description": "カーンルイアの五大罪人の一人。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [],
+      "sources": [
+        "https://ghost.mwb.moe/ja/genshin/main_quest/8020",
+        "https://game8.jp/genshin/343529"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-rerir",
+      "name": "レリル",
+      "en": "Rerir",
+      "aliases": [
+        "月の狩人"
+      ],
+      "region": "カーンルイア",
+      "org": "五大罪人",
+      "title": "月の狩人",
+      "category": "五大罪人",
+      "description": "五大罪人の一人。空月の歌にも登場。",
+      "cv": "笹沼晃",
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [],
+      "sources": [
+        "https://ghost.mwb.moe/ja/genshin/main_quest/8020",
+        "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89",
+        "https://gamewith.jp/genshin/article/show/231192"
+      ],
+      "portrait": {
+        "url": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89/::ref/%E3%83%AC%E3%83%AA%E3%83%AB.webp?rev=39db66a26c9782ea8e2e25c1dfdca608&t=20260111212850",
+        "source": "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89"
+      }
+    },
+    {
+      "id": "npc-caribert",
+      "name": "カリベルト",
+      "en": "Caribert",
+      "aliases": [
+        "カーンルイアの少年"
+      ],
+      "region": "カーンルイア",
+      "org": "",
+      "title": "カーンルイアの少年",
+      "category": "重要NPC",
+      "description": "魔神任務「カリベルト」に関わる少年。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89",
+        "https://genshin-impact.fandom.com/ja/wiki/NPC"
+      ],
+      "portrait": {
+        "url": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89/::ref/%E3%82%AB%E3%83%AA%E3%83%99%E3%83%AB%E3%83%88_%E4%BA%BA%E5%9E%8B.webp?rev=0c900c06dcdcf2749f2d3a0b7d30f367&t=20240810025437",
+        "source": "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89"
+      }
+    },
+    {
+      "id": "npc-unknown-god",
+      "name": "天理の調停者",
+      "en": "Unknown God",
+      "aliases": [
+        "謎の神"
+      ],
+      "region": "不明",
+      "org": "",
+      "title": "謎の神",
+      "category": "主要人物",
+      "description": "物語冒頭で旅人の前に現れる存在。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [
+        "10000005",
+        "10000007"
+      ],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93",
+        "https://game8.jp/genshin/343529"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-dvalin",
+      "name": "トワリン",
+      "en": "Dvalin",
+      "aliases": [
+        "東風の龍"
+      ],
+      "region": "モンド",
+      "org": "",
+      "title": "東風の龍",
+      "category": "龍・魔神",
+      "description": "モンドの四風守護に数えられる龍。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [
+        "10000022"
+      ],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89/%E9%AD%94%E7%A5%9E%E4%BB%BB%E5%8B%99",
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%A2%E3%83%B3%E3%83%89",
+        "https://wikiwiki.jp/genshinwiki/%E5%BE%81%E8%A8%8E%E9%A0%98%E5%9F%9F"
+      ],
+      "portrait": {
+        "url": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89/%E9%AD%94%E7%A5%9E%E4%BB%BB%E5%8B%99/::ref/IMG_1228.jpeg.webp?rev=82c3f5ec43132461f8e9a62d79fd986a&t=20240521232236",
+        "source": "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89/%E9%AD%94%E7%A5%9E%E4%BB%BB%E5%8B%99"
+      }
+    },
+    {
+      "id": "npc-andrius",
+      "name": "アンドリアス",
+      "en": "Andrius",
+      "aliases": [
+        "北風の狼"
+      ],
+      "region": "モンド",
+      "org": "",
+      "title": "北風の狼",
+      "category": "龍・魔神",
+      "description": "奔狼領にゆかりのある北風の狼。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [
+        "10000020"
+      ],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%A2%E3%83%B3%E3%83%89",
+        "https://wikiwiki.jp/genshinwiki/%E5%BE%81%E8%A8%8E%E9%A0%98%E5%9F%9F"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-decarabian",
+      "name": "デカラビアン",
+      "en": "Decarabian",
+      "aliases": [
+        "烈風の魔神"
+      ],
+      "region": "モンド",
+      "org": "",
+      "title": "烈風の魔神",
+      "category": "龍・魔神",
+      "description": "古いモンドの統治者。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%A2%E3%83%B3%E3%83%89",
+        "https://wikiwiki.jp/genshinwiki/%E5%B9%B4%E8%A1%A8/%E3%83%A2%E3%83%B3%E3%83%89"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-crepus",
+      "name": "クリプス",
+      "en": "Crepus",
+      "aliases": [
+        "ラグヴィンド家"
+      ],
+      "region": "モンド",
+      "org": "",
+      "title": "ラグヴィンド家",
+      "category": "歴史上の人物",
+      "description": "ディルックの父。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [
+        "10000016",
+        "10000015"
+      ],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%A2%E3%83%B3%E3%83%89",
+        "https://genshin-impact.fandom.com/ja/wiki/NPC/一覧"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-guizhong",
+      "name": "帰終",
+      "en": "Guizhong",
+      "aliases": [
+        "塵の魔神"
+      ],
+      "region": "璃月",
+      "org": "",
+      "title": "塵の魔神",
+      "category": "龍・魔神",
+      "description": "モラクスと交流のあった塵の魔神。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [
+        "10000030"
+      ],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%92%83%E6%9C%88",
+        "https://genshin-impact.fandom.com/ja/wiki/帰終"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-azhdaha",
+      "name": "若陀龍王",
+      "en": "Azhdaha",
+      "aliases": [
+        "岩龍"
+      ],
+      "region": "璃月",
+      "org": "",
+      "title": "岩龍",
+      "category": "龍・魔神",
+      "description": "璃月の歴史に関わる岩龍。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [
+        "10000030"
+      ],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%92%83%E6%9C%88",
+        "https://genshin-impact.fandom.com/ja/wiki/NPC"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-bosacius",
+      "name": "浮舎",
+      "en": "Bosacius",
+      "aliases": [
+        "騰蛇大元帥"
+      ],
+      "region": "璃月",
+      "org": "",
+      "title": "騰蛇大元帥",
+      "category": "歴史上の人物",
+      "description": "護法夜叉の一人。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [
+        "10000026"
+      ],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%92%83%E6%9C%88",
+        "https://wikiwiki.jp/genshinwiki/%E5%B9%B4%E8%A1%A8/%E7%92%83%E6%9C%88"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-bonanus",
+      "name": "伐難",
+      "en": "Bonanus",
+      "aliases": [
+        "護法夜叉"
+      ],
+      "region": "璃月",
+      "org": "",
+      "title": "護法夜叉",
+      "category": "歴史上の人物",
+      "description": "璃月を守った夜叉の一人。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [
+        "10000026"
+      ],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%92%83%E6%9C%88"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-menogias",
+      "name": "弥怒",
+      "en": "Menogias",
+      "aliases": [
+        "護法夜叉"
+      ],
+      "region": "璃月",
+      "org": "",
+      "title": "護法夜叉",
+      "category": "歴史上の人物",
+      "description": "璃月を守った夜叉の一人。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [
+        "10000026"
+      ],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%92%83%E6%9C%88"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-indarias",
+      "name": "応達",
+      "en": "Indarias",
+      "aliases": [
+        "護法夜叉"
+      ],
+      "region": "璃月",
+      "org": "",
+      "title": "護法夜叉",
+      "category": "歴史上の人物",
+      "description": "璃月を守った夜叉の一人。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [
+        "10000026"
+      ],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%92%83%E6%9C%88"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-skybracer",
+      "name": "移霄導天真君",
+      "en": "Skybracer",
+      "aliases": [
+        "仙人"
+      ],
+      "region": "璃月",
+      "org": "",
+      "title": "仙人",
+      "category": "歴史上の人物",
+      "description": "魔神戦争期に璃月を守った仙人。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%92%83%E6%9C%88",
+        "https://wikiwiki.jp/genshinwiki/%E5%B9%B4%E8%A1%A8/%E7%92%83%E6%9C%88"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-osial",
+      "name": "オセル",
+      "en": "Osial",
+      "aliases": [
+        "渦の魔神"
+      ],
+      "region": "璃月",
+      "org": "",
+      "title": "渦の魔神",
+      "category": "龍・魔神",
+      "description": "璃月の魔神任務に関わる魔神。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%92%83%E6%9C%88",
+        "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89/%E9%AD%94%E7%A5%9E%E4%BB%BB%E5%8B%99"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-liben",
+      "name": "立本",
+      "en": "Liben",
+      "aliases": [
+        "商人"
+      ],
+      "region": "璃月",
+      "org": "",
+      "title": "商人",
+      "category": "重要NPC",
+      "description": "イベント「百貨珍品」に登場する商人。",
+      "cv": null,
+      "playable": false,
+      "spoiler": false,
+      "relatedCharacterIds": [],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E7%99%BE%E8%B2%A8%E7%8F%8D%E5%93%81",
+        "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-makoto",
+      "name": "雷電眞",
+      "en": "Raiden Makoto",
+      "aliases": [
+        "先代雷神"
+      ],
+      "region": "稲妻",
+      "org": "",
+      "title": "先代雷神",
+      "category": "歴史上の人物",
+      "description": "雷電影の姉で、先代の雷神。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [
+        "10000052"
+      ],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%A8%B2%E5%A6%BB",
+        "https://genshin-impact.fandom.com/ja/wiki/NPC"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-kitsune-saiguu",
+      "name": "狐斎宮",
+      "en": "Kitsune Saiguu",
+      "aliases": [
+        "白狐の巫女"
+      ],
+      "region": "稲妻",
+      "org": "",
+      "title": "白狐の巫女",
+      "category": "歴史上の人物",
+      "description": "稲妻の歴史に関わる白狐の巫女。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [
+        "10000058",
+        "10000052"
+      ],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%A8%B2%E5%A6%BB",
+        "https://wikiwiki.jp/genshinwiki/%E3%83%AD%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0Tips"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-chiyo",
+      "name": "御輿千代",
+      "en": "Mikoshi Chiyo",
+      "aliases": [
+        "鬼族の武人"
+      ],
+      "region": "稲妻",
+      "org": "",
+      "title": "鬼族の武人",
+      "category": "歴史上の人物",
+      "description": "雷神に仕えた鬼族の武人。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [
+        "10000052"
+      ],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%A8%B2%E5%A6%BB"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-sasayuri",
+      "name": "笹百合",
+      "en": "Sasayuri",
+      "aliases": [
+        "天狗の武人"
+      ],
+      "region": "稲妻",
+      "org": "",
+      "title": "天狗の武人",
+      "category": "歴史上の人物",
+      "description": "稲妻の過去に登場する天狗の武人。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [
+        "10000052"
+      ],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%A8%B2%E5%A6%BB"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-orobashi",
+      "name": "オロバシ",
+      "en": "Orobashi",
+      "aliases": [
+        "海祇大御神"
+      ],
+      "region": "稲妻",
+      "org": "",
+      "title": "海祇大御神",
+      "category": "龍・魔神",
+      "description": "海祇島の歴史に関わる大蛇の魔神。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [
+        "10000054"
+      ],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%A8%B2%E5%A6%BB"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-ruu",
+      "name": "ルー",
+      "en": "Ruu",
+      "aliases": [
+        "鶴観の少年"
+      ],
+      "region": "稲妻",
+      "org": "",
+      "title": "鶴観の少年",
+      "category": "重要NPC",
+      "description": "世界任務「霧海紀行」に登場する少年。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89",
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%A8%B2%E5%A6%BB"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-rukkhadevata",
+      "name": "マハールッカデヴァータ",
+      "en": "Greater Lord Rukkhadevata",
+      "aliases": [
+        "先代草神"
+      ],
+      "region": "スメール",
+      "org": "",
+      "title": "先代草神",
+      "category": "歴史上の人物",
+      "description": "スメールの先代草神として描かれる存在。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [
+        "10000073"
+      ],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%82%B9%E3%83%A1%E3%83%BC%E3%83%AB"
+      ],
+      "portrait": {
+        "url": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89/%E9%AD%94%E7%A5%9E%E4%BB%BB%E5%8B%99/::ref/%E3%83%9E%E3%83%8F%E3%83%BC%E3%83%AB%E3%83%83%E3%82%AB%E3%83%87%E3%83%B4%E3%82%A1%E3%83%BC%E3%82%BF.webp?rev=98969c08a790d752820c150fcba4da62&t=20231223111220",
+        "source": "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89/%E9%AD%94%E7%A5%9E%E4%BB%BB%E5%8B%99"
+      }
+    },
+    {
+      "id": "npc-deshret",
+      "name": "キングデシェレト",
+      "en": "King Deshret",
+      "aliases": [
+        "赤砂の王"
+      ],
+      "region": "スメール",
+      "org": "",
+      "title": "赤砂の王",
+      "category": "龍・魔神",
+      "description": "スメール砂漠の古代文明に関わる王。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%82%B9%E3%83%A1%E3%83%BC%E3%83%AB"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-nabu",
+      "name": "ナブ・マリカッタ",
+      "en": "Nabu Malikata",
+      "aliases": [
+        "花神"
+      ],
+      "region": "スメール",
+      "org": "",
+      "title": "花神",
+      "category": "龍・魔神",
+      "description": "スメールの古い神々の一柱。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%82%B9%E3%83%A1%E3%83%BC%E3%83%AB",
+        "https://genshin-impact.fandom.com/ja/wiki/ナブ・マリカッタ"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-apep",
+      "name": "アペプ",
+      "en": "Apep",
+      "aliases": [
+        "草龍"
+      ],
+      "region": "スメール",
+      "org": "",
+      "title": "草龍",
+      "category": "龍・魔神",
+      "description": "ナヒーダの伝説任務に関わる草龍。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [
+        "10000073"
+      ],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%82%B9%E3%83%A1%E3%83%BC%E3%83%AB",
+        "https://genshin-impact.fandom.com/ja/wiki/NPC"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-rahman",
+      "name": "ラフマン",
+      "en": "Rahman",
+      "aliases": [
+        "雇兵"
+      ],
+      "region": "スメール",
+      "org": "",
+      "title": "雇兵",
+      "category": "重要NPC",
+      "description": "スメールの魔神任務に登場する雇兵。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89",
+        "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89/%E9%AD%94%E7%A5%9E%E4%BB%BB%E5%8B%99"
+      ],
+      "portrait": {
+        "url": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89/::ref/%E3%83%A9%E3%83%95%E3%83%9E%E3%83%B3.webp?rev=0bd81ac4dc760438e59168ae067cb562&t=20240810003602",
+        "source": "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89"
+      }
+    },
+    {
+      "id": "npc-focalors",
+      "name": "フォカロルス",
+      "en": "Focalors",
+      "aliases": [
+        "水神"
+      ],
+      "region": "フォンテーヌ",
+      "org": "",
+      "title": "水神",
+      "category": "歴史上の人物",
+      "description": "フォンテーヌの予言に関わる水神。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [
+        "10000089",
+        "10000087"
+      ],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89",
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%95%E3%82%A9%E3%83%B3%E3%83%86%E3%83%BC%E3%83%8C"
+      ],
+      "portrait": {
+        "url": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89/::ref/r4bjqc.jpg.webp?rev=ed6c8fe846b52d013bac9edf34e0f6d4&t=20260302212518",
+        "source": "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89"
+      }
+    },
+    {
+      "id": "npc-egeria",
+      "name": "エゲリア",
+      "en": "Egeria",
+      "aliases": [
+        "先代水神"
+      ],
+      "region": "フォンテーヌ",
+      "org": "",
+      "title": "先代水神",
+      "category": "歴史上の人物",
+      "description": "フォカロルスより前の水神。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%95%E3%82%A9%E3%83%B3%E3%83%86%E3%83%BC%E3%83%8C"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-elynas",
+      "name": "エリナス",
+      "en": "Elynas",
+      "aliases": [
+        "異界の生物"
+      ],
+      "region": "フォンテーヌ",
+      "org": "",
+      "title": "異界の生物",
+      "category": "龍・魔神",
+      "description": "メリュジーヌの起源に関わる存在。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [
+        "10000095"
+      ],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%95%E3%82%A9%E3%83%B3%E3%83%86%E3%83%BC%E3%83%8C",
+        "https://wikiwiki.jp/genshinwiki/%E3%83%95%E3%82%A9%E3%83%B3%E3%83%86%E3%83%BC%E3%83%8C"
+      ],
+      "portrait": {
+        "url": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89/::ref/%E3%82%A8%E3%83%AA%E3%83%8A%E3%82%B9.webp?rev=d33e32b554de4e8a3059877a942a3de1&t=20240810033019",
+        "source": "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89"
+      }
+    },
+    {
+      "id": "npc-xbalanque",
+      "name": "シュバランケ",
+      "en": "Xbalanque",
+      "aliases": [
+        "初代炎神"
+      ],
+      "region": "ナタ",
+      "org": "",
+      "title": "初代炎神",
+      "category": "歴史上の人物",
+      "description": "ナタの最初の炎神。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [
+        "10000106"
+      ],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%8A%E3%82%BF",
+        "https://wikiwiki.jp/genshinwiki/%E4%BC%9D%E8%AA%AC%E4%BB%BB%E5%8B%99/%E3%83%8A%E3%82%BF"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-lord-of-night",
+      "name": "夜神",
+      "en": "Lord of the Night",
+      "aliases": [
+        "夜神の国"
+      ],
+      "region": "ナタ",
+      "org": "",
+      "title": "夜神の国",
+      "category": "龍・魔神",
+      "description": "ナタの地脈に深く関わる存在。",
+      "cv": null,
+      "playable": false,
+      "spoiler": true,
+      "relatedCharacterIds": [],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%8A%E3%82%BF",
+        "https://wikiwiki.jp/genshinwiki/%E7%AC%AC%E4%B8%83%E7%AB%A0"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-katheryne",
+      "name": "キャサリン",
+      "en": "Katheryne",
+      "aliases": [
+        "冒険者協会"
+      ],
+      "region": "各国",
+      "org": "冒険者協会",
+      "title": "冒険者協会",
+      "category": "重要NPC",
+      "description": "各地の冒険者協会で受付を担当する。",
+      "cv": null,
+      "playable": false,
+      "spoiler": false,
+      "relatedCharacterIds": [],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89",
+        "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89/%E9%AD%94%E7%A5%9E%E4%BB%BB%E5%8B%99"
+      ],
+      "portrait": {
+        "url": "https://cdn.wikiwiki.jp/to/w/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89/::ref/%E3%82%AD%E3%83%A3%E3%82%B5%E3%83%AA%E3%83%B3.webp?rev=19a0f4d27f6ddee4b94f0da4bbb012e9&t=20240809231144",
+        "source": "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89"
+      }
+    },
+    {
+      "id": "npc-timmie",
+      "name": "ティミー",
+      "en": "Timmie",
+      "aliases": [
+        "モンドの少年"
+      ],
+      "region": "モンド",
+      "org": "",
+      "title": "モンドの少年",
+      "category": "重要NPC",
+      "description": "モンド城の橋にいる少年。",
+      "cv": null,
+      "playable": false,
+      "spoiler": false,
+      "relatedCharacterIds": [],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89",
+        "https://genshin-impact.fandom.com/ja/wiki/NPC/一覧"
+      ],
+      "portrait": null
+    },
+    {
+      "id": "npc-verr-goldet",
+      "name": "ヴェル・ゴレット",
+      "en": "Verr Goldet",
+      "aliases": [
+        "望舒旅館"
+      ],
+      "region": "璃月",
+      "org": "",
+      "title": "望舒旅館",
+      "category": "重要NPC",
+      "description": "望舒旅館の経営に携わる人物。",
+      "cv": null,
+      "playable": false,
+      "spoiler": false,
+      "relatedCharacterIds": [],
+      "sources": [
+        "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89",
+        "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%92%83%E6%9C%88"
+      ],
+      "portrait": null
+    }
+  ]
+}

@@ -159,7 +159,7 @@ for (const [n, cd] of [[60,10],[43,15]]) {
   assert.equal(mid.extra,cd-2);
   assert.equal(run(c1,e,{...e,span:2*cd-2}).extra,0);
   const plan={auto:true,steps:[{...e,release:1}]};
-  assert.deepEqual(unpack(pack([{name:"CT開始",p:c1,plan}]),all)[0].plan,plan);
+  assert.deepEqual(unpack(pack([{name:"CT開始",p:[...c1,null,null,null],plan}]),all)[0].plan,plan);
 }
 const hold=run([{...by(60),c:0}],{...make(60,"E",3),release:3},make(60,"E"));
 assert.equal(hold.rows[1].delay,10);

@@ -1,9 +1,11 @@
 # genshin-lab
 自分専用の原神攻略Wiki・編成研究サイト
-## Ver.0.43　研究室
+## Ver.0.44　研究室
 
 [GACHA LAB](wish.html) ・ [公式映像室](media.html) ・ [RELATION LAB](relation.html) ・ [WORLD LAB](world.html) ・ [COLLECTION LAB](collection.html) ・ [開発履歴・仕様・引き継ぎ](docs/labs.md)
 
+
+[公式映像室](https://9np585756y-rgb.github.io/genshin-lab/media.html) は図鑑のキャラIDで検索できます。トレーラーとエピソードの本編をキャラPVに分類。実戦紹介、解説、衣装PVを区別しています。登録時は data/official-media.json を更新し、node tests/media.mjs を実行してください。
 
 ## PARTY LAB Ver.0.16
 

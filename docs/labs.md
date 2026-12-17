@@ -30,3 +30,14 @@
 - 手持ち4人が揃うおすすめを data/teams.json から抽出。選択した1〜4人だけを同一タブの sessionStorage（gl/party-transfer/v1）から party.html?from=collection に渡す。編集結果は元の手持ちへ書き戻さない。聖遺物は入力した現在値を合算し、2点・4点セットを反映。計算未対応のレベルは確認後に下位の対応レベルへ寄せる。与える治療効果は計算対象外。天賦は凸加算前。武器スキルやセットの発動条件はPARTY LABで調整。
 - 128人と205編成、装備と保存の境界は tests/owned.mjs で検証。Playwright を入れ、python3 -m http.server 8765 を別で起動し node tests/labs-browser.cjs を実行。LABS_BROWSER=webkit でWebKit、LABS_URL で末尾スラッシュ付きの検証先を指定できる。
 - 次の作業候補は公式映像と相関図の個別解説の拡張、入手地点の追加検証、実機の音量と通信速度の確認。新キャラは data/characters.json に追加し、性能や素材を確認後に既存の生成処理を実行する。未検証の数値・関係は補完しない。
+
+## Ver.0.44　公式キャラ映像の照合（2026年12月17日）
+
+- [日本語公式チャンネル](https://www.youtube.com/@Genshin_JP) と [キャラクター紹介リスト](https://www.youtube.com/playlist?list=PLdni05PnusctemJI_lzoguaVcvrTh-MJc) を照合。旧23本の動画IDを保持し、全302本。キャラPV本編はトレーラー40本とエピソード66本の計106本で78人。実戦紹介71本を含めると111人。解説83本と衣装・記念映像等を含め、図鑑128人全員に関連映像あり。旅人は双子の映像、ドールは星々の幻境の紹介を共有。専用PVとして数えない。
+- 公式投稿はチャンネルID UCAVR6Q0YgYa8xwz8rdg9Mrg と動画IDで照合。個別ページで167本の埋め込み許可を確認。残りは取得制限のため個別の再生可否未確認。配信元の設定や閲覧環境により変動するので、常にYouTubeの元動画へのリンクも表示。
+- data/official-media.json に動画ID（id）、題名（title）、分類（type）、図鑑ID配列（characters）を登録する。キャラPVには format を「トレーラー」「エピソード」のどちらかに設定。短縮版は short を true にして本編数から除外。複数人の衣装PVは同じ行の配列に追加。ナレーターや共演だけで個人PVにしない。未確認のIDを推測しない。labs/film-index.mjs が検索と集計を担当。追加後は node tests/media.mjs で重複・参照先・検索を確認する。
+- media.html?character=10000089 のようにIDで絞り込み可能。映像室の下部に本編未確認の50人を自動表示。character.html?id=10000089#media から図鑑の映像欄を直接開ける。
+
+### 次のチャットへ貼る引き継ぎ文
+
+> GENSHIN LAB の開発を引き継いでください。GitHub は https://github.com/9np585756y-rgb/genshin-lab 、公開先は https://9np585756y-rgb.github.io/genshin-lab/ です。まず main の最新コミット、Actions、公開版、docs/labs.md、data/official-media.json を照合してください。Ver.0.44で128人の関連動画を登録。優先作業は専用PV未確認のキャラの再調査と未検証の埋め込み可否の確認です。公式チャンネルで確認できる日本語版だけを採用し、実戦紹介・衣装PV・記念映像を専用PVと区別し、既存の動画IDと他LABの保存内容を維持してください。新規動画はキャラIDで紐付けてください。全単体テストとスマホ・タブレット・PCのブラウザ操作を確認してからGitHubへ反映し、公開後にも再検証してください。対応人数、変更ファイル、残件、公開URLを報告してください。

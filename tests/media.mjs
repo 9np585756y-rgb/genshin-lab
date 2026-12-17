@@ -1,0 +1,59 @@
+import fs from "node:fs";
+import assert from "node:assert/strict";
+import { makeIndex, types, dedicated } from "../labs/film-index.mjs";
+const load = (k) =>
+  JSON.parse(
+    fs.readFileSync(new URL("../data/" + k + ".json", import.meta.url)),
+  );
+const { characters } = load("characters"),
+  videos = load("official-media");
+const idx = makeIndex(videos, characters);
+assert.equal(videos.length, new Set(videos.map((x) => x.id)).size);
+for (const v of videos) {
+  assert.match(v.id, /^[A-Za-z0-9_-]{11}$/);
+  assert(v.title && types.includes(v.type));
+  assert(
+    Array.isArray(v.characters) &&
+      new Set(v.characters).size === v.characters.length,
+  );
+  if (!["バージョンPV", "ストーリー"].includes(v.type))
+    assert(v.characters.length, v.title);
+  if (dedicated(v)) assert(["トレーラー", "エピソード"].includes(v.format));
+  for (const id of v.characters) {
+    const c = idx.byId.get(id);
+    assert(c, v.title);
+    assert(idx.search({ id }).includes(v));
+    if (dedicated(v)) assert(v.title.includes(c.name), v.title);
+  }
+}
+const ids = characters.map((c) => c.id);
+const linked = ids.filter((id) => idx.search({ id }).length);
+assert(linked.length >= 128);
+for (const id of ids)
+  if (!linked.includes(id))
+    console.warn("公式映像の追加候補", id, idx.byId.get(id).name);
+for (const c of characters) {
+  const id = c.id;
+  assert.deepEqual(idx.search({ query: c.name }), idx.search({ id }), c.name);
+  assert.deepEqual(
+    idx.search({ id, type: "キャラPV" }),
+    idx.search({ id }).filter(dedicated),
+  );
+}
+const works = (q) => idx.search({ query: q }).map((v) => v.title);
+assert(works("りね").every((t) => !t.includes("リネット")));
+assert(works("フリーナ").some((t) => t.includes("劇中人")));
+assert(works("シグウィン").some((t) => t.includes("ヌヴィレット")));
+assert(!works("ヌヴィレット").some((t) => t.includes("シグウィン")));
+assert(!idx.search({ id: "unknown" }).length);
+assert(idx.full.length >= 78 && idx.featured.length >= 111);
+console.log(
+  "PASS official videos",
+  videos.length,
+  linked.length,
+  "linked",
+  idx.full.length,
+  "PV",
+  idx.featured.length,
+  "including demos",
+);

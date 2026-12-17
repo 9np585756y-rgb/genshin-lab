@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {weaponHistory} from "../weapon-history.mjs";
+const d=JSON.parse(readFileSync(new URL("../data/gacha-history.json",import.meta.url),"utf8"));
+const a=weaponHistory(d,15517);assert.equal(a.count,1);assert.equal(a.active,true);assert.equal(a.days,0);assert.equal(a.first.start,"2026-12-16");assert.equal(a.average,null);
+const b=weaponHistory(d,"13501");assert.equal(b.count,5);assert.equal(b.first.start,"2021-02-23");assert.equal(b.lastEnd,"2024-11-19");assert.equal(b.days,758);assert.equal(b.active,false);
+assert.equal(weaponHistory(d,11401).count,21);
+assert.equal(weaponHistory(d,11101).days,null);assert.equal(weaponHistory(d,15517,"2026-12-15").count,0);
+const synthetic={cutoff:"2024-03-01",weaponPhases:[{start:"2024-01-01",end:"2024-01-10",five:["1"],four:[]},{start:"2024-01-09",end:"2024-01-20",five:["1"],four:[]},{start:"2024-02-01",end:"2024-02-10",five:[],four:["1"]}]};const s=weaponHistory(synthetic,1);assert.equal(s.count,3);assert.equal(s.average,12);assert.equal(s.days,20);
+console.log("weapon history metrics passed");

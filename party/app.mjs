@@ -4,10 +4,10 @@ import {
   roleNames,
   decode,
   conversions,
-} from "./profiles.mjs";
-import { inspect, reactions, names } from "./rules.mjs";
-import { roll, modes, suggest } from "./planner.mjs";
-import { collection, pack, unpack } from "./storage.mjs";
+} from "./profiles.mjs?v=0.16-r2";
+import { inspect, reactions, names } from "./rules.mjs?v=0.16-r2";
+import { roll, modes, suggest } from "./planner.mjs?v=0.16-r2";
+import { collection, pack, unpack } from "./storage.mjs?v=0.16-r2";
 const $ = (id) => document.getElementById(id);
 const esc = (s) =>
   String(s).replace(
@@ -49,7 +49,9 @@ const roleTags = (x) =>
   x.roles
     .filter((k) => roleNames[k])
     .map((k) => tag(roleNames[k], k))
-    .join("") + x.specials.map((s) => tag(s, "gold")).join("");
+    .join("") +
+  (x.n === 103 ? tag("条件付き回復・耐性低下", "heal") : "") +
+  x.specials.map((s) => tag(s, "gold")).join("");
 const pic = (x) =>
   '<div class="pic" ' +
   color(x) +
@@ -100,18 +102,27 @@ const notify = (s) => {
   timer = setTimeout(() => ($("toast").hidden = true), 4000);
 };
 const delayScroll = (y) => requestAnimationFrame(() => window.scrollTo(0, y));
+const iconSources = new Map();
 function startImage(img) {
   const x = byKey.get(img.dataset.key);
-  const fail = () => {
-    img.hidden = true;
-    img.nextElementSibling.hidden = false;
+  const fallback = img.nextElementSibling;
+  fallback.hidden = false;
+  img.style.visibility = "hidden";
+  const done = (ok, src) => {
+    if (ok) {
+      iconSources.set(x.id, src);
+      img.style.visibility = "visible";
+      fallback.hidden = true;
+    } else img.hidden = true;
   };
-  if (window.LabImages)
-    LabImages.load(img, LabImages.candidates(x.icon, x.fallback), (ok) => {
-      if (!ok) fail();
-    });
-  else {
-    img.onerror = fail;
+  if (window.LabImages) {
+    const urls = LabImages.candidates(x.icon, x.fallback);
+    const cached = iconSources.get(x.id);
+    if (cached) urls.unshift(cached);
+    LabImages.load(img, [...new Set(urls)], done);
+  } else {
+    img.onload = () => done(true, img.src);
+    img.onerror = () => done(false);
     img.src = x.icon;
   }
 }
@@ -207,7 +218,24 @@ function update() {
   $("title").textContent = title;
   $("count").textContent = slots.filter(Boolean).length + " / 4";
   $("save").disabled = $("clear").disabled = !slots.some(Boolean);
+  // Retain loaded portraits across order, constellation and lock changes.
+  const portraits = new Map(
+    [...$("slots").querySelectorAll("img[data-key]")]
+      .filter(
+        (i) => i.complete && i.naturalWidth && i.style.visibility === "visible",
+      )
+      .map((i) => [i.dataset.key, i]),
+  );
   display("slots", slots.map(slot).join(""));
+  $("slots")
+    .querySelectorAll("img[data-key]")
+    .forEach((img) => {
+      const prev = portraits.get(img.dataset.key);
+      if (prev) {
+        watch.unobserve(img);
+        img.replaceWith(prev);
+      }
+    });
   pane();
 }
 function pane() {
@@ -253,6 +281,21 @@ function analysis(a) {
     )
     .join("");
   const special = slots.some((x) => x?.special);
+  const upgrades = Object.entries(conversions)
+    .filter(([, v]) => a.rx.some((r) => r.name === v[2]))
+    .map(([r, v]) => {
+      const eligible = all.filter((x) => x.specials.includes(r));
+      return (
+        "<p>" +
+        v[2] +
+        " → " +
+        r +
+        "<br><small>" +
+        esc(eligible.map(label).join("・")) +
+        "のいずれかを編成</small></p>"
+      );
+    });
+
   const roles = Object.entries(a.roles)
     .map(
       ([k, v]) =>
@@ -311,6 +354,11 @@ function analysis(a) {
           "</p><div>" +
           rxTags(a) +
           "</div>" +
+          (upgrades.length
+            ? "<details><summary>月・星反応に変えるには</summary>" +
+              upgrades.join("") +
+              "</details>"
+            : "") +
           (a.rx.length
             ? "<details><summary>反応の組み合わせを見る</summary>" +
               a.rx
@@ -448,7 +496,7 @@ function choose() {
             ["heal", "shield", "buff", "energy", "shred", "group"].includes(k),
           )) ||
         (["support", "heal", "shred"].includes(r) && x.n === 103) ||
-        (r === "shred" && [90, 107].includes(x.n))) &&
+        (r === "shred" && [90, 107, 123].includes(x.n))) &&
       (!s ||
         (s === "moon" && x.roles.includes("moon")) ||
         (s === "any" && x.specials.length) ||

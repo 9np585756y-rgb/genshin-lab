@@ -1,5 +1,5 @@
-import { limits, roleNames, conversions } from "./profiles.mjs";
-import { inspect, reactions } from "./rules.mjs";
+import { limits, roleNames, conversions } from "./profiles.mjs?v=0.16-r2";
+import { inspect, reactions } from "./rules.mjs?v=0.16-r2";
 const sample = (a) => a[Math.floor(Math.random() * a.length)];
 const unique = (a) => [...new Set(a)];
 export const modes = {
@@ -100,6 +100,12 @@ export function roll(slots, all, mode, core, target) {
     const a = inspect(p);
     if (
       a.fail.length ||
+      p.some(
+        (x) => x.specials.length && !x.specials.some((r) => matches(a, r)),
+      ) ||
+      (["超開花", "烈開花"].includes(goal) &&
+        p.some((x) => x.n === 122) &&
+        p.filter((x) => x.roles.includes("moon")).length >= 2) ||
       (goal && !matches(a, goal)) ||
       (mode === "rx" && !a.rx.length)
     )
@@ -118,7 +124,7 @@ export function roll(slots, all, mode, core, target) {
   }
   if (!best)
     throw Error(
-      "条件に合う別の編成が見つかりません。固定枠・指定反応・専用天賦の元素制限を確認してください。",
+      "条件に合う別の編成が見つかりません。固定枠・指定反応・月や星の変換条件・専用天賦の元素制限を確認してください。",
     );
   return best;
 }

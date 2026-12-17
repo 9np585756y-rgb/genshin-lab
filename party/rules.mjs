@@ -1,4 +1,4 @@
-import { roleNames, conversions, limits } from "./profiles.mjs";
+import { roleNames, conversions, limits } from "./profiles.mjs?v=0.16-r2";
 export const reactions = {
   蒸発: "水炎",
   溶解: "氷炎",
@@ -369,6 +369,81 @@ export function inspect(slots) {
   if (has(24))
     tips.push(
       "北斗の放電は通常・重撃の命中が必要。行秋や夜蘭の通常攻撃動作による追撃と区別。",
+    );
+  if (has(91))
+    test(
+      nAura >= 2,
+      "ナヴィア · 相互連携ネットワークの最大強化",
+      "炎水雷氷の仲間" +
+        nAura +
+        "人。攻撃力＋" +
+        Math.min(nAura, 2) * 20 +
+        "%（最大2層）。",
+    );
+  if (has(104)) {
+    const types = els.filter((e) => aura.includes(e)).length;
+    test(
+      types >= (get(104).c >= 1 ? 2 : 3),
+      "チャスカ · スピリット転化の確率最大",
+      "炎水雷氷のうち" +
+        types +
+        "種類。無凸は3種類、1凸以上は2種類で確率最大。",
+    );
+  }
+  if (has(123)) {
+    const white = ["過負荷", "燃焼", "炎拡散", "炎結晶"].filter(active);
+    if (white.length) {
+      give(123, "shred");
+      tips.push(
+        "ドゥリン · 白焔の龍で" +
+          white.join("・") +
+          "を起こすと炎と反応した元素の耐性を低下。",
+      );
+    }
+    if (active("蒸発") || active("溶解"))
+      tips.push(
+        "ドゥリン · 黒蝕の龍は本人が起こす蒸発・溶解を強化。白焔の龍の耐性低下とは選択制。",
+      );
+    if (get(123).c >= 1) {
+      give(123, "buff");
+      tips.push("ドゥリン1凸 · 白焔の龍で他の仲間の攻撃を強化。");
+    }
+  }
+  if (has(127))
+    test(
+      count("水岩") >= 3,
+      "イルーガ · 魔を狩る者の黄昏の最大強化",
+      "水・岩が計" +
+        count("水岩") +
+        "人。3人まで夜鳴鶯の歌が強化され、月結晶で効果が増加。",
+    );
+  if (has(140) && active(swirl))
+    tips.push(
+      "ヴォジャニーツァ · スキルで星の嵐を流星の嵐に変化。生成・起爆で近くの敵の風耐性を6秒間35%低下。",
+    );
+  if (has(120))
+    test(
+      moon.length >= 2 && active("月感電"),
+      "フリンズ · 厳冬の響き",
+      "月兆2人以上の満照状態で、本人が起こす月感電のダメージを強化。",
+    );
+  if (has(115) && active("凍結"))
+    tips.push(
+      "ダリアの爆発で西風の恵みを受けたキャラが凍結を起こすと祝福を2層獲得。",
+    );
+  if (has(105))
+    tips.push(
+      "オロルンの宿霊玉を敵に当て、通常・重撃・落下攻撃を命中させると出場キャラの元素エネルギーを回復。",
+    );
+  if (has(137))
+    test(
+      count("雷") >= 2,
+      "バレリー · 弾幕攻撃の奇襲",
+      "爆発中、他の出場キャラの雷元素攻撃で衝撃エネルギーを獲得。",
+    );
+  if (has(129) && rx.some((r) => r.es.includes("氷")))
+    tips.push(
+      "ローエンの奇策中、仲間が氷関連反応を起こすと両者の攻撃力が8秒間アップ。",
     );
   if (has(76))
     test(

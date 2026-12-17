@@ -52,6 +52,8 @@ assert.equal(test(90, 52, 23, 32).roles.shred.length, 1);
 assert.equal(test(90, 52, 25, 32).roles.shred.length, 0);
 assert.equal(test(114, 112, 89, 25).fail.length, 0);
 assert.equal(test(114, 112, 89, 47).fail.length, 1);
+assert.equal(test(123, 14, 25, 89).roles.shred.length, 0);
+assert.equal(test(123, 31, 25, 89).roles.shred.length, 1);
 assert.equal(test(103, 30, 89, 47).roles.heal.length, 0);
 assert.equal(test(103, 30, 89, 25).roles.heal.length, 1);
 assert.equal(test(89, 25, 31, 73).res.length, 1);
@@ -79,6 +81,12 @@ for (const mode of Object.keys(modes)) {
     const t = roll(empty, all, mode, "10000070", "星拡散");
     assert.equal(new Set(t.map((x) => x.unit)).size, 4);
     assert(!inspect(t).fail.length);
+    assert(
+      t.every(
+        (x) =>
+          !x.specials.length || x.specials.some((r) => matches(inspect(t), r)),
+      ),
+    );
     if (mode === "core") assert(t.some((x) => x.n === 70));
     if (mode === "four" || mode === "five")
       assert(t.every((x) => x.rarity === (mode === "four" ? 4 : 5)));

@@ -61,14 +61,17 @@ export function scoreWeights(profile,mode="auto",weaponName=""){
   if(/チャージ/.test(s))w.er=1;
   return w;
 }
+// User-selected score coefficients; flat stats are not scored.
+export const scoreFactors={hpFlat:0,hpPct:1,atkFlat:0,atkPct:1,defFlat:0,defPct:1,em:0.25,er:1,cr:2,cd:1};
 export function artifactScore(values,weights){
-  let rolls=0,cv=0;
+  let rolls=0,cv=0,score=0;
   for(const k of subKeys){
     const v=Number(values?.[k]||0);if(!Number.isFinite(v)||v<0)throw Error("サブステータスの数値を確認してください。");
     rolls+=v/rollMean[k]*(weights[k]||0);
+    score+=v*scoreFactors[k]*(weights[k]||0);
     if(k==="cr")cv+=2*v;else if(k==="cd")cv+=v;
   }
-  return {cv,rolls,score:rolls*6.605};
+  return {cv,rolls,score};
 }
 export function sumPieces(items){
   const sum=Object.fromEntries(subKeys.map(k=>[k,0]));

@@ -11,4 +11,8 @@ assert.equal(recommendTeam(db,[{...x,build:a.build}]).length,0);
 assert.equal(artifactScore({cr:10,cd:20},scoreWeights(profile)).cv,40);
 assert.equal(scoreWeights(profile).hpPct,1);assert.equal(scoreWeights(profile).atkPct,0);
 assert.equal(sumPieces([{cr:3.9},{cr:2.7}]).cr,6.6);
+assert.equal(artifactScore({cr:10,cd:20},scoreWeights(profile,"crit")).score,40);
+assert.equal(artifactScore({cr:10.5,cd:21,defPct:7.3,er:6.5,atkPct:11.7},scoreWeights(profile,"def")).score,55.8);
+assert.equal(artifactScore({em:40,er:10,cr:10},scoreWeights(profile,"em")).score,20);
+assert.equal(artifactScore({hpPct:10,atkPct:20,defPct:30,er:5,hpFlat:1000},scoreWeights(profile,"hp")).score,15);
 console.log("gear lab checks passed");

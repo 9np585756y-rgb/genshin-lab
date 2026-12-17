@@ -1,3 +1,4 @@
+import { traitDefaults, stacksMax } from "./traits.mjs?v=0.18";
 // Persist only public build inputs. All derived values are recomputed on load.
 export const levelFactors = {
   1: 17.17,
@@ -22,6 +23,8 @@ export const scales = {
   em: "元素熟知",
 };
 export const fields = {
+  bond: ["命の契約（HP上限比 %）", 200],
+  overflowFan: ["上限超過テンション", 400],
   hpFlat: ["HP実数", 100000],
   hpPct: ["HP %", 600],
   atkFlat: ["攻撃力実数", 10000],
@@ -67,6 +70,10 @@ export const pieces = {
   hat: ["理の冠", ...shared, "cr", "cd"],
 };
 export const defaults = {
+  ...traitDefaults,
+  weaponSecond: false,
+  extraStacks: 0,
+  song: 0,
   ...Object.fromEntries(Object.keys(fields).map((k) => [k, 0])),
   enemy: 90,
   res: 10,
@@ -134,6 +141,9 @@ const choices = {
   ),
 };
 const limits = {
+  ...Object.fromEntries(Object.entries(stacksMax).map(([k, n]) => [k, [0, n]])),
+  extraStacks: [0, 4],
+  song: [0, 3],
   skirk: [0, 3],
   resolve: [0, 60],
   normal: [1, 10],
@@ -144,7 +154,7 @@ const limits = {
   weapon: [0, 99999],
   setA: [0, 99999],
   setB: [0, 99999],
-  stacks: [0, 5],
+  stacks: [0, 10],
   artifactStacks: [0, 4],
   fan: [0, 400],
   dragonLayers: [0, 3],

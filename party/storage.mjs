@@ -1,4 +1,4 @@
-import { decode, stateOf } from "./profiles.mjs?v=0.17";
+import { decode, stateOf } from "./profiles.mjs?v=0.18";
 const key = "genshin-lab/parties/v1";
 export function pack(records) {
   return JSON.stringify(

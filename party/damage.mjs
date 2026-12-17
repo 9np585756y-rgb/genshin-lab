@@ -1,3 +1,12 @@
+import { applyTraits, afterStats, share, infusion } from "./traits.mjs?v=0.18";
+import {
+  equipmentEffects,
+  energy,
+  moreStacks,
+  moreConditions,
+  percentages,
+  masteryValues,
+} from "./weapons.mjs?v=0.18";
 // References: KQM Damage Formula, 原神 Wiki* ダメージ計算式 (links in party.html).
 import {
   cap,
@@ -8,7 +17,7 @@ import {
   pieces,
   scales,
   damageTypes,
-} from "./build.mjs?v=0.17";
+} from "./build.mjs?v=0.18";
 export const statMap = {
   ATTACK_PERCENT: "atkPct",
   HP_PERCENT: "hpPct",
@@ -107,21 +116,28 @@ export function attacks(x, ts) {
         )
       )
         return;
+      if (
+        x.n === 58 &&
+        i === 1 &&
+        ((x.c < 2 && j === 3) || (x.c >= 2 && j === 0))
+      )
+        return;
       let kind = ["通常", "スキル", "爆発"][i];
       if (i === 0 || ([33, 106, 114, 120, 126, 128].includes(x.n) && i === 1)) {
         if (/落下/.test(label)) kind = "落下";
         else if (
-          /重撃|狙い|霜華|花筐|蔵蘊|打破の矢|プロップアロー|貫影|焔硝の矢|逆袈裟|星璇/.test(
+          /重撃|狙い|霜華|花筐|蔵蘊|打破の矢|プロップアロー|貫影|焔硝の矢|逆袈裟|左一文字|星璇/.test(
             label,
           )
         )
           kind = "重撃";
         else if (/段ダメージ|通常攻撃/.test(label)) kind = "通常";
       }
+      if (x.n === 66 && label.includes("瞬水剣")) kind = "通常";
       let type =
         i === 0 &&
         x.weapon !== "法器" &&
-        !/フルチャージ|断流|霊息|迸発|破局|霜華|花筐|蔵蘊|打破の矢|プロップアロー|貫影|焔硝の矢|暴風の矢|クラッカーバレット|二段チャージ|突破|満開/.test(
+        !/ブレードハント|フルチャージ|断流|霊息|迸発|破局|霜華|花筐|蔵蘊|打破の矢|プロップアロー|貫影|焔硝の矢|暴風の矢|クラッカーバレット|二段チャージ|突破|満開/.test(
           label,
         )
           ? "物理"
@@ -258,6 +274,7 @@ export function compatible(type) {
   );
 }
 export const stackRules = {
+  ...moreStacks,
   11509: ["霧切の巴紋", 3],
   14514: ["HP変動", 3],
   13511: ["赤砂の夢", 3],
@@ -269,6 +286,7 @@ export const stackRules = {
   15408: ["敵撃破", 3],
 };
 export const weaponConditions = {
+  ...moreConditions,
   13501: "HP50%未満",
   13509: "爆発後12秒以内",
   15508: "周囲に敵がいる",
@@ -326,7 +344,17 @@ export function setsOf(db, b) {
 export function four(b) {
   return b?.setA && b.setA === b.setB ? b.setA : 0;
 }
-export function buildStats(db, x, p, b) {
+export function buildStats(db, x, p, b, isolated = false) {
+  const team = p.filter(Boolean),
+    config = (y) => (y === x ? b : y.build || defaults);
+  const snapshots = new Map();
+  function statsOf(y) {
+    if (!snapshots.has(y)) {
+      const result = buildStats(db, y, p, config(y), true);
+      snapshots.set(y, { ...result.stats, baseAtk: result.baseAtk });
+    }
+    return snapshots.get(y);
+  }
   const ts = talents(db, x, p, b),
     hits = attacks(x, ts);
   const hit = hits.find((h) => h.id === b.hit) ||
@@ -339,8 +367,9 @@ export function buildStats(db, x, p, b) {
       kind: "スキル",
       terms: [{ key: b.scale, ratio: b.ratio / 100 }],
     };
-  const type = b.type || hit.type,
-    kind = b.kind || hit.kind,
+  const kind = b.kind || hit.kind,
+    autoType = infusion(x, b, hit, kind),
+    type = b.type || autoType,
     rx = compatible(type).includes(b.reaction) ? b.reaction : "";
   const ch = growth(db.chars, x.id, b.level);
   const w = weaponOf(db, x, b),
@@ -369,15 +398,21 @@ export function buildStats(db, x, p, b) {
   const ref = w?.effects[b.refine - 1] || "",
     num = (ref.match(/[\d.]+(?=%)/g) || []).map(Number);
   const id = w?.id;
+  const skillsOf = (y) => (y === x ? ts : talents(db, y, p, config(y)));
+  const energyTotal = [12416, 13416, 15416].includes(id)
+    ? team.reduce((n, y) => n + energy(skillsOf(y)[2]), 0)
+    : 0;
+  equipmentEffects({ id, x, team, kind, b, num, ref, effect, energyTotal });
   fixedEffect(ref, effect);
   if (id === 13509 && b.weaponOn) effect("er", num[3]);
   if (id === 11509 && b.stacks) effect(x.e, num[Math.min(b.stacks, 3)]);
-  if (id === 14514 && b.stacks) effect("重撃", num[1] * b.stacks);
+  if (id === 14514 && b.stacks) effect("重撃", num[1] * Math.min(3, b.stacks));
   if (id === 15508 && b.weaponOn) effect("dmg", num[1]);
   if ([11302, 13401, 11405].includes(id) && b.weaponOn)
     effect(id === 11302 ? "cr" : "dmg", num.at(-1));
   if (id === 11407 && b.stacks) effect("dmg", num[0] * Math.min(2, b.stacks));
-  if (stackRules[id]?.[0] === "敵撃破") effect("atkPct", num[0] * b.stacks);
+  if (stackRules[id]?.[0] === "敵撃破")
+    effect("atkPct", num[0] * Math.min(3, b.stacks));
   if (id === 15405) effect("重撃", -num[1]);
   if (id === 15414) {
     effect("重撃", num[1]);
@@ -455,8 +490,7 @@ export function buildStats(db, x, p, b) {
     buff("dmg", 15, "岩共鳴 与ダメージ+15%");
     if (type === "岩" && b.geoHit) buff("shred", 20, "岩共鳴 岩耐性−20%");
   }
-  const team = p.filter(Boolean),
-    get = (n) => team.find((t) => t.n === n),
+  const get = (n) => team.find((t) => t.n === n),
     partySet = (id) => team.some((v) => four(v === x ? b : v.build) === id);
   if (b.noble && partySet(15007)) buff("atkPct", 20, "旧貴族4 攻撃力+20%");
   if (b.mill && partySet(15017)) buff("atkPct", 20, "千岩4 攻撃力+20%");
@@ -491,8 +525,7 @@ export function buildStats(db, x, p, b) {
       value,
       "ベネット 爆発Lv." + t.lv + " 攻撃力+" + Math.round(value),
     );
-    if (v.c === 6 && type === "炎" && !["法器", "弓"].includes(x.weapon))
-      buff("dmg", 15, "ベネット完凸 炎+15%");
+    if (v.c === 6 && type === "炎") buff("dmg", 15, "ベネット完凸 炎+15%");
   }
   if (b.fan && get(89)) {
     const [, t] = support(get(89)),
@@ -507,13 +540,19 @@ export function buildStats(db, x, p, b) {
     );
   }
   if (b.jade && get(30)) buff("shred", 20, "玉璋シールド 耐性−20%");
-  if (b.chef && get(112) && "氷水".includes(type)) {
+  if (
+    b.chef &&
+    get(112) &&
+    config(get(112)).level >= 60 &&
+    "氷水".includes(type)
+  ) {
     let v = [0, 5, 10, 15, 55][team.filter((t) => "氷水".includes(t.e)).length];
     buff("shred", v, "エスコフィエ 耐性−" + v + "%");
   }
   if (
     b.chev &&
     get(90) &&
+    config(get(90)).level >= 20 &&
     get(90).e === "炎" &&
     team.every((t) => "炎雷".includes(t.e)) &&
     team.some((t) => t.e === "雷") &&
@@ -550,6 +589,27 @@ export function buildStats(db, x, p, b) {
     ];
     buff("hpPct", v, "夜蘭 元素タイプ数でHP+" + v + "%");
   }
+  const ctx = {
+    x,
+    b,
+    team,
+    type,
+    kind,
+    hit,
+    rx,
+    s,
+    buff,
+    ts,
+    statsOf,
+    skillsOf,
+    energy,
+    isolated,
+    weaponOf: (y) => weaponOf(db, y, config(y)),
+    percentages,
+    masteryValues,
+  };
+  const traits = applyTraits(ctx);
+  share(ctx, traits);
   if (set === 15020) artifact("爆発", Math.min(75, s.er / 4));
   if (id === 13509)
     effect("atkPct", Math.min(num[2], ((s.er - 100) * num[1]) / 100));
@@ -560,8 +620,37 @@ export function buildStats(db, x, p, b) {
       "atkFlat",
       (hp * (num[1] + (id === 13501 && b.weaponOn ? num[3] : 0))) / 100,
     );
+  if (id === 11511 && b.stacks)
+    effect(
+      "em",
+      (hp * (num[1] * Math.min(3, b.stacks) + (b.stacks >= 3 ? num[2] : 0))) /
+        100,
+    );
+  if (!isolated)
+    for (const y of team) {
+      if (y === x || config(y).stacks < 3 || ctx.weaponOf(y)?.id !== 11511)
+        continue;
+      const n = percentages(ctx.weaponOf(y).effects[config(y).refine - 1]);
+      const em = (statsOf(y).hp * n[2]) / 100;
+      traits.give(y.name + "・聖顕の鍵", "em", em);
+      traits.sharedEm += em;
+    }
   if (id === 13511)
-    effect("atkFlat", (s.em * (num[0] + num[1] * b.stacks)) / 100);
+    effect(
+      "atkFlat",
+      ((s.em - traits.sharedEm) * (num[0] + num[1] * Math.min(3, b.stacks))) /
+        100,
+    );
+  if (id === 14506 && kind === "通常") effect("flat", (hp * num[1]) / 100);
+  if (id === 14431 && b.weaponOn)
+    effect("通常", Math.min(num[1], (hp * num[0]) / 1000));
+  if (id === 11415 && b.weaponOn && kind === "スキル")
+    effect("flat", (def * num[0]) / 100);
+  if (id === 15511 && b.weaponOn && kind === "重撃")
+    effect("flat", (s.em * num[1]) / 100);
+  if (id === 11512 && b.weaponOn && ["通常", "スキル"].includes(kind))
+    effect("flat", (s.em * num[1]) / 100);
+  afterStats(ctx, traits, hp, def);
   if (id === 12510 && ["通常", "重撃"].includes(kind))
     effect("flat", (def * num[1]) / 100);
   if (x.n === 46 && b.huTao) {
@@ -572,6 +661,16 @@ export function buildStats(db, x, p, b) {
     buff("atkFlat", v, "胡桃 蝶導来世 攻撃力+" + Math.round(v));
   }
   const atk = baseAtk * (1 + s.atkPct / 100) + s.atkFlat;
+  if (x.n === 96) {
+    if (b.bond >= 30 && kind === "通常" && hit.index === 0)
+      traits.give(
+        "赤死の宴" + (x.c >= 1 ? "＋1凸" : ""),
+        "flat",
+        ((atk * b.bond) / 100) * (traits.param(ts[0], 12) + Number(x.c >= 1)),
+      );
+    if (x.c >= 6 && hit.index === 2)
+      traits.give("アルレッキーノ6凸", "flat", ((atk * b.bond) / 100) * 7);
+  }
   const stats = { atk, hp, def, em: s.em, cr: s.cr, cd: s.cd, er: s.er };
   if (x.n === 52 && hit.index === 2 && b.resolve) {
     const gain =
@@ -582,7 +681,8 @@ export function buildStats(db, x, p, b) {
       atk;
     buff("flat", gain, "願力 " + b.resolve + "層 基礎加算+" + Math.round(gain));
   }
-  let base = hit.terms.reduce((tot, t) => tot + t.ratio * stats[t.key], 0);
+  const rawBase = hit.terms.reduce((tot, t) => tot + t.ratio * stats[t.key], 0);
+  let multiplier = traits.multiplier;
   if (
     x.n === 114 &&
     b.level >= 60 &&
@@ -593,17 +693,18 @@ export function buildStats(db, x, p, b) {
       b.skirk,
       team.filter((y) => y.n !== 114 && "氷水".includes(y.e)).length,
     );
-    base *= (hit.index === 2 ? [1, 1.05, 1.15, 1.6] : [1, 1.1, 1.2, 1.7])[
+    multiplier *= (hit.index === 2 ? [1, 1.05, 1.15, 1.6] : [1, 1.1, 1.2, 1.7])[
       layers
     ];
     notes.push("スカーク 死川渡り " + layers + "層（他の水・氷人数まで）");
   }
   if (x.n === 87 && hit.name.includes("衡平な裁量") && b.level >= 20) {
     const layers = clamp(b.dragonLayers + (x.c ? 1 : 0), 0, 3);
-    base *= [1, 1.1, 1.25, 1.6][layers];
+    multiplier *= [1, 1.1, 1.25, 1.6][layers];
     if (x.c >= 2) add("cd", 14 * layers);
     notes.push("遺龍の栄光 " + layers + "層（登場時の凸効果込み）");
   }
+  const base = rawBase * multiplier;
   const bonus =
     s.dmg +
     (s[type] || 0) +
@@ -634,6 +735,12 @@ export function buildStats(db, x, p, b) {
       })
     : null;
   return {
+    controls: traits.controls,
+    autoType,
+    energyTotal,
+    multiplier,
+    flat: s.flat,
+    reduce: clamp(s.reduce, 0, 90),
     ts,
     hits,
     hit,

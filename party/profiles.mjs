@@ -1,4 +1,4 @@
-import { sanitize } from "./build.mjs?v=0.17";
+import { sanitize } from "./build.mjs?v=0.18";
 // Numeric keys are Enka avatar IDs minus 10000000. Tags describe typical uses,
 // not exclusive builds. Conditional roles are evaluated in rules.mjs.
 export const elements = [..."炎水風雷草氷岩"];

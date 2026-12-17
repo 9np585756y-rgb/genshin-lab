@@ -1,4 +1,9 @@
 import {
+  secondConditions,
+  secondStacks,
+  shieldWeapons,
+} from "./weapons.mjs?v=0.18";
+import {
   defaults,
   scales,
   fields,
@@ -11,7 +16,7 @@ import {
   sanitize,
   resonanceKeys,
   resonanceData,
-} from "./build.mjs?v=0.17";
+} from "./build.mjs?v=0.18";
 import {
   buildStats,
   compatible,
@@ -20,8 +25,8 @@ import {
   transform,
   transformative,
   four,
-} from "./damage.mjs?v=0.17";
-import { inspect } from "./rules.mjs?v=0.17";
+} from "./damage.mjs?v=0.18";
+import { inspect } from "./rules.mjs?v=0.18";
 const $ = (id) => document.getElementById(id);
 const esc = (s) =>
   String(s)
@@ -195,7 +200,7 @@ export function results(p, compact = false) {
   );
 }
 const typeLabels = ["天賦", "武器", "聖遺物", "戦闘条件", "計算内訳"];
-export function openEditor(p, i, apply) {
+export function openEditor(p, i, apply, descriptions = {}) {
   const original = p[i],
     dialog = $("bench"),
     body = $("b-body");
@@ -255,7 +260,8 @@ export function openEditor(p, i, apply) {
     ">" +
     esc(n) +
     "</label>";
-  const stack = (k, n, l) => sel(k, n, record([0, ...range(l)]));
+  const stack = (k, n, l) =>
+    sel(k, n, record([0, ...range(l)]), Math.min(b[k], l));
   const section = (name, html) =>
     '<section class="block"><h3>' + name + "</h3>" + html + "</section>";
   const note = (s) => text(s, "muted");
@@ -312,12 +318,19 @@ export function openEditor(p, i, apply) {
       talentNames[h.index] + " ｜ " + h.name,
     ]);
     opts.push(["manual", "倍率を手動入力"]);
+    const passives = [1, 2, 3, 4]
+      .map((n) => descriptions[x.talent]?.["passive" + n])
+      .filter((t) => t?.description)
+      .map(
+        (t) => text(t.name, "gold") + text(t.description.replaceAll("**", "")),
+      )
+      .join("");
     const arrow = "初期値";
     const chosen =
       sel("hit", "試算する攻撃（1ヒット）", opts, r.hit.id) +
       row(
         sel("type", "ダメージ属性", [
-          ["", arrow + "・" + r.hit.type],
+          ["", "自動・" + r.autoType],
           ...record(damageTypes),
         ]),
         sel("kind", "適用するバフ", [
@@ -329,7 +342,7 @@ export function openEditor(p, i, apply) {
         ? row(sel("scale", "参照値", Object.entries(scales)), num("ratio"))
         : text(formula(r), "gold")) +
       note(
-        "元素付与や特殊な攻撃区分は手動で切替。連撃・持続は1回分です。月・星反応専用の倍率は対象外です。特殊攻撃は属性と区分を確認してください。",
+        "一部の元素付与は戦闘条件で自動切替。手動指定を優先します。連撃・持続は1回分です。月・星反応専用の倍率は対象外です。特殊攻撃は属性と区分を確認してください。",
       );
     return (
       section(
@@ -388,6 +401,11 @@ export function openEditor(p, i, apply) {
                   ),
                 )
                 .join("") +
+              (passives
+                ? "<details><summary>固有天賦の説明</summary>" +
+                  passives +
+                  "</details>"
+                : "") +
               (x.c
                 ? "<details><summary>解放した命ノ星座</summary>" +
                   range(x.c)
@@ -402,7 +420,7 @@ export function openEditor(p, i, apply) {
                   "</details>"
                 : "") +
               note(
-                "天賦Lv.加算を自動反映します。その他の凸や固有天賦は計算内訳に出た効果のみ反映します。",
+                "天賦Lv.の加算は自動です。「戦闘条件」で発動状況を選択し、「計算内訳」で反映された効果を確認できます。説明のみ掲載の効果もあります。",
               ),
           )
         : "") +
@@ -465,9 +483,37 @@ export function openEditor(p, i, apply) {
         " " +
         (r.ws.key ? fmt(r.ws.bonus, 1) + (r.ws.key === "em" ? "" : "%") : "") +
         "</div></div>";
-      if (weaponConditions[w.id])
+      const autoBond = w.id === 13512 && x.n === 96;
+      if (autoBond)
+        html += num("bond") + note("戦闘条件の命の契約と連動します。");
+      if (!autoBond && weaponConditions[w.id])
         html += check("weaponOn", weaponConditions[w.id]);
       if (stackRules[w.id]) html += stack("stacks", ...stackRules[w.id]);
+      if (!autoBond && secondConditions[w.id])
+        html += check("weaponSecond", secondConditions[w.id]);
+      if (secondStacks[w.id])
+        html += stack("extraStacks", ...secondStacks[w.id]);
+      if (shieldWeapons.includes(w.id)) html += check("shield", "シールドあり");
+      if (w.id === 12514) html += check("nightsoul", "夜魂の加護状態");
+      if ([13507, 13514].includes(w.id)) html += check("offField", "待機中");
+      if (w.id === 14402 || w.id === 15411)
+        html += sel(
+          "song",
+          w.id === 14402 ? "登場時のテーマ曲" : "強化状態",
+          (w.id === 14402
+            ? ["なし", "叙唱・攻撃力", "詠唱・全元素", "間奏曲・元素熟知"]
+            : ["なし", "夕暮", "流霞", "朝日"]
+          ).map((v, i) => [i, v]),
+        );
+      if (r.energyTotal)
+        html += note(
+          "天賦データ上の元素エネルギー合計 " +
+            r.energyTotal +
+            "（記載のない仲間は除外）",
+        );
+      if ([15503, 12503, 11503, 12502, 14515].includes(w.id))
+        html += note("味方への効果は対象キャラの「戦闘条件」で選択できます。");
+
       html +=
         text("追加反映　" + buffs(r.effects), "ok") +
         text(r.ref) +
@@ -591,9 +637,15 @@ export function openEditor(p, i, apply) {
         num("fan") + note("テンション上限は無凸300、1凸以上400。0は爆発なし。"),
       );
     if (get(30)) conditions.push(check("jade", "鍾離の玉璋シールドで敵に接近"));
-    if (get(112))
+    if (
+      get(112) &&
+      (get(112) === x ? b.level : (get(112).build?.level ?? 90)) >= 60
+    )
       conditions.push(check("chef", "エスコフィエの耐性低下が発動中"));
-    if (get(90))
+    if (
+      get(90) &&
+      (get(90) === x ? b.level : (get(90).build?.level ?? 90)) >= 20
+    )
       conditions.push(
         check("chev", "シュヴルーズの過負荷後・元素条件を満たす時"),
       );
@@ -624,6 +676,18 @@ export function openEditor(p, i, apply) {
       conditions.push(
         stack("dragonLayers", "遺龍の栄光・反応で獲得した層数", 3),
       );
+    const additions = r.controls.map(({ key, name, max }) =>
+      max ? stack(key, name, max) : check(key, name),
+    );
+    if (x.n === 96)
+      additions.unshift(
+        num("bond") + note("30%以上で赤死の宴。攻撃直前の割合を入力します。"),
+      );
+    if (x.n === 89 && x.c >= 2)
+      additions.unshift(
+        num("overflowFan") +
+          note("テンション400時に超過分をHP上限に変換します。"),
+      );
     const options = compatible(r.type);
     return (
       section(
@@ -649,6 +713,14 @@ export function openEditor(p, i, apply) {
             : "") +
           row(num("shred"), num("reduce"), num("ignore")),
       ) +
+      (additions.length
+        ? section(
+            "固有天賦・凸・仲間の支援",
+            note(
+              "この一撃に有効な条件を選択。仲間の育成設定を参照し、割合で共有された熟知の再配布は除外します。",
+            ) + additions.join(""),
+          )
+        : "") +
       section(
         "共鳴・天賦・装備の発動条件",
         note(
@@ -661,7 +733,7 @@ export function openEditor(p, i, apply) {
         "追加の補正",
         row(num("dmg"), num("flat"), num("reactionBonus")) +
           note(
-            "計算内訳にない効果だけを入力。攻撃力や熟知などは聖遺物タブの合計欄で補えます。",
+            "Ver.0.18で自動反映する効果が増えました。以前の編成で手動加算した効果が「計算内訳」にもある場合は、重複する分を手入力から除いてください。",
           ),
       )
     );
@@ -673,12 +745,11 @@ export function openEditor(p, i, apply) {
           [
             "基礎値",
             formula(r) +
+              (r.multiplier !== 1
+                ? " × 固有倍率 " + fmt(r.multiplier, 5)
+                : "") +
               " ＋ 加算 " +
-              fmt(
-                v.base -
-                  r.hit.terms.reduce((s, t) => s + t.ratio * r.stats[t.key], 0),
-                2,
-              ) +
+              fmt(r.flat, 2) +
               " → " +
               fmt(v.base, 2),
           ],
@@ -687,7 +758,13 @@ export function openEditor(p, i, apply) {
           ["蒸発・溶解", "×" + fmt(v.amp, 4)],
           [
             "防御補正",
-            "×" + fmt(v.defense, 4) + "（防御無視 " + r.ignore + "%）",
+            "×" +
+              fmt(v.defense, 4) +
+              "（低下 " +
+              fmt(r.reduce, 1) +
+              "%・無視 " +
+              fmt(Math.min(100, r.ignore), 1) +
+              "%）",
           ],
           [
             "耐性補正",
@@ -763,7 +840,11 @@ export function openEditor(p, i, apply) {
         text(equipment(r, b)) +
           text("武器追加効果　" + buffs(r.effects)) +
           text("セット追加効果　" + buffs(r.setEffects)) +
-          text("共鳴・天賦・チーム効果　" + list(r.notes), "ok") +
+          (r.notes.length
+            ? '<div class="effect-notes"><b>共鳴・天賦・チーム効果</b>' +
+              r.notes.map((n) => text(n, "ok")).join("") +
+              "</div>"
+            : note("共鳴・天賦・チーム効果なし")) +
           note(
             "キャラ・武器の基礎値と突破、武器サブ、選択した聖遺物ステータスと手入力値を含みます。未表示のパッシブ・凸・装備効果は未計算。",
           ),
@@ -779,7 +860,7 @@ export function openEditor(p, i, apply) {
       section(
         "計算範囲と資料",
         note(
-          "月反応・星反応専用ダメージ、複数体、ローテーション、特殊な会心や個別の別枠倍率は未対応。実測DPSではありません。",
+          "月反応・星反応専用ダメージ、複数体、ローテーション、一部の特殊な会心・別枠倍率は未対応。実測DPSではありません。",
         ) +
           '<div class="row"><a target="_blank" rel="noopener" href="https://library.keqingmains.com/combat-mechanics/damage/damage-formula">KQM Damage Formula</a><a target="_blank" rel="noopener" href="https://wikiwiki.jp/genshinwiki/ダメージ計算式">原神 Wiki* 計算式</a><a target="_blank" rel="noopener" href="https://kamigame.jp/genshin/page/127720787359581690.html">元素共鳴一覧</a></div>',
       )
@@ -829,13 +910,14 @@ export function openEditor(p, i, apply) {
       b.refine = 1;
       b.stacks = 0;
       b.weaponOn = false;
+      b.extraStacks = 0;
+      b.weaponSecond = false;
+      b.song = 0;
       b.wl = db.weaponStats.items[value]?.promotion.at(-1).maxlevel || 90;
     }
     if (k === "setA" || k === "setB") {
       b.artifactOn = false;
-      b.nightsoul = false;
       b.artifactStacks = 0;
-      b.offField = false;
     }
     if (k === "hit") {
       b.type = "";

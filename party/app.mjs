@@ -3,17 +3,17 @@ import {
   openEditor,
   results,
   resonance,
-} from "./workbench.mjs?v=0.17";
+} from "./workbench.mjs?v=0.18";
 import {
   profiles,
   elements,
   roleNames,
   decode,
   conversions,
-} from "./profiles.mjs?v=0.17";
-import { inspect, reactions, names } from "./rules.mjs?v=0.17";
-import { roll, modes, suggest } from "./planner.mjs?v=0.17";
-import { collection, pack, unpack } from "./storage.mjs?v=0.17";
+} from "./profiles.mjs?v=0.18";
+import { inspect, reactions, names } from "./rules.mjs?v=0.18";
+import { roll, modes, suggest } from "./planner.mjs?v=0.18";
+import { collection, pack, unpack } from "./storage.mjs?v=0.18";
 const $ = (id) => document.getElementById(id);
 const esc = (s) =>
   String(s).replace(
@@ -41,7 +41,7 @@ const options = (obj, first) =>
     .join("");
 const dict = (arr) => Object.fromEntries([...arr].map((k) => [k, k]));
 const load = async (path) => {
-  const r = await fetch(path + "?v=0.17");
+  const r = await fetch(path + "?v=0.18");
   if (!r.ok) throw Error(path);
   return r.json();
 };
@@ -488,7 +488,7 @@ function detail(x) {
     (items.length ? "" : "詳細未収録・読込前") +
     '<p><a href="character.html?id=' +
     x.id +
-    '&v=0.17" target="_blank" rel="noopener">図鑑を別タブで開く</a></p></details>'
+    '&v=0.18" target="_blank" rel="noopener">図鑑を別タブで開く</a></p></details>'
   );
 }
 function choose() {
@@ -860,12 +860,17 @@ function bind() {
         .then(() => {
           if (previous !== slots[i] || document.querySelector("dialog[open]"))
             return;
-          openEditor(slots, i, (v) => {
-            slots[i] = v;
-            update();
-            delayScroll(y);
-            notify(v.name + "の育成設定を反映しました。");
-          });
+          openEditor(
+            slots,
+            i,
+            (v) => {
+              slots[i] = v;
+              update();
+              delayScroll(y);
+              notify(v.name + "の育成設定を反映しました。");
+            },
+            talents,
+          );
         })
         .catch((err) => {
           console.error(err);

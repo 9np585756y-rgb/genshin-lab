@@ -260,3 +260,22 @@
     overflow: visible;
   }
 }
+#b-body .effect-notes {
+  padding: 10px 12px;
+  background: #102131;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+#b-body .effect-notes p {
+  margin: 0;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--edge);
+  font-variant-numeric: tabular-nums;
+}
+#b-body .effect-notes p:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+#b-body .toggle:has(:checked) {
+  color: var(--gold);
+}

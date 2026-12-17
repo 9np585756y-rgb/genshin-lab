@@ -2556,12 +2556,26 @@
     "format": "特別映像"
   },
   {
+    "id": "BzOljOpUehA",
+    "title": "Ver.7.3公式PV「彼女が愛する世界」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "7.3",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "彼女が愛する世界",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "YouTubeタイトル照合・投稿元未再確認"
+  },
+  {
     "id": "7FEl4aRKtOE",
     "title": "Ver.7.2公式PV「終焉へ墜ちる時」",
     "type": "バージョンPV",
     "characters": [],
     "version": "7.2",
-    "source": "https://www.4gamer.net/games/486/G048621/20261023056/index_2.html"
+    "source": "https://www.4gamer.net/games/486/G048621/20261023056/index_2.html",
+    "versionTitle": "終焉へ墜ちる時",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "既存登録・一覧照合"
   },
   {
     "id": "0jhDaF7tkp0",
@@ -2569,7 +2583,10 @@
     "type": "バージョンPV",
     "characters": [],
     "version": "7.1",
-    "source": "https://www.4gamer.net/games/486/G048621/20260914016/index_2.html"
+    "source": "https://www.4gamer.net/games/486/G048621/20260914016/index_2.html",
+    "versionTitle": "冥府へのレクイエム",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "既存登録・一覧照合"
   },
   {
     "id": "HUdU_zF4CEA",
@@ -2577,23 +2594,175 @@
     "type": "バージョンPV",
     "characters": [],
     "version": "7.0",
-    "source": "https://m2.4gamer.net/games/486/G048621/20260731067/index_2.html"
+    "source": "https://m2.4gamer.net/games/486/G048621/20260731067/index_2.html",
+    "versionTitle": "神に愛されぬ雪国",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "既存登録・一覧照合"
+  },
+  {
+    "id": "eD5sLGgH1xI",
+    "title": "「空月の歌・喜曲」公式PV「帰夏！映影？千霊祭！」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "6.7",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "帰夏！映影？千霊祭！",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "b8MsWzHvLXQ",
+    "title": "「空月の歌・歩律」公式PV「虚空劫灰のプラーナ」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "6.6",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "虚空劫灰のプラーナ",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "G6n5Zc3U0Ls",
+    "title": "「空月の歌・輪舞」公式PV「帰逢の翼」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "6.5",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "帰逢の翼",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
   },
   {
     "id": "V30u55XoYrE",
     "title": "「空月の歌・変奏」公式PV「風を捕まえる帰郷者」",
     "type": "バージョンPV",
     "characters": [],
-    "version": "6.5",
-    "source": "https://yutura.net/channel/38660/video/V30u55XoYrE/"
+    "version": "6.4",
+    "source": "https://yutura.net/channel/38660/video/V30u55XoYrE/",
+    "versionTitle": "風を捕まえる帰郷者",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "既存登録・一覧照合"
   },
   {
     "id": "wTL5hRtmWjM",
     "title": "「空月の歌・終奏」公式PV「冬の夜、ある旅人が」",
     "type": "バージョンPV",
     "characters": [],
-    "version": "6.4",
-    "source": "https://yutura.net/channel/38660/video/wTL5hRtmWjM/"
+    "version": "6.3",
+    "source": "https://yutura.net/channel/38660/video/wTL5hRtmWjM/",
+    "versionTitle": "冬の夜、ある旅人が",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "既存登録・一覧照合"
+  },
+  {
+    "id": "f0pCg4BYQL8",
+    "title": "「空月の歌・間奏」公式PV「北の果ての夜想詩」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "6.2",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "北の果ての夜想詩",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "x-8hTneUDlY",
+    "title": "「空月の歌・再奏」公式PV「消えた月光に想いを馳せて」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "6.1",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "消えた月光に想いを馳せて",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "aUvnEza4oY0",
+    "title": "「空月の歌・続奏」公式PV「白銀の浪と蒼林の舞」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "6.0",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "白銀の浪と蒼林の舞",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "QYiW7Tx7k2A",
+    "title": "Ver.5.8公式PV「染夏！烈日？リゾート満喫！」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "5.8",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "染夏！烈日？リゾート満喫！",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "YouTubeタイトル照合・投稿元未再確認"
+  },
+  {
+    "id": "yNz7nqPSHtY",
+    "title": "Ver.5.7公式PV「あなたがいる時空」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "5.7",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "あなたがいる時空",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "I3ro9Hw2Jpc",
+    "title": "Ver.5.6公式PV「背理」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "5.6",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "背理",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "YouTubeタイトル照合・投稿元未再確認"
+  },
+  {
+    "id": "72qu-u1vD6Q",
+    "title": "Ver.5.5公式PV「群炎の還る日」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "5.5",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "群炎の還る日",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "f50ibJiVtJU",
+    "title": "Ver.5.4公式PV「夢見る月明かり」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "5.4",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "夢見る月明かり",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "TNoIha04xuQ",
+    "title": "Ver.5.3公式PV「灼烈の反魂の詩」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "5.3",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "灼烈の反魂の詩",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "Pw20uOHubQo",
+    "title": "Ver.5.2公式PV「魂と炎のウォーベン」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "5.2",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "魂と炎のウォーベン",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "YouTubeタイトル照合・投稿元未再確認"
   },
   {
     "id": "_DqVC77tmrc",
@@ -2601,7 +2770,10 @@
     "type": "バージョンPV",
     "characters": [],
     "version": "5.1",
-    "source": "https://www.youtube.com/watch?v=_DqVC77tmrc"
+    "source": "https://www.youtube.com/watch?v=_DqVC77tmrc",
+    "versionTitle": "燃ゆる運命の虹光",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "公式投稿元確認"
   },
   {
     "id": "uWhRg224Bts",
@@ -2609,7 +2781,32 @@
     "type": "バージョンPV",
     "characters": [],
     "version": "5.0",
-    "source": "https://document.4gamer.net/games/486/G048621/20240816049/"
+    "source": "https://document.4gamer.net/games/486/G048621/20240816049/",
+    "versionTitle": "栄華と炎天の途",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "YouTubeタイトル照合・投稿元未再確認"
+  },
+  {
+    "id": "QJ0K-ejINDQ",
+    "title": "Ver.4.8公式PV「陽夏！悪龍？童話の王国！」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "4.8",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "陽夏！悪龍？童話の王国！",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "PLwJHG1Kt1g",
+    "title": "Ver.4.7公式PV「永き夢を紡いで」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "4.7",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "永き夢を紡いで",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
   },
   {
     "id": "iDC2Rwx8WxY",
@@ -2617,7 +2814,65 @@
     "type": "バージョンPV",
     "characters": [],
     "version": "4.6",
-    "source": "https://www.youtube.com/watch?v=iDC2Rwx8WxY"
+    "source": "https://www.youtube.com/watch?v=iDC2Rwx8WxY",
+    "versionTitle": "双界に至る炎、熄えゆく赤夜",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "公式投稿元確認"
+  },
+  {
+    "id": "Z6ZKPOBbwkQ",
+    "title": "Ver.4.5公式PV「鋒刃、錦を裁つ」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "4.5",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "鋒刃、錦を裁つ",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "Q6a9WuKSlUU",
+    "title": "Ver.4.4公式PV「彩る紙鳶、春梳きて」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "4.4",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "彩る紙鳶、春梳きて",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "l60SIb7ndso",
+    "title": "Ver.4.3公式PV「薔薇と銃士」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "4.3",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "薔薇と銃士",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "gnG7XjEFnm4",
+    "title": "Ver.4.2公式PV「罪人の円舞曲」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "4.2",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "罪人の円舞曲",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "LsZx11uXVEw",
+    "title": "Ver.4.1公式PV「深海に煌めく星たちへ」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "4.1",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "深海に煌めく星たちへ",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
   },
   {
     "id": "OlxaEK9K1Cs",
@@ -2625,7 +2880,98 @@
     "type": "バージョンPV",
     "characters": [],
     "version": "4.0",
-    "source": "https://www.youtube.com/watch?v=OlxaEK9K1Cs"
+    "source": "https://www.youtube.com/watch?v=OlxaEK9K1Cs",
+    "versionTitle": "ゆえなく煙る霧雨のように",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "既存登録・一覧照合"
+  },
+  {
+    "id": "3tFzKzqFST8",
+    "title": "Ver.3.8公式PV「涼夏！楽園？大秘境！」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "3.8",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "涼夏！楽園？大秘境！",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "_NHRNC_lMV0",
+    "title": "Ver.3.7公式PV「決闘！召喚の頂！」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "3.7",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "決闘！召喚の頂！",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "WdHXunBjx8U",
+    "title": "Ver.3.6公式PV「盛典と慧業」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "3.6",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "盛典と慧業",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "M6g20c4a8Q4",
+    "title": "Ver.3.5公式PV「風花の吐息」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "3.5",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "風花の吐息",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "K4ekeTHhNR4",
+    "title": "Ver.3.4公式PV「織りなす調べ、華更けて」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "3.4",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "織りなす調べ、華更けて",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "BcxqzZDS5lY",
+    "title": "Ver.3.3公式PV「六処解悟、諸相空無」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "3.3",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "六処解悟、諸相空無",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "gnPNEUfT3b8",
+    "title": "Ver.3.2公式PV「虚空の鼓動、熾盛の劫火」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "3.2",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "虚空の鼓動、熾盛の劫火",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "owxvZ9-0JE0",
+    "title": "Ver.3.1公式PV「赤砂の王と三人の巡礼者」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "3.1",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "赤砂の王と三人の巡礼者",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
   },
   {
     "id": "k8OM_bs_Y6o",
@@ -2633,7 +2979,98 @@
     "type": "バージョンPV",
     "characters": [],
     "version": "3.0",
-    "source": "https://www.youtube.com/watch?v=k8OM_bs_Y6o"
+    "source": "https://www.youtube.com/watch?v=k8OM_bs_Y6o",
+    "versionTitle": "黎明を告げる千の薔薇",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "既存登録・一覧照合"
+  },
+  {
+    "id": "L4jcGVmY_n0",
+    "title": "Ver.2.8公式PV「常夏！幻夜？奇想曲！」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "2.8",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "常夏！幻夜？奇想曲！",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "YouTubeタイトル照合・投稿元未再確認"
+  },
+  {
+    "id": "eU38SaRoqQk",
+    "title": "Ver.2.7公式PV「虞淵に隠されし夢魘」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "2.7",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "虞淵に隠されし夢魘",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "tTgs_WYG0_g",
+    "title": "Ver.2.6公式PV「そよ風、紫苑の庭を偲ぶ」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "2.6",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "そよ風、紫苑の庭を偲ぶ",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "k5Rwx9JlogU",
+    "title": "Ver.2.5公式PV「薄櫻が綻ぶ時」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "2.5",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "薄櫻が綻ぶ時",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "Ladu1Innw_Y",
+    "title": "Ver.2.4公式PV「流るる星霜、華咲きて」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "2.4",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "流るる星霜、華咲きて",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "iZZYWvuKh1U",
+    "title": "Ver.2.3公式PV「白雪に潜みし影」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "2.3",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "白雪に潜みし影",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "YouTubeタイトル照合・投稿元未再確認"
+  },
+  {
+    "id": "0tZXW-gyQ5I",
+    "title": "Ver.2.2公式PV「霧の海と謎の秘境」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "2.2",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "霧の海と謎の秘境",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "oGFyKyvVpb8",
+    "title": "Ver.2.1公式PV「韶光撫月の浮世」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "2.1",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "韶光撫月の浮世",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
   },
   {
     "id": "H8NhrjsRBO4",
@@ -2641,6 +3078,86 @@
     "type": "バージョンPV",
     "characters": [],
     "version": "2.0",
-    "source": "https://www.youtube.com/watch?v=H8NhrjsRBO4"
+    "source": "https://www.youtube.com/watch?v=H8NhrjsRBO4",
+    "versionTitle": "鳴神不動、泡影を滅す",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "既存登録・一覧照合"
+  },
+  {
+    "id": "LPaLrhzzbdo",
+    "title": "Ver.1.6公式PV「真夏！島？大冒険！」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "1.6",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "真夏！島？大冒険！",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "YouTubeタイトル照合・投稿元未再確認"
+  },
+  {
+    "id": "PVTZYheLMlo",
+    "title": "Ver.1.5公式PV「塵歌を纏いし扉」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "1.5",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "塵歌を纏いし扉",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "YouTubeタイトル照合・投稿元未再確認"
+  },
+  {
+    "id": "up2sbOHTZuE",
+    "title": "Ver.1.4公式PV「風花の招待」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "1.4",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "風花の招待",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "1xLeNtxWAEc",
+    "title": "Ver.1.3公式PV「明霄、海に昇りて」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "1.3",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "明霄、海に昇りて",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "YouTubeタイトル照合・投稿元未再確認"
+  },
+  {
+    "id": "6tK6IBjSQhE",
+    "title": "Ver.1.2公式PV「白亜と黒龍」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "1.2",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "白亜と黒龍",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "B07z5cbHjNQ",
+    "title": "Ver.1.1公式PV「迫る客星」",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "1.1",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "迫る客星",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "一覧リンク照合・投稿元未再確認"
+  },
+  {
+    "id": "wnUsoPAG5kY",
+    "title": "Ver.1.0 ゲームプレイトレーラー TGS2020",
+    "type": "バージョンPV",
+    "characters": [],
+    "version": "1.0",
+    "source": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "versionTitle": "サービス開始",
+    "linkSource": "https://wikiwiki.jp/genshinwiki/ゲーム外の公式コンテンツ/動画#v5",
+    "verification": "公式投稿元確認"
   }
 ]

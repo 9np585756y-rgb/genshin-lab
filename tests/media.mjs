@@ -76,3 +76,12 @@ assert(idx.search({type:"エピソード",id:"10000026"}).some(v=>v.id==="qgIVrM
 assert(idx.search({type:"公式PV"}).every(v=>officialPV(v)&&!v.short));
 assert(idx.search({type:"公式PV"}).some(v=>v.id==="7FEl4aRKtOE"));
 assert(!idx.search({type:"公式PV",rarity:5}).length);
+
+const versionList=load("event-history").versions;
+const versionPV=videos.filter(v=>v.type==="バージョンPV"&&!v.short);
+assert.equal(versionPV.length,versionList.length);
+assert.equal(new Set(versionPV.map(v=>v.version)).size,versionList.length);
+for(const ver of versionList){const v=versionPV.find(v=>v.version===ver.version);assert(v,ver.version);assert.equal(v.versionTitle,ver.title);assert(v.linkSource&&v.verification);assert(idx.search({type:"公式PV"}).includes(v));}
+assert.equal(versionPV.find(v=>v.id==="wTL5hRtmWjM").version,"6.3");
+assert.equal(versionPV.find(v=>v.id==="V30u55XoYrE").version,"6.4");
+assert.equal(idx.search({type:"公式PV"}).length,57);

@@ -202,3 +202,5 @@
 }
 
 @media(max-width:600px){#media .film-fields label:nth-child(2){grid-row:auto;grid-column:auto}#media .film-fields label:nth-child(3){grid-row:1;grid-column:span 2}#media .film-fields label:nth-child(4){grid-column:span 2}#media #film-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}#media #film-tabs button{overflow-wrap:anywhere}}
+
+#media #version-field[hidden]{display:none}#media .film-verify{display:block;color:#b9c7d9;font-size:11px}@media(max-width:600px){#media #version-field{grid-column:span 2}}

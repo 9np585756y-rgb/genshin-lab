@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>GACHA LAB | GENSHIN LAB</title>
+    <link rel="stylesheet" href="labs/base.css" />
+    <link rel="stylesheet" href="labs/nav.css?v=40" />
+    <link rel="stylesheet" href="labs/wish.css" />
+    <script src="images.js" defer></script>
+    <script src="labs/nav.js?v=40" defer></script>
+    <script type="module" src="labs/wish.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./">GENSHIN LAB</a><small>Ver.0.40</small>
+    </header>
+    <main>
+      <div id="warning" role="alert"></div>
+      <div id="notice" role="status"></div>
+      <div class="line">
+        <h1>GACHA LAB</h1>
+        <small
+          >無料の仮想祈願 · ゲーム・課金・実際の所持品とは連携しません</small
+        >
+      </div>
+      <p id="loading">読み込み中…</p>
+      <section id="app" hidden>
+        <div class="tabs" id="kinds"></div>
+        <div class="fields filters">
+          <label
+            >キャラ・武器・祈願名<input
+              type="search"
+              id="query"
+              placeholder="例　雷電将軍" /></label
+          ><label>バージョン<select id="ver"></select></label
+          ><label>開催期を選択<select id="banner"></select></label>
+        </div>
+        <div id="sim">
+          <div class="cols hero">
+            <div>
+              <div id="poster"></div>
+              <div id="credits"></div>
+              <details>
+                <summary>排出対象と確率</summary>
+                <div id="pool"></div>
+              </details>
+            </div>
+            <div id="console" class="panel">
+              <div id="heading"></div>
+              <label id="targetLabel"
+                ><span></span
+                ><select id="target"></select
+              ></label>
+              <div id="meter"></div>
+              <div class="tabs" id="modes">
+                <button data-mode="free" aria-pressed="true">自由</button
+                ><button data-mode="paid">原石設定</button
+                ><button data-mode="trial">確率検証</button>
+              </div>
+              <div id="wallet" hidden>
+                <div class="fields">
+                  <label
+                    >原石<input
+                      id="gems"
+                      type="number"
+                      min="0"
+                      max="1000000000" /></label
+                  ><label id="stone"
+                    ><span></span
+                    ><input id="stones" type="number" min="0" max="1000000000"
+                  /></label>
+                </div>
+                <div class="line">
+                  <small id="balance"></small
+                  ><button id="budget">残高に設定</button>
+                </div>
+              </div>
+              <div id="draws" class="row">
+                <button data-draw="1">1回祈願</button
+                ><button class="primary" data-draw="10">10回祈願</button>
+              </div>
+              <div id="trial" hidden>
+                <p class="hint">
+                  天井0・確定なしから目標を1つ引くまで検証。残高、天井、コレクションは変化しません。
+                </p>
+                <div class="fields">
+                  <label
+                    >試行数<select id="tries">
+                      <option>1000</option>
+                      <option>10000</option>
+                      <option>30000</option>
+                    </select></label
+                  ><label
+                    >1試行の上限（1〜500）<input
+                      id="limit"
+                      value="180"
+                      type="number"
+                      min="1"
+                      max="500"
+                  /></label>
+                </div>
+                <button id="run" class="primary">確率を検証</button>
+                <div id="plot"></div>
+              </div>
+              <div class="line">
+                <label
+                  ><input type="checkbox" id="soft" checked />
+                  推定ソフト天井</label
+                ><button id="settings">演出・音声設定</button>
+              </div>
+              <small id="rule"></small>
+            </div>
+          </div>
+          <div class="line">
+            <h2>直前の結果</h2>
+            <small>タップで拡大</small>
+          </div>
+          <div id="results" class="grid"></div>
+        </div>
+        <div class="panel" id="bag">
+          <h2>仮想コレクション</h2>
+          <div id="metrics"></div>
+          <div class="tabs" id="logs">
+            <button data-log="char">キャラ</button
+            ><button data-log="gear">武器</button
+            ><button data-log="history">履歴</button>
+          </div>
+          <div id="inventory"></div>
+          <button id="more" hidden>さらに表示</button>
+          <details>
+            <summary>バックアップ・初期化</summary>
+            <p>
+              結果と天井はこのブラウザに保存。履歴は最新5,000件、累計と獲得数は全期間です。JSON読込は仮想データを置き換えます。
+            </p>
+            <div class="row">
+              <button id="export">JSON出力</button
+              ><button id="import">JSON読込</button
+              ><input
+                type="file"
+                accept=".json,application/json"
+                id="file"
+                hidden
+              /><button id="clear" class="danger">仮想データを初期化</button>
+            </div>
+          </details>
+        </div>
+        <details>
+          <summary>祈願の仕様・推定の範囲・出典</summary>
+          <p>
+            キャラ祈願同士、武器同士、集録と追憶、恒常の4系列で天井を記録。過去の開催に戻っても同系列の記録を使います。軌定を変更したり同系列の別の開催に移って実際に引くと、前の命定値は失われます。確率検証や一覧の閲覧では失われません。
+          </p>
+          <p>
+            ★5を先に判定し、★4と重なった場合は★4の天井を繰り越します。推定ONでキャラ系は74連目、武器は63連目から★5確率が上昇。★4は9連目、武器では8連目から上昇します。OFFは基本確率と公表天井を使用します。Ver.5.0以降の「掴みし明光」は非確定の敗北で段階＋1、勝利で−1、段階2で敗北の半数を救済、段階3で必ず救済して段階1に戻す推定です。
+          </p>
+          <p>
+            同一枠内は均等抽選。キャラと武器が混在する恒常枠は種類を半々で選ぶ近似です。非公開の偏り補正は未再現。★4は初期実装組と次バージョン以降の恒常入りを基準にしています。平均間隔は各系列で★5に到達した区間のみを集計します。
+          </p>
+          <a
+            href="https://support.hoyoverse.com/hc/en-us/articles/50333940684953-How-does-the-Wish-guarantee-system-work"
+            >HoYoverse 天井</a
+          >
+          ·
+          <a href="https://genshin.hoyoverse.com/ja/news/detail/165007"
+            >追憶の公式告知</a
+          >
+          ·
+          <a href="https://wikiwiki.jp/genshinwiki/祈願"
+            >原神 Wiki* 祈願と検証</a
+          >
+          · <a href="gacha.html">バナーの出典</a>
+        </details>
+      </section>
+    </main>
+    <dialog id="fx">
+      <div class="line">
+        <h2>演出・音声設定</h2>
+        <button data-close>閉じる</button>
+      </div>
+      <label
+        >獲得演出<select id="speed">
+          <option value="normal">標準</option>
+          <option value="fast">高速</option>
+          <option value="off">演出OFF</option>
+        </select></label
+      ><label><input type="checkbox" id="calm" /> 光と動きを抑える</label>
+      <div id="audio"></div>
+      <small
+        >音声は初期OFF。BGMと効果音はオリジナルです。読み上げは端末の日本語音声を使用します。公式ボイスは映像室で視聴できます。</small
+      >
+    </dialog>
+    <dialog id="show">
+      <canvas id="sky"></canvas>
+      <div id="reveal"></div>
+      <div class="line">
+        <button id="skip">スキップ</button
+        ><button id="next" class="primary">次へ</button>
+      </div>
+    </dialog>
+  </body>
+</html>

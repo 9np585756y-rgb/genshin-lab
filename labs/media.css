@@ -1,0 +1,57 @@
+#media {
+  color: #f3f4fa;
+  min-width: 0;
+}
+#media .videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: 10px;
+}
+#media .vcard {
+  font:
+    14px/1.6 system-ui,
+    sans-serif;
+  padding: 13px;
+  border-radius: 12px;
+  border: 1px solid #455b76;
+  background: linear-gradient(125deg, #293d5a, #132235);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+#media .vcard small {
+  color: #f1d49a;
+}
+#media button {
+  background: #304761;
+  color: #fff;
+  border: 1px solid #576e8d;
+  padding: 9px;
+  border-radius: 10px;
+  cursor: pointer;
+  min-height: 40px;
+}
+#media .vcard a,
+#media a {
+  color: #89e0cf;
+  text-decoration: underline;
+}
+#media .vcard > div {
+  margin-top: auto;
+}
+#media .watch {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#media iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  min-height: 202px;
+  border: 0;
+  margin: 8px auto;
+  max-width: 880px;
+}

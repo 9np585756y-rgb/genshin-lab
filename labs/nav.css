@@ -1,0 +1,126 @@
+#lab-menu {
+  display: flex;
+  gap: 6px;
+  position: relative;
+  flex-wrap: nowrap;
+  margin: 12px auto 0;
+  max-width: 1100px;
+  width: 100%;
+  z-index: 12;
+  font:
+    14px/1.4 system-ui,
+    sans-serif;
+  box-sizing: border-box;
+}
+#lab-menu details {
+  padding: 0;
+  border: none;
+  background: none;
+  position: relative;
+  margin: 0;
+  flex: 0 1 124px;
+  min-width: 0;
+  display: block;
+}
+#lab-menu summary {
+  display: block;
+  background: #1a2b40;
+  border: 1px solid #435871;
+  padding: 9px 1px;
+  border-radius: 9px;
+  cursor: pointer;
+  text-align: center;
+  font-weight: 600;
+  color: #e5eefb;
+  list-style: none;
+  white-space: nowrap;
+}
+#lab-menu summary::-webkit-details-marker {
+  display: none;
+}
+#lab-menu details[open] summary,
+#lab-menu summary:hover {
+  color: #f9d896;
+  border-color: #e0bc7e;
+}
+#lab-menu details > div {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 182px;
+  background: #18283b;
+  border: 1px solid #405975;
+  padding: 6px;
+  border-radius: 12px;
+  box-shadow: 0 14px 32px #04091388;
+}
+#lab-menu details:nth-last-child(-n + 2) > div {
+  left: auto;
+  right: 0;
+}
+#lab-menu a {
+  display: block;
+  color: #e7eef9;
+  padding: 11px 8px;
+  border-radius: 8px;
+  text-decoration: none;
+}
+#lab-menu a:hover {
+  background: #30445e;
+}
+#lab-entrance {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+#lab-entrance a {
+  background: linear-gradient(120deg, #243951, #172537);
+  padding: 13px 10px;
+  text-decoration: none;
+  border-radius: 13px;
+  border: 1px solid #3d526e;
+  color: #efcf92;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0 9px;
+  font-size: 14px;
+}
+#lab-entrance a:hover {
+  border-color: #edcd96;
+}
+#lab-entrance span {
+  grid-row: span 2;
+  font-size: 23px;
+  color: #88e0d2;
+}
+#lab-entrance small {
+  color: #bacde1;
+  font: 12px/1.6 system-ui;
+}
+@media (max-width: 620px) {
+  #lab-menu {
+    font-size: clamp(10px, 2.85vw, 13px);
+    gap: 3px;
+  }
+  #lab-menu details {
+    position: static;
+    flex: 1;
+  }
+  #lab-menu details:nth-child(3) > div {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  #lab-entrance {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #lab-entrance a {
+    font-size: 12px;
+    padding: 9px 7px;
+    gap: 0 6px;
+  }
+  #lab-entrance span {
+    font-size: 16px;
+  }
+}

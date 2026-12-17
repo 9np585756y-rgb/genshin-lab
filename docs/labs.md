@@ -1,0 +1,13 @@
+# GENSHIN LAB 開発履歴と引き継ぎ
+
+## Ver.0.40　祈願と公式映像室
+
+- wish.html と labs/wish.mjs が画面、labs/wish-engine.mjs が抽選器。data/gacha-history.json の履歴を再利用。履歴画面から各開催に移動できる。恒常は各版の排出候補を再構成し、バナー未収録時は代替表示。data/wish-rules.json の changes は古い順。通常開催は履歴と図鑑を更新し、恒常追加時は standard、集録・追憶は special にも対象を追加。tests/wish.mjs で全開催を試す。
+- 天井はキャラ同士、武器同士、恒常、集録と追憶でそれぞれ共有。別開催・軌定変更を確定して引いた時に命定値をリセット。武器軌定は2.0から2点、5.0から1点。履歴を逆順に引くこともできる。プレイ順で引き継ぐ。資金モードと自由モードは同じ保存枠。検証は天井0から独立試行し、試行上限で未達の例も分母に含める。
+- 基本率・保証と推定を区別。ソフト天井、★4補正、掴みし明光の内部カウンター、非PU内訳の等分配はモデル。恒常の種類偏り補正や当時の全アイテム個別確率を保証しない。★5優先時は★4カウンター継続。
+- 根拠は[公式告知](https://genshin.hoyoverse.com/ja/news/detail/165007)、[保証のFAQ](https://support.hoyoverse.com/hc/en-us/articles/50333940684953-How-does-the-Wish-guarantee-system-work)、[祈願と各開催詳細](https://wikiwiki.jp/genshinwiki/祈願)。開催別バナーの出典は画面内リンク。
+- 仮想所持品は gl/wish/v1。履歴は直近5000件、累計と初取得日は継続。容量超過・別タブ変更時はJSON退避。Web Audioで独自に合成、読み上げは端末音声で名前のみ。初期消音。公式ボイスは映像室で公式動画として視聴する。data/official-media.json は公式チャンネルで確認済みの動画IDのみ追加。タップ時にYouTubeプレーヤーを作成し、制限時はリンクから視聴。再生可否は環境と配信元の設定による。
+
+## 次のチャット用
+
+9np585756y-rgb/genshin-lab の main、公開サイト、Actions と docs/labs.md を確認し、最新の未完了項目から進めてください。各機能はデータとUIを分離し、不明情報は未収録扱いにしてください。全 tests/*.mjs を Node 22 で実行し、HTTP サーバーで tests/browser-smoke.cjs と新機能のスマホ・タブレット・PC操作を確認後、GitHubへ反映し、Pagesで再検証してください。保存キーと既存データを維持し、この文書と README を更新してください。

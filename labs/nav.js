@@ -1,0 +1,93 @@
+(() => {
+  const labs = [
+    ["wish.html", "GACHA LAB", "祈願を試す", "✧"],
+    ["party.html", "PARTY LAB", "編成と育成", "◇"],
+    ["media.html", "映像室", "公式PV・ボイス", "▷"],
+  ];
+  const pages = [
+    [
+      "図鑑",
+      [
+        ["index.html", "キャラクター"],
+        ["equipment.html?kind=weapons", "武器"],
+        ["equipment.html?kind=artifacts", "聖遺物"],
+      ],
+    ],
+    [
+      "研究室",
+      [
+        [labs[0][0], "GACHA LAB"],
+        ["party.html", "PARTY LAB"],
+        ["teams.html", "おすすめ編成"],
+      ],
+    ],
+    ["世界探索", [["media.html", "公式映像室"]]],
+    [
+      "履歴",
+      [
+        ["gacha.html", "祈願履歴"],
+        ["events.html", "イベント履歴"],
+        ["reruns.html", "復刻統計"],
+      ],
+    ],
+    [
+      "マイデータ",
+      [
+        ["wish.html#bag", "仮想コレクション"],
+        ["party.html?tab=library", "保存編成"],
+        ["audit.html", "全キャラ確認"],
+        ["image-test.html", "画像検証室"],
+      ],
+    ],
+  ];
+  const head = document.querySelector("header"),
+    old = head?.querySelector("nav:not(.jump)");
+  if (!head) return;
+  const nav = document.createElement("div");
+  nav.id = "lab-menu";
+  nav.setAttribute("role", "navigation");
+  nav.setAttribute("aria-label", "GENSHIN LAB");
+  nav.innerHTML = pages
+    .map(
+      ([label, links]) =>
+        "<details><summary>" +
+        label +
+        "</summary><div>" +
+        links
+          .map(([url, name]) => '<a href="' + url + '">' + name + "</a>")
+          .join("") +
+        "</div></details>",
+    )
+    .join("");
+  if (old) old.replaceWith(nav);
+  else head.append(nav);
+  const close = (except) =>
+    nav.querySelectorAll("details[open]").forEach((x) => {
+      if (x !== except) x.open = false;
+    });
+  document.addEventListener("click", (e) =>
+    close(e.target.closest("summary")?.parentElement),
+  );
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") close();
+  });
+  if (/\/$|\/index\.html$/.test(location.pathname)) {
+    const home = document.createElement("div");
+    home.id = "lab-entrance";
+    home.innerHTML = labs
+      .map(
+        ([url, name, desc, sign]) =>
+          '<a href="' +
+          url +
+          '"><span>' +
+          sign +
+          "</span><strong>" +
+          name +
+          "</strong><small>" +
+          desc +
+          "</small></a>",
+      )
+      .join("");
+    document.querySelector("main")?.prepend(home);
+  }
+})();

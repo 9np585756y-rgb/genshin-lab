@@ -1,5 +1,9 @@
 # genshin-lab
 自分専用の原神攻略Wiki・編成研究サイト
+## Ver.0.40　研究室
+
+[GACHA LAB](wish.html) ・ [公式映像室](media.html) ・ [開発履歴・仕様・引き継ぎ](docs/labs.md)
+
 
 ## PARTY LAB Ver.0.16
 

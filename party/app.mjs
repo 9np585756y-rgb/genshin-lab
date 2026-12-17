@@ -1060,7 +1060,7 @@ async function init() {
       else if (tab === "library") comparison();
     })
     .catch(() => {});
-  if (q.get("tab") === "rotation") tab = "rotation";
+  if (["rotation","library"].includes(q.get("tab"))) tab = q.get("tab");
   bind();
   update();
   $("loading").hidden = true;

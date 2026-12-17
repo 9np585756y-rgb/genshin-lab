@@ -1,0 +1,245 @@
+.filters {
+  grid-template-columns: 1.3fr 0.8fr 2.3fr;
+}
+.hero {
+  grid-template-columns: 1.38fr 1fr;
+  gap: 15px;
+  margin: 15px 0;
+  align-items: start;
+}
+.hero > div {
+  min-width: 0;
+}
+#console {
+  margin: 0;
+  background: linear-gradient(150deg, #25374e, #172438);
+  box-shadow: 0 8px 36px #02091926;
+}
+#poster {
+  overflow: hidden;
+  border: 1px solid #3c526e;
+  border-radius: 18px;
+  aspect-ratio: 16/9;
+  position: relative;
+  background: radial-gradient(
+    ellipse at 35% 65%,
+    #416389,
+    #192942 55%,
+    #101b30
+  );
+}
+#poster > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: absolute;
+  inset: 0;
+}
+#poster .portrait {
+  width: 100%;
+  height: 100%;
+  background: none;
+  aspect-ratio: auto;
+}
+#poster .portrait i {
+  display: none;
+}
+#poster .fallback {
+  display: flex;
+  position: absolute;
+  inset: 0;
+}
+#poster strong {
+  position: absolute;
+  bottom: 15%;
+  font:
+    700 25px Georgia,
+    serif;
+  text-shadow: 0 2px 8px #000;
+  background: #101e337d;
+  padding: 10px 26px;
+}
+#credits {
+  margin: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+#meter {
+  font-size: 13px;
+  margin: 14px 0;
+}
+.rail {
+  background: #0b1726;
+  border-radius: 6px;
+  overflow: hidden;
+  height: 7px;
+  margin: 6px 0;
+}
+.rail b {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #89dcca, #f1cc89);
+}
+#draws button {
+  flex: 1;
+  font-size: 17px;
+  min-height: 52px;
+  font-weight: 700;
+}
+#kinds button[aria-pressed="true"],
+#modes button[aria-pressed="true"],
+#logs button[aria-pressed="true"] {
+  background: #32445b;
+  color: #ffe2ab;
+}
+#results {
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 6px;
+}
+#results .tile {
+  position: relative;
+  font-size: 12px;
+  padding: 4px;
+}
+#results .tile:only-child {
+  grid-column: span 2;
+}
+.new {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #ffda92;
+  color: #3c2a14;
+  font: 700 10px system-ui;
+  padding: 2px 6px;
+  border-radius: 8px 1px;
+  z-index: 2;
+}
+#metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  text-align: center;
+  gap: 6px;
+}
+#metrics > div {
+  padding: 10px 1px;
+  background: #112035;
+  border-radius: 12px;
+}
+#metrics strong {
+  display: block;
+  font: 700 21px/1.4 system-ui;
+  color: var(--gold);
+}
+#inventory .line {
+  border-bottom: 1px solid #40546d;
+  padding: 8px 0;
+  margin: 0;
+}
+#pool {
+  overflow-wrap: anywhere;
+}
+#pool p {
+  font-size: 13px;
+}
+#run,
+#more {
+  margin-top: 10px;
+}
+#plot {
+  margin-top: 12px;
+}
+#plot b {
+  color: var(--mint);
+}
+#show {
+  background: radial-gradient(ellipse at center, #254568, #0c1731 80%);
+  padding: 0;
+  overflow: hidden;
+  width: min(96vw, 930px);
+  border: 1px solid #5f7694;
+}
+#show .line {
+  background: #0d182a;
+  padding: 10px;
+  margin: 0;
+}
+#show button {
+  min-width: 95px;
+}
+#sky,
+#reveal {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: min(68dvh, 600px);
+  text-align: center;
+}
+#reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, currentColor 28%, #12223a),
+    #0c1827 74%
+  );
+}
+#reveal .portrait {
+  background: none;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+#reveal .portrait img {
+  object-fit: contain;
+}
+#reveal h2 {
+  font-size: clamp(21px, 4vw, 32px);
+  margin-bottom: 0;
+}
+#reveal b {
+  letter-spacing: 3px;
+  font-size: 21px;
+}
+#reveal .new {
+  top: 18px;
+  left: 18px;
+  font-size: 16px;
+}
+#fx label {
+  margin: 10px 0;
+}
+#audio .line {
+  display: grid;
+  grid-template-columns: 1fr minmax(92px, 1fr) 40px;
+}
+@media (max-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .filters {
+    grid-template-columns: 1.4fr 1fr;
+  }
+  .filters label:last-child {
+    grid-column: 1/-1;
+  }
+  #results {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  #results .tile {
+    font-size: 11px;
+  }
+  #metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  #results .tile b {
+    font-size: 10px;
+  }
+  #poster strong {
+    font-size: 18px;
+  }
+}

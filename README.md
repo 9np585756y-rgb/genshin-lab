@@ -96,3 +96,5 @@ GitHub Actions で全6個のNode.jsテストとChromiumによる画面幅320・7
 参考：[KQM damage formula](https://library.keqingmains.com/combat-mechanics/damage/damage-formula)、[gcsim](https://docs.gcsim.app/)。
 
 「比較用装備を一括設定」は図鑑登録の最初のおすすめビルドから★4優先・R1・武器最大レベル、対応する聖遺物セットとLv20メインステータスだけを採用し、既存育成を上書きしません。サブステータス、武器効果の条件、元素チャージの必要値は自動推定しません。未収録の装備や未対応メインステータスは空欄。これは実際の所持装備ではありません。
+
+比較用の自動装備では、所持数が不明なため既存装備も含め同じ武器を別キャラへ重複割当しません（実際に複数本所持している場合は手動設定可能）。

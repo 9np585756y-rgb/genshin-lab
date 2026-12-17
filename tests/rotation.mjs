@@ -228,3 +228,9 @@ for(const n of [52,23,25,32,60]){
  assert(eq.w);assert(eq.stats.atk>bare.stats.atk);assert(eq.value.avg>bare.value.avg);
 }
 console.log("PASS catalogue equipment baseline");
+
+import { comparisonTeam } from "../party/rotation.mjs";
+const comp=comparisonTeam(dbPreset,[52,23,25,32].map(by));
+assert.equal(comp.length,4);
+assert.equal(new Set(comp.map(([,b])=>b.weapon)).size,4);
+console.log("PASS unique comparison equipment");

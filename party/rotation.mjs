@@ -73,11 +73,13 @@ export function planOf(plan, p) {
 }
 // Compare against a transparent equipment baseline: actual catalogue items and
 // Lv20 artifact main stats, never guessed substats or guaranteed energy.
-export function comparisonBuild(db, x) {
+export function comparisonBuild(db, x, used = new Set()) {
   const b=db.builds?.[x.id]?.builds?.[0];
   if(!b) return null;
   const weapons=(b.weapons||[]).map(([id])=>db.weapons.find(w=>w.id===id&&w.type===x.weapon&&db.weaponStats.items[id])).filter(Boolean);
-  const w=weapons.find(w=>w.rarity===4)||weapons[0];
+  // Do not assign duplicate weapons in a generated team; this also avoids
+  // multiple copies of limited items such as The Catch.
+  const w=weapons.find(w=>w.rarity===4&&!used.has(w.id))||weapons.find(w=>!used.has(w.id));
   const sets=(b.artifacts||[]).map(([id])=>db.sets.find(s=>s.id===id&&Math.max(...(s.rarities||[]))===5)).filter(Boolean);
   if(!w||!sets.length) return null;
   const stat={"攻撃力%":"atkPct","HP%":"hpPct","防御力%":"defPct","元素熟知":"em","元素チャージ効率":"er","会心率":"cr","会心ダメージ":"cd","物理ダメージ":"物理",...Object.fromEntries([..."炎水雷氷風岩草"].map(e=>[e+"元素ダメージ",e]))};
@@ -85,6 +87,16 @@ export function comparisonBuild(db, x) {
   const setA=sets[0].id;
   const setB=b.artifactTitle?.includes("2+2")?(sets.find(s=>s.id!==setA)?.id||0):setA;
   return sanitize({weapon:w.id,wl:db.weaponStats.items[w.id].promotion.at(-1).maxlevel,refine:1,setA,setB,flower:"hpFlat",plume:"atkFlat",sands:main("sands",0),cup:main("cup",1),hat:main("hat",2)});
+}
+export function comparisonTeam(db, party) {
+  const used=new Set(party.filter(x=>x?.build?.weapon).map(x=>x.build.weapon));
+  const out=[];
+  for(const x of usable(party)) {
+    if(x.build) continue;
+    const b=comparisonBuild(db,x,used);
+    if(b){used.add(b.weapon);out.push([x.key,b]);}
+  }
+  return out;
 }
 export function keepMembers(plan, p) {
   const steps = plan.steps.filter(

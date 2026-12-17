@@ -130,7 +130,7 @@ export function rotationEditor(
       picker +
       '<div class="line"><small>タップで末尾に追加。間隔の初期値2秒は仮置きです。</small><button data-rot="wait">＋ 待機</button></div><div class="line"><small>比較用：未育成のみ、図鑑のおすすめ★4優先・R1・聖遺物メイン（サブなし）</small><button data-rot="comparison-build" '+(comparisonTeam(data,team).length?"":"disabled")+'>比較用装備を一括設定</button></div>';
     const rules =
-      '<details class="rt-guide"><summary>時間とダメージの読み方</summary><p>間隔は次の行動までの時間です。最後の間隔も1周に含めます。例は支援役から順にスキルと爆発を並べた編集用の案です。実際の動作時間や交代時間に合わせて調整してください。</p><p>タイムラインのNは通常系、Eは元素スキル、Qは元素爆発、CTはクールタイムです。魈・クレー・八重神子・ナヴィア・ヴァレサと、夜蘭・スクロース・アンバー・甘雨・申鶴・白朮・リネット・閑雲・藍硯の凸チャージを反映します。回復は順番に進みます。未対応キャラは1回分の近似です。2周目は1周目と同じCTで全行動を再確認します。未収録は判定外です。風共鳴とベネットの固有天賦、香菱4凸と行秋2凸の継続延長を反映します。長押しなど発動終了後から始まるCTは、CT開始までの秒数を入力してください（例：夜蘭の疾走終了時）。タルタリヤは近接継続時間でCTを試算します。アンバー4凸と万葉1凸のCT短縮、万葉1凸の爆発によるスキルCTリセットにも対応。祭礼等の確率リセット、連続再発動やその他の特殊短縮は未対応です。爆発のエネルギーは必要量のみで、粒子回収は判定しません。</p><p>育成の設定を使い、各行動の開始時に選んだ一撃が当たると仮定します。登録したヒットは指定時刻に動的バフを再計算します。継続攻撃や追撃の実際の発生回数、敵の付着、設置時保持は対応済み攻撃のベネット・旧貴族のみ反映します。手動の属性・バフ区分・蒸発や激化は育成と同じ一撃のときに引き継ぎます。違う一撃は自動属性・反応指定なしです。</p><p>時間連動を有効にすると、ベネットの攻撃力支援、夜蘭の出場バフ、鍾離の長押しシールドと耐性低下、フリーナの設定済みテンション、先行収録のアナスターシャの慈愛爆発、ダニカの設定済みの錨、旧貴族4の効果を後続の行動に適用します。発動の瞬間を含む最初の一撃は対象外です。その他の条件は育成の設定を使用します。表示する継続時間は天賦上の参考値で、交代や被弾による解除は含みません。</p><a href="https://library.keqingmains.com/combat-mechanics/cooldowns" target="_blank" rel="noopener">KQM・クールタイムの資料 ↗</a></details>';
+      '<details class="rt-guide"><summary>時間とダメージの読み方</summary><p>間隔は次の行動までの時間です。最後の間隔も1周に含めます。例は支援役から順にスキルと爆発を並べた編集用の案です。実際の動作時間や交代時間に合わせて調整してください。</p><p>タイムラインのNは通常系、Eは元素スキル、Qは元素爆発、CTはクールタイムです。魈・クレー・八重神子・ナヴィア・ヴァレサと、夜蘭・スクロース・アンバー・甘雨・申鶴・白朮・リネット・閑雲・藍硯の凸チャージを反映します。回復は順番に進みます。未対応キャラは1回分の近似です。2周目は1周目と同じCTで全行動を再確認します。未収録は判定外です。風共鳴とベネットの固有天賦、香菱4凸と行秋2凸の継続延長を反映します。長押しなど発動終了後から始まるCTは、CT開始までの秒数を入力してください（例：夜蘭の疾走終了時）。タルタリヤは近接継続時間でCTを試算します。アンバー4凸と万葉1凸のCT短縮、万葉1凸の爆発によるスキルCTリセットにも対応。祭礼等の確率リセット、連続再発動やその他の特殊短縮は未対応です。エネルギー収支を有効にすると、登録ヒットの粒子・西風・雷電Qを近似計算します。爆発不足でも火力は条件付きで維持し、別欄で不足量を表示します。</p><p>育成の設定を使い、各行動の開始時に選んだ一撃が当たると仮定します。登録したヒットは指定時刻に動的バフを再計算します。継続攻撃や追撃の実際の発生回数、敵の付着、設置時保持は対応済み攻撃のベネット・旧貴族のみ反映します。手動の属性・バフ区分・蒸発や激化は育成と同じ一撃のときに引き継ぎます。違う一撃は自動属性・反応指定なしです。</p><p>時間連動を有効にすると、ベネットの攻撃力支援、夜蘭の出場バフ、鍾離の長押しシールドと耐性低下、フリーナの設定済みテンション、先行収録のアナスターシャの慈愛爆発、ダニカの設定済みの錨、旧貴族4の効果を後続の行動に適用します。発動の瞬間を含む最初の一撃は対象外です。その他の条件は育成の設定を使用します。表示する継続時間は天賦上の参考値で、交代や被弾による解除は含みません。</p><a href="https://library.keqingmains.com/combat-mechanics/cooldowns" target="_blank" rel="noopener">KQM・クールタイムの資料 ↗</a></details>';
     let content = '<div class="panel">' + add + "</div>";
     if (r) {
       const board =
@@ -160,7 +160,7 @@ export function rotationEditor(
         '" step="0.001" aria-label="経過時間"><output id="rt-now"></output></div><div id="rt-live"></div>' +
         '<label class="rt-check"><input type="checkbox" data-field="auto" ' +
         (plan.auto ? "checked" : "") +
-        "> 効果時間を一撃の試算に反映</label><label class=\"rt-check\"><input type=\"checkbox\" data-field=\"autoHits\" "+(plan.autoHits?"checked":"")+"> 未設定の攻撃を自動推定</label><label class=\"rt-check\"><input type=\"checkbox\" data-field=\"autoReactions\" "+(plan.autoReactions?"checked":"")+"> 元素反応を自動判定（試験版）</label>"+(plan.autoReactions?select("initialAura","敵の初期付着（1U）",[["","なし"],...["炎","水","氷","雷","草"].map(e=>[e,e])],plan.initialAura||""):"")+"<small>ベネット・夜蘭・鍾離・フリーナ・雷電E・先行収録のアナスターシャ・旧貴族4に対応。その他は育成で設定。</small></div>";
+        "> 効果時間を一撃の試算に反映</label><label class=\"rt-check\"><input type=\"checkbox\" data-field=\"autoHits\" "+(plan.autoHits?"checked":"")+"> 未設定の攻撃を自動推定</label><label class=\"rt-check\"><input type=\"checkbox\" data-field=\"autoReactions\" "+(plan.autoReactions?"checked":"")+"> 元素反応を自動判定（試験版）</label><label class=\"rt-check\"><input type=\"checkbox\" data-field=\"energyCheck\" "+(plan.energyCheck?"checked":"")+"> 元素エネルギー収支を検証</label>"+(plan.autoReactions?select("initialAura","敵の初期付着（1U）",[["","なし"],...["炎","水","氷","雷","草"].map(e=>[e,e])],plan.initialAura||""):"")+"<small>ベネット・夜蘭・鍾離・フリーナ・雷電E・先行収録のアナスターシャ・旧貴族4に対応。その他は育成で設定。</small></div>";
       const queue =
         '<div class="panel rt-list"><h3>行動順</h3><div class="rt-scroll">' +
         rows
@@ -191,7 +191,7 @@ export function rotationEditor(
           .join("") +
         "</div></div>";
       content +=
-        board + damageSummary(result) +
+        board + damageSummary(result) + energySummary(result.energy) +
         '<div class="rt-edit">' +
         queue +
         inspector(r, team, p) +
@@ -209,6 +209,8 @@ export function rotationEditor(
         ".rt-inspector h3",
         ".rt-times",
         ".rt-dmg-summary",
+        ".rt-energy",
+        ".rt-energy-note",
         ".rt-group-note",
         ".rt-snapshot-note",
       ]) {
@@ -304,10 +306,20 @@ export function rotationEditor(
     '" placeholder="' +
     esc(hint || "") +
     '"></label>';
+  function energySummary(e) {
+    if(!e)return "";
+    return '<div class="panel rt-energy"><h3>元素エネルギー収支・2周検証</h3><p><b>'+ (e.conditional?"エネルギー不足 "+e.missing+"回":"登録済み爆発は期待値上で発動可") +'</b> ／ 1周 '+seconds(e.period)+'</p><small>初期満タン、粒子平均数・西風確率の期待値。CT待機込み。足りない爆発は不足分を仮補充して予定行動を維持するため、火力は発動できた場合の条件付き試算です。</small>'+
+    '<div class="rt-energy-grid">'+e.members.map(m=>'<div><b>'+esc(m.name)+'</b><small>ER '+val(m.er)+'% ／ 爆発 '+val(m.capacity)+'</small><small>2周目回復 '+val(m.second.particle+m.second.flat)+' ／ 消費 '+val(m.second.spent)+'</small><small>粒子 '+val(m.second.particle)+' ／ 固定 '+val(m.second.flat)+' ／ あふれ '+val(m.second.wasted)+'</small><div class="rt-dmg-bar"><i style="width:'+Math.min(100,m.second.spent?100*(m.second.particle+m.second.flat)/m.second.spent:0)+'%"></i></div><small>必要ER下限 '+(m.required===null?"—":val(m.required)+"%")+' ／ 不足 '+val(m.second.shortage)+'</small></div>').join("")+'</div>'+
+    (e.unverified.length?'<p class="warn">未確認の粒子生成 '+e.unverified.length+'行動。手動入力で補完してください。</p>':"")+
+    e.notes.map(n=>'<small>'+esc(n)+'</small>').join(" ")+
+    '<details><summary>爆発発動チェック（'+e.checks.length+'件）</summary><div class="rt-aura-log">'+e.checks.map(c=>'<div><b>'+c.cycle+'周目 '+seconds(c.time)+' '+esc(c.name)+'</b><small>'+val(c.before)+' / '+c.cost+' ／ '+(c.missing>1e-7?"不足 "+val(c.missing):"発動可")+'</small></div>').join("")+'</div></details>'+
+    '<details><summary>粒子・固定回復ログ（'+e.log.length+'件）</summary><div class="rt-aura-log">'+e.log.map(l=>'<div><b>'+seconds(l.time)+' '+esc(l.label)+'</b><small>'+ (l.type==="particle"?val(l.count)+"個 "+esc(l.element)+" ／ 受取 "+esc(l.catcher):"固定回復 "+val(l.value))+'</small><small>'+esc(l.gains.map(g=>g.name+" +"+val(g.gain)).join(" ／ "))+'</small></div>').join("")+'</div></details><small>必要ER下限は2周目の未上限制限回復から逆算。回復あふれ・タイミング・未対応の武器/凸/敵ドロップで変動します。実戦保証ではありません。</small></div>';
+  }
   function damageSummary(v) {
     const d=v.damage;
     const show=d.dps!==null;
     const messages=[...d.issues];
+    if(v.energy?.conditional)messages.push("エネルギー不足あり：表示DPSは爆発が全て使えた場合の条件付き試算です。");
     if(d.bare.length) messages.push("武器未設定："+d.bare.join("・"));
     if(d.unbuilt.length) messages.push("育成未設定："+d.unbuilt.join("・"));
     if(d.failures) messages.push("CT・入力・倍率に要確認の行動："+d.failures+"件");
@@ -321,7 +333,7 @@ export function rotationEditor(
     if(d.autoCount) messages.push("自動候補 "+d.autoCount+"行動 ／ 要確認 "+d.reviewCount+"行動。全命中・時刻近似のシナリオです。");
     return '<div class="panel rt-dmg-summary"><div class="line"><h3>1ローテーション火力</h3><small>直接攻撃＋独立反応の参考値</small></div><div class="rt-dmg-metrics"><div><small>'+ (show&&!d.autoReactions?"登録ヒット総ダメージ":"集計済みの部分ダメージ") +'</small><strong>'+val(d.hits.length?d.total:null)+'</strong></div><div><small>'+ (d.autoReactions?"直接攻撃＋対応反応の参考DPS":"参考DPS（1周）") +'</small><strong>'+val(d.dps)+'</strong>'+(d.dps===null&&d.partialDps!==null?'<small>集計分DPS '+val(d.partialDps)+'</small>':"")+'</div><div><small>CT待機込み参考DPS</small><strong>'+val(d.cycleDps)+'</strong></div><div><small>設定済み行動 / 登録ヒット</small><strong>'+d.configured+'/'+d.actions+' ／ '+d.hits.length+'</strong></div></div>'+
       messages.map(m=>'<p class="warn">'+esc(m)+'</p>').join("")+
-      '<small>単体・会心期待値。登録または自動推定した命中を集計。比較用装備のサブステータスは0。エネルギー・未対応追撃は未自動化。反応自動は単体・近似。過負荷・感電・超電導・拡散・開花系の追加ダメージを集計。燃焼・凍結・特殊反応や未確認付着は未完全対応。設置時保持は対応済み攻撃のベネット・旧貴族のみ。草原核は範囲内、着弾即時の仮定。</small>'+
+      '<small>単体・会心期待値。登録または自動推定した命中を集計。比較用装備のサブステータスは0。エネルギーは別の収支検証（不足によるダメージ削除なし）。未対応追撃は未自動化。反応自動は単体・近似。過負荷・感電・超電導・拡散・開花系の追加ダメージを集計。燃焼・凍結・特殊反応や未確認付着は未完全対応。設置時保持は対応済み攻撃のベネット・旧貴族のみ。草原核は範囲内、着弾即時の仮定。</small>'+
       (d.autoReactions?'<div class="rt-reactions"><h4>元素反応の内訳</h4><p>直接ダメージ '+val(d.directTotal)+' ／ 独立反応 '+val(d.reactionTotal)+'</p><p>草原核 '+d.coreStats.created+'個生成 ／ '+d.coreStats.converted+'個変換 ／ 残り '+d.coreStats.remaining+'個 ／ ダメージ上限 '+d.coreStats.suppressed+'回</p><p>'+esc(Object.entries(d.reactionDamageCounts).map(([n,v])=>n+" "+v+"ヒット").join(" ／ ")||"独立反応なし")+'</p><details><summary>独立反応ダメージログ（'+d.reactionHits.length+'件）</summary><div class="rt-transform-log">'+d.reactionHits.map(h=>'<div>'+seconds(h.time)+' '+esc(h.name+" "+h.reaction)+' '+val(h.value)+'（熟知 '+val(h.em)+'）</div>').join("")+'</div></details><p>'+esc(Object.entries(d.reactionCounts).map(([n,v])=>n+" "+v+"回").join(" ／ ")||"反応なし")+'</p>'+d.reactionOwners.map(o=>'<small>'+esc(o.name+"・"+o.reaction+" "+o.count+"回")+'</small>').join(" ")+'<details><summary>命中順・付着ログ（'+d.hits.length+'件）</summary><div class="rt-aura-log">'+d.hits.map(h=>'<div><b>'+seconds(h.time)+' '+esc(h.name)+'</b><small>'+esc(h.hit+" ／ "+(h.reaction||"反応なし")+" ／ "+(h.aura?.status||"")+" ／ "+(h.aura?.before||"")+" → "+(h.aura?.after||""))+'</small></div>').join("")+'</div></details></div>':"")+
       (d.total>0?'<div class="rt-dmg-bars">'+d.members.map(m=>'<div><div class="line"><b>'+esc(m.name)+'</b><span>'+val(m.total)+' ／ '+(100*m.total/d.total).toFixed(1)+'%</span></div><div class="rt-dmg-bar"><i style="width:'+100*m.total/d.total+'%"></i></div></div>').join("")+'</div>':"")+'</div>';
   }
@@ -478,6 +490,15 @@ export function rotationEditor(
         html +=
           '<p class="warn">試算保留。対象の一撃、基礎値、発動条件を確認してください。</p>';
     }
+    if(plan.energyCheck){
+      const notes=result.energy?.unverified.filter(q=>q.row===r.i)||[];
+      html+='<div class="rt-snapshot"><h4>エネルギー入力</h4><div class="rt-fields">'+
+        (x&&s.act==="E"?input("particleCount","粒子数（自動上書き）",s.particleCount,"空欄で自動",60):"")+
+        input("particleDelay","粒子受取まで（秒）",s.particleDelay,"0.7",5)+
+        input("neutralParticles","追加無色粒子",s.neutralParticles,"0",60)+
+        (x?input("flatEnergy","本人の固定回復",s.flatEnergy,"0",120):"")+
+        '</div><small class="rt-energy-note">'+esc(notes.map(n=>n.reason).join(" ／ ")||"生成は登録された命中に連動。手動粒子は行動開始時の生成として扱います。")+'</small></div>';
+    }
     if (x) html += groups(r);
     return '<div class="panel rt-inspector">' + html + "</div>";
   }
@@ -554,7 +575,8 @@ export function rotationEditor(
 
         return;
       }
-      if (k === "snapshotOffset" && el.value === "") delete s.snapshotOffset;
+      if (["particleCount","particleDelay","neutralParticles","flatEnergy"].includes(k)&&el.value==="")delete s[k];
+      else if (k === "snapshotOffset" && el.value === "") delete s.snapshotOffset;
       else if (k === "release" && el.value === "") delete s.release;
       else s[k] = el.value === "" ? null : +el.value;
       if (k === "span" && s.release > s.span) s.release = s.span;
@@ -578,6 +600,7 @@ export function rotationEditor(
       else if (k === "auto") draft.auto = el.checked;
       else if(k==="autoHits")draft.autoHits=el.checked;
       else if(k==="autoReactions")draft.autoReactions=el.checked;
+      else if(k==="energyCheck")draft.energyCheck=el.checked;
       else if(k==="initialAura")draft.initialAura=el.value;
       else if(k==="snapshotDynamic")s.snapshotDynamic=el.checked;
       else if (k === "key" || k === "act")
@@ -595,6 +618,7 @@ export function rotationEditor(
           delete s.release;
           delete s.snapshotOffset;
           delete s.snapshotDynamic;
+          delete s.particleCount;
           s.hit = "";
           delete s.events;
         }
@@ -637,7 +661,7 @@ export function rotationEditor(
       )
         return;
       reset();
-      if (rot === "sample") {plan.steps = example(members());plan.autoHits=true;}
+      if (rot === "sample") {plan.steps = example(members());plan.autoHits=true;plan.energyCheck=true;}
       render();
       return;
     }

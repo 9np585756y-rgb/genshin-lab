@@ -116,3 +116,6 @@ KQMのSnapshot & Dynamic表に基づく明示されたヒットを分類。保�
 
 ## Ver.0.26 — 独立反応と草原核
 単体の独立反応ダメージをレベル・熟知・反応ボーナス・反応元素耐性で算出。攻撃力・敵防御・通常会心は使わない。過負荷・超電導・拡散、感電の1秒周期近似、開花・超開花・烈開花。草原核は最大5個、6秒で自然爆発、雷/炎の範囲攻撃で変換。草原核ダメージは同一所有者0.5秒2回まで。久岐忍EとトーマQの候補追加。翠緑・深林の時間連動、魔女・雷怒・楽園の反応ボーナスを一部反映。草原核は全て範囲内・着弾即時近似、感電早期tick/複合付着・燃焼・凍結・特殊開花/月反応・反応会心・全キャラの発動条件は未完全対応。個別の敵への実測値ではない。出典： https://library.keqingmains.com/combat-mechanics/elemental-effects/transformative-reactions ・ https://library.keqingmains.com/resources/compendiums/elemental-gauges ・ https://library.keqingmains.com/characters/electro/kuki-shinobu
+
+## Ver.0.27 — 元素エネルギー収支（期待値）
+KQM粒子表を参照した対応スキルについて、登録ヒットに連動する粒子数・既定0.7秒の飛翔時間を近似し、実際の行動順から受け取り役を判定。同元素3、異元素1、無色2、4人控え0.6/3人0.7/2人0.8、各受取者ERを乗算。西風は会心率・精錬・内部CTの確率状態分布で期待粒子を算出（装備者が出場中のみ）。雷電Qは実際に登録した一心攻撃で最大5回、1秒間隔、天賦・ERを用いて固定回復。初期満タン、CT待機を含む2周を検証、満タン超過を記録。足りない爆発は不足量を記録し仮補充する条件付き計算で、DPSは変更しない。必要ER下限は2周目の生成量から逆算した目安（回復あふれ・回収時刻・未実装効果を無視）。未収録粒子・敵ドロップは手動指定可能。祭礼リセット、敵HP粒子、通常攻撃のランダム固定回復、特殊ゲージ、その他の武器・凸・エネルギー効果は未完全対応。保存のenergyCheck/particleCount/particleDelay/neutralParticles/flatEnergyは任意。資料：https://library.keqingmains.com/combat-mechanics/energy ・ https://library.keqingmains.com/resources/compendiums/elemental-skill-particles ・ https://library.keqingmains.com/characters/electro/raiden-shogun

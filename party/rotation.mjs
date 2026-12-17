@@ -7,6 +7,7 @@ import { energy } from "./weapons.mjs?v=0.20";
 import { autoHitPlan } from "./auto-hits.mjs?v=0.23";
 import { snapshotMode, snapshotSummary } from "./snapshot.mjs?v=0.26";
 import { application, auraEngine, coreContact } from "./aura.mjs?v=0.26";
+import { energyAudit } from "./energy.mjs?v=0.27";
 
 export const actions = { N: "通常系", E: "スキル", Q: "爆発", W: "待機" };
 export const maxSteps = 48;
@@ -36,6 +37,7 @@ export function planOf(plan, p) {
     typeof plan?.auto !== "boolean" ||
     (plan.autoHits !== undefined && typeof plan.autoHits !== "boolean") ||
     (plan.autoReactions !== undefined && typeof plan.autoReactions !== "boolean") ||
+    (plan.energyCheck !== undefined && typeof plan.energyCheck !== "boolean") ||
     (plan.initialAura !== undefined && !["","炎","水","雷","氷","草"].includes(plan.initialAura)) ||
     !Array.isArray(plan.steps) ||
     plan.steps.length > maxSteps
@@ -55,6 +57,10 @@ export function planOf(plan, p) {
       (s.release !== undefined && (!validSeconds(s.release) || s.release > s.span)) ||
       (s.snapshotOffset !== undefined && (s.act==="W" || !validSeconds(s.snapshotOffset) || s.snapshotOffset>=s.span)) ||
       (s.snapshotDynamic !== undefined && (s.act==="W" || typeof s.snapshotDynamic!=="boolean")) ||
+      (s.particleCount!==undefined&&(s.act!=="E"||!validSeconds(s.particleCount)||s.particleCount>60)) ||
+      (s.particleDelay!==undefined&&(!validSeconds(s.particleDelay)||s.particleDelay>5)) ||
+      (s.neutralParticles!==undefined&&(!validSeconds(s.neutralParticles)||s.neutralParticles>60)) ||
+      (s.flatEnergy!==undefined&&(s.act==="W"||!validSeconds(s.flatEnergy))) ||
       typeof s.field !== "boolean" ||
       !Number.isInteger(s.mode) ||
       s.mode < 0 ||
@@ -75,9 +81,9 @@ export function planOf(plan, p) {
       });
     }
     const { key, act, span, hit, mode, cd, duration, field } = s;
-    return { key, act, span, hit, mode, cd, duration, field, ...(s.release === undefined ? {} : { release: s.release }), ...(events === undefined ? {} : {events}), ...(s.snapshotOffset===undefined?{}:{snapshotOffset:s.snapshotOffset}), ...(s.snapshotDynamic===undefined?{}:{snapshotDynamic:s.snapshotDynamic}) };
+    return { key, act, span, hit, mode, cd, duration, field, ...(s.release === undefined ? {} : { release: s.release }), ...(events === undefined ? {} : {events}), ...(s.snapshotOffset===undefined?{}:{snapshotOffset:s.snapshotOffset}), ...(s.snapshotDynamic===undefined?{}:{snapshotDynamic:s.snapshotDynamic}), ...Object.fromEntries(["particleCount","particleDelay","neutralParticles","flatEnergy"].filter(k=>s[k]!==undefined).map(k=>[k,s[k]])) };
   });
-  return { auto: plan.auto, steps, ...(plan.autoHits===undefined?{}:{autoHits:plan.autoHits}), ...(plan.autoReactions===undefined?{}:{autoReactions:plan.autoReactions}), ...(plan.initialAura===undefined?{}:{initialAura:plan.initialAura}) };
+  return { auto: plan.auto, steps, ...(plan.autoHits===undefined?{}:{autoHits:plan.autoHits}), ...(plan.autoReactions===undefined?{}:{autoReactions:plan.autoReactions}), ...(plan.initialAura===undefined?{}:{initialAura:plan.initialAura}), ...(plan.energyCheck===undefined?{}:{energyCheck:plan.energyCheck}) };
 }
 // Compare against a transparent equipment baseline: actual catalogue items and
 // Lv20 artifact main stats, never guessed substats or guaranteed energy.
@@ -188,7 +194,7 @@ export function nationalExample(p) {
     for(const [i,t] of [[3,0],[4,.4],[5,.8]])q.events.push({hit:"3-"+i+"-0",count:1,offset:round(start+t),interval:0,reaction:""});
     if(start<5)for(const id of ["3-8-0","3-8-1"])q.events.push({hit:id,count:1,offset:round(start+1.2),interval:0,reaction:""});
   }
-  return {auto:true,autoHits:true,steps:[s(52,"E",1),s(25,"Q",2),s(25,"E",1.5),s(32,"Q",1.5),s(32,"E",1),s(23,"Q",2),s(23,"E",1),q,step("","W",2)]};
+  return {auto:true,autoHits:true,energyCheck:true,steps:[s(52,"E",1),s(25,"Q",2),s(25,"E",1.5),s(32,"Q",1.5),s(32,"E",1),s(23,"Q",2),s(23,"E",1),q,step("","W",2)]};
 }
 export function example(p) {
   const team = usable(p);
@@ -470,7 +476,7 @@ function rotationDamage(db, p, plan, rows, effects, length, extra) {
         if (!Number.isFinite(value)||value<0) {r.eventIssues.push("計算できないヒットがあります。");continue;}
         const timing=frozen?"snapshot":mode==="unverified"?"unverified":"dynamic";
         if(timing==="snapshot")snapshotHits++;else if(timing==="unverified")unverifiedHits++;else dynamicHits++;
-        hits.push({time:t,key:r.x.key,name:r.x.name,hit:hit.name,value,row:r.i,timing,reaction:rx||"",aura:ar,bennett:calc.notes.some(n=>n.includes("ベネット 爆発")),noble:calc.notes.some(n=>n.includes("旧貴族4")),shred:calc.shred});
+        hits.push({time:t,key:r.x.key,name:r.x.name,hit:hit.name,hitId:hit.id,sourceRow:hit.sourceRow,critRate:calc.stats.cr,special:!!hit.reaction,value,row:r.i,timing,reaction:rx||"",aura:ar,bennett:calc.notes.some(n=>n.includes("ベネット 爆発")),noble:calc.notes.some(n=>n.includes("旧貴族4")),shred:calc.shred});
         r.eventDamage+=value;
         members.set(r.x.key,{key:r.x.key,name:r.x.name,total:(members.get(r.x.key)?.total||0)+value});
   }
@@ -628,6 +634,7 @@ export function simulate(db, p, plan) {
   // Replay all successful casts, preserving the sequential recharge queue.
   // The second cycle uses the first cycle's resolved CT values.
   const extra = rows.some(r => r.delay || r.condition) ? 0 : repeatCharges(rows, length, next);
+  const damage=rotationDamage(db,p,plan,rows,effects,length,extra);
   return {
     table,
     rows,
@@ -635,7 +642,8 @@ export function simulate(db, p, plan) {
     length,
     extra,
     wind,
-    damage: rotationDamage(db,p,plan,rows,effects,length,extra),
+    damage,
+    energy:plan.energyCheck?energyAudit(db,p,plan,rows,table,damage,length,extra):null,
     activeAt,
     unmet: rows.filter((r) => r.condition).length,
     conflicts: rows.filter((r) => r.delay).length,

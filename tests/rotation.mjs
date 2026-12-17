@@ -343,7 +343,7 @@ assert.deepEqual(statuses,["付着","ICD","ICD","付着","付着","ICD"]);
 au=auraEngine("水");au.advance(10);assert.equal(au.state(),"なし");
 au=auraEngine("雷");assert.deepEqual(au.hit(0,"xq","水",app(1)).other,["感電"]);assert(au.state().includes("水"));au.advance(2);assert.equal(au.state(),"なし");
 au=auraEngine("水");assert.equal(au.hit(0,"cryo","氷",app(1)).status,"複合未対応");assert.equal(au.hit(1,"xl","炎",app(1)).status,"複合未対応");
-const vaporTeam=[by(23),by(25)];
+const vaporTeam=[by(23),by(25),null,null];
 const vaporSteps=[{...make(23,"Q",2),events:[grp("3-3-0",1,3,0)]},{...make(25,"E",2),events:[grp("2-0-0",1,0,0)]}];
 const vap=simulate(db,vaporTeam,{auto:true,autoReactions:true,steps:vaporSteps});
 assert.deepEqual(vap.damage.hits.map(h=>h.reaction),["","蒸発"]);

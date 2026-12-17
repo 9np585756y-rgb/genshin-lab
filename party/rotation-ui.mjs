@@ -12,7 +12,7 @@ import {
   step,
   usable,
   lengthOf,
-} from "./rotation.mjs?v=0.24";
+} from "./rotation.mjs?v=0.25";
 const seconds = (v) => (v == null ? "未収録" : v + "秒");
 const val = (n) => (n == null ? "—" : Math.round(n).toLocaleString("ja-JP"));
 export const outline = (plan) =>
@@ -319,7 +319,7 @@ export function rotationEditor(
     }
     if(d.snapshotHits||d.dynamicHits||d.unverifiedHits) messages.push("設置時保持 "+d.snapshotHits+"ヒット ／ 命中時更新 "+d.dynamicHits+"ヒット ／ 保持仕様未確認 "+d.unverifiedHits+"ヒット");
     if(d.autoCount) messages.push("自動候補 "+d.autoCount+"行動 ／ 要確認 "+d.reviewCount+"行動。全命中・時刻近似のシナリオです。");
-    return '<div class="panel rt-dmg-summary"><div class="line"><h3>1ローテーション火力</h3><small>直接攻撃の参考値</small></div><div class="rt-dmg-metrics"><div><small>'+ (show?"登録ヒット総ダメージ":"集計済みの部分ダメージ") +'</small><strong>'+val(d.hits.length?d.total:null)+'</strong></div><div><small>参考DPS（1周）</small><strong>'+val(d.dps)+'</strong>'+(d.dps===null&&d.partialDps!==null?'<small>集計分DPS '+val(d.partialDps)+'</small>':"")+'</div><div><small>CT待機込み参考DPS</small><strong>'+val(d.cycleDps)+'</strong></div><div><small>設定済み行動 / 登録ヒット</small><strong>'+d.configured+'/'+d.actions+' ／ '+d.hits.length+'</strong></div></div>'+
+    return '<div class="panel rt-dmg-summary"><div class="line"><h3>1ローテーション火力</h3><small>直接攻撃の参考値</small></div><div class="rt-dmg-metrics"><div><small>'+ (show&&!d.autoReactions?"登録ヒット総ダメージ":"集計済みの部分ダメージ") +'</small><strong>'+val(d.hits.length?d.total:null)+'</strong></div><div><small>'+ (d.autoReactions?"直接攻撃＋対応反応の参考DPS":"参考DPS（1周）") +'</small><strong>'+val(d.dps)+'</strong>'+(d.dps===null&&d.partialDps!==null?'<small>集計分DPS '+val(d.partialDps)+'</small>':"")+'</div><div><small>CT待機込み参考DPS</small><strong>'+val(d.cycleDps)+'</strong></div><div><small>設定済み行動 / 登録ヒット</small><strong>'+d.configured+'/'+d.actions+' ／ '+d.hits.length+'</strong></div></div>'+
       messages.map(m=>'<p class="warn">'+esc(m)+'</p>').join("")+
       '<small>単体・会心期待値。登録または自動推定した命中を集計。比較用装備のサブステータスは0。エネルギー・未対応追撃は未自動化。反応自動は単体の蒸発・溶解・激化のみダメージ反映。その他反応・付着未確認は部分試算。設置時保持は対応済み攻撃のベネット・旧貴族のみ。</small>'+
       (d.autoReactions?'<div class="rt-reactions"><h4>元素反応の内訳</h4><p>'+esc(Object.entries(d.reactionCounts).map(([n,v])=>n+" "+v+"回").join(" ／ ")||"反応なし")+'</p>'+d.reactionOwners.map(o=>'<small>'+esc(o.name+"・"+o.reaction+" "+o.count+"回")+'</small>').join(" ")+'<details><summary>命中順・付着ログ（'+d.hits.length+'件）</summary><div class="rt-aura-log">'+d.hits.map(h=>'<div><b>'+seconds(h.time)+' '+esc(h.name)+'</b><small>'+esc(h.hit+" ／ "+(h.reaction||"反応なし")+" ／ "+(h.aura?.status||"")+" ／ "+(h.aura?.before||"")+" → "+(h.aura?.after||""))+'</small></div>').join("")+'</div></details></div>':"")+

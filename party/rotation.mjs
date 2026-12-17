@@ -43,6 +43,7 @@ export function planOf(plan, p) {
         : !p.some((x) => x && !x.special && x.key === s.key)) ||
       !validSeconds(s.span, 0.1) ||
       ![s.cd, s.duration].every((n) => n === null || validSeconds(n)) ||
+      (s.release !== undefined && (!validSeconds(s.release) || s.release > s.span)) ||
       typeof s.field !== "boolean" ||
       !Number.isInteger(s.mode) ||
       s.mode < 0 ||
@@ -52,7 +53,7 @@ export function planOf(plan, p) {
     )
       fail();
     const { key, act, span, hit, mode, cd, duration, field } = s;
-    return { key, act, span, hit, mode, cd, duration, field };
+    return { key, act, span, hit, mode, cd, duration, field, ...(s.release === undefined ? {} : { release: s.release }) };
   });
   return { auto: plan.auto, steps };
 }
@@ -62,6 +63,42 @@ export function keepMembers(plan, p) {
   );
   return steps.some((s) => s.act !== "W") ? { ...plan, steps } : fresh();
 }
+function chargeCount(x, act) {
+  return act === "E" && [60,43].includes(x.n) && x.c >= 1 ? 2 : 1;
+}
+
+function spendCharge(pools, id, time, count, cd, release=0) {
+  const round = v => Math.round(v*1000)/1000;
+  const pending = (pools.get(id) || []).filter(t => t > time);
+  pools.set(id,pending);
+  const before = count-pending.length;
+  const delay = before <= 0 ? round(pending[0]-time) : 0;
+  if (!delay && cd > 0) pending.push(round(Math.max(time+release,pending.at(-1) || 0)+cd));
+  return {delay,before,after:count-pending.length,recovery:[...pending],count};
+}
+
+function repeatCharges(rows,length,pools) {
+  const casts=rows.filter(r=>r.id && !r.delay && !r.condition && r.cd>0);
+  function replay(gap, annotate=false) {
+    const copy=new Map([...pools].map(([id,q])=>[id,[...q]]));
+    let ok=true;
+    for(const r of casts) {
+      const t=Math.round((length+gap+r.start)*1000)/1000;
+      const q=spendCharge(copy,r.id,t,r.charges.count,r.cd,r.release);
+      if(annotate) r.nextGap=q.delay;
+      if(q.delay) ok=false;
+    }
+    return ok;
+  }
+  if(replay(0,true)) return 0;
+  let lo=0,hi=Math.max(0,...[...pools.values()].flat().map(t=>Math.ceil((t-length)*1000)));
+  while(lo<hi) {
+    const m=Math.floor((lo+hi)/2);
+    if(replay(m/1000)) hi=m; else lo=m+1;
+  }
+  return lo/1000;
+}
+
 const idx = { N: 0, E: 1, Q: 2 };
 export const lengthOf = (steps) => round(steps.reduce((a, s) => a + s.span, 0));
 export const usable = (p) => p.filter((x) => x && !x.special);
@@ -248,7 +285,10 @@ export function simulate(db, p, plan) {
         (x.n === 30 && s.act === "E" && !shieldCast ? null : meta.duration))
       : null;
     cd = cast ? (s.cd ?? (cd === null ? null : round(cd))) : 0;
-    const delay = Math.max(0, round((next.get(id) || 0) - start));
+    const count = chargeCount(x, s.act);
+    const release = cast ? (s.release ?? 0) : 0;
+    const charges = cast && cd !== null ? spendCharge(new Map(next), id, start, count, cd, release) : null;
+    const delay = charges?.delay || 0;
     const hit = attackFor(meta, b, s);
     if (meta.early && x.n === 149 && s.act === "Q") {
       const required = s.mode ? "glory" : "mercy";
@@ -267,11 +307,13 @@ export function simulate(db, p, plan) {
       id,
       unknown: cast && cd === null,
       energy: meta.energy,
+      charges,
+      release,
     });
     if (delay || row.condition) continue;
     if (hit) row.result = sample(db, p, x, b, s, hit, active, plan.auto, start);
     if (!cast) continue;
-    if (cd !== null) next.set(id, round(start + cd));
+    if (cd !== null) spendCharge(next, id, start, count, cd, release);
     function add(tag, label, seconds) {
       if (!seconds) return;
       for (const prev of effects)
@@ -316,15 +358,9 @@ export function simulate(db, p, plan) {
       );
     if (s.act === "Q" && four(b) === 15007) add("noble", "旧貴族4", 12);
   }
-  // A repeated cycle can start only after each action's last use is ready.
-  const first = new Set();
-  let extra = 0;
-  for (const r of rows) {
-    if (!r.id || r.delay || r.condition || first.has(r.id)) continue;
-    first.add(r.id);
-    r.nextGap = Math.max(0, round((next.get(r.id) || 0) - length - r.start));
-    extra = Math.max(extra, r.nextGap);
-  }
+  // Replay all successful casts, preserving the sequential recharge queue.
+  // The second cycle uses the first cycle's resolved CT values.
+  const extra = rows.some(r => r.delay || r.condition) ? 0 : repeatCharges(rows, length, next);
   return {
     table,
     rows,

@@ -70,3 +70,9 @@ Node.js 20以上を推奨。引数なしの監査は、先行値があっても�
 ```sh
 for test in tests/*.mjs; do node "$test" || exit 1; done
 ```
+
+## Ver.0.21 — チャージ回復（検証ブランチ）
+
+夜蘭・スクロースの1凸は元素スキル2チャージ。使用した順に回復し、行動の詳細で使用前後の残数と回復予定を確認できます。CT開始までの秒数は任意入力（旧JSONでは即時の近似）。夜蘭の長押しなどは終了までの時間を指定します。2周目は1周目のCTを固定して再生し、必要な末尾待機を求めます。その他の複数チャージ、祭礼、短縮の特殊条件、エネルギー収支は未対応。
+
+参照: [KQM CT](https://library.keqingmains.com/combat-mechanics/cooldowns)、[夜蘭](https://keqingmains.com/q/yelan-quickguide/)、[スクロース](https://keqingmains.com/q/sucrose-quickguide/)、[夜蘭長押し](https://wikiwiki.jp/genshinwiki/夜蘭)。

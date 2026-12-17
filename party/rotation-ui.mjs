@@ -9,7 +9,7 @@ import {
   step,
   usable,
   lengthOf,
-} from "./rotation.mjs?v=0.20";
+} from "./rotation.mjs?v=0.21";
 const seconds = (v) => (v == null ? "未収録" : v + "秒");
 const val = (n) => (n == null ? "—" : Math.round(n).toLocaleString("ja-JP"));
 export const outline = (plan) =>
@@ -126,7 +126,7 @@ export function rotationEditor(
       picker +
       '<div class="line"><small>タップで末尾に追加。間隔の初期値2秒は仮置きです。</small><button data-rot="wait">＋ 待機</button></div>';
     const rules =
-      '<details class="rt-guide"><summary>時間とダメージの読み方</summary><p>間隔は次の行動までの時間です。最後の間隔も1周に含めます。例は支援役から順にスキルと爆発を並べた編集用の案です。実際の動作時間や交代時間に合わせて調整してください。</p><p>タイムラインのNは通常系、Eは元素スキル、Qは元素爆発、CTはクールタイムです。使用開始から1回分を数え、未収録は判定外です。風共鳴とベネットの固有天賦、香菱4凸と行秋2凸の継続延長を反映します。複数チャージ、発動後に始まるCT、短縮・リセット等は実際の再使用間隔を手入力してください。爆発のエネルギーは必要量のみで、粒子回収は判定しません。</p><p>育成の設定を使い、各行動の開始時に選んだ一撃が当たると仮定します。継続攻撃や追撃の実際の発生回数、敵の付着、ヒット時刻、スナップショットは未判定です。手動の属性・バフ区分・蒸発や激化は育成と同じ一撃のときに引き継ぎます。違う一撃は自動属性・反応指定なしです。</p><p>時間連動を有効にすると、ベネットの攻撃力支援、夜蘭の出場バフ、鍾離の長押しシールドと耐性低下、フリーナの設定済みテンション、先行収録のアナスターシャの慈愛爆発、ダニカの設定済みの錨、旧貴族4の効果を後続の行動に適用します。発動の瞬間を含む最初の一撃は対象外です。その他の条件は育成の設定を使用します。表示する継続時間は天賦上の参考値で、交代や被弾による解除は含みません。</p><a href="https://library.keqingmains.com/combat-mechanics/cooldowns" target="_blank" rel="noopener">KQM・クールタイムの資料 ↗</a></details>';
+      '<details class="rt-guide"><summary>時間とダメージの読み方</summary><p>間隔は次の行動までの時間です。最後の間隔も1周に含めます。例は支援役から順にスキルと爆発を並べた編集用の案です。実際の動作時間や交代時間に合わせて調整してください。</p><p>タイムラインのNは通常系、Eは元素スキル、Qは元素爆発、CTはクールタイムです。夜蘭・スクロースの1凸は2チャージ、回復は順番に進みます。他キャラは従来の1回分の近似です。2周目は1周目と同じCTで全行動を再確認します。未収録は判定外です。風共鳴とベネットの固有天賦、香菱4凸と行秋2凸の継続延長を反映します。長押しなど発動終了後から始まるCTは、CT開始までの秒数を入力してください（例：夜蘭の疾走終了時）。他キャラの複数チャージ、確率リセット、特殊短縮などは未対応です。爆発のエネルギーは必要量のみで、粒子回収は判定しません。</p><p>育成の設定を使い、各行動の開始時に選んだ一撃が当たると仮定します。継続攻撃や追撃の実際の発生回数、敵の付着、ヒット時刻、スナップショットは未判定です。手動の属性・バフ区分・蒸発や激化は育成と同じ一撃のときに引き継ぎます。違う一撃は自動属性・反応指定なしです。</p><p>時間連動を有効にすると、ベネットの攻撃力支援、夜蘭の出場バフ、鍾離の長押しシールドと耐性低下、フリーナの設定済みテンション、先行収録のアナスターシャの慈愛爆発、ダニカの設定済みの錨、旧貴族4の効果を後続の行動に適用します。発動の瞬間を含む最初の一撃は対象外です。その他の条件は育成の設定を使用します。表示する継続時間は天賦上の参考値で、交代や被弾による解除は含みません。</p><a href="https://library.keqingmains.com/combat-mechanics/cooldowns" target="_blank" rel="noopener">KQM・クールタイムの資料 ↗</a></details>';
     let content = '<div class="panel">' + add + "</div>";
     if (r) {
       const board =
@@ -362,6 +362,7 @@ export function rotationEditor(
           '<div class="rt-fields">' +
           input("cd", "CT（秒）", s.cd, seconds(r.cd)) +
           input("duration", "継続（秒）", s.duration, seconds(r.duration)) +
+          input("release", "CT開始まで（秒）", s.release, "0秒・即時近似") +
           '</div><small class="rt-times">空欄は自動。CT ' +
           seconds(r.cd) +
           " ／ " +
@@ -369,6 +370,7 @@ export function rotationEditor(
           " " +
           seconds(r.duration) +
           (result.wind ? " ／ 風共鳴あり" : "") +
+          (r.charges ? " ／ チャージ " + r.charges.before + "→" + (r.condition ? r.charges.before : r.charges.after) + "/" + r.charges.count + (r.charges.recovery.length && !r.condition ? " ／ 回復予定 " + r.charges.recovery.map(seconds).join("・") + "（周の開始から）" : "") : "") +
           "</small>";
       if (plan.auto && team.some((a) => [30, 32].includes(a.n)))
         html +=
@@ -482,7 +484,10 @@ export function rotationEditor(
     )
       return;
     edit((draft, steps) => {
-      steps[selected][k] = el.value === "" ? null : +el.value;
+      const s = steps[selected];
+      if (k === "release" && el.value === "") delete s.release;
+      else s[k] = el.value === "" ? null : +el.value;
+      if (k === "span" && s.release > s.span) s.release = s.span;
     }, true);
   });
   root.addEventListener("change", (e) => {
@@ -490,7 +495,7 @@ export function rotationEditor(
       k = el.dataset.field;
     if (!k) return;
     if (!el.validity.valid || (k === "span" && !el.value)) {
-      notify("間隔は0.1〜120秒、CT・継続時間は0〜120秒で指定してください。");
+      notify("間隔は0.1〜120秒、CT・継続時間は0〜120秒、CT開始までは行動間隔以内で指定してください。");
       render();
       return;
     }
@@ -510,6 +515,7 @@ export function rotationEditor(
         s[k] = el.value === "" ? null : +el.value;
         if (k === "mode") {
           s.cd = s.duration = null;
+          delete s.release;
           s.hit = "";
         }
       }
@@ -554,7 +560,7 @@ export function rotationEditor(
           throw Error("先にキャラの行動を追加してください。");
         const span =
           rot === "extend"
-            ? Math.max(0.1, result.extra)
+            ? Math.min(120, Math.max(0.1, result.extra))
             : rot === "wait"
               ? 1
               : 2;
@@ -562,7 +568,7 @@ export function rotationEditor(
         selected = steps.length - 1;
       }
       if (rot === "fix") {
-        steps.splice(selected, 0, step("", "W", Math.max(0.1, r.delay)));
+        steps.splice(selected, 0, step("", "W", Math.min(120, Math.max(0.1, r.delay))));
         selected++;
       }
       if (rot === "delete") {

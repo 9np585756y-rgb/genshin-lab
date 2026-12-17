@@ -142,3 +142,22 @@ assert.equal(
     .rows[1].duration,
   14,
 );
+
+// Ver.0.21: sequential charge recovery and second-cycle checks.
+for (const [n, cd] of [[60,10],[43,15]]) {
+  const c0=[{...by(n),c:0}], c1=[{...by(n),c:1}];
+  const e=make(n,"E",2);
+  assert.equal(run(c0,e,e).rows[1].delay,cd-2);
+  const twice=run(c1,e,e);
+  assert.equal(twice.conflicts,0);
+  assert.deepEqual(twice.rows[1].charges.recovery,[cd,2*cd]);
+  assert.equal(run(c1,e,e,e).rows[2].delay,cd-4);
+  assert.equal(twice.extra,2*cd-4);
+  assert.equal(run(c1,e,{...e,span:2*cd-2}).extra,0);
+  const plan={auto:true,steps:[{...e,release:1}]};
+  assert.deepEqual(unpack(pack([{name:"CT開始",p:c1,plan}]),all)[0].plan,plan);
+}
+const hold=run([{...by(60),c:0}],{...make(60,"E",3),release:3},make(60,"E"));
+assert.equal(hold.rows[1].delay,10);
+assert.throws(()=>planOf({auto:true,steps:[{...make(60,"E"),release:3}]},[by(60)]));
+console.log("PASS sequential charge regression");

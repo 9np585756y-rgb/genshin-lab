@@ -1,4 +1,4 @@
-import { rotationEditor, outline } from "./rotation-ui.mjs?v=0.20";
+import { rotationEditor, outline } from "./rotation-ui.mjs?v=0.21";
 import {
   prepare,
   openEditor,
@@ -14,7 +14,7 @@ import {
 } from "./profiles.mjs?v=0.20";
 import { inspect, reactions, names } from "./rules.mjs?v=0.20";
 import { roll, modes, suggest } from "./planner.mjs?v=0.20";
-import { collection, pack, unpack } from "./storage.mjs?v=0.20";
+import { collection, pack, unpack } from "./storage.mjs?v=0.21";
 const $ = (id) => document.getElementById(id);
 const esc = (s) =>
   String(s).replace(

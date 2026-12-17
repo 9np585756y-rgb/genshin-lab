@@ -160,7 +160,7 @@ export function rotationEditor(
         '" step="0.001" aria-label="経過時間"><output id="rt-now"></output></div><div id="rt-live"></div>' +
         '<label class="rt-check"><input type="checkbox" data-field="auto" ' +
         (plan.auto ? "checked" : "") +
-        "> 効果時間を一撃の試算に反映</label><label class=\"rt-check\"><input type=\"checkbox\" data-field=\"autoHits\" "+(plan.autoHits?"checked":"")+"> 未設定の攻撃を自動推定</label><small>ベネット・夜蘭・鍾離・フリーナ・雷電E・先行収録のアナスターシャ・旧貴族4に対応。その他は育成で設定。</small></div>";
+        "> 効果時間を一撃の試算に反映</label><label class=\"rt-check\"><input type=\"checkbox\" data-field=\"autoHits\" "+(plan.autoHits?"checked":"")+"> 未設定の攻撃を自動推定</label><label class=\"rt-check\"><input type=\"checkbox\" data-field=\"autoReactions\" "+(plan.autoReactions?"checked":"")+"> 元素反応を自動判定（試験版）</label>"+(plan.autoReactions?select("initialAura","敵の初期付着（1U）",[["","なし"],...["炎","水","氷","雷","草"].map(e=>[e,e])],plan.initialAura||""):"")+"<small>ベネット・夜蘭・鍾離・フリーナ・雷電E・先行収録のアナスターシャ・旧貴族4に対応。その他は育成で設定。</small></div>";
       const queue =
         '<div class="panel rt-list"><h3>行動順</h3><div class="rt-scroll">' +
         rows
@@ -312,11 +312,17 @@ export function rotationEditor(
     if(d.unbuilt.length) messages.push("育成未設定："+d.unbuilt.join("・"));
     if(d.failures) messages.push("CT・入力・倍率に要確認の行動："+d.failures+"件");
     if(d.configured<d.actions) messages.push("未設定・要確認の行動があります。部分DPSを表示し、全体DPSは保留します。");
+    if(d.autoReactions){
+      messages.push("付着 "+d.applications+"回 ／ ICD "+d.icdHits+"回 ／ 付着未確認・複合未対応 "+d.unknownApplications+"回");
+      if(d.unsupportedReactions)messages.push("追加ダメージ未計算の反応："+d.unsupportedReactions+"回（感電は付着のみ近似）。");
+      if(d.manualReactions)messages.push("手動指定 "+d.manualReactions+"ヒット：倍率優先・付着は自動モデルを維持。");
+    }
     if(d.snapshotHits||d.dynamicHits||d.unverifiedHits) messages.push("設置時保持 "+d.snapshotHits+"ヒット ／ 命中時更新 "+d.dynamicHits+"ヒット ／ 保持仕様未確認 "+d.unverifiedHits+"ヒット");
     if(d.autoCount) messages.push("自動候補 "+d.autoCount+"行動 ／ 要確認 "+d.reviewCount+"行動。全命中・時刻近似のシナリオです。");
-    return '<div class="panel rt-dmg-summary"><div class="line"><h3>1ローテーション火力</h3><small>入力したヒットの参考値</small></div><div class="rt-dmg-metrics"><div><small>'+ (show?"登録ヒット総ダメージ":"集計済みの部分ダメージ") +'</small><strong>'+val(d.hits.length?d.total:null)+'</strong></div><div><small>参考DPS（1周）</small><strong>'+val(d.dps)+'</strong>'+(d.dps===null&&d.partialDps!==null?'<small>集計分DPS '+val(d.partialDps)+'</small>':"")+'</div><div><small>CT待機込み参考DPS</small><strong>'+val(d.cycleDps)+'</strong></div><div><small>設定済み行動 / 登録ヒット</small><strong>'+d.configured+'/'+d.actions+' ／ '+d.hits.length+'</strong></div></div>'+
+    return '<div class="panel rt-dmg-summary"><div class="line"><h3>1ローテーション火力</h3><small>直接攻撃の参考値</small></div><div class="rt-dmg-metrics"><div><small>'+ (show?"登録ヒット総ダメージ":"集計済みの部分ダメージ") +'</small><strong>'+val(d.hits.length?d.total:null)+'</strong></div><div><small>参考DPS（1周）</small><strong>'+val(d.dps)+'</strong>'+(d.dps===null&&d.partialDps!==null?'<small>集計分DPS '+val(d.partialDps)+'</small>':"")+'</div><div><small>CT待機込み参考DPS</small><strong>'+val(d.cycleDps)+'</strong></div><div><small>設定済み行動 / 登録ヒット</small><strong>'+d.configured+'/'+d.actions+' ／ '+d.hits.length+'</strong></div></div>'+
       messages.map(m=>'<p class="warn">'+esc(m)+'</p>').join("")+
-      '<small>単体・会心期待値。登録または自動推定した命中を集計。比較用装備のサブステータスは0。エネルギー、元素付着・反応発生数、未対応追撃は未自動化。設置時保持は対応済み攻撃のベネット・旧貴族のみ。</small>'+
+      '<small>単体・会心期待値。登録または自動推定した命中を集計。比較用装備のサブステータスは0。エネルギー・未対応追撃は未自動化。反応自動は単体の蒸発・溶解・激化のみダメージ反映。その他反応・付着未確認は部分試算。設置時保持は対応済み攻撃のベネット・旧貴族のみ。</small>'+
+      (d.autoReactions?'<div class="rt-reactions"><h4>元素反応の内訳</h4><p>'+esc(Object.entries(d.reactionCounts).map(([n,v])=>n+" "+v+"回").join(" ／ ")||"反応なし")+'</p>'+d.reactionOwners.map(o=>'<small>'+esc(o.name+"・"+o.reaction+" "+o.count+"回")+'</small>').join(" ")+'<details><summary>命中順・付着ログ（'+d.hits.length+'件）</summary><div class="rt-aura-log">'+d.hits.map(h=>'<div><b>'+seconds(h.time)+' '+esc(h.name)+'</b><small>'+esc(h.hit+" ／ "+(h.reaction||"反応なし")+" ／ "+(h.aura?.status||"")+" ／ "+(h.aura?.before||"")+" → "+(h.aura?.after||""))+'</small></div>').join("")+'</div></details></div>':"")+
       (d.total>0?'<div class="rt-dmg-bars">'+d.members.map(m=>'<div><div class="line"><b>'+esc(m.name)+'</b><span>'+val(m.total)+' ／ '+(100*m.total/d.total).toFixed(1)+'%</span></div><div class="rt-dmg-bar"><i style="width:'+100*m.total/d.total+'%"></i></div></div>').join("")+'</div>':"")+'</div>';
   }
   function groups(r) {
@@ -331,7 +337,7 @@ export function rotationEditor(
       return '<div class="rt-dmg-group"><div class="line"><b>ヒット '+(i+1)+'</b><button data-rot="event-remove" data-i="'+i+'">削除</button></div>'+
         select(k+"hit","使用する倍率",options,g.hit)+
         '<div class="rt-fields">'+numeric("count","命中回数",g.count,60,1,1)+numeric("offset","発動から何秒後",g.offset,120,.001)+numeric("interval","命中間隔（秒・同時は0）",g.interval,120,.001)+'</div>'+
-        select(k+"reaction","反応（手動）",[["","なし"],["蒸発","蒸発"],["溶解","溶解"],["草激化","草激化"],["超激化","超激化"]],g.reaction)+'</div>';
+        select(k+"reaction","反応（自動優先・手動上書き）",[["","自動ON時に判定"],["なし","反応なし固定"],["蒸発","蒸発"],["溶解","溶解"],["草激化","草激化"],["超激化","超激化"]],g.reaction)+'</div>';
     }).join("");
     return '<div class="rt-dmg-editor"><h3>ローテーションに加えるヒット</h3><small>発動後の秒数は次の行動を越えても可。命中回数・間隔を実際の回しに合わせて入力。倍率の異なる攻撃は別々に登録します。</small>'+
       (snap?'<div class="rt-snapshot"><h4>設置時ステータス保持</h4><small>対象：'+esc(snap.names.join("・"))+'</small>'+input("snapshotOffset","保持する時刻（発動から秒）",r.s.snapshotOffset,"0・発動開始の近似",Math.max(0,r.s.span-.001))+'<label class="rt-check"><input type="checkbox" data-field="snapshotDynamic" '+(r.s.snapshotDynamic?"checked":"")+'> この行動を命中時更新にする（比較用）</label><p class="rt-snapshot-note"><small>'+ (r.snapshotBuffs?"保持時刻 "+seconds(snap.time)+" ／ ベネット "+(r.snapshotBuffs.bennett?"有効":"なし")+" ／ 旧貴族 "+(r.snapshotBuffs.noble?"有効":"なし"):"時間連動OFFまたは命中時更新")+'</small></p></div>':"")+
@@ -571,6 +577,8 @@ export function rotationEditor(
       if (group) s.events[+group[1]][group[2]]=el.value;
       else if (k === "auto") draft.auto = el.checked;
       else if(k==="autoHits")draft.autoHits=el.checked;
+      else if(k==="autoReactions")draft.autoReactions=el.checked;
+      else if(k==="initialAura")draft.initialAura=el.value;
       else if(k==="snapshotDynamic")s.snapshotDynamic=el.checked;
       else if (k === "key" || k === "act")
         steps[selected] = step(

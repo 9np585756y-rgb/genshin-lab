@@ -110,3 +110,6 @@ GitHub Actions で全6個のNode.jsテストとChromiumによる画面幅320・7
 ## Ver.0.24 — 設置時ステータス保持と時間連動
 
 KQMのSnapshot & Dynamic表に基づく明示されたヒットを分類。保持するのは今回時間連動するベネット攻撃力と旧貴族4（ベネット完凸炎バフも現在の一体化実装に従う）のみ。発動開始時を既定の近似とし、行動内の保持時刻を手動変更できます。保持時刻前のヒットは動的評価。夜蘭・フリーナ・雷電Eの爆発ダメージバフ、敵の玉璋耐性低下は命中時評価。未分類のヒットは動的近似として件数を明示。固定パネル・条件バフ・実際のHP/テンション変化・フレーム・バフ更新間隔・付着・反応は未完全対応。旧データ互換、時間連動OFFでは従来の手動条件を維持。出典：https://library.keqingmains.com/combat-mechanics/snapshot-and-dynamic
+
+## Ver.0.25 — 元素付着・ICD・反応自動判定（試験版）
+単体、無付着または指定1Uから開始。全ヒットを命中時刻順に処理し、同時刻は直接攻撃→追撃→登録順の近似。KQMの付着表と個別キャラ検証に基づくホワイトリスト（香菱、行秋、夜蘭、ベネット、雷電、ナヒーダ、綾華、甘雨、ヌヴィレットなど）。標準ICDは2.5秒/3ヒット、夜蘭追撃2秒/3ヒット。0.8付着税・減衰、蒸発/溶解の0.5/2倍消費、原激化の持続と草/超激化を計算。感電は1秒ごと0.4U消費の近似、過負荷/超電導/拡散/結晶は付着のみで別ダメージ未加算。凍結・燃焼・開花が発生した場合はその周の自動付着推定を中断して明示。未収録の攻撃は付着なしと仮定せず未確認として計数、直接ダメージのみ集計。手動反応は倍率優先、付着状態は自動モデルのまま。実測・完全なDPSではない。旧データでは自動反応OFF。資料：https://library.keqingmains.com/combat-mechanics/elemental-effects/elemental-gauge-theory ・ https://library.keqingmains.com/combat-mechanics/elemental-effects/internal-cooldown-of-elemental-application/ ・ https://library.keqingmains.com/resources/compendiums/elemental-gauges ・ https://library.keqingmains.com/combat-mechanics/elemental-effects/additive-reactions

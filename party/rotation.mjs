@@ -6,12 +6,13 @@ import { talents, attacks, buildStats, four } from "./damage.mjs?v=0.23";
 import { energy } from "./weapons.mjs?v=0.20";
 import { autoHitPlan } from "./auto-hits.mjs?v=0.23";
 import { snapshotMode, snapshotSummary } from "./snapshot.mjs?v=0.24";
+import { application, auraEngine } from "./aura.mjs?v=0.25";
 
 export const actions = { N: "通常系", E: "スキル", Q: "爆発", W: "待機" };
 export const maxSteps = 48;
 export const maxGroups = 32;
 export const maxEvents = 600;
-const eventReactions = ["", "蒸発", "溶解", "草激化", "超激化"];
+const eventReactions = ["", "なし", "蒸発", "溶解", "草激化", "超激化"];
 export const fresh = () => ({ auto: true, steps: [] });
 export const step = (key, act = "E", span = 2) => ({
   key: act === "W" ? "" : key,
@@ -34,6 +35,8 @@ export function planOf(plan, p) {
   if (
     typeof plan?.auto !== "boolean" ||
     (plan.autoHits !== undefined && typeof plan.autoHits !== "boolean") ||
+    (plan.autoReactions !== undefined && typeof plan.autoReactions !== "boolean") ||
+    (plan.initialAura !== undefined && !["","炎","水","雷","氷","草"].includes(plan.initialAura)) ||
     !Array.isArray(plan.steps) ||
     plan.steps.length > maxSteps
   )
@@ -74,7 +77,7 @@ export function planOf(plan, p) {
     const { key, act, span, hit, mode, cd, duration, field } = s;
     return { key, act, span, hit, mode, cd, duration, field, ...(s.release === undefined ? {} : { release: s.release }), ...(events === undefined ? {} : {events}), ...(s.snapshotOffset===undefined?{}:{snapshotOffset:s.snapshotOffset}), ...(s.snapshotDynamic===undefined?{}:{snapshotDynamic:s.snapshotDynamic}) };
   });
-  return { auto: plan.auto, steps, ...(plan.autoHits===undefined?{}:{autoHits:plan.autoHits}) };
+  return { auto: plan.auto, steps, ...(plan.autoHits===undefined?{}:{autoHits:plan.autoHits}), ...(plan.autoReactions===undefined?{}:{autoReactions:plan.autoReactions}), ...(plan.initialAura===undefined?{}:{initialAura:plan.initialAura}) };
 }
 // Compare against a transparent equipment baseline: actual catalogue items and
 // Lv20 artifact main stats, never guessed substats or guaranteed energy.
@@ -329,6 +332,8 @@ function rotationDamage(db, p, plan, rows, effects, length, extra) {
   const proposals=autoHitPlan(rows,length);
   const hits=[], members=new Map(), issues=[];
   let snapshotHits=0,dynamicHits=0,unverifiedHits=0;
+  const pending=[],aura=auraEngine(plan.initialAura||""),reactionCounts={},reactionOwners=new Map();
+  let applications=0,icdHits=0,unknownApplications=0,unsupportedReactions=0,manualReactions=0;
   const actions=rows.filter(r=>r.x);
   for(const r of actions){
     r.proposal=proposals.get(r.i);
@@ -361,12 +366,20 @@ function rotationDamage(db, p, plan, rows, effects, length, extra) {
     for (const g of r.eventGroups) {
       const hit=r.meta.hits.find(h=>h.id===g.hit);
       if (!hit) {r.eventIssues.push("指定した倍率は未収録です。");continue;}
-      if (hit.reaction && g.reaction) {r.eventIssues.push("専用反応の一撃に別の反応は指定できません。");continue;}
+      if (hit.reaction && g.reaction && g.reaction!=="なし") {r.eventIssues.push("専用反応の一撃に別の反応は指定できません。");continue;}
       for (let i=0;i<g.count;i++) {
         const t=round(r.start+g.offset+i*g.interval);
         if (t>=length) {r.eventIssues.push("1周の終了以降のヒットは集計外です。");break;}
+        pending.push({r,g,hit,t,seq:pending.length});
+      }
+    }
+  }
+  // Same-time hits use registered order; triggered off-field waves follow direct hits.
+  const proc=e=>(e.r.x.n===25&&e.r.s.act==="Q")||(e.r.x.n===60&&e.hit.sourceRow===1&&e.r.s.act==="Q")||(e.r.x.n===52&&e.r.s.act==="E"&&e.hit.sourceRow===1);
+  pending.sort((a,b)=>a.t-b.t||Number(proc(a))-Number(proc(b))||a.r.i-b.r.i||a.seq-b.seq);
+  for(const {r,g,hit,t} of pending){
         // Direct cast hit excludes buffs created by that cast. Later hits
-        // sample the timeline at their explicit timestamp (dynamic only).
+        // sample the timeline at their explicit timestamp.
         const active=effects.filter(a=>a.start<=t&&t<a.end&&!(t===r.start&&a.i===r.i));
         const current=rows.find(q=>q.start<=t&&t<q.end);
         const onField=current?.x ? current : rows.slice(0,(current?.i??0)+1).reverse().find(q=>q.x);
@@ -374,23 +387,42 @@ function rotationDamage(db, p, plan, rows, effects, length, extra) {
         const cfg={...r.s,field:!offField&&!!onField?.s.field};
         const mode=snapshotMode(r.x,r.s.act,hit);
         const frozen=plan.auto&&!r.s.snapshotDynamic&&mode==="snapshot"&&r.snapshotBuffs&&t>=r.snapshot.time;
-        const calc=sample(db,p,r.x,r.x.build||defaults,cfg,hit,active,plan.auto,t,{offField,reaction:g.reaction,enemyNear:!!onField?.s.field,snapshot:frozen?r.snapshotBuffs:null});
-        if (g.reaction && calc.rx!==g.reaction) {r.eventIssues.push("指定反応と攻撃元素が一致しません。");continue;}
+        const options={offField,reaction:"",enemyNear:!!onField?.s.field,snapshot:frozen?r.snapshotBuffs:null};
+        let calc=sample(db,p,r.x,r.x.build||defaults,cfg,hit,active,plan.auto,t,options);
+        let ar=null,rx=g.reaction==="なし"?"":g.reaction;
+        if(plan.autoReactions){
+          ar=aura.hit(t,r.x.key,calc.type,application(r.x,r.s.act,hit,calc.type));
+          if(ar.status==="未確認"||ar.status==="複合未対応")unknownApplications++;
+          if(ar.status==="ICD")icdHits++;
+          if(ar.status==="付着")applications++;
+          if(g.reaction==="")rx=ar.rx;
+          if(g.reaction!=="")manualReactions++;
+          for(const other of ar.other){
+            reactionCounts[other]=(reactionCounts[other]||0)+1;
+            if(other!=="原激化")unsupportedReactions++;
+          }
+        }
+        if(rx)calc=sample(db,p,r.x,r.x.build||defaults,cfg,hit,active,plan.auto,t,{...options,reaction:rx});
+        if (rx && calc.rx!==rx) {r.eventIssues.push("指定反応と攻撃元素が一致しません。");continue;}
+        if(rx){
+          reactionCounts[rx]=(reactionCounts[rx]||0)+1;
+          const owner=r.x.key+"/"+rx;
+          const old=reactionOwners.get(owner);
+          reactionOwners.set(owner,{name:r.x.name,reaction:rx,count:(old?.count||0)+1});
+        }
         const value=calc.value?.avg;
         if (!Number.isFinite(value)||value<0) {r.eventIssues.push("計算できないヒットがあります。");continue;}
         const timing=frozen?"snapshot":mode==="unverified"?"unverified":"dynamic";
         if(timing==="snapshot")snapshotHits++;else if(timing==="unverified")unverifiedHits++;else dynamicHits++;
-        hits.push({time:t,key:r.x.key,name:r.x.name,hit:hit.name,value,row:r.i,timing,bennett:calc.notes.some(n=>n.includes("ベネット 爆発")),noble:calc.notes.some(n=>n.includes("旧貴族4")),shred:calc.shred});
+        hits.push({time:t,key:r.x.key,name:r.x.name,hit:hit.name,value,row:r.i,timing,reaction:rx||"",aura:ar,bennett:calc.notes.some(n=>n.includes("ベネット 爆発")),noble:calc.notes.some(n=>n.includes("旧貴族4")),shred:calc.shred});
         r.eventDamage+=value;
         members.set(r.x.key,{key:r.x.key,name:r.x.name,total:(members.get(r.x.key)?.total||0)+value});
-      }
-    }
-    r.eventIssues=[...new Set(r.eventIssues)];
   }
+  for(const r of actions)r.eventIssues=[...new Set(r.eventIssues)];
   const total=hits.reduce((a,h)=>a+h.value,0);
   const failures=actions.filter(r=>r.delay||r.condition||r.unknown||r.eventIssues.length).length;
   const complete=actions.length>0 && configured===actions.length && !issues.length && !failures && hits.length>0;
-  return {total,autoCount,reviewCount,snapshotHits,dynamicHits,unverifiedHits,partialDps:hits.length&&length>0?total/length:null,hits:hits.sort((a,b)=>a.time-b.time||a.row-b.row),members:[...members.values()].sort((a,b)=>b.total-a.total),configured,actions:actions.length,issues,bare,unbuilt,failures,complete,dps:complete&&length>0?total/length:null,cycleDps:complete&&length+extra>0?total/(length+extra):null};
+  return {total,autoCount,reviewCount,snapshotHits,dynamicHits,unverifiedHits,autoReactions:!!plan.autoReactions,applications,icdHits,unknownApplications,unsupportedReactions,manualReactions,reactionCounts,reactionOwners:[...reactionOwners.values()],partialDps:hits.length&&length>0?total/length:null,hits:hits.sort((a,b)=>a.time-b.time||a.row-b.row),members:[...members.values()].sort((a,b)=>b.total-a.total),configured,actions:actions.length,issues,bare,unbuilt,failures,complete,dps:complete&&length>0?total/length:null,cycleDps:complete&&length+extra>0?total/(length+extra):null};
 }
 export function simulate(db, p, plan) {
   const table = catalog(db, p),

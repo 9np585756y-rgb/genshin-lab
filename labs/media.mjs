@@ -1,5 +1,5 @@
 import { $, get, esc, option, image, images } from "./common.mjs";
-import { makeIndex, types, dedicated, channel } from "./film-index.mjs?v=44";
+import { makeIndex, types, dedicated, channel } from "./film-index.mjs?v=44a";
 const watch = (v) =>
   '<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' +
   esc(v.id) +
@@ -107,7 +107,9 @@ async function init() {
             esc(tag(v)) +
             "</small><b>" +
             esc(v.title) +
-            '</b></div></div><div class="watch"><button data-video="' +
+            '</b>' +
+            (v.originalTitle ? '<small>公開時：' + esc(v.originalTitle) + '</small>' : '') +
+            '</div></div><div class="watch"><button data-video="' +
             esc(v.id) +
             '" aria-label="' +
             esc(v.title) +
@@ -129,14 +131,15 @@ async function init() {
     const id = isDetail ? person.id : $("mc").value,
       query = isDetail ? "" : $("mq").value.trim(),
       type = isDetail ? "" : $("mt").value;
-    const c = index.byId.get(id);
+    const exact = index.findCharacters(query);
+    const c = index.byId.get(id) || (exact.length === 1 ? exact[0] : undefined);
     rows = index.search({ id, type, query }).sort((a, b) => rank(a) - rank(b));
     position = 0;
     root
       .querySelectorAll("[data-genre]")
       .forEach((b) => b.setAttribute("aria-pressed", b.dataset.genre === type));
     if (!isDetail) $("mreset").disabled = !id && !type && !query;
-    const pv = c && index.people.get(id).filter(dedicated);
+    const pv = c && index.people.get(c.id).filter(dedicated);
     $("film-status").innerHTML =
       (c
         ? (isDetail

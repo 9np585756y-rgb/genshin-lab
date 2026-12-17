@@ -1,5 +1,5 @@
 import { previewSkills, previewStats } from "./preview.mjs?v=0.20";
-import { teamEffects, applySets } from "./sets.mjs?v=0.20";
+import { teamEffects, applySets } from "./sets.mjs?v=0.33";
 import {
   specialHits,
   specialDamage,
@@ -7,7 +7,7 @@ import {
   reactionStats,
   events,
   combine,
-} from "./reactions.mjs?v=0.32";
+} from "./reactions.mjs?v=0.33";
 import { applyTraits, afterStats, share, infusion } from "./traits.mjs?v=0.20";
 import {
   equipmentEffects,
@@ -753,6 +753,7 @@ export function buildStats(db, x, p, b, isolated = false, event = null) {
   }
   if (set === 15024 && b.artifactOn && kind === "通常")
     artifact("flat", 0.7 * atk);
+  if(set===15049&&b.artifactOn&&type==="氷")artifact("cr",special?.startsWith("星")?40:20);
   const stats = { atk, hp, def, em: s.em, cr: s.cr, cd: s.cd, er: s.er };
   if (x.n === 52 && hit.index === 2 && b.resolve) {
     const gain =

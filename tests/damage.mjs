@@ -194,3 +194,13 @@ assert.equal(an1.stats.cd-an0.stats.cd,40);
 const d0=calc(danika,{weapon:12517});
 const d1=calc(danika,{weapon:12517,weaponOn:true,weaponSecond:true});
 near(d1.stats.atk-d0.stats.atk,d0.baseAtk*.16);
+
+const epoch0=calc(by(2),{setA:15049,setB:15049,hit:"manual",ratio:100,type:"氷"});
+const epoch1=calc(by(2),{setA:15049,setB:15049,hit:"manual",ratio:100,type:"氷",artifactOn:true});
+near(epoch1.stats.cr-epoch0.stats.cr,20);
+const epochStar=calc(anna,{setA:15049,setB:15049,artifactOn:true});
+const epochOff=calc(anna,{setA:15049,setB:15049});
+near(epochStar.stats.cr-epochOff.stats.cr,40);
+const emp=calc(by(2),{setA:15050,setB:15050,hit:"manual",ratio:100,kind:"スキル"});
+near(emp.stats.er,120);
+near(emp.bonus,25);

@@ -2,7 +2,7 @@ import { preview } from "./preview.mjs?v=0.20";
 // Time is kept in seconds to 3 decimal places. Effects use half-open intervals.
 // Cooldown sources: https://library.keqingmains.com/combat-mechanics/cooldowns
 import { defaults, resonanceKeys, sanitize, pieces } from "./build.mjs?v=0.20";
-import { talents, attacks, buildStats, four, transformative, transform } from "./damage.mjs?v=0.32";
+import { talents, attacks, buildStats, four, transformative, transform } from "./damage.mjs?v=0.33";
 import { energy } from "./weapons.mjs?v=0.32";
 import { autoHitPlan } from "./auto-hits.mjs?v=0.23";
 import { snapshotMode, snapshotSummary } from "./snapshot.mjs?v=0.26";

@@ -1,7 +1,7 @@
 import {buildProfiles,recommendGear,recommendTeam,subKeys,subNames,scoreWeights,artifactScore,sumPieces} from "./gear-lab.mjs?v=0.31";
 import { preview } from "./preview.mjs?v=0.20";
-import { kinds } from "./reactions.mjs?v=0.32";
-import { setTriggers, setStacks, extraSetBonus } from "./sets.mjs?v=0.20";
+import { kinds } from "./reactions.mjs?v=0.33";
+import { setTriggers, setStacks, extraSetBonus } from "./sets.mjs?v=0.33";
 import {
   secondConditions,
   secondStacks,
@@ -30,7 +30,7 @@ import {
   transform,
   transformative,
   four,
-} from "./damage.mjs?v=0.32";
+} from "./damage.mjs?v=0.33";
 import { inspect } from "./rules.mjs?v=0.20";
 const $ = (id) => document.getElementById(id);
 const esc = (s) =>
@@ -671,6 +671,8 @@ export function openEditor(p, i, apply, descriptions = {}) {
       sets += check("artifactOn", "スキル使用後の4セット効果が発動中");
     if (r.set === 14001) sets += auraSelect();
     if (setTriggers[r.set]) sets += check("artifactOn", setTriggers[r.set]);
+    if(r.set===15049)sets+=note("星火の獲得・消費時間は手動管理。氷の会心率と星反応の追加会心率を分けて計算します。");
+    if(r.set===15050)sets+=note("現在公開されている効果のみ計算します。");
     if (setStacks[r.set]) sets += stack("artifactStacks", ...setStacks[r.set]);
     if (r.set === 15034)
       sets += check("setExtra", "結晶シールド・月籠の追加効果あり");

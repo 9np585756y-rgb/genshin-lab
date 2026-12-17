@@ -12,7 +12,7 @@ import {
   step,
   usable,
   lengthOf,
-} from "./rotation.mjs?v=0.32";
+} from "./rotation.mjs?v=0.33";
 const seconds = (v) => (v == null ? "未収録" : v + "秒");
 const val = (n) => (n == null ? "—" : Math.round(n).toLocaleString("ja-JP"));
 export const outline = (plan) =>

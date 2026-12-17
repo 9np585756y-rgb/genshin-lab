@@ -18,6 +18,7 @@ export const setTriggers = {
   15046: "超電導・星電導を受けた敵",
   15047: "星拡散を起こして10秒以内",
   15048: "星反応発生か星反応ダメージ後12秒以内",
+  15049: "星火が1点以上（不滅の光が有効）",
 };
 export const setStacks = {
   15018: ["スキル命中の重数", 2],
@@ -91,6 +92,7 @@ export function applySets({
   }
   if ((set === 15046 || set === 15047) && on) add("cr", 16);
   if (set === 15048 && on) add("atkPct", 12);
+  if (set === 15050) add("スキル 爆発", 25);
   if (party.song && party.stage)
     buff("em", 60 * party.stage, "月輝明光・崇拝　熟知+" + 60 * party.stage);
   if (partySet(10007) && b.instructor) buff("em", 120, "教官4　熟知+120");

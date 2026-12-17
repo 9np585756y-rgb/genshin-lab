@@ -1,0 +1,29 @@
+#modes {
+  margin: 18px 0 10px;
+}
+#hits {
+  margin: 16px 0;
+}
+#info {
+  scroll-margin: 10px;
+}
+#info h3,
+#needs h3 {
+  color: var(--gold);
+  margin: 14px 0 6px;
+}
+#info .panel {
+  border-color: var(--gold);
+}
+#hits .row a,
+#info .row a {
+  padding: 5px;
+}
+#hits summary {
+  margin: 10px 0;
+  color: var(--mint);
+}
+#hits .row button,
+#needs .row button {
+  font-size: 13px;
+}

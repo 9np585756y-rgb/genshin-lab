@@ -17,3 +17,9 @@
 - relation.html と character.html の小図で labs/links.mjs を共有。日本語プロフィールの所属表記が一致した場合は共通所属として表示。個人的な交流は推定しない。
 - data/relations.json の1行は発言者ID、相手ID、分類、要約、ゲーム内ボイスの題名、ネタバレフラグ。出典はゲーム内プロフィールと [genshin-db 5.2.15](https://www.npmjs.com/package/genshin-db/v/5.2.15) の日本語 voiceovers（licenses/genshin-db-MIT.txt）。音声データは含まない。題名の「○○について」が図鑑名と完全一致する組は重複を除き「その他」の言及に留め、初期非表示。556組のうち23組に個別説明あり。話の内容を確認してから分類を更新する。
 - tests/relations.mjs で参照ID、双方向の絞り込み、非表示を確認。更新時は小図でもネタバレが出ないことを確認。
+
+## Ver.0.42　地域と育成素材
+
+- world.html は地域一覧から[公式マップ](https://act.hoyolab.com/ys/app/interactive-map/index.html?lang=ja-jp)へ案内。[利用規約](https://genshin.hoyoverse.com/en/company/terms)から地図や座標一式の再配布許諾を確認できず、ピン、地下切替、ワープ、七天神像の詳細は公式側で参照。地理誌は収録されたエリア名。出身地の明記とプロフィール地域を分け、前者は明記のある4人から開始。
+- genshin-db 5.2.15 の日本語データから node scripts/world.cjs /path/to/genshin-db/src/min/data.min.json で data/world.json を生成。地理誌、素材の入手先、突破・天賦、秘境の報酬、ボス固有報酬をIDで対応。週ボスの判別には報酬の冒険経験300を使用。新規データは個別に確認すること。素材の名称だけで結び付けない。data/regions.json に都市と拠点を追記。
+- 9地域・特産品を含む510素材・ボス62項目・育成用秘境16件。聖遺物専用秘境、位置座標、ドロップ率は対象外。tests/world.mjs で神里綾華と赦罪からの逆引きを確認。

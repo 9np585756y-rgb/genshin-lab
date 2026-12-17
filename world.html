@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>WORLD LAB | GENSHIN LAB</title>
+    <link rel="stylesheet" href="labs/base.css" />
+    <link rel="stylesheet" href="labs/nav.css?v=42" />
+    <link rel="stylesheet" href="labs/world.css" />
+    <script src="images.js" defer></script>
+    <script src="labs/nav.js?v=42" defer></script>
+    <script type="module" src="labs/world.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./">GENSHIN LAB</a><small>Ver.0.42</small>
+    </header>
+    <main>
+      <div id="warning" role="alert"></div>
+      <div id="notice" role="status"></div>
+      <div class="line">
+        <h1>WORLD LAB</h1>
+        <small>テイワットの地域と育成素材を探索</small>
+      </div>
+      <p id="loading">読み込み中…</p>
+      <p>
+        ワープポイント・七天神像・地下の位置は
+        <a
+          id="atlas"
+          target="_blank"
+          rel="noopener"
+          href="https://act.hoyolab.com/ys/app/interactive-map/index.html?lang=ja-jp"
+          >公式テイワットマップ ↗</a
+        >
+        で確認できます。
+      </p>
+      <div id="explore" hidden>
+        <div class="fields">
+          <label>キャラの必要素材<select id="wc"></select></label
+          ><label>武器の必要素材<select id="ww"></select></label>
+        </div>
+        <div id="needs"></div>
+        <div class="row" id="modes"></div>
+        <div class="fields">
+          <label
+            >素材・地名・ボス・秘境を検索<input
+              id="query"
+              type="search"
+              placeholder="例　緋櫻毬、太山府" /></label
+          ><label>地域別に表示<select id="area"></select></label>
+        </div>
+        <div id="info" tabindex="-1"></div>
+        <div id="hits"></div>
+        <details class="panel">
+          <summary>収録範囲と出典</summary>
+          ゲーム内図鑑と genshin-db 5.2.15
+          の地理誌、報酬、突破・天賦データを使用。地域一覧は地理誌の地点名を収録。地域不明の素材・ボスは「全地域」から検索できます。ボスは固有素材、秘境は育成用の報酬を集約。実際の入手条件はゲーム内で確認してください。未収録の対象は順次追加します。
+        </details>
+      </div>
+    </main>
+  </body>
+</html>

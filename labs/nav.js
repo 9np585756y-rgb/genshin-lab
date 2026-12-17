@@ -1,5 +1,6 @@
 (() => {
   const labs = [
+    ["world.html", "WORLD LAB", "地域と素材の逆引き", "◈"],
     ["relation.html", "RELATION LAB", "人物相関図", "◎"],
     ["wish.html", "GACHA LAB", "祈願を試す", "✧"],
     ["party.html", "PARTY LAB", "編成と育成", "◇"],
@@ -25,6 +26,7 @@
     [
       "世界探索",
       [
+        ["world.html", "WORLD LAB"],
         ["relation.html", "RELATION LAB"],
         ["media.html", "公式映像室"],
       ],

@@ -1,5 +1,5 @@
 import { $, get, esc, option, image, images } from "./common.mjs";
-import { makeIndex, types, dedicated, trailer, episode, officialPV, categories, matchesType, channel } from "./film-index.mjs?v=45";
+import { makeIndex, types, dedicated, trailer, episode, officialPV, categories, matchesType, channel } from "./film-index.mjs?v=46";
 const watch = (v) =>
   '<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' +
   esc(v.id) +
@@ -19,6 +19,7 @@ async function init() {
   const index = makeIndex(videos, characters);
   const isDetail = location.pathname.endsWith("character.html");
   const q = new URLSearchParams(location.search);
+  const versionVideos = videos.filter(v=>v.type==="バージョンPV" && !v.short && v.version);
   const person = index.byId.get(q.get(isDetail ? "id" : "character"));
   if (isDetail && !person) {
     root.textContent = "キャラクターを選んでください。";
@@ -54,7 +55,7 @@ async function init() {
         categories.filter(k=>videos.some(v=>matchesType(v,k)))
           .map((k) => option(k, k))
           .join("") +
-        "</select></label></div>" +
+        "</select></label>" + '<label id="version-field" hidden>バージョン<select id="mv">'+option("","全バージョン")+[...versionVideos].sort((a,b)=>Number(b.version)-Number(a.version)).map(v=>option(v.version,"Ver."+v.version+" "+(v.versionTitle||""))).join("")+'</select></label></div>' +
         '<div class="film-line"><div id="film-tabs">' +
         ["", "キャラトレーラー", "エピソード", "公式PV", "チュートリアル"]
           .map(
@@ -68,7 +69,7 @@ async function init() {
           .join("") +
         '</div><button id="mreset">リセット</button></div>') +
     '<div id="film-status" aria-live="polite"></div><div id="player"></div><div class="videos"></div><button id="film-more" hidden>続きを表示</button>' +
-    '<p class="film-note">再生を選ぶとYouTubeに接続します。再生できない場合は「YouTubeで見る」からご覧ください。</p>' +
+    '<p class="film-note">再生を選ぶとYouTubeに接続します。再生できない場合は「YouTubeで見る」からご覧ください。歴代PVは公開リンク一覧と照合し、投稿元を再確認できていないものは明示しています。</p>' +
     (isDetail
       ? ""
       : '<details class="panel"><summary>トレーラー・エピソードが未確認のキャラ（' +
@@ -101,11 +102,12 @@ async function init() {
                 "</a>"
               : "") +
             "<div><small>" +
-            esc(tag(v)) + (v.characters?.length ? " · "+esc([...new Set(v.characters.map(k=>index.byId.get(k)?.rarity).filter(Boolean))].sort((a,b)=>b-a).map(n=>"★"+n).join(" / ")) : "") +
+            esc(tag(v)) + (v.version ? " · Ver."+esc(v.version) : "") + (v.characters?.length ? " · "+esc([...new Set(v.characters.map(k=>index.byId.get(k)?.rarity).filter(Boolean))].sort((a,b)=>b-a).map(n=>"★"+n).join(" / ")) : "") +
             "</small><b>" +
             esc(v.title) +
             '</b>' +
             (v.originalTitle ? '<small>公開時：' + esc(v.originalTitle) + '</small>' : '') +
+            (v.verification && v.verification.includes('未再確認') ? '<small class="film-verify">'+esc(v.verification)+'</small>' : '') +
             '</div></div><div class="watch"><button data-video="' +
             esc(v.id) +
             '" aria-label="' +
@@ -127,15 +129,16 @@ async function init() {
     player.replaceChildren();
     const id = isDetail ? person.id : $("mc").value,
       query = isDetail ? "" : $("mq").value.trim(),
-      type = isDetail ? "" : $("mt").value, rarity = isDetail ? "" : $("mr").value;
+      type = isDetail ? "" : $("mt").value, rarity = isDetail ? "" : $("mr").value, version = isDetail || type!=="公式PV" ? "" : $("mv").value;
+    if (!isDetail) $("version-field").hidden = type!=="公式PV";
     const exact = index.findCharacters(query);
     const c = index.byId.get(id) || (exact.length === 1 ? exact[0] : undefined);
-    rows = index.search({ id, type, query, rarity }).sort((a, b) => rank(a) - rank(b) || (officialPV(a)&&officialPV(b) ? Number(b.version||0)-Number(a.version||0) : 0));
+    rows = index.search({ id, type, query, rarity }).filter(v=>!version || v.version===version).sort((a, b) => rank(a) - rank(b) || (officialPV(a)&&officialPV(b) ? Number(b.version||0)-Number(a.version||0) : 0));
     position = 0;
     root
       .querySelectorAll("[data-genre]")
       .forEach((b) => b.setAttribute("aria-pressed", b.dataset.genre === type));
-    if (!isDetail) $("mreset").disabled = !id && !type && !query && !rarity;
+    if (!isDetail) $("mreset").disabled = !id && !type && !query && !rarity && !version;
     const pv = c && index.people.get(c.id).filter(v=>trailer(v)||episode(v));
     $("film-status").innerHTML =
       (c
@@ -163,6 +166,8 @@ async function init() {
   if (!isDetail) {
     $("loading").hidden = true;
     $("mc").value = person?.id || "";
+    if (q.get("version") && versionVideos.some(v=>v.version===q.get("version"))) { $("mt").value="公式PV"; $("mv").value=q.get("version"); $("mc").value=""; }
+    $("mv").onchange = render;
     $("mc").onchange = () => {
       $("mq").value = "";
       $("mt").value = "";
@@ -172,7 +177,7 @@ async function init() {
     $("mq").oninput = render;
     $("mt").onchange = () => { if ($("mt").value === "公式PV") { $("mr").value = $("mc").value = $("mq").value = ""; refreshChoices(); } render(); };
     $("mreset").onclick = () => {
-      $("mc").value = $("mt").value = $("mq").value = $("mr").value = "";
+      $("mc").value = $("mt").value = $("mq").value = $("mr").value = $("mv").value = "";
       refreshChoices();
       render();
     };

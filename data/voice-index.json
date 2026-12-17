@@ -1,0 +1,4589 @@
+{
+  "version": "54",
+  "scope": "全図鑑キャラのボイス参照先候補と既存関係資料。全文転載は行わない。実際のページ収録内容・未確認候補は保証しない。",
+  "characters": [
+    {
+      "id": "10000002",
+      "name": "神里綾華",
+      "region": "稲妻",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E7%A5%9E%E9%87%8C%E7%B6%BE%E8%8F%AF",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E7%A5%9E%E9%87%8C%E7%B6%BE%E8%8F%AF/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "トーマについて…",
+          "target": "10000050",
+          "summary": "綾華はトーマを親しい友人と語る。",
+          "spoiler": false
+        },
+        {
+          "title": "九条裟羅について…",
+          "target": "10000056",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "鹿野院平蔵について…",
+          "target": "10000059",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "早柚について…",
+          "target": "10000053",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "雷電将軍について·推察",
+          "target": "10000052",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "八重神子について…",
+          "target": "10000058",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000003",
+      "name": "ジン",
+      "region": "モンド",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%B8%E3%83%B3",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%B8%E3%83%B3/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "リサについて…",
+          "target": "10000006",
+          "summary": "ジンが信頼を寄せる騎士団の仲間。",
+          "spoiler": false
+        },
+        {
+          "title": "ガイアについて…",
+          "target": "10000015",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "クレーについて…",
+          "target": "10000029",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ファルカについて…",
+          "target": "10000128",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ノエルについて…",
+          "target": "10000034",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ロサリアについて…",
+          "target": "10000045",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "スクロースについて…",
+          "target": "10000043",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ミカについて…",
+          "target": "10000080",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000005",
+      "name": "旅人（空）",
+      "region": "",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E6%97%85%E4%BA%BA%EF%BC%88%E7%A9%BA%EF%BC%89",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E6%97%85%E4%BA%BA%EF%BC%88%E7%A9%BA%EF%BC%89/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "ベネットについて…",
+          "target": "10000032",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "レザーについて…",
+          "target": "10000020",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "クレーについて…",
+          "target": "10000029",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "フィッシュルについて…",
+          "target": "10000031",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "北斗について…",
+          "target": "10000024",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "凝光について…",
+          "target": "10000027",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ゴローについて…",
+          "target": "10000055",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "楓原万葉について…",
+          "target": "10000047",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "神里綾華について…",
+          "target": "10000002",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "宵宮について…",
+          "target": "10000049",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "珊瑚宮心海について…",
+          "target": "10000054",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000006",
+      "name": "リサ",
+      "region": "モンド",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%AA%E3%82%B5",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%AA%E3%82%B5/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "レザーについて…",
+          "target": "10000020",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "モナについて…",
+          "target": "10000041",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ノエルについて…",
+          "target": "10000034",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "スクロースについて…",
+          "target": "10000043",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ミカについて…",
+          "target": "10000080",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000007",
+      "name": "旅人（蛍）",
+      "region": "",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E6%97%85%E4%BA%BA%EF%BC%88%E8%9B%8D%EF%BC%89",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E6%97%85%E4%BA%BA%EF%BC%88%E8%9B%8D%EF%BC%89/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "ベネットについて…",
+          "target": "10000032",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "レザーについて…",
+          "target": "10000020",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "クレーについて…",
+          "target": "10000029",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "フィッシュルについて…",
+          "target": "10000031",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "北斗について…",
+          "target": "10000024",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "凝光について…",
+          "target": "10000027",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ゴローについて…",
+          "target": "10000055",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "楓原万葉について…",
+          "target": "10000047",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "神里綾華について…",
+          "target": "10000002",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "宵宮について…",
+          "target": "10000049",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "珊瑚宮心海について…",
+          "target": "10000054",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000014",
+      "name": "バーバラ",
+      "region": "モンド",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%90%E3%83%BC%E3%83%90%E3%83%A9",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%90%E3%83%BC%E3%83%90%E3%83%A9/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "ジンについて…",
+          "target": "10000003",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "リサについて…",
+          "target": "10000006",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "アンバーについて…",
+          "target": "10000021",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ディルックについて…",
+          "target": "10000016",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ウェンティについて…",
+          "target": "10000022",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ベネットについて…",
+          "target": "10000032",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ファルカについて…",
+          "target": "10000128",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ロサリアについて…",
+          "target": "10000045",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ノエルについて…",
+          "target": "10000034",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000015",
+      "name": "ガイア",
+      "region": "モンド",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%AC%E3%82%A4%E3%82%A2",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%AC%E3%82%A4%E3%82%A2/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "リサについて…",
+          "target": "10000006",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "クレーについて…",
+          "target": "10000029",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "アルベドについて…",
+          "target": "10000038",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ファルカについて…",
+          "target": "10000128",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ノエルについて…",
+          "target": "10000034",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ロサリアについて…",
+          "target": "10000045",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "スクロースについて…",
+          "target": "10000043",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ミカについて…",
+          "target": "10000080",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000016",
+      "name": "ディルック",
+      "region": "モンド",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%87%E3%82%A3%E3%83%AB%E3%83%83%E3%82%AF",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%87%E3%82%A3%E3%83%AB%E3%83%83%E3%82%AF/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "ガイアについて…",
+          "target": "10000015",
+          "summary": "ディルックはガイアの発言に慎重な態度を取る。",
+          "spoiler": false
+        },
+        {
+          "title": "リサについて…",
+          "target": "10000006",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ジンについて·敵",
+          "target": "10000003",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "モナについて…",
+          "target": "10000041",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ディオナについて…",
+          "target": "10000039",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ファルカについて…",
+          "target": "10000128",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "エウルアについて…",
+          "target": "10000051",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000020",
+      "name": "レザー",
+      "region": "モンド",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%AC%E3%82%B6%E3%83%BC",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%AC%E3%82%B6%E3%83%BC/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "バーバラについて…",
+          "target": "10000014",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ディルックについて…",
+          "target": "10000016",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ウェンティについて…",
+          "target": "10000022",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ファルカについて·知らない",
+          "target": "10000128",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000021",
+      "name": "アンバー",
+      "region": "モンド",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%A2%E3%83%B3%E3%83%90%E3%83%BC",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%A2%E3%83%B3%E3%83%90%E3%83%BC/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "ジンについて·協力",
+          "target": "10000003",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "リサについて·物語",
+          "target": "10000006",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ガイアについて·心配",
+          "target": "10000015",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ベネットについて…",
+          "target": "10000032",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "クレーについて…",
+          "target": "10000029",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "アルベドについて…",
+          "target": "10000038",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ノエルについて…",
+          "target": "10000034",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "コレイについて…",
+          "target": "10000067",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ミカについて…",
+          "target": "10000080",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000022",
+      "name": "ウェンティ",
+      "region": "モンド",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%A6%E3%82%A7%E3%83%B3%E3%83%86%E3%82%A3",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%A6%E3%82%A7%E3%83%B3%E3%83%86%E3%82%A3/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "ジンについて…",
+          "target": "10000003",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ディルックについて…",
+          "target": "10000016",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "アルベドについて…",
+          "target": "10000038",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "フリーナについて…",
+          "target": "10000089",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000023",
+      "name": "香菱",
+      "region": "璃月",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E9%A6%99%E8%8F%B1",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E9%A6%99%E8%8F%B1/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "胡桃について…",
+          "target": "10000046",
+          "summary": "香菱は胡桃のいたずらに驚かされる。",
+          "spoiler": false
+        },
+        {
+          "title": "白朮について…",
+          "target": "10000082",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "鍾離について…",
+          "target": "10000030",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ヨォーヨについて…",
+          "target": "10000077",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "辛炎について…",
+          "target": "10000044",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "夜蘭について…",
+          "target": "10000060",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000024",
+      "name": "北斗",
+      "region": "璃月",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E5%8C%97%E6%96%97",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E5%8C%97%E6%96%97/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "香菱について·料理の腕",
+          "target": "10000023",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "鍾離について…",
+          "target": "10000030",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "魈について…",
+          "target": "10000026",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "甘雨について…",
+          "target": "10000037",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "辛炎について…",
+          "target": "10000044",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ヨォーヨについて…",
+          "target": "10000077",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "楓原万葉について…",
+          "target": "10000047",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000025",
+      "name": "行秋",
+      "region": "璃月",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E8%A1%8C%E7%A7%8B",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E8%A1%8C%E7%A7%8B/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "重雲について…",
+          "target": "10000036",
+          "summary": "一緒に任務に出ることがある。",
+          "spoiler": false
+        },
+        {
+          "title": "北斗について…",
+          "target": "10000024",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "雲菫について…",
+          "target": "10000064",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "七七について…",
+          "target": "10000035",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "香菱について…",
+          "target": "10000023",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "辛炎について…",
+          "target": "10000044",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "鍾離について…",
+          "target": "10000030",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "夜蘭について…",
+          "target": "10000060",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000026",
+      "name": "魈",
+      "region": "璃月",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E9%AD%88",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E9%AD%88/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "鍾離について…",
+          "target": "10000030",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ウェンティについて…",
+          "target": "10000022",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "夜蘭について…",
+          "target": "10000060",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000027",
+      "name": "凝光",
+      "region": "璃月",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E5%87%9D%E5%85%89",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E5%87%9D%E5%85%89/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "北斗について·罰金",
+          "target": "10000024",
+          "summary": "凝光は北斗の規則違反を問題視している。",
+          "spoiler": false
+        },
+        {
+          "title": "鍾離について…",
+          "target": "10000030",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "行秋について…",
+          "target": "10000025",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "香菱について…",
+          "target": "10000023",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ヨォーヨについて…",
+          "target": "10000077",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ジンについて…",
+          "target": "10000003",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "煙緋について…",
+          "target": "10000048",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "申鶴について…",
+          "target": "10000063",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "雲菫について…",
+          "target": "10000064",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "夜蘭について…",
+          "target": "10000060",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "閑雲について…",
+          "target": "10000093",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000029",
+      "name": "クレー",
+      "region": "モンド",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%AF%E3%83%AC%E3%83%BC",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%AF%E3%83%AC%E3%83%BC/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "レザーについて…",
+          "target": "10000020",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ディルックについて…",
+          "target": "10000016",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "リサについて…",
+          "target": "10000006",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "モナについて…",
+          "target": "10000041",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "スクロースについて…",
+          "target": "10000043",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000030",
+      "name": "鍾離",
+      "region": "璃月",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E9%8D%BE%E9%9B%A2",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E9%8D%BE%E9%9B%A2/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "ウェンティについて…",
+          "target": "10000022",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "甘雨について…",
+          "target": "10000037",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "フリーナについて…",
+          "target": "10000089",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000031",
+      "name": "フィッシュル",
+      "region": "モンド",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%95%E3%82%A3%E3%83%83%E3%82%B7%E3%83%A5%E3%83%AB",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%95%E3%82%A3%E3%83%83%E3%82%B7%E3%83%A5%E3%83%AB/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "リサについて…",
+          "target": "10000006",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ガイアについて…",
+          "target": "10000015",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "モナについて…",
+          "target": "10000041",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ロサリアについて…",
+          "target": "10000045",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000032",
+      "name": "ベネット",
+      "region": "モンド",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%99%E3%83%8D%E3%83%83%E3%83%88",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%99%E3%83%8D%E3%83%83%E3%83%88/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "クレーについて…",
+          "target": "10000029",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "フィッシュルについて…",
+          "target": "10000031",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ジンについて…",
+          "target": "10000003",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ファルカについて…",
+          "target": "10000128",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "レザーについて…",
+          "target": "10000020",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ノエルについて…",
+          "target": "10000034",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000033",
+      "name": "タルタリヤ",
+      "region": "スネージナヤ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%BF%E3%83%AB%E3%82%BF%E3%83%AA%E3%83%A4",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%BF%E3%83%AB%E3%82%BF%E3%83%AA%E3%83%A4/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "スカークについて…",
+          "target": "10000114",
+          "summary": "タルタリヤが師と呼び、再び手合わせを望む相手。",
+          "spoiler": true
+        },
+        {
+          "title": "鍾離について·推量",
+          "target": "10000030",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ファルカについて…",
+          "target": "10000128",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000034",
+      "name": "ノエル",
+      "region": "モンド",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%8E%E3%82%A8%E3%83%AB",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%8E%E3%82%A8%E3%83%AB/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "クレーについて…",
+          "target": "10000029",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ファルカについて…",
+          "target": "10000128",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "フィッシュルについて·お菓子",
+          "target": "10000031",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000035",
+      "name": "七七",
+      "region": "璃月",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E4%B8%83%E4%B8%83",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E4%B8%83%E4%B8%83/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "魈について·名前",
+          "target": "10000026",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "辛炎について…",
+          "target": "10000044",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ヨォーヨについて…",
+          "target": "10000077",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000036",
+      "name": "重雲",
+      "region": "璃月",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E9%87%8D%E9%9B%B2",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E9%87%8D%E9%9B%B2/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "鍾離について…",
+          "target": "10000030",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "魈について…",
+          "target": "10000026",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "胡桃について…",
+          "target": "10000046",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "七七について…",
+          "target": "10000035",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "辛炎について…",
+          "target": "10000044",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "香菱について…",
+          "target": "10000023",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "申鶴について…",
+          "target": "10000063",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "夜蘭について…",
+          "target": "10000060",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000037",
+      "name": "甘雨",
+      "region": "璃月",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E7%94%98%E9%9B%A8",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E7%94%98%E9%9B%A8/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "凝光について…",
+          "target": "10000027",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "刻晴について·わだかまり",
+          "target": "10000042",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "行秋について…",
+          "target": "10000025",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "香菱について…",
+          "target": "10000023",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ヨォーヨについて…",
+          "target": "10000077",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "魈について…",
+          "target": "10000026",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "煙緋について…",
+          "target": "10000048",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "申鶴について…",
+          "target": "10000063",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "夜蘭について…",
+          "target": "10000060",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "閑雲について…",
+          "target": "10000093",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000038",
+      "name": "アルベド",
+      "region": "モンド",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%A2%E3%83%AB%E3%83%99%E3%83%89",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%A2%E3%83%AB%E3%83%99%E3%83%89/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "リサについて…",
+          "target": "10000006",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "クレーについて…",
+          "target": "10000029",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ジンについて…",
+          "target": "10000003",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "行秋について…",
+          "target": "10000025",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "バーバラについて…",
+          "target": "10000014",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000039",
+      "name": "ディオナ",
+      "region": "モンド",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%87%E3%82%A3%E3%82%AA%E3%83%8A",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%87%E3%82%A3%E3%82%AA%E3%83%8A/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "ガイアについて…",
+          "target": "10000015",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ウェンティについて…",
+          "target": "10000022",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "バーバラについて…",
+          "target": "10000014",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ジンについて…",
+          "target": "10000003",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "アルベドについて…",
+          "target": "10000038",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "リサについて…",
+          "target": "10000006",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "香菱について…",
+          "target": "10000023",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "クレーについて…",
+          "target": "10000029",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000041",
+      "name": "モナ",
+      "region": "モンド",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%A2%E3%83%8A",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%A2%E3%83%8A/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "ジンについて…",
+          "target": "10000003",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "アルベドについて…",
+          "target": "10000038",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ガイアについて…",
+          "target": "10000015",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ウェンティについて…",
+          "target": "10000022",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000042",
+      "name": "刻晴",
+      "region": "璃月",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E5%88%BB%E6%99%B4",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E5%88%BB%E6%99%B4/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "鍾離について…",
+          "target": "10000030",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "北斗について…",
+          "target": "10000024",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "凝光について·矛盾",
+          "target": "10000027",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "辛炎について…",
+          "target": "10000044",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "香菱について…",
+          "target": "10000023",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "行秋について…",
+          "target": "10000025",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "魈について…",
+          "target": "10000026",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "雲菫について…",
+          "target": "10000064",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "煙緋について…",
+          "target": "10000048",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "夜蘭について…",
+          "target": "10000060",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "藍硯について…",
+          "target": "10000108",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000043",
+      "name": "スクロース",
+      "region": "モンド",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%B9%E3%82%AF%E3%83%AD%E3%83%BC%E3%82%B9",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%B9%E3%82%AF%E3%83%AD%E3%83%BC%E3%82%B9/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "アルベドについて·芸術",
+          "target": "10000038",
+          "summary": "スクロースは助手としてアルベドの研究方法を学ぶ。",
+          "spoiler": false
+        },
+        {
+          "title": "ノエルについて…",
+          "target": "10000034",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "アンバーについて…",
+          "target": "10000021",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "フィッシュルについて…",
+          "target": "10000031",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000044",
+      "name": "辛炎",
+      "region": "璃月",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E8%BE%9B%E7%82%8E",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E8%BE%9B%E7%82%8E/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "鍾離について…",
+          "target": "10000030",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "凝光について…",
+          "target": "10000027",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "白朮について…",
+          "target": "10000082",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "胡桃について…",
+          "target": "10000046",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "雲菫について…",
+          "target": "10000064",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000045",
+      "name": "ロサリア",
+      "region": "モンド",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%AD%E3%82%B5%E3%83%AA%E3%82%A2",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%AD%E3%82%B5%E3%83%AA%E3%82%A2/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "ディルックについて…",
+          "target": "10000016",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ウェンティについて…",
+          "target": "10000022",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "アルベドについて…",
+          "target": "10000038",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "リサについて…",
+          "target": "10000006",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "クレーについて…",
+          "target": "10000029",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ファルカについて…",
+          "target": "10000128",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000046",
+      "name": "胡桃",
+      "region": "璃月",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E8%83%A1%E6%A1%83",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E8%83%A1%E6%A1%83/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "鍾離について…",
+          "target": "10000030",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "七七について…",
+          "target": "10000035",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "凝光について…",
+          "target": "10000027",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "北斗について…",
+          "target": "10000024",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "行秋について…",
+          "target": "10000025",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "魈について…",
+          "target": "10000026",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "刻晴について…",
+          "target": "10000042",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "雲菫について…",
+          "target": "10000064",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "申鶴について…",
+          "target": "10000063",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "藍硯について…",
+          "target": "10000108",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000047",
+      "name": "楓原万葉",
+      "region": "稲妻",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E6%A5%93%E5%8E%9F%E4%B8%87%E8%91%89",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E6%A5%93%E5%8E%9F%E4%B8%87%E8%91%89/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "珊瑚宮心海について…",
+          "target": "10000054",
+          "summary": "万葉はかつて抵抗軍に加わっていた。",
+          "spoiler": true
+        },
+        {
+          "title": "九条裟羅について·態度",
+          "target": "10000056",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "雷電将軍について…",
+          "target": "10000052",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "神里綾華について…",
+          "target": "10000002",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "宵宮について…",
+          "target": "10000049",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "鹿野院平蔵について…",
+          "target": "10000059",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000048",
+      "name": "煙緋",
+      "region": "璃月",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E7%85%99%E7%B7%8B",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E7%85%99%E7%B7%8B/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "七七について…",
+          "target": "10000035",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "行秋について…",
+          "target": "10000025",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "胡桃について…",
+          "target": "10000046",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "鍾離について…",
+          "target": "10000030",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "夜蘭について…",
+          "target": "10000060",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000049",
+      "name": "宵宮",
+      "region": "稲妻",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E5%AE%B5%E5%AE%AE",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E5%AE%B5%E5%AE%AE/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "神里綾華について·丁寧さ",
+          "target": "10000002",
+          "summary": "宵宮と綾華は仕事でたびたび協力する。",
+          "spoiler": false
+        },
+        {
+          "title": "北斗について…",
+          "target": "10000024",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "クレーについて…",
+          "target": "10000029",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "綺良々について…",
+          "target": "10000061",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000050",
+      "name": "トーマ",
+      "region": "稲妻",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%88%E3%83%BC%E3%83%9E",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%88%E3%83%BC%E3%83%9E/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "神里綾人について…",
+          "target": "10000066",
+          "summary": "トーマは神里家の家司として綾人を支える。",
+          "spoiler": false
+        },
+        {
+          "title": "八重神子について…",
+          "target": "10000058",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "北斗について…",
+          "target": "10000024",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "宵宮について…",
+          "target": "10000049",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "鹿野院平蔵について…",
+          "target": "10000059",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ジンについて…",
+          "target": "10000003",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "エウルアについて…",
+          "target": "10000051",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000051",
+      "name": "エウルア",
+      "region": "モンド",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%A8%E3%82%A6%E3%83%AB%E3%82%A2",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%A8%E3%82%A6%E3%83%AB%E3%82%A2/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "アンバーについて…",
+          "target": "10000021",
+          "summary": "アンバーはエウルアの入団当初から生活を手助けした。",
+          "spoiler": false
+        },
+        {
+          "title": "ジンについて…",
+          "target": "10000003",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "リサについて…",
+          "target": "10000006",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "バーバラについて…",
+          "target": "10000014",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ファルカについて…",
+          "target": "10000128",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ウェンティについて…",
+          "target": "10000022",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "レザーについて…",
+          "target": "10000020",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "スクロースについて…",
+          "target": "10000043",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ディオナについて…",
+          "target": "10000039",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "煙緋について·出会い",
+          "target": "10000048",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ミカについて·交流",
+          "target": "10000080",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000052",
+      "name": "雷電将軍",
+      "region": "稲妻",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E9%9B%B7%E9%9B%BB%E5%B0%86%E8%BB%8D",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E9%9B%B7%E9%9B%BB%E5%B0%86%E8%BB%8D/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "八重神子について…",
+          "target": "10000058",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "宵宮について…",
+          "target": "10000049",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "トーマについて…",
+          "target": "10000050",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "珊瑚宮心海について…",
+          "target": "10000054",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ウェンティについて…",
+          "target": "10000022",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "フリーナについて…",
+          "target": "10000089",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "夢見月瑞希について…",
+          "target": "10000109",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000053",
+      "name": "早柚",
+      "region": "稲妻",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E6%97%A9%E6%9F%9A",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E6%97%A9%E6%9F%9A/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "トーマについて…",
+          "target": "10000050",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "宵宮について…",
+          "target": "10000049",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "雷電将軍について…",
+          "target": "10000052",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "八重神子について…",
+          "target": "10000058",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "久岐忍について…",
+          "target": "10000065",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "綺良々について…",
+          "target": "10000061",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "夢見月瑞希について…",
+          "target": "10000109",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000054",
+      "name": "珊瑚宮心海",
+      "region": "稲妻",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E7%8F%8A%E7%91%9A%E5%AE%AE%E5%BF%83%E6%B5%B7",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E7%8F%8A%E7%91%9A%E5%AE%AE%E5%BF%83%E6%B5%B7/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "九条裟羅について…",
+          "target": "10000056",
+          "summary": "抵抗軍と幕府軍の対立時、心海は裟羅を手強い相手と評した。",
+          "spoiler": true
+        },
+        {
+          "title": "八重神子について…",
+          "target": "10000058",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "北斗について…",
+          "target": "10000024",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "鹿野院平蔵について…",
+          "target": "10000059",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "夢見月瑞希について…",
+          "target": "10000109",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000055",
+      "name": "ゴロー",
+      "region": "稲妻",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%B4%E3%83%AD%E3%83%BC",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%B4%E3%83%AD%E3%83%BC/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "珊瑚宮心海について·責務",
+          "target": "10000054",
+          "summary": "心海が作戦を練り、ゴローが前線を指揮する。",
+          "spoiler": false
+        },
+        {
+          "title": "北斗について…",
+          "target": "10000024",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "楓原万葉について…",
+          "target": "10000047",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "雷電将軍について…",
+          "target": "10000052",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "九条裟羅について…",
+          "target": "10000056",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "八重神子について…",
+          "target": "10000058",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "神里綾華について…",
+          "target": "10000002",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "早柚について…",
+          "target": "10000053",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "鹿野院平蔵について…",
+          "target": "10000059",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000056",
+      "name": "九条裟羅",
+      "region": "稲妻",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E4%B9%9D%E6%9D%A1%E8%A3%9F%E7%BE%85",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E4%B9%9D%E6%9D%A1%E8%A3%9F%E7%BE%85/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "荒瀧一斗について…",
+          "target": "10000057",
+          "summary": "眼狩令の時期に裟羅が一斗の神の目を接収した。",
+          "spoiler": true
+        },
+        {
+          "title": "トーマについて…",
+          "target": "10000050",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "宵宮について…",
+          "target": "10000049",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "鹿野院平蔵について…",
+          "target": "10000059",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "雷電将軍について·信頼",
+          "target": "10000052",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "八重神子について…",
+          "target": "10000058",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "久岐忍について…",
+          "target": "10000065",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000057",
+      "name": "荒瀧一斗",
+      "region": "稲妻",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E8%8D%92%E7%80%A7%E4%B8%80%E6%96%97",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E8%8D%92%E7%80%A7%E4%B8%80%E6%96%97/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "トーマについて…",
+          "target": "10000050",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "神里綾人について…",
+          "target": "10000066",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "宵宮について…",
+          "target": "10000049",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "楓原万葉について…",
+          "target": "10000047",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "雷電将軍について…",
+          "target": "10000052",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ゴローについて…",
+          "target": "10000055",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "早柚について…",
+          "target": "10000053",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000058",
+      "name": "八重神子",
+      "region": "稲妻",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E5%85%AB%E9%87%8D%E7%A5%9E%E5%AD%90",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E5%85%AB%E9%87%8D%E7%A5%9E%E5%AD%90/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "宵宮について…",
+          "target": "10000049",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "甘雨について…",
+          "target": "10000037",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "荒瀧一斗について…",
+          "target": "10000057",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "夢見月瑞希について・産業競争",
+          "target": "10000109",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000059",
+      "name": "鹿野院平蔵",
+      "region": "稲妻",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E9%B9%BF%E9%87%8E%E9%99%A2%E5%B9%B3%E8%94%B5",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E9%B9%BF%E9%87%8E%E9%99%A2%E5%B9%B3%E8%94%B5/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "荒瀧一斗について…",
+          "target": "10000057",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "八重神子について…",
+          "target": "10000058",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000060",
+      "name": "夜蘭",
+      "region": "璃月",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E5%A4%9C%E8%98%AD",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E5%A4%9C%E8%98%AD/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "タルタリヤについて…",
+          "target": "10000033",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000061",
+      "name": "綺良々",
+      "region": "稲妻",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E7%B6%BA%E8%89%AF%E3%80%85",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E7%B6%BA%E8%89%AF%E3%80%85/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "八重神子について…",
+          "target": "10000058",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "雷電将軍について…",
+          "target": "10000052",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "鹿野院平蔵について…",
+          "target": "10000059",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "九条裟羅について…",
+          "target": "10000056",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "荒瀧一斗について…",
+          "target": "10000057",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "リネについて…",
+          "target": "10000084",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000062",
+      "name": "アーロイ",
+      "region": "",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%A2%E3%83%BC%E3%83%AD%E3%82%A4",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%A2%E3%83%BC%E3%83%AD%E3%82%A4/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000063",
+      "name": "申鶴",
+      "region": "璃月",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E7%94%B3%E9%B6%B4",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E7%94%B3%E9%B6%B4/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "北斗について…",
+          "target": "10000024",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "雲菫について…",
+          "target": "10000064",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "行秋について…",
+          "target": "10000025",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "鍾離について…",
+          "target": "10000030",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "白朮について…",
+          "target": "10000082",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "魈について…",
+          "target": "10000026",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "閑雲について…",
+          "target": "10000093",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000064",
+      "name": "雲菫",
+      "region": "璃月",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E9%9B%B2%E8%8F%AB",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E9%9B%B2%E8%8F%AB/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "鍾離について…",
+          "target": "10000030",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "楓原万葉について…",
+          "target": "10000047",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000065",
+      "name": "久岐忍",
+      "region": "稲妻",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E4%B9%85%E5%B2%90%E5%BF%8D",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E4%B9%85%E5%B2%90%E5%BF%8D/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "荒瀧一斗について…",
+          "target": "10000057",
+          "summary": "荒瀧派の仲間。忍は一斗の前向きな姿勢を評価している。",
+          "spoiler": false
+        },
+        {
+          "title": "雷電将軍について…",
+          "target": "10000052",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "八重神子について…",
+          "target": "10000058",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "煙緋について…",
+          "target": "10000048",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "鹿野院平蔵について…",
+          "target": "10000059",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000066",
+      "name": "神里綾人",
+      "region": "稲妻",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E7%A5%9E%E9%87%8C%E7%B6%BE%E4%BA%BA",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E7%A5%9E%E9%87%8C%E7%B6%BE%E4%BA%BA/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "神里綾華について…・綾華「神里綾華自身について·社奉行」",
+          "target": "10000002",
+          "summary": "綾人と妹の綾華は神里家の務めを分担する。",
+          "spoiler": false
+        },
+        {
+          "title": "早柚について…",
+          "target": "10000053",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "宵宮について…",
+          "target": "10000049",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "雷電将軍について…",
+          "target": "10000052",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "八重神子について…",
+          "target": "10000058",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "九条裟羅について…",
+          "target": "10000056",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "楓原万葉について…",
+          "target": "10000047",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "凝光について…",
+          "target": "10000027",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000067",
+      "name": "コレイ",
+      "region": "スメール",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%B3%E3%83%AC%E3%82%A4",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%B3%E3%83%AC%E3%82%A4/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "ティナリについて…",
+          "target": "10000069",
+          "summary": "森林レンジャーのティナリがコレイを指導する。",
+          "spoiler": false
+        },
+        {
+          "title": "ドリーについて…",
+          "target": "10000068",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "セノについて…",
+          "target": "10000071",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "カーヴェについて…",
+          "target": "10000081",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ニィロウについて…",
+          "target": "10000070",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ガイアについて…",
+          "target": "10000015",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "リサについて…",
+          "target": "10000006",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "フィッシュルについて…",
+          "target": "10000031",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ファルザンについて…",
+          "target": "10000076",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000068",
+      "name": "ドリー",
+      "region": "スメール",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%89%E3%83%AA%E3%83%BC",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%89%E3%83%AA%E3%83%BC/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "セノについて…",
+          "target": "10000071",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ティナリについて…",
+          "target": "10000069",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "カーヴェについて…",
+          "target": "10000081",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ニィロウについて…",
+          "target": "10000070",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "綺良々について…",
+          "target": "10000061",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000069",
+      "name": "ティナリ",
+      "region": "スメール",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%86%E3%82%A3%E3%83%8A%E3%83%AA",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%86%E3%82%A3%E3%83%8A%E3%83%AA/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "レイラについて…",
+          "target": "10000074",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "リサについて…",
+          "target": "10000006",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000070",
+      "name": "ニィロウ",
+      "region": "スメール",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%8B%E3%82%A3%E3%83%AD%E3%82%A6",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%8B%E3%82%A3%E3%83%AD%E3%82%A6/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "ティナリについて…",
+          "target": "10000069",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000071",
+      "name": "セノ",
+      "region": "スメール",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%BB%E3%83%8E",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%BB%E3%83%8E/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "ティナリについて·ジョーク",
+          "target": "10000069",
+          "summary": "食卓での冗談をティナリに注意されたとセノが語る。",
+          "spoiler": false
+        },
+        {
+          "title": "カーヴェについて…",
+          "target": "10000081",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ナヒーダについて…",
+          "target": "10000073",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ニィロウについて…",
+          "target": "10000070",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ファルザンについて…",
+          "target": "10000076",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "リサについて…",
+          "target": "10000006",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "セトスについて…",
+          "target": "10000097",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000072",
+      "name": "キャンディス",
+      "region": "スメール",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%87%E3%82%A3%E3%82%B9",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%87%E3%82%A3%E3%82%B9/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "レイラについて…",
+          "target": "10000074",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "アルハイゼンについて…",
+          "target": "10000078",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "セノについて…",
+          "target": "10000071",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ディシアについて…",
+          "target": "10000079",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "セトスについて…",
+          "target": "10000097",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000073",
+      "name": "ナヒーダ",
+      "region": "スメール",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%8A%E3%83%92%E3%83%BC%E3%83%80",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%8A%E3%83%92%E3%83%BC%E3%83%80/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "ティナリについて…",
+          "target": "10000069",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "コレイについて…",
+          "target": "10000067",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "アルハイゼンについて…",
+          "target": "10000078",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ニィロウについて…",
+          "target": "10000070",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ドリーについて…",
+          "target": "10000068",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "カーヴェについて…",
+          "target": "10000081",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ファルザンについて…",
+          "target": "10000076",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "フリーナについて…",
+          "target": "10000089",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000074",
+      "name": "レイラ",
+      "region": "スメール",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%AC%E3%82%A4%E3%83%A9",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%AC%E3%82%A4%E3%83%A9/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "モナについて…",
+          "target": "10000041",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "リサについて…",
+          "target": "10000006",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ドリーについて…",
+          "target": "10000068",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "セノについて…",
+          "target": "10000071",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "アルハイゼンについて…",
+          "target": "10000078",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000075",
+      "name": "放浪者",
+      "region": "スメール",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E6%94%BE%E6%B5%AA%E8%80%85",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E6%94%BE%E6%B5%AA%E8%80%85/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "雷電将軍について…",
+          "target": "10000052",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "八重神子について…",
+          "target": "10000058",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "楓原万葉について…",
+          "target": "10000047",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000076",
+      "name": "ファルザン",
+      "region": "スメール",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%95%E3%82%A1%E3%83%AB%E3%82%B6%E3%83%B3",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%95%E3%82%A1%E3%83%AB%E3%82%B6%E3%83%B3/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "ティナリについて…",
+          "target": "10000069",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "レイラについて…",
+          "target": "10000074",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "カーヴェについて…",
+          "target": "10000081",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ニィロウについて…",
+          "target": "10000070",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "セトスについて…",
+          "target": "10000097",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000077",
+      "name": "ヨォーヨ",
+      "region": "璃月",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%A8%E3%82%A9%E3%83%BC%E3%83%A8",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%A8%E3%82%A9%E3%83%BC%E3%83%A8/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "刻晴について…",
+          "target": "10000042",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "雲菫について…",
+          "target": "10000064",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "申鶴について…",
+          "target": "10000063",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "煙緋について…",
+          "target": "10000048",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000078",
+      "name": "アルハイゼン",
+      "region": "スメール",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%A2%E3%83%AB%E3%83%8F%E3%82%A4%E3%82%BC%E3%83%B3",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%A2%E3%83%AB%E3%83%8F%E3%82%A4%E3%82%BC%E3%83%B3/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "カーヴェについて·思いやり",
+          "target": "10000081",
+          "summary": "アルハイゼンはカーヴェの他者への気遣いについて語る。",
+          "spoiler": false
+        },
+        {
+          "title": "ティナリについて…",
+          "target": "10000069",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ドリーについて…",
+          "target": "10000068",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "セノについて…",
+          "target": "10000071",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ニィロウについて…",
+          "target": "10000070",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ディシアについて…",
+          "target": "10000079",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000079",
+      "name": "ディシア",
+      "region": "スメール",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%87%E3%82%A3%E3%82%B7%E3%82%A2",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%87%E3%82%A3%E3%82%B7%E3%82%A2/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "ティナリについて…",
+          "target": "10000069",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "セノについて…",
+          "target": "10000071",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ニィロウについて…",
+          "target": "10000070",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ドリーについて…",
+          "target": "10000068",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "レイラについて…",
+          "target": "10000074",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "セトスについて…",
+          "target": "10000097",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000080",
+      "name": "ミカ",
+      "region": "モンド",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%9F%E3%82%AB",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%9F%E3%82%AB/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "ファルカについて·教え",
+          "target": "10000128",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "クレーについて…",
+          "target": "10000029",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ウェンティについて…",
+          "target": "10000022",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "アルベドについて…",
+          "target": "10000038",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000081",
+      "name": "カーヴェ",
+      "region": "スメール",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%AB%E3%83%BC%E3%83%B4%E3%82%A7",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%AB%E3%83%BC%E3%83%B4%E3%82%A7/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "ティナリについて…",
+          "target": "10000069",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ニィロウについて…",
+          "target": "10000070",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000082",
+      "name": "白朮",
+      "region": "璃月",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E7%99%BD%E6%9C%AE",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E7%99%BD%E6%9C%AE/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "七七について…",
+          "target": "10000035",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "胡桃について·道同じからざれば",
+          "target": "10000046",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "甘雨について…",
+          "target": "10000037",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "刻晴について…",
+          "target": "10000042",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ヨォーヨについて…",
+          "target": "10000077",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "鍾離について…",
+          "target": "10000030",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "魈について…",
+          "target": "10000026",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ティナリについて…",
+          "target": "10000069",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "嘉明について…",
+          "target": "10000092",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000083",
+      "name": "リネット",
+      "region": "フォンテーヌ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%AA%E3%83%8D%E3%83%83%E3%83%88",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%AA%E3%83%8D%E3%83%83%E3%83%88/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "フレミネについて…",
+          "target": "10000085",
+          "summary": "リネットはフレミネの繊細さを気にかけている。",
+          "spoiler": true
+        },
+        {
+          "title": "ヌヴィレットについて…",
+          "target": "10000087",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "フリーナについて…",
+          "target": "10000089",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ナヴィアについて…",
+          "target": "10000091",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "クロリンデについて…",
+          "target": "10000098",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "エミリエについて…",
+          "target": "10000099",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000084",
+      "name": "リネ",
+      "region": "フォンテーヌ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%AA%E3%83%8D",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%AA%E3%83%8D/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "リネットについて·双子",
+          "target": "10000083",
+          "summary": "双子の兄妹。幼い頃から苦楽を共にしてきた。",
+          "spoiler": false
+        },
+        {
+          "title": "ヌヴィレットについて…",
+          "target": "10000087",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "フリーナについて…",
+          "target": "10000089",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ナヴィアについて…",
+          "target": "10000091",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "エミリエについて…",
+          "target": "10000099",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000085",
+      "name": "フレミネ",
+      "region": "フォンテーヌ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%95%E3%83%AC%E3%83%9F%E3%83%8D",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%95%E3%83%AC%E3%83%9F%E3%83%8D/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "リネについて·パフォーマンス",
+          "target": "10000084",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ヌヴィレットについて…",
+          "target": "10000087",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "フリーナについて·回避",
+          "target": "10000089",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ナヴィアについて…",
+          "target": "10000091",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000086",
+      "name": "リオセスリ",
+      "region": "フォンテーヌ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%AA%E3%82%AA%E3%82%BB%E3%82%B9%E3%83%AA",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%AA%E3%82%AA%E3%82%BB%E3%82%B9%E3%83%AA/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "リネについて…",
+          "target": "10000084",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000087",
+      "name": "ヌヴィレット",
+      "region": "フォンテーヌ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%8C%E3%83%B4%E3%82%A3%E3%83%AC%E3%83%83%E3%83%88",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%8C%E3%83%B4%E3%82%A3%E3%83%AC%E3%83%83%E3%83%88/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "リオセスリについて…",
+          "target": "10000086",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "シグウィンについて…",
+          "target": "10000095",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000088",
+      "name": "シャルロット",
+      "region": "フォンテーヌ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%B7%E3%83%A3%E3%83%AB%E3%83%AD%E3%83%83%E3%83%88",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%B7%E3%83%A3%E3%83%AB%E3%83%AD%E3%83%83%E3%83%88/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "ナヴィアについて…",
+          "target": "10000091",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "リネについて…",
+          "target": "10000084",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "リネットについて…",
+          "target": "10000083",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "クロリンデについて…",
+          "target": "10000098",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "リオセスリについて…",
+          "target": "10000086",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "エミリエについて…",
+          "target": "10000099",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "千織について…",
+          "target": "10000094",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "フレミネについて…",
+          "target": "10000085",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ヌヴィレットについて…",
+          "target": "10000087",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "フリーナについて…",
+          "target": "10000089",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000089",
+      "name": "フリーナ",
+      "region": "フォンテーヌ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%95%E3%83%AA%E3%83%BC%E3%83%8A",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%95%E3%83%AA%E3%83%BC%E3%83%8A/ボイス",
+      "verification": "個別ページ確認済み",
+      "mentions": [
+        {
+          "title": "ヌヴィレットについて…",
+          "target": "10000087",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ナヴィアについて·スイーツ",
+          "target": "10000091",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "リオセスリについて…",
+          "target": "10000086",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000090",
+      "name": "シュヴルーズ",
+      "region": "フォンテーヌ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%B7%E3%83%A5%E3%83%B4%E3%83%AB%E3%83%BC%E3%82%BA",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%B7%E3%83%A5%E3%83%B4%E3%83%AB%E3%83%BC%E3%82%BA/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "ナヴィアについて…",
+          "target": "10000091",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "リネについて…",
+          "target": "10000084",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "フレミネについて…",
+          "target": "10000085",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "クロリンデについて…",
+          "target": "10000098",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "リオセスリについて…",
+          "target": "10000086",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "エミリエについて…",
+          "target": "10000099",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "千織について…",
+          "target": "10000094",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "シャルロットについて…",
+          "target": "10000088",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "シグウィンについて…",
+          "target": "10000095",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ヌヴィレットについて…",
+          "target": "10000087",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "フリーナについて…",
+          "target": "10000089",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000091",
+      "name": "ナヴィア",
+      "region": "フォンテーヌ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%8A%E3%83%B4%E3%82%A3%E3%82%A2",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%8A%E3%83%B4%E3%82%A3%E3%82%A2/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "クロリンデについて…",
+          "target": "10000098",
+          "summary": "ナヴィアは二人の間にあったわだかまりを振り返る。",
+          "spoiler": true
+        },
+        {
+          "title": "ヌヴィレットについて…",
+          "target": "10000087",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "リオセスリについて…",
+          "target": "10000086",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000092",
+      "name": "嘉明",
+      "region": "璃月",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E5%98%89%E6%98%8E",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E5%98%89%E6%98%8E/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "香菱について…",
+          "target": "10000023",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "行秋について…",
+          "target": "10000025",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "重雲について…",
+          "target": "10000036",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "刻晴について…",
+          "target": "10000042",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "七七について…",
+          "target": "10000035",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "雲菫について…",
+          "target": "10000064",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "辛炎について…",
+          "target": "10000044",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "閑雲について…",
+          "target": "10000093",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "鍾離について…",
+          "target": "10000030",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "シャルロットについて…",
+          "target": "10000088",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "藍硯について…",
+          "target": "10000108",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000093",
+      "name": "閑雲",
+      "region": "璃月",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E9%96%91%E9%9B%B2",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E9%96%91%E9%9B%B2/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "鍾離について…",
+          "target": "10000030",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "魈について…",
+          "target": "10000026",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "胡桃について…",
+          "target": "10000046",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "香菱について…",
+          "target": "10000023",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "刻晴について…",
+          "target": "10000042",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "雲菫について…",
+          "target": "10000064",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ヨォーヨについて…",
+          "target": "10000077",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000094",
+      "name": "千織",
+      "region": "稲妻",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E5%8D%83%E7%B9%94",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E5%8D%83%E7%B9%94/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "ナヴィアについて…",
+          "target": "10000091",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "リネについて…",
+          "target": "10000084",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "リネットについて…",
+          "target": "10000083",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "エミリエについて…",
+          "target": "10000099",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "リオセスリについて…",
+          "target": "10000086",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "綺良々について…",
+          "target": "10000061",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "神里綾華について…",
+          "target": "10000002",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000095",
+      "name": "シグウィン",
+      "region": "フォンテーヌ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%B7%E3%82%B0%E3%82%A6%E3%82%A3%E3%83%B3",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%B7%E3%82%B0%E3%82%A6%E3%82%A3%E3%83%B3/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "リオセスリについて…",
+          "target": "10000086",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ナヴィアについて…",
+          "target": "10000091",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "シャルロットについて…",
+          "target": "10000088",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "リネについて…",
+          "target": "10000084",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "リネットについて…",
+          "target": "10000083",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "フレミネについて…",
+          "target": "10000085",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "千織について…",
+          "target": "10000094",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000096",
+      "name": "アルレッキーノ",
+      "region": "スネージナヤ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%A2%E3%83%AB%E3%83%AC%E3%83%83%E3%82%AD%E3%83%BC%E3%83%8E",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%A2%E3%83%AB%E3%83%AC%E3%83%83%E3%82%AD%E3%83%BC%E3%83%8E/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "リネについて…",
+          "target": "10000084",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "リネットについて…",
+          "target": "10000083",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "フレミネについて…",
+          "target": "10000085",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ヌヴィレットについて…",
+          "target": "10000087",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "フリーナについて…",
+          "target": "10000089",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000097",
+      "name": "セトス",
+      "region": "スメール",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%BB%E3%83%88%E3%82%B9",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%BB%E3%83%88%E3%82%B9/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "ティナリについて…",
+          "target": "10000069",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "放浪者について…",
+          "target": "10000075",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ニィロウについて…",
+          "target": "10000070",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000098",
+      "name": "クロリンデ",
+      "region": "フォンテーヌ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%AF%E3%83%AD%E3%83%AA%E3%83%B3%E3%83%87",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%AF%E3%83%AD%E3%83%AA%E3%83%B3%E3%83%87/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "フリーナについて…",
+          "target": "10000089",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ヌヴィレットについて…",
+          "target": "10000087",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "リネについて…",
+          "target": "10000084",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "フレミネについて…",
+          "target": "10000085",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "千織について…",
+          "target": "10000094",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "リオセスリについて…",
+          "target": "10000086",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "シグウィンについて…",
+          "target": "10000095",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "エミリエについて…",
+          "target": "10000099",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000099",
+      "name": "エミリエ",
+      "region": "フォンテーヌ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%A8%E3%83%9F%E3%83%AA%E3%82%A8",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%A8%E3%83%9F%E3%83%AA%E3%82%A8/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "シグウィンについて…",
+          "target": "10000095",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ヌヴィレットについて…",
+          "target": "10000087",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "リオセスリについて…",
+          "target": "10000086",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ティナリについて…",
+          "target": "10000069",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000100",
+      "name": "カチーナ",
+      "region": "ナタ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%AB%E3%83%81%E3%83%BC%E3%83%8A",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%AB%E3%83%81%E3%83%BC%E3%83%8A/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "ムアラニについて…",
+          "target": "10000102",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "キィニチについて…",
+          "target": "10000101",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "イアンサについて…",
+          "target": "10000110",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "シトラリについて…",
+          "target": "10000107",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "シロネンについて…",
+          "target": "10000103",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "イファについて…",
+          "target": "10000113",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000101",
+      "name": "キィニチ",
+      "region": "ナタ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%82%A3%E3%83%8B%E3%83%81",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%AD%E3%82%A3%E3%83%8B%E3%83%81/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "マーヴィカについて…",
+          "target": "10000106",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ムアラニについて…",
+          "target": "10000102",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "シロネンについて…",
+          "target": "10000103",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "イアンサについて…",
+          "target": "10000110",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "イファについて…",
+          "target": "10000113",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000102",
+      "name": "ムアラニ",
+      "region": "ナタ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%A0%E3%82%A2%E3%83%A9%E3%83%8B",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%A0%E3%82%A2%E3%83%A9%E3%83%8B/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "イアンサについて…",
+          "target": "10000110",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "シロネンについて…",
+          "target": "10000103",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "イファについて…",
+          "target": "10000113",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "夢見月瑞希について…",
+          "target": "10000109",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000103",
+      "name": "シロネン",
+      "region": "ナタ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%B7%E3%83%AD%E3%83%8D%E3%83%B3",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%B7%E3%83%AD%E3%83%8D%E3%83%B3/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "イファについて…",
+          "target": "10000113",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "イアンサについて…",
+          "target": "10000110",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000104",
+      "name": "チャスカ",
+      "region": "ナタ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%81%E3%83%A3%E3%82%B9%E3%82%AB",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%81%E3%83%A3%E3%82%B9%E3%82%AB/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "カチーナについて…",
+          "target": "10000100",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ムアラニについて…",
+          "target": "10000102",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "シロネンについて…",
+          "target": "10000103",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "マーヴィカについて…",
+          "target": "10000106",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "キィニチについて…",
+          "target": "10000101",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "シトラリについて…",
+          "target": "10000107",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "イファについて…",
+          "target": "10000113",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "イアンサについて…",
+          "target": "10000110",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000105",
+      "name": "オロルン",
+      "region": "ナタ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%AA%E3%83%AD%E3%83%AB%E3%83%B3",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%AA%E3%83%AD%E3%83%AB%E3%83%B3/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "シロネンについて…",
+          "target": "10000103",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "キィニチについて…",
+          "target": "10000101",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "チャスカについて…",
+          "target": "10000104",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "イファについて…",
+          "target": "10000113",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "イアンサについて…",
+          "target": "10000110",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000106",
+      "name": "マーヴィカ",
+      "region": "ナタ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%9E%E3%83%BC%E3%83%B4%E3%82%A3%E3%82%AB",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%9E%E3%83%BC%E3%83%B4%E3%82%A3%E3%82%AB/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "シロネンについて…",
+          "target": "10000103",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "オロルンについて…",
+          "target": "10000105",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "イアンサについて・絡まれること",
+          "target": "10000110",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ムアラニについて…",
+          "target": "10000102",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "カチーナについて…",
+          "target": "10000100",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ヴァレサについて…",
+          "target": "10000111",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "イファについて…",
+          "target": "10000113",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "夢見月瑞希について…",
+          "target": "10000109",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000107",
+      "name": "シトラリ",
+      "region": "ナタ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%B7%E3%83%88%E3%83%A9%E3%83%AA",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%B7%E3%83%88%E3%83%A9%E3%83%AA/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "オロルンについて…",
+          "target": "10000105",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ムアラニについて…",
+          "target": "10000102",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "シロネンについて…",
+          "target": "10000103",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "マーヴィカについて…",
+          "target": "10000106",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "神里綾華について…",
+          "target": "10000002",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "キィニチについて…",
+          "target": "10000101",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "イアンサについて…",
+          "target": "10000110",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000108",
+      "name": "藍硯",
+      "region": "璃月",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E8%97%8D%E7%A1%AF",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E8%97%8D%E7%A1%AF/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "香菱について…",
+          "target": "10000023",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "行秋について…",
+          "target": "10000025",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "重雲について…",
+          "target": "10000036",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "七七について…",
+          "target": "10000035",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000109",
+      "name": "夢見月瑞希",
+      "region": "稲妻",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E5%A4%A2%E8%A6%8B%E6%9C%88%E7%91%9E%E5%B8%8C",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E5%A4%A2%E8%A6%8B%E6%9C%88%E7%91%9E%E5%B8%8C/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": [
+        {
+          "title": "宵宮について…",
+          "target": "10000049",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "神里綾華について…",
+          "target": "10000002",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "九条裟羅について…",
+          "target": "10000056",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        },
+        {
+          "title": "ナヒーダについて…",
+          "target": "10000073",
+          "summary": "プロフィールのボイスで相手に言及。",
+          "spoiler": true
+        }
+      ]
+    },
+    {
+      "id": "10000110",
+      "name": "イアンサ",
+      "region": "ナタ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%A4%E3%82%A2%E3%83%B3%E3%82%B5",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%A4%E3%82%A2%E3%83%B3%E3%82%B5/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000111",
+      "name": "ヴァレサ",
+      "region": "ナタ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%B4%E3%82%A1%E3%83%AC%E3%82%B5",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%B4%E3%82%A1%E3%83%AC%E3%82%B5/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000112",
+      "name": "エスコフィエ",
+      "region": "フォンテーヌ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%A8%E3%82%B9%E3%82%B3%E3%83%95%E3%82%A3%E3%82%A8",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%A8%E3%82%B9%E3%82%B3%E3%83%95%E3%82%A3%E3%82%A8/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000113",
+      "name": "イファ",
+      "region": "ナタ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%A4%E3%83%95%E3%82%A1",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%A4%E3%83%95%E3%82%A1/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000114",
+      "name": "スカーク",
+      "region": "",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%B9%E3%82%AB%E3%83%BC%E3%82%AF",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%B9%E3%82%AB%E3%83%BC%E3%82%AF/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000115",
+      "name": "ダリア",
+      "region": "モンド",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%80%E3%83%AA%E3%82%A2",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%80%E3%83%AA%E3%82%A2/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000116",
+      "name": "イネファ",
+      "region": "ナド・クライ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%A4%E3%83%8D%E3%83%95%E3%82%A1",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%A4%E3%83%8D%E3%83%95%E3%82%A1/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000119",
+      "name": "ラウマ",
+      "region": "ナド・クライ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%A9%E3%82%A6%E3%83%9E",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%A9%E3%82%A6%E3%83%9E/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000120",
+      "name": "フリンズ",
+      "region": "ナド・クライ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%95%E3%83%AA%E3%83%B3%E3%82%BA",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%95%E3%83%AA%E3%83%B3%E3%82%BA/ボイス",
+      "verification": "個別ページ確認済み",
+      "mentions": []
+    },
+    {
+      "id": "10000121",
+      "name": "アイノ",
+      "region": "ナド・クライ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%A2%E3%82%A4%E3%83%8E",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%A2%E3%82%A4%E3%83%8E/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000122",
+      "name": "ネフェル",
+      "region": "ナド・クライ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%8D%E3%83%95%E3%82%A7%E3%83%AB",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%8D%E3%83%95%E3%82%A7%E3%83%AB/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000123",
+      "name": "ドゥリン",
+      "region": "モンド",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%89%E3%82%A5%E3%83%AA%E3%83%B3",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%89%E3%82%A5%E3%83%AA%E3%83%B3/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000124",
+      "name": "ヤフォダ",
+      "region": "ナド・クライ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%A4%E3%83%95%E3%82%A9%E3%83%80",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%A4%E3%83%95%E3%82%A9%E3%83%80/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000125",
+      "name": "コロンビーナ",
+      "region": "ナド・クライ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%B3%E3%83%AD%E3%83%B3%E3%83%93%E3%83%BC%E3%83%8A",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%B3%E3%83%AD%E3%83%B3%E3%83%93%E3%83%BC%E3%83%8A/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000126",
+      "name": "兹白",
+      "region": "",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E5%85%B9%E7%99%BD",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E5%85%B9%E7%99%BD/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000127",
+      "name": "イルーガ",
+      "region": "ナド・クライ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%A4%E3%83%AB%E3%83%BC%E3%82%AC",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%A4%E3%83%AB%E3%83%BC%E3%82%AC/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000128",
+      "name": "ファルカ",
+      "region": "モンド",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%95%E3%82%A1%E3%83%AB%E3%82%AB",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%95%E3%82%A1%E3%83%AB%E3%82%AB/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000129",
+      "name": "ローエン",
+      "region": "モンド",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%AD%E3%83%BC%E3%82%A8%E3%83%B3",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%AD%E3%83%BC%E3%82%A8%E3%83%B3/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000130",
+      "name": "リンネア",
+      "region": "ナド・クライ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%AA%E3%83%B3%E3%83%8D%E3%82%A2",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%AA%E3%83%B3%E3%83%8D%E3%82%A2/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000131",
+      "name": "ニコ",
+      "region": "",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%8B%E3%82%B3",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%8B%E3%82%B3/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000132",
+      "name": "プルーネ",
+      "region": "モンド",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%97%E3%83%AB%E3%83%BC%E3%83%8D",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%97%E3%83%AB%E3%83%BC%E3%83%8D/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000133",
+      "name": "サンドローネ",
+      "region": "スネージナヤ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%B5%E3%83%B3%E3%83%89%E3%83%AD%E3%83%BC%E3%83%8D",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%B5%E3%83%B3%E3%83%89%E3%83%AD%E3%83%BC%E3%83%8D/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000136",
+      "name": "ミティヤ",
+      "region": "スネージナヤ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%9F%E3%83%86%E3%82%A3%E3%83%A4",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%9F%E3%83%86%E3%82%A3%E3%83%A4/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000137",
+      "name": "バレリー",
+      "region": "スネージナヤ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%90%E3%83%AC%E3%83%AA%E3%83%BC",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%90%E3%83%AC%E3%83%AA%E3%83%BC/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000140",
+      "name": "ヴォジャニーツァ",
+      "region": "スネージナヤ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%B4%E3%82%A9%E3%82%B8%E3%83%A3%E3%83%8B%E3%83%BC%E3%83%84%E3%82%A1",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%B4%E3%82%A9%E3%82%B8%E3%83%A3%E3%83%8B%E3%83%BC%E3%83%84%E3%82%A1/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000143",
+      "name": "ヴェスナ",
+      "region": "スネージナヤ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%B4%E3%82%A7%E3%82%B9%E3%83%8A",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%B4%E3%82%A7%E3%82%B9%E3%83%8A/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000147",
+      "name": "ダニカ",
+      "region": "",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%80%E3%83%8B%E3%82%AB",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%80%E3%83%8B%E3%82%AB/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000148",
+      "name": "アリョーシャ",
+      "region": "スネージナヤ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%A2%E3%83%AA%E3%83%A7%E3%83%BC%E3%82%B7%E3%83%A3",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%A2%E3%83%AA%E3%83%A7%E3%83%BC%E3%82%B7%E3%83%A3/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000149",
+      "name": "アナスターシャ",
+      "region": "",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%A2%E3%83%8A%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%B7%E3%83%A3",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%A2%E3%83%8A%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%B7%E3%83%A3/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000150",
+      "name": "オデット",
+      "region": "スネージナヤ",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%82%AA%E3%83%87%E3%83%83%E3%83%88",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%82%AA%E3%83%87%E3%83%83%E3%83%88/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000117-11701",
+      "name": "ドール（男）",
+      "region": "",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%89%E3%83%BC%E3%83%AB%EF%BC%88%E7%94%B7%EF%BC%89",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%89%E3%83%BC%E3%83%AB%EF%BC%88%E7%94%B7%EF%BC%89/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    },
+    {
+      "id": "10000118-11801",
+      "name": "ドール（女）",
+      "region": "",
+      "profile": "https://wikiwiki.jp/genshinwiki/%E3%83%89%E3%83%BC%E3%83%AB%EF%BC%88%E5%A5%B3%EF%BC%89",
+      "fandom": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%89%E3%83%BC%E3%83%AB%EF%BC%88%E5%A5%B3%EF%BC%89/ボイス",
+      "verification": "名前による候補URL・未個別確認",
+      "mentions": []
+    }
+  ]
+}

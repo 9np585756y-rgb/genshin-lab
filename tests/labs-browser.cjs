@@ -64,6 +64,28 @@ async function main() {
         assert.match(await p.innerText("#info"), /鳴神島/);
         await check("media.html", ".vcard");
         assert.equal(await p.locator("iframe").count(), 0);
+        await p.route("https://cdn.wikiwiki.jp/**",r=>r.fulfill({contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" width="640" height="280"/>'}));
+        await check("events.html?version=7.3",".event-body");
+        assert.equal(await p.locator(".version-pv").getAttribute("href"),"media.html?version=7.3");
+        assert.equal(await p.locator(".no-banner").count(),0);
+        assert(await p.locator(".event-card .event-banner img").count()>0);
+        assert(await p.locator(".event-line").count()>0);
+        await p.selectOption("#images","no");
+        assert.equal(await p.locator(".event-card").count(),0);
+        assert(await p.locator(".event-line").count()>0);
+        await p.selectOption("#images","");
+        await click(".version-pv");
+        await p.waitForSelector(".vcard");
+        assert.equal(await p.locator("#mv").inputValue(),"7.3");
+        await click(".film-event-link");
+        await p.waitForSelector(".event-body");
+        assert.equal(await p.locator("#version").inputValue(),"7.3");
+        await p.unroute("https://cdn.wikiwiki.jp/**");
+        await check("events.html?version=7.3",".event-body");
+        await p.locator(".event-banner img").evaluateAll(imgs=>imgs.forEach(img=>img.loading="eager"));
+        await p.waitForFunction(()=>document.querySelectorAll(".event-card").length===0);
+        assert.equal(await p.locator(".no-banner").count(),0);
+        assert.equal(await p.locator(".event-line").count(),13);
         assert.deepEqual(errors, []);
         console.log("PASS LABS", engine.name(), width);
       } finally {

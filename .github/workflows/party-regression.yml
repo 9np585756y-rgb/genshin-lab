@@ -29,3 +29,17 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/genshin-server.log 2>&1 &
           for i in {1..15}; do curl -fsS http://127.0.0.1:8765/party.html >/dev/null && break; sleep 1; done
           node tests/browser-smoke.cjs
+      - name: Check deployed Pages version and rotation
+        if: github.ref == 'refs/heads/main'
+        env:
+          PARTY_TEST_URL: https://9np585756y-rgb.github.io/genshin-lab/party.html
+        run: |
+          for i in {1..36}; do
+            if curl -fsS --max-time 10 "$PARTY_TEST_URL?v=0.21&check=$i" | grep -q 'Ver.0.21'; then
+              node tests/browser-smoke.cjs
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Pages version not yet available"
+          exit 1

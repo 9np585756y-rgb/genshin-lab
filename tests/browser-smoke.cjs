@@ -26,7 +26,7 @@ const base = process.env.PARTY_TEST_URL || "http://127.0.0.1:8765/party.html";
       assert.match(await page.locator(".rt-times").innerText(),/11秒・21秒/);
       await page.locator("#save").click();
       await page.locator("#name").fill("browser-rotation-"+width);
-      await page.locator("#action").click();
+      await page.locator("#nameForm").getByRole("button",{name:"決定"}).click();
       await page.waitForFunction(()=>!!localStorage.getItem("genshin-lab/parties/v1"));
       await page.reload();
       await page.locator('[data-tab="library"]').click();

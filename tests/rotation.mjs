@@ -357,3 +357,26 @@ const autoNational=simulate(dbPreset,equippedNational,{...nationalExample(equipp
 assert.equal(autoNational.damage.hits.length,51);
 assert(autoNational.damage.hits.every(h=>Number.isFinite(h.value)));
 console.log("PASS chronological aura, decay, ICD, melt/vape/quicken, manual priority", {nationalTotal:autoNational.damage.total,nationalDps:autoNational.damage.dps,counts:autoNational.damage.reactionCounts,unknown:autoNational.damage.unknownApplications,unsupported:autoNational.damage.unsupportedReactions});
+
+let core=auraEngine("草",true);
+core.hit(0,"hydro","水",app(1));
+assert.equal(core.metrics().created,1);
+core.hit(.2,"kuki","雷",app(1,"ring"),true);
+assert.deepEqual(core.drain().map(x=>[x.name,x.key]),[["超開花","kuki"]]);
+core=auraEngine("草",true);core.hit(0,"hydro","水",app(1));core.advance(6);
+assert.deepEqual(core.drain().map(x=>[x.name,x.key]),[["開花","hydro"]]);
+core=auraEngine("草",true);core.hit(0,"hydro","水",app(1));core.hit(.1,"thoma","炎",app(1),true);
+assert.equal(core.drain()[0].name,"烈開花");
+const bloomTeam=[all.find(x=>x.name==="ナヒーダ"),by(25),{...all.find(x=>x.name==="久岐忍"),build:sanitize({em:800})},null];
+const [nd,xing,ku]=bloomTeam;
+const bloomSteps=[{...step(nd.key,"E",1),events:[grp("2-0-0")]},{...step(xing.key,"E",1),events:[grp("2-0-0")]},{...step(ku.key,"E",2),events:[grp("2-0-0")]}];
+const bloomV=simulate(db,bloomTeam,{auto:true,autoReactions:true,steps:bloomSteps});
+assert.equal(bloomV.damage.coreStats.created,1);
+assert.equal(bloomV.damage.reactionHits.filter(h=>h.reaction==="超開花").length,1);
+assert.equal(bloomV.damage.reactionHits.find(h=>h.reaction==="超開花").name,"久岐忍");
+assert(bloomV.damage.reactionTotal>0);
+assert.equal(bloomV.damage.total,bloomV.damage.directTotal+bloomV.damage.reactionTotal);
+assert(Math.abs(bloomV.damage.members.reduce((a,h)=>a+h.total,0)-bloomV.damage.total)<1e-6);
+const kukiV=autoRun([ku],step(ku.key,"E",20));
+assert(kukiV.damage.hits.length>=9);
+console.log("PASS transformative reactions, bloom ownership and Kuki ring", {hyperbloom:bloomV.damage.reactionHits,core:bloomV.damage.coreStats});

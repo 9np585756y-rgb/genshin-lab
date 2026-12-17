@@ -2,11 +2,11 @@ import { preview } from "./preview.mjs?v=0.20";
 // Time is kept in seconds to 3 decimal places. Effects use half-open intervals.
 // Cooldown sources: https://library.keqingmains.com/combat-mechanics/cooldowns
 import { defaults, resonanceKeys, sanitize, pieces } from "./build.mjs?v=0.20";
-import { talents, attacks, buildStats, four } from "./damage.mjs?v=0.23";
+import { talents, attacks, buildStats, four, transformative, transform } from "./damage.mjs?v=0.23";
 import { energy } from "./weapons.mjs?v=0.20";
 import { autoHitPlan } from "./auto-hits.mjs?v=0.23";
 import { snapshotMode, snapshotSummary } from "./snapshot.mjs?v=0.25";
-import { application, auraEngine } from "./aura.mjs?v=0.25";
+import { application, auraEngine, coreContact } from "./aura.mjs?v=0.26";
 
 export const actions = { N: "通常系", E: "スキル", Q: "爆発", W: "待機" };
 export const maxSteps = 48;
@@ -307,6 +307,7 @@ function sample(db, p, x, b, s, hit, active, auto, now, eventConfig = null) {
   if (eventConfig) {
     cfg.offField = eventConfig.offField;
     cfg.reaction = eventConfig.reaction;
+    if(eventConfig.reactionType)cfg.type=eventConfig.reactionType;
   }
   if (auto) {
     const up = (k) => active.find((a) => a.tag === k);
@@ -332,7 +333,52 @@ function rotationDamage(db, p, plan, rows, effects, length, extra) {
   const proposals=autoHitPlan(rows,length);
   const hits=[], members=new Map(), issues=[];
   let snapshotHits=0,dynamicHits=0,unverifiedHits=0;
-  const pending=[],aura=auraEngine(plan.initialAura||""),reactionCounts={},reactionOwners=new Map();
+  const pending=[],aura=auraEngine(plan.initialAura||"",true),reactionCounts={},reactionOwners=new Map(),reactionHits=[];
+  const deepEffects=[],vvEffects=[],flowerStacks=new Map();
+  const seenOwners=new Map();
+  let reactionTotal=0;
+  function addReaction(ev){
+    const owner=seenOwners.get(ev.key),entry=transform[ev.name];
+    if(!owner||!entry){unsupportedReactions++;return;}
+    const {r,hit}=owner,x=r.x,b=x.build||defaults,t=ev.time;
+    const active=effects.filter(a=>a.start<=t&&t<a.end);
+    const now=rows.find(q=>q.start<=t&&t<q.end);
+    const current=now?.x?now:rows.slice(0,(now?.i??rows.length-1)+1).reverse().find(q=>q.x);
+    const offField=current?.x?.key!==x.key;
+    const cfg={...b,hit:hit.id,type:entry[1],reaction:"",offField};
+    if(plan.auto){
+      cfg.bennett=!offField&&active.some(a=>a.tag==="bennett")&&!!current?.s.field;
+      cfg.noble=active.some(a=>a.tag==="noble");
+      cfg.jade=active.some(a=>a.tag==="jade")&&!!current?.s.field;
+      if(cfg.jade&&!offField)cfg.shield=true;
+      cfg.yelanTime=0;
+      if(!active.some(a=>a.tag==="furina"))cfg.fan=0;
+      cfg.deep=deepEffects.some(e=>e<=t&&t<e+8);
+      cfg.vv=vvEffects.some(e=>e.type===entry[1]&&e.time<=t&&t<e.time+10);
+    }
+    const calc=buildStats(db,x,p,cfg);
+    let bonus=Number(b.reactionBonus)||0;
+    const set=four(b);
+    if(set===15005&&["過負荷","感電","超電導","超開花"].includes(ev.name))bonus+=40;
+    if(set===15006&&["過負荷","燃焼","烈開花"].includes(ev.name))bonus+=40;
+    if(set===15002&&ev.name.endsWith("拡散"))bonus+=60;
+    if(set===15028&&["開花","超開花","烈開花"].includes(ev.name)){
+      let v=(flowerStacks.get(x.key)||[]).filter(s=>t-s<10);
+      bonus+=40+10*v.length;
+      if(!v.length||t-v.at(-1)>=1-1e-7){v.push(t);v=v.slice(-4);}
+      flowerStacks.set(x.key,v);
+    }
+    const value=transformative(ev.name,b.level,calc.stats.em,b.res-calc.shred,bonus);
+    if(!Number.isFinite(value)||value<0){unsupportedReactions++;return;}
+    reactionTotal+=value;
+    reactionHits.push({time:t,key:x.key,name:x.name,reaction:ev.name,value,em:calc.stats.em,level:b.level});
+    const id=x.key+"/"+ev.name,old=reactionOwners.get(id);
+    reactionOwners.set(id,{name:x.name,reaction:ev.name,count:(old?.count||0)+1});
+    r.eventDamage+=value;
+    const m=members.get(x.key);
+    members.set(x.key,{key:x.key,name:x.name,total:(m?.total||0)+value});
+    if(ev.name.endsWith("拡散")&&set===15002&&!offField)vvEffects.push({type:entry[1],time:t});
+  }
   let applications=0,icdHits=0,unknownApplications=0,unsupportedReactions=0,manualReactions=0;
   const actions=rows.filter(r=>r.x);
   for(const r of actions){
@@ -387,11 +433,21 @@ function rotationDamage(db, p, plan, rows, effects, length, extra) {
         const cfg={...r.s,field:!offField&&!!onField?.s.field};
         const mode=snapshotMode(r.x,r.s.act,hit);
         const frozen=plan.auto&&!r.s.snapshotDynamic&&mode==="snapshot"&&r.snapshotBuffs&&t>=r.snapshot.time;
+        if(plan.autoReactions&&plan.auto){
+          const bb=r.x.build||defaults;
+          // Shred is based on earlier confirmed hits, not assumed from equipment.
+          cfg.deep=deepEffects.some(e=>e<=t&&t<e+8);
+          cfg.vv=vvEffects.some(e=>e.type===hit.type&&e.time<=t&&t<e.time+10);
+        }
         const options={offField,reaction:"",enemyNear:!!onField?.s.field,snapshot:frozen?r.snapshotBuffs:null};
-        let calc=sample(db,p,r.x,r.x.build||defaults,cfg,hit,active,plan.auto,t,options);
+        const effectiveBuild=plan.autoReactions&&plan.auto?{...(r.x.build||defaults),deep:cfg.deep,vv:cfg.vv}:r.x.build||defaults;
+        let calc=sample(db,p,r.x,effectiveBuild,cfg,hit,active,plan.auto,t,options);
         let ar=null,rx=g.reaction==="なし"?"":g.reaction;
         if(plan.autoReactions){
-          ar=aura.hit(t,r.x.key,calc.type,application(r.x,r.s.act,hit,calc.type));
+          seenOwners.set(r.x.key,{r,hit});
+          ar=aura.hit(t,r.x.key,calc.type,application(r.x,r.s.act,hit,calc.type),coreContact(r.x,r.s.act,hit));
+          for(const event of aura.drain())addReaction(event);
+          if(plan.auto&&four(r.x.build)===15025&&["スキル","爆発"].includes(calc.kind))deepEffects.push(t);
           if(ar.status==="未確認"||ar.status==="複合未対応")unknownApplications++;
           if(ar.status==="ICD")icdHits++;
           if(ar.status==="付着")applications++;
@@ -399,10 +455,10 @@ function rotationDamage(db, p, plan, rows, effects, length, extra) {
           if(g.reaction!=="")manualReactions++;
           for(const other of ar.other){
             reactionCounts[other]=(reactionCounts[other]||0)+1;
-            if(other!=="原激化")unsupportedReactions++;
+            if(["燃焼","凍結"].includes(other))unsupportedReactions++;
           }
         }
-        if(rx)calc=sample(db,p,r.x,r.x.build||defaults,cfg,hit,active,plan.auto,t,{...options,reaction:rx});
+        if(rx)calc=sample(db,p,r.x,effectiveBuild,cfg,hit,active,plan.auto,t,{...options,reaction:rx});
         if (rx && calc.rx!==rx) {r.eventIssues.push("指定反応と攻撃元素が一致しません。");continue;}
         if(rx){
           reactionCounts[rx]=(reactionCounts[rx]||0)+1;
@@ -419,10 +475,14 @@ function rotationDamage(db, p, plan, rows, effects, length, extra) {
         members.set(r.x.key,{key:r.x.key,name:r.x.name,total:(members.get(r.x.key)?.total||0)+value});
   }
   for(const r of actions)r.eventIssues=[...new Set(r.eventIssues)];
-  const total=hits.reduce((a,h)=>a+h.value,0);
+  if(plan.autoReactions){aura.advance(Math.max(0,length-.001));for(const e of aura.drain())addReaction(e);}
+  const directTotal=hits.reduce((a,h)=>a+h.value,0),total=directTotal+reactionTotal;
+  const coreStats=aura.metrics();
+  const reactionDamageCounts={};
+  for(const h of reactionHits)reactionDamageCounts[h.reaction]=(reactionDamageCounts[h.reaction]||0)+1;
   const failures=actions.filter(r=>r.delay||r.condition||r.unknown||r.eventIssues.length).length;
   const complete=actions.length>0 && configured===actions.length && !issues.length && !failures && hits.length>0;
-  return {total,autoCount,reviewCount,snapshotHits,dynamicHits,unverifiedHits,autoReactions:!!plan.autoReactions,applications,icdHits,unknownApplications,unsupportedReactions,manualReactions,reactionCounts,reactionOwners:[...reactionOwners.values()],partialDps:hits.length&&length>0?total/length:null,hits:hits.sort((a,b)=>a.time-b.time||a.row-b.row),members:[...members.values()].sort((a,b)=>b.total-a.total),configured,actions:actions.length,issues,bare,unbuilt,failures,complete,dps:complete&&length>0?total/length:null,cycleDps:complete&&length+extra>0?total/(length+extra):null};
+  return {total,directTotal,reactionTotal,reactionHits,reactionDamageCounts,coreStats,autoCount,reviewCount,snapshotHits,dynamicHits,unverifiedHits,autoReactions:!!plan.autoReactions,applications,icdHits,unknownApplications,unsupportedReactions,manualReactions,reactionCounts,reactionOwners:[...reactionOwners.values()],partialDps:hits.length&&length>0?total/length:null,hits:hits.sort((a,b)=>a.time-b.time||a.row-b.row),members:[...members.values()].sort((a,b)=>b.total-a.total),configured,actions:actions.length,issues,bare,unbuilt,failures,complete,dps:complete&&length>0?total/length:null,cycleDps:complete&&length+extra>0?total/(length+extra):null};
 }
 export function simulate(db, p, plan) {
   const table = catalog(db, p),

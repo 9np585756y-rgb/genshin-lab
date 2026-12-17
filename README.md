@@ -113,3 +113,6 @@ KQMのSnapshot & Dynamic表に基づく明示されたヒットを分類。保�
 
 ## Ver.0.25 — 元素付着・ICD・反応自動判定（試験版）
 単体、無付着または指定1Uから開始。全ヒットを命中時刻順に処理し、同時刻は直接攻撃→追撃→登録順の近似。KQMの付着表と個別キャラ検証に基づくホワイトリスト（香菱、行秋、夜蘭、ベネット、雷電、ナヒーダ、綾華、甘雨、ヌヴィレットなど）。標準ICDは2.5秒/3ヒット、夜蘭追撃2秒/3ヒット。0.8付着税・減衰、蒸発/溶解の0.5/2倍消費、原激化の持続と草/超激化を計算。感電は1秒ごと0.4U消費の近似、過負荷/超電導/拡散/結晶は付着のみで別ダメージ未加算。凍結・燃焼・開花が発生した場合はその周の自動付着推定を中断して明示。未収録の攻撃は付着なしと仮定せず未確認として計数、直接ダメージのみ集計。手動反応は倍率優先、付着状態は自動モデルのまま。実測・完全なDPSではない。旧データでは自動反応OFF。資料：https://library.keqingmains.com/combat-mechanics/elemental-effects/elemental-gauge-theory ・ https://library.keqingmains.com/combat-mechanics/elemental-effects/internal-cooldown-of-elemental-application/ ・ https://library.keqingmains.com/resources/compendiums/elemental-gauges ・ https://library.keqingmains.com/combat-mechanics/elemental-effects/additive-reactions
+
+## Ver.0.26 — 独立反応と草原核
+単体の独立反応ダメージをレベル・熟知・反応ボーナス・反応元素耐性で算出。攻撃力・敵防御・通常会心は使わない。過負荷・超電導・拡散、感電の1秒周期近似、開花・超開花・烈開花。草原核は最大5個、6秒で自然爆発、雷/炎の範囲攻撃で変換。草原核ダメージは同一所有者0.5秒2回まで。久岐忍EとトーマQの候補追加。翠緑・深林の時間連動、魔女・雷怒・楽園の反応ボーナスを一部反映。草原核は全て範囲内・着弾即時近似、感電早期tick/複合付着・燃焼・凍結・特殊開花/月反応・反応会心・全キャラの発動条件は未完全対応。個別の敵への実測値ではない。出典： https://library.keqingmains.com/combat-mechanics/elemental-effects/transformative-reactions ・ https://library.keqingmains.com/resources/compendiums/elemental-gauges ・ https://library.keqingmains.com/characters/electro/kuki-shinobu

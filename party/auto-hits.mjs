@@ -18,6 +18,12 @@ function base(r) {
     const count=Math.max(0,Math.floor((d-.934)/1.2)+1);
     return known(r,[group("3-0-0",1,.3),group("3-1-0",1,.55),group("3-2-0",1,.933),...(count?[group("3-3-0",count,.934,1.2)]:[])],"旋火輪約1.2秒ごとに全命中する仮定。3段＋回転。設置時保持・蒸発は一部対応。");
   }
+  if(r.x.name==="久岐忍"&&a==="E"&&d!==null){
+    const count=Math.floor((d+(r.x.c>=2?3:0))/1.5);
+    return known(r,[group("2-0-0"),group("2-2-0",count,1.5,1.5)],"草輪1.5秒間隔・草原核が範囲内の近似。4凸追撃は別途。",r.x.c>=4);
+  }
+  if(r.x.name==="トーマ"&&a==="E")return known(r,[group("2-0-0")],"スキル初撃。");
+  if(r.x.name==="トーマ"&&a==="Q")return known(r,[group("3-0-0")],"発動＋通常連動の熾炎崩滅。");
   if(n===37&&a==="E"&&d!==null)return known(r,[group("2-1-0",1),group("2-1-0",1,d)],"氷蓮の生成＋自然消滅の2回、全命中。敵による早期破壊は未判定。");
   if(n===82&&a==="E")return known(r,[group("2-0-0",3,.3,.35)],"白朮の遊糸徴霊3回の全命中を仮定。時刻近似、敵との距離による不発・2凸追撃は別途。",r.x.c>=2);
   if(n===32&&a==="E"&&r.s.mode===2)return known(r,[...selected(r),group("2-3-0")],"2段チャージの追加爆発は位置と条件を確認。",true);
@@ -62,14 +68,15 @@ export function autoHitPlan(rows,length) {
   for(const r of actors){
     const v=out.get(r.i);if(!v)continue;
     const n=r.x.n,a=r.s.act,isRain=a==="Q"&&(n===25||n===60),isEye=a==="E"&&n===52;
-    if(!isRain&&!isEye)continue;
+    const isThoma=r.x.name==="トーマ"&&a==="Q";
+    if(!isRain&&!isEye&&!isThoma)continue;
     if(r.duration===null){v.review=true;v.note+=" 継続時間未収録。";continue;}
     const cutoff=Math.min(length,r.start+r.duration,actors.find(q=>q.i>r.i&&q.x.key===r.x.key&&q.s.act===a)?.start??Infinity);
     let last=-Infinity,wave=0;
-    const hit=n===25?"3-0-0":n===60?"3-1-0":"2-1-0";
+    const hit=n===25?"3-0-0":n===60||isThoma?"3-1-0":"2-1-0";
     if(!find(r,hit)){v.review=true;continue;}
-    for(const t of unique(isRain?normalTimes:directTimes)){
-      if(t<=r.start||t>=cutoff||t-last<(isRain?1:.9)-1e-7)continue;
+    for(const t of unique(isRain||isThoma?normalTimes:directTimes)){
+      if(t<=r.start||t>=cutoff||t-last<(isRain||isThoma?1:.9)-1e-7)continue;
       last=t;
       const count=n===25?(r.x.c>=6?[2,3,5]:[2,3])[wave++%(r.x.c>=6?3:2)]:n===60?3:1;
       v.groups.push(group(hit,count,t-r.start));

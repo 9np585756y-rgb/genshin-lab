@@ -107,3 +107,13 @@ archive.html は既存データを再利用、全128人。欠損は未登録。o
 
 - 全20ページの表示と共通ナビをVer.56に揃えた。リンクの版は nav.js のクエリから設定。PARTY LAB の内部機能版は既存の公開テストが参照するため data-party-version に保持する。
 - `node tests/gallery.mjs` は画像の登録、祈願の対応、版表記を検査する。`node tests/relations.mjs` は全人物の網羅、重複、参照ID、出典、ネタバレ区分を検査する。ブラウザテストはリポジトリ直下で `python3 -m http.server 8765` を起動し、別端末で `node tests/archive-browser.cjs` を実行する。外部画像を遮断した状態でも閲覧と操作が可能か検証する。
+
+## Ver.57 — 3Dモデルとイラスト（2026-12-18）
+
+- 今後も鑑賞図鑑に限らず、内容が伝わる絵や画像を優先する。出典を記録し、スマホでの通信量・文字の読みやすさ・画像が取得できない場合の操作を確認する。今回はホームの鑑賞図鑑入口にフリーナの名刺とアイコン、鑑賞図鑑の公式映像に YouTube のサムネイルを追加。
+- data/archive-extras.json はキャラクターIDごとに掲載先を管理。画像や3Dモデルのファイルは再配布せず、外部サイト上の素材・公開プレイヤーを利用。追加データが取得できなくても従来の図鑑を表示する。
+- 3D は [Sketchfab の X9_YT](https://sketchfab.com/X9_YT) による公開投稿13人。公式ビューアとは区別して投稿者と掲載元を明記。プレビューを確認した静止モデルのみを登録し、押下時にプレイヤーを生成。閉じると破棄する。端末の WebGL 対応や通信環境に依存する。
+- [Skowt のキャラ一覧](https://skowt.cc/games/genshin-impact/roster) でモデル掲載とキャラ別リンクを確認できた126人に外部導線を追加（上記13人を含む）。空・蛍を別々に照合。ドール（男・女）には推測でリンクを付けない。
+- 誕生日絵は [Banner History](https://bannerhistory.app/en/genshin-birthdays) の索引と HoYoLAB の投稿ID・画像URLを紐付け、2020〜2026年の111人748枚を掲載。年ごとに切り替え、拡大画面に元の投稿へのリンクを表示。同年の番号は掲載順。HoYoLAB の幅800pxの軽量画像を優先し、拡大時に原寸画像を取得する。
+- 紹介イラストは genshin-db 5.2.15 の images.characters.cover2 とキャラクターIDを照合した88人分。配信元は HoYoverse。ライセンスは licenses/genshin-db-MIT.txt を参照。イラスト・キャラクター等の権利は各権利者に帰属。
+- 更新時は node tests/gallery.mjs と node tests/archive-browser.cjs で掲載件数、キャラID、画像と投稿の紐付け、年切り替え、外部リンク、3Dの起動・終了とスマホ幅を確認。外部サイトの表示は別途確認する。

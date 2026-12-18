@@ -6,15 +6,15 @@
     <link rel="preconnect" href="https://enka.network" />
     <title>キャラクター鑑賞図鑑 | GENSHIN LAB</title>
     <link rel="stylesheet" href="labs/base.css" />
-    <link rel="stylesheet" href="labs/nav.css?v=56" />
-    <link rel="stylesheet" href="labs/archive.css?v=56" />
+    <link rel="stylesheet" href="labs/nav.css?v=57" />
+    <link rel="stylesheet" href="labs/archive.css?v=57" />
     <script src="images.js" defer></script>
-    <script src="labs/nav.js?v=56" defer></script>
-    <script type="module" src="labs/archive.mjs?v=56"></script>
+    <script src="labs/nav.js?v=57" defer></script>
+    <script type="module" src="labs/archive.mjs?v=57"></script>
   </head>
   <body>
     <header>
-      <a class="brand" href="./?v=56">GENSHIN LAB</a><small>Ver.56</small>
+      <a class="brand" href="./?v=57">GENSHIN LAB</a><small>Ver.57</small>
     </header>
     <main>
       <section id="archive-tools">
@@ -32,6 +32,13 @@
             placeholder="名前・所属・声優で検索"
             aria-label="名前・所属・声優"
           />
+          <select id="archive-content" aria-label="鑑賞できる資料">
+            <option value="">全資料</option>
+            <option value="model">サイト内3D</option>
+            <option value="birthdays">誕生日絵</option>
+            <option value="portrait">紹介イラスト</option>
+            <option value="costumes">衣装あり</option>
+          </select>
           <select id="archive-region" aria-label="地域"></select>
           <select id="archive-element" aria-label="元素"></select>
           <select id="archive-rarity" aria-label="レアリティ">
@@ -54,9 +61,19 @@
       </div>
       <div id="archive-list" class="archive-grid"></div>
       <div id="archive-detail" hidden></div>
+      <dialog id="model-dialog" aria-labelledby="model-caption">
+        <div class="line">
+          <strong id="model-caption"></strong>
+          <button id="model-close">閉じる</button>
+        </div>
+        <div id="model-view"></div>
+        <div id="model-credit"></div>
+      </dialog>
       <dialog id="art-dialog" aria-labelledby="art-caption">
         <div class="line">
           <strong id="art-caption"></strong
+          ><a id="art-source" target="_blank" rel="noopener noreferrer" hidden
+            >元の投稿 ↗</a
           ><button id="art-close">閉じる</button>
         </div>
         <div id="art-view"><img id="art-full" alt="" /></div>

@@ -1,5 +1,5 @@
 import { $, esc, get, option, images, image } from "./common.mjs";
-import { network, edges, colors, orgGroups, orgOptions, orgGroup, normalize, priority } from "./links.mjs?v=56";
+import { network, edges, colors, orgGroups, orgOptions, orgGroup, normalize, priority } from "./links.mjs?v=57";
 async function init() {
   const [{ characters }, profiles, data, npcs, details, supplement] = await Promise.all(
     [...["characters", "ja-characters", "relations"].map(get),get("npcs").catch(()=>({characters:[]})),get("relation-details").catch(()=>({edges:[]})),get("profile-supplements").catch(()=>({characters:{}}))],

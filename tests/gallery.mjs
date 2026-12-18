@@ -79,3 +79,60 @@ console.log(
   banners,
   "banner appearances",
 );
+
+const extras = data("archive-extras");
+const posts = new Set(),
+  slugs = new Set(),
+  models = new Set(),
+  portraits = new Set();
+let birthdays = 0;
+for (const [id, extra] of Object.entries(extras)) {
+  const x = rows.find((x) => x.id === id);
+  assert(x, id);
+  assert.match(extra.roster, /^[a-z0-9-]+$/);
+  assert(!slugs.has(extra.roster));
+  slugs.add(extra.roster);
+  const m = extra.model;
+  if (m) {
+    assert.match(m.uid, /^[a-f0-9]{32}$/);
+    assert(
+      m.url.startsWith("https://sketchfab.com/3d-models/") &&
+        m.url.endsWith(m.uid),
+    );
+    assert(
+      m.poster.startsWith(
+        "https://media.sketchfab.com/models/" + m.uid + "/thumbnails/",
+      ),
+    );
+    assert(m.creator && m.author.startsWith("https://sketchfab.com/"));
+    models.add(m.uid);
+  }
+  const pics = gallery(x, details[id], [], extra);
+  if (extra.portrait) {
+    assert.match(extra.portrait, /^https:\/\/[\w-]+\.hoyoverse\.com\//);
+    assert(
+      pics.some((p) => p.section === "portrait" && p.url === extra.portrait),
+    );
+    portraits.add(extra.portrait);
+  }
+  if (extra.birthdays) birthdays++;
+  const art = pics.filter((p) => p.section === "birthdays");
+  assert.equal(art.length, extra.birthdays?.length || 0);
+  for (const [i, b] of (extra.birthdays || []).entries()) {
+    assert.match(b.post, /^\d+$/);
+    assert(!posts.has(b.post));
+    assert.match(b.url, /^https:\/\/upload-os-bbs\.hoyolab\.com\/upload\//);
+    assert.equal(art[i].year, b.date.slice(0, 4));
+    assert.equal(art[i].post, b.post);
+    if (i) assert(b.date <= extra.birthdays[i - 1].date);
+    posts.add(b.post);
+  }
+}
+assert.equal(extras["10000005"].roster, "traveler-aether");
+assert.equal(extras["10000007"].roster, "traveler-lumine");
+const totals = [slugs.size, models.size, portraits.size, birthdays, posts.size];
+assert.deepEqual(totals, [126, 13, 88, 111, 748]);
+console.log(
+  "PASS external models, embeds, portraits, birthday characters and illustrations",
+  totals,
+);

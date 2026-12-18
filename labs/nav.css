@@ -124,3 +124,34 @@
     font-size: 16px;
   }
 }
+
+/* Featured archive entrance. Keep the text readable if either image fails. */
+#lab-entrance a:first-child {
+  grid-column: span 2;
+  padding-right: 86px;
+  background:
+    url("https://enka.network/ui/UI_AvatarIcon_Furina.png") right 5px bottom /
+      86px auto no-repeat,
+    linear-gradient(100deg, #162638fa 8%, #162638d9 54%, #16263830 94%),
+    #243951 url("https://enka.network/ui/UI_NameCardPic_Furina_P.png") center /
+      cover;
+  border-color: #678baa;
+  min-height: 82px;
+}
+#lab-entrance a:first-child strong {
+  font:
+    bold clamp(14px, 4.2vw, 19px) Georgia,
+    serif;
+}
+#lab-entrance a:first-child small {
+  color: #e4f3ff;
+}
+@media (max-width: 350px) {
+  #lab-entrance a:first-child span {
+    display: none;
+  }
+  #lab-entrance a:first-child {
+    grid-template-columns: 1fr;
+    padding-right: 80px;
+  }
+}

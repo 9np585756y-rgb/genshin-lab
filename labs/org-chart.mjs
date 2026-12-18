@@ -5,7 +5,7 @@ import {
   orgGroup,
   priority,
   normalize,
-} from "./links.mjs?v=56";
+} from "./links.mjs?v=57";
 
 const mode = $("chart-mode"),
   scope = $("chart-scope"),
@@ -27,7 +27,7 @@ const personUrl = (x) =>
   (x.kind === "npc" ? "npcs.html" : "archive.html") +
   "?id=" +
   encodeURIComponent(x.id) +
-  "&v=56";
+  "&v=57";
 const scrollToPart = (id) => $(id).scrollIntoView({ block: "start" });
 
 async function init() {
@@ -183,7 +183,7 @@ async function init() {
     $("mention-note").hidden = !mentions.checked || spoiler.checked;
     $("chart-reset").disabled = !selected;
     $("person-link").href =
-      "relation.html?v=56" +
+      "relation.html?v=57" +
       (selected ? "&id=" + encodeURIComponent(selected.id) : "");
     $("chart-status").textContent =
       (normalize(query.value) ? "全地域の検索結果" : scope.value) +

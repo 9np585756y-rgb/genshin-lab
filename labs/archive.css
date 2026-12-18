@@ -389,3 +389,135 @@
     font-size: 9px;
   }
 }
+
+.model-badge {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  color: var(--mint);
+  background: #0c1f31ed;
+  border: 1px solid #79cbb8;
+  font: bold 11px/1.6 system-ui;
+  padding: 0 5px;
+  border-radius: 6px;
+}
+.archive-detail-nav .model-link {
+  color: var(--mint);
+  border-color: #599f9b;
+}
+#model-launch {
+  display: grid;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  background: radial-gradient(ellipse at 50% 60%, #38526c, #142136 82%);
+  min-height: 100px;
+  border-radius: 14px;
+}
+#model-launch img {
+  width: 100%;
+  height: clamp(215px, 51vw, 440px);
+  object-fit: cover;
+}
+#model-launch span {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  background: #101c2df2;
+  color: var(--mint);
+  border: 1px solid;
+  padding: 10px 14px;
+  border-radius: 22px;
+  font-weight: bold;
+}
+.model-info,
+#model-credit,
+.model-external {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 8px 0 0;
+}
+.model-external {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.model-external a {
+  background: #1e334b;
+  border: 1px solid #415a73;
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-weight: bold;
+  text-decoration: none;
+}
+#model-dialog {
+  width: min(98vw, 1180px);
+  height: 96dvh;
+  max-height: 98dvh;
+  max-width: 98vw;
+  padding: 10px;
+}
+#model-dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+#model-view {
+  margin-top: 8px;
+  background: #0e1826;
+}
+#model-view iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+#birth-year {
+  width: auto;
+  padding: 6px;
+}
+#birthdays h2 {
+  margin: 0;
+}
+#birthday-art img {
+  aspect-ratio: 5/4;
+}
+.paintings:has(> :nth-child(3)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.paintings:has(> :nth-child(3)) > :last-child {
+  grid-column: 1/-1;
+}
+.paintings img[alt="紹介イラスト"],
+.paintings img[alt="キャラカード"] {
+  aspect-ratio: 3/5;
+}
+.archive-video > img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 7px;
+}
+#art-source {
+  font-size: 12px;
+}
+@media (min-width: 701px) {
+  .archive-search {
+    grid-template-columns: minmax(0, 2fr) repeat(5, minmax(0, 1fr));
+  }
+}
+@media (min-width: 361px) and (max-width: 700px) {
+  .archive-search {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .archive-search input {
+    grid-column: span 5;
+  }
+  #archive-content {
+    grid-column: span 3;
+  }
+  .archive-search select {
+    grid-column: span 2;
+  }
+}

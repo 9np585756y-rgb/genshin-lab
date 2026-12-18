@@ -7,7 +7,7 @@
     return link.href;
   }
   const labs = [
-    ["archive.html", "CHARACTER ARCHIVE", "人物・イラスト・名刺・祈願", "✦"],
+    ["archive.html", "CHARACTER ARCHIVE", "3Dモデル・誕生日絵・衣装・祈願", "✦"],
     ["org-chart.html", "国・組織相関図", "所属ごとに人物を配置", "◎"],
     ["voice-index.html", "全キャラボイス索引", "台詞の資料・言及", "♪"],
     ["voices.html", "VOICE LAB", "フリーナのボイス資料", "♪"],

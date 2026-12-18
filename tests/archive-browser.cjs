@@ -31,7 +31,13 @@ const base = process.env.LABS_URL || "http://127.0.0.1:8765/";
           p.url(),
         );
       await fits();
-      assert.match(await p.innerText("header"), /Ver\.56/);
+      assert.match(await p.innerText("header"), /Ver\.57/);
+      await p.selectOption("#archive-content", "model");
+      assert.equal(await p.locator(".model-badge").count(), 13);
+      assert.equal(await p.locator(".archive-card").count(), 13);
+      await p.selectOption("#archive-content", "birthdays");
+      assert.equal(await p.locator(".archive-card").count(), 111);
+      await p.click("#archive-reset");
       await p.selectOption("#archive-region", "スネージナヤ");
       await p.fill("#archive-query", "戸松遥");
       assert.equal(await p.locator(".archive-card").count(), 1);
@@ -53,6 +59,11 @@ const base = process.env.LABS_URL || "http://127.0.0.1:8765/";
       await p.click("#archive-reset");
       await p.selectOption("#archive-select", "10000005");
       assert.match(await p.innerText("#outfits"), /新たなる天地/);
+      assert.equal(await p.locator("#model-launch").count(), 0);
+      assert.match(
+        await p.getAttribute("#models a", "href"),
+        /traveler-aether$/,
+      );
       await p.selectOption("#archive-select", "10000089");
       await p.locator("#archive-detail h1").waitFor();
       assert.equal(
@@ -68,7 +79,32 @@ const base = process.env.LABS_URL || "http://127.0.0.1:8765/";
         /UI_Gacha_AvatarImg_Furina/,
       );
       await fits();
+      assert.equal(await p.locator("iframe").count(), 0);
+      await p.click('[href="#models"]');
+      await p.click("#model-launch");
+      assert.match(
+        await p.getAttribute("#model-view iframe", "src"),
+        /^https:\/\/sketchfab\.com\/models\/[a-f0-9]{32}\/embed/,
+      );
+      await fits();
+      await p.click("#model-close");
+      await p.locator("#model-view iframe").waitFor({ state: "detached" });
+      await p.click('[href="#birthdays"]');
+      assert.equal(await p.inputValue("#birth-year"), "2026");
+      await p.selectOption("#birth-year", "2025");
+      assert.equal(await p.locator("#birthday-art button").count(), 2);
+      await p.locator("#birthday-art button").first().click();
+      assert.match(
+        await p.getAttribute("#art-source", "href"),
+        /hoyolab\.com\/article\/41722038$/,
+      );
+      await p.click("#art-next");
+      assert.match(await p.getAttribute("#art-source", "href"), /41722039$/);
+      await p.click("#art-close");
+      await p.selectOption("#birth-year", "");
+      assert.equal(await p.locator("#birthday-art button").count(), 5);
       await p.click(".archive-splash");
+      assert(await p.locator("#art-source").isHidden());
       await p.waitForSelector("#art-dialog[open]");
       const caption = await p.innerText("#art-caption");
       await p.click("#art-zoom");
@@ -111,7 +147,7 @@ const base = process.env.LABS_URL || "http://127.0.0.1:8765/";
       assert.match(await p.innerText("#chart-edges"), /コレイ/);
       assert.equal(await p.locator(".mentioned").count(), 0);
       await p.check("#chart-mentions");
-      assert.equal(await p.locator(".mentioned").count(),0);
+      assert.equal(await p.locator(".mentioned").count(), 0);
       assert(await p.isVisible("#mention-note"));
       await p.check("#chart-spoiler");
       assert((await p.locator(".mentioned").count()) > 0);

@@ -1,4 +1,11 @@
 (() => {
+  // Release-specific page URLs keep cached HTML from loading an old module.
+  const revision = new URL(document.currentScript.src).searchParams.get("v");
+  function page(url) {
+    const link = new URL(url, location.href);
+    if (revision) link.searchParams.set("v", revision);
+    return link.href;
+  }
   const labs = [
     ["archive.html", "CHARACTER ARCHIVE", "人物・イラスト・名刺・祈願", "✦"],
     ["org-chart.html", "国・組織相関図", "所属ごとに人物を配置", "◎"],
@@ -64,6 +71,8 @@
   const head = document.querySelector("header"),
     old = head?.querySelector("nav:not(.jump)");
   if (!head) return;
+  const brand = head.querySelector("a.brand");
+  if (brand) brand.href = page("./");
   const nav = document.createElement("div");
   nav.id = "lab-menu";
   nav.setAttribute("role", "navigation");
@@ -75,7 +84,7 @@
         label +
         "</summary><div>" +
         links
-          .map(([url, name]) => '<a href="' + url + '">' + name + "</a>")
+          .map(([url, name]) => '<a href="' + page(url) + '">' + name + "</a>")
           .join("") +
         "</div></details>",
     )
@@ -99,7 +108,7 @@
       .map(
         ([url, name, desc, sign]) =>
           '<a href="' +
-          url +
+          page(url) +
           '"><span>' +
           sign +
           "</span><strong>" +

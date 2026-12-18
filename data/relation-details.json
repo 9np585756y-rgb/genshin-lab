@@ -1,6 +1,6 @@
 {
-  "version": "55",
-  "scope": "公式任務・プロフィール・公開資料で確認できる関係を個別登録。所属表記からの自動生成とは別。執行官の所属は登場時点の関係であり現在の地位とは限らない。 Ver.55は役職と個別の人物関係を追加。役職は記載された物語時点のもの。",
+  "version": "56",
+  "scope": "ゲーム内のプロフィール・任務・人物資料で確認した個別の関係。過去の役職や対立が現在も続いているとは限らない。所属の一致と単なる言及は別扱い。",
   "edges": [
     {
       "from": "npc-paimon",
@@ -700,7 +700,7 @@
       "text": "壁炉の家で家族として育った兄弟。血縁ではない。",
       "source": "人物プロフィール・任務資料",
       "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%95%E3%82%A9%E3%83%B3%E3%83%86%E3%83%BC%E3%83%8C",
-      "spoiler": false
+      "spoiler": true
     },
     {
       "from": "10000083",
@@ -710,7 +710,7 @@
       "text": "壁炉の家で家族として暮らす姉弟。血縁ではない。",
       "source": "人物プロフィール・任務資料",
       "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%95%E3%82%A9%E3%83%B3%E3%83%86%E3%83%BC%E3%83%8C",
-      "spoiler": false
+      "spoiler": true
     },
     {
       "from": "10000096",
@@ -750,6 +750,1146 @@
       "text": "フレミネはクロリンデに命を救われたことを語る。",
       "source": "人物プロフィール・任務資料",
       "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AF%E3%83%AD%E3%83%AA%E3%83%B3%E3%83%87",
+      "spoiler": false
+    },
+    {
+      "from": "10000021",
+      "to": "10000051",
+      "type": "友人",
+      "label": "騎士団の友達",
+      "text": "アンバーはエウルアを友人と明言し、冗談の癖にも理解を示す。",
+      "source": "ゲーム内プロフィール・アンバー「エウルアについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000029",
+      "to": "10000020",
+      "type": "友人",
+      "label": "遊び友達",
+      "text": "クレーは危険から守ってくれるレザーを友達と呼ぶ。",
+      "source": "ゲーム内プロフィール・クレー「レザーについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000020",
+      "to": "10000006",
+      "type": "師弟",
+      "label": "雷の師匠",
+      "text": "レザーがリサを師匠と呼び、雷の力に敬意を抱く。",
+      "source": "ゲーム内プロフィール・レザー「リサについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000020",
+      "to": "10000128",
+      "type": "その他",
+      "label": "名付け親",
+      "text": "ファルカはレザーに名前を贈った。",
+      "source": "ゲーム内プロフィール・レザー「ファルカについて·思い出」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000080",
+      "to": "10000128",
+      "type": "師弟",
+      "label": "戦いの師匠",
+      "text": "ミカはファルカから自分の体格を活かす戦い方を学ぶ。",
+      "source": "ゲーム内プロフィール・ミカ「ファルカについて·教え」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000034",
+      "to": "10000014",
+      "type": "その他",
+      "label": "お茶仲間",
+      "text": "ノエルとバーバラはよく一緒にお茶を飲む。",
+      "source": "ゲーム内プロフィール・ノエル「バーバラについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000034",
+      "to": "10000021",
+      "type": "協力",
+      "label": "人形作りの手ほどき",
+      "text": "アンバーがノエルにウサギ伯爵の作り方を教えた。",
+      "source": "ゲーム内プロフィール・ノエル「アンバーについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000043",
+      "to": "10000034",
+      "type": "協力",
+      "label": "実験の手伝い",
+      "text": "ノエルがスクロースの実験器具の運搬を手伝う。",
+      "source": "ゲーム内プロフィール・スクロース「ノエルについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000032",
+      "to": "10000020",
+      "type": "その他",
+      "label": "料理と狼の言葉",
+      "text": "ベネットが料理を振る舞い、レザーから狼の言葉を教わる。",
+      "source": "ゲーム内プロフィール・ベネット「レザーについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000021",
+      "to": "10000067",
+      "type": "その他",
+      "label": "手紙のやり取り",
+      "text": "離れて暮らすコレイからアンバーに近況を伝える手紙が届く。",
+      "source": "ゲーム内プロフィール・アンバー「コレイについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000024",
+      "to": "10000037",
+      "type": "友人",
+      "label": "親しい間柄",
+      "text": "北斗が甘雨と親しくしていることを明かす。",
+      "source": "ゲーム内プロフィール・北斗「甘雨について…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000036",
+      "to": "10000063",
+      "type": "家族",
+      "label": "分家の親戚",
+      "text": "重雲の家と申鶴の家は遠縁にあたる。",
+      "source": "ゲーム内プロフィール・重雲「申鶴について…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000063",
+      "to": "10000093",
+      "type": "師弟",
+      "label": "仙術の師弟",
+      "text": "申鶴は閑雲を師匠と呼び、修行を重ねてきた。",
+      "source": "ゲーム内プロフィール・申鶴「閑雲について…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000023",
+      "to": "10000077",
+      "type": "師弟",
+      "label": "姉弟子と妹弟子",
+      "text": "香菱とヨォーヨは同じ師に学んだ。香菱が姉弟子にあたる。",
+      "source": "ゲーム内プロフィール・香菱「ヨォーヨについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000077",
+      "to": "10000035",
+      "type": "友人",
+      "label": "一番の友達",
+      "text": "ヨォーヨは七七を一番の友達に挙げている。",
+      "source": "ゲーム内プロフィール・ヨォーヨ「七七について·友達」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000082",
+      "to": "10000035",
+      "type": "師弟",
+      "label": "店主と弟子",
+      "text": "白朮が営む不卜廬で七七が薬を採り、弟子として働く。",
+      "source": "ゲーム内プロフィール・白朮、七七（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000046",
+      "to": "10000030",
+      "type": "協力",
+      "label": "堂主と客卿",
+      "text": "胡桃が堂主を務める往生堂に、鍾離が客卿として招かれた。",
+      "source": "ゲーム内プロフィール・胡桃、鍾離（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000047",
+      "to": "10000024",
+      "type": "仲間",
+      "label": "船長と戦友",
+      "text": "北斗の率いる南十字船隊に万葉が加わり、航海を共にする。",
+      "source": "ゲーム内プロフィール・楓原万葉「北斗について…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000027",
+      "to": "10000060",
+      "type": "主従",
+      "label": "天権と情報官",
+      "text": "夜蘭は天権の凝光に直属する情報官として活動する。",
+      "source": "原神Wiki・キャラ・一族・団体/璃月",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%92%83%E6%9C%88",
+      "spoiler": true
+    },
+    {
+      "from": "10000048",
+      "to": "10000065",
+      "type": "協力",
+      "label": "法律実習の相談",
+      "text": "璃月に留学した忍が、実習中の案件について煙緋に相談した。",
+      "source": "ゲーム内プロフィール・煙緋「久岐忍について…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000058",
+      "to": "10000109",
+      "type": "友人",
+      "label": "旧友",
+      "text": "雷電将軍は夢見月瑞希を八重神子の旧友と述べている。",
+      "source": "ゲーム内プロフィール・雷電将軍「夢見月瑞希について…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000056",
+      "to": "10000059",
+      "type": "仲間",
+      "label": "天領奉行の同僚",
+      "text": "九条裟羅は平蔵を同僚と呼ぶ。捜査や仕事への考え方は異なる。",
+      "source": "ゲーム内プロフィール・九条裟羅「鹿野院平蔵について…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000061",
+      "to": "10000058",
+      "type": "協力",
+      "label": "人間社会の案内役",
+      "text": "神子が綺良々に人間社会での礼儀や人付き合いを教えた。",
+      "source": "ゲーム内プロフィール・綺良々「八重神子について…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000047",
+      "to": "10000055",
+      "type": "仲間",
+      "label": "抵抗軍の戦友",
+      "text": "心海によれば、万葉はゴローとたびたび戦場に並び立った。",
+      "source": "ゲーム内プロフィール・珊瑚宮心海「楓原万葉について…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": true
+    },
+    {
+      "from": "10000054",
+      "to": "10000055",
+      "type": "主従",
+      "label": "軍師と大将",
+      "text": "海祇島の抵抗軍で心海は軍師を務め、ゴローはその下で前線を率いた。",
+      "source": "原神Wiki・キャラ・一族・団体/稲妻",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%A8%B2%E5%A6%BB",
+      "spoiler": false
+    },
+    {
+      "from": "10000057",
+      "to": "10000065",
+      "type": "仲間",
+      "label": "親分と二番手",
+      "text": "一斗が旗揚げした荒瀧派を二番手の忍が支える。",
+      "source": "ゲーム内プロフィール・荒瀧一斗、久岐忍（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000071",
+      "to": "10000097",
+      "type": "協力",
+      "label": "教令院と沈黙の殿",
+      "text": "セノは教令院と沈黙の殿をつなぐセトスの助力を認める。",
+      "source": "ゲーム内プロフィール・セノ「セトスについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": true
+    },
+    {
+      "from": "10000081",
+      "to": "10000069",
+      "type": "協力",
+      "label": "相談相手",
+      "text": "カーヴェが困ったときに力を貸し、セノを紹介したのがティナリ。",
+      "source": "ゲーム内プロフィール・カーヴェ「ティナリについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000081",
+      "to": "10000071",
+      "type": "その他",
+      "label": "紹介で知り合う",
+      "text": "カーヴェはティナリの紹介でセノと知り合った。",
+      "source": "ゲーム内プロフィール・カーヴェ「セノについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000068",
+      "to": "10000071",
+      "type": "その他",
+      "label": "商人と顧客",
+      "text": "ドリーはセノと七聖召喚のグッズを通じて取引がある。",
+      "source": "ゲーム内プロフィール・ドリー「セノについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000073",
+      "to": "10000075",
+      "type": "協力",
+      "label": "間章での協力",
+      "text": "自身の過去と向き合った放浪者はナヒーダの仲間になることを選ぶ。",
+      "source": "原神Wiki・ストーリー要約/魔神任務／間章第三幕",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC%E8%A6%81%E7%B4%84/%E9%AD%94%E7%A5%9E%E4%BB%BB%E5%8B%99",
+      "spoiler": true
+    },
+    {
+      "from": "10000005",
+      "to": "10000075",
+      "type": "その他",
+      "label": "新たな名を贈る",
+      "text": "主人公に選んだ旅人がナヒーダの提案を受けて放浪者に名を贈る。",
+      "source": "原神Wiki・ストーリー要約/魔神任務／間章第三幕",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC%E8%A6%81%E7%B4%84/%E9%AD%94%E7%A5%9E%E4%BB%BB%E5%8B%99",
+      "spoiler": true
+    },
+    {
+      "from": "10000007",
+      "to": "10000075",
+      "type": "その他",
+      "label": "新たな名を贈る",
+      "text": "主人公に選んだ旅人がナヒーダの提案を受けて放浪者に名を贈る。",
+      "source": "原神Wiki・ストーリー要約/魔神任務／間章第三幕",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC%E8%A6%81%E7%B4%84/%E9%AD%94%E7%A5%9E%E4%BB%BB%E5%8B%99",
+      "spoiler": true
+    },
+    {
+      "from": "npc-deshret",
+      "to": "npc-rukkhadevata",
+      "type": "協力",
+      "label": "スメールの三神",
+      "text": "古代スメールで草神、赤砂の王、花神が手を結び、人々を導いた。",
+      "source": "原神Wiki・キャラ・一族・団体/スメール",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%82%B9%E3%83%A1%E3%83%BC%E3%83%AB",
+      "spoiler": true
+    },
+    {
+      "from": "npc-deshret",
+      "to": "npc-nabu",
+      "type": "協力",
+      "label": "スメールの三神",
+      "text": "古代スメールで草神、赤砂の王、花神が手を結び、人々を導いた。",
+      "source": "原神Wiki・キャラ・一族・団体/スメール",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%82%B9%E3%83%A1%E3%83%BC%E3%83%AB",
+      "spoiler": true
+    },
+    {
+      "from": "npc-rukkhadevata",
+      "to": "npc-nabu",
+      "type": "協力",
+      "label": "スメールの三神",
+      "text": "古代スメールで草神、赤砂の王、花神が手を結び、人々を導いた。",
+      "source": "原神Wiki・キャラ・一族・団体/スメール",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%82%B9%E3%83%A1%E3%83%BC%E3%83%AB",
+      "spoiler": true
+    },
+    {
+      "from": "10000089",
+      "to": "10000098",
+      "type": "協力",
+      "label": "護衛と信頼",
+      "text": "クロリンデは何度もフリーナの身を守り、信頼を得た。",
+      "source": "ゲーム内プロフィール・フリーナ「クロリンデについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000089",
+      "to": "10000087",
+      "type": "協力",
+      "label": "国を支えた二人",
+      "text": "フリーナは長く公務を共にしたヌヴィレットの貢献に感謝している。",
+      "source": "ゲーム内プロフィール・フリーナ「ヌヴィレットについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": true
+    },
+    {
+      "from": "10000098",
+      "to": "10000091",
+      "type": "仲間",
+      "label": "卓上ゲーム仲間",
+      "text": "ナヴィアがクロリンデを誘い、一緒に新しいシナリオを遊ぶ。",
+      "source": "ゲーム内プロフィール・クロリンデ「ナヴィアについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": true
+    },
+    {
+      "from": "10000094",
+      "to": "10000091",
+      "type": "協力",
+      "label": "デザインの依頼",
+      "text": "ナヴィアは船の操舵輪の飾りなどを千織に依頼した。",
+      "source": "ゲーム内プロフィール・千織「ナヴィアについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000095",
+      "to": "10000086",
+      "type": "その他",
+      "label": "かつての患者",
+      "text": "シグウィンは今の公爵になる前のリオセスリの傷を縫ったことがある。",
+      "source": "ゲーム内プロフィール・シグウィン「リオセスリについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": true
+    },
+    {
+      "from": "10000088",
+      "to": "10000085",
+      "type": "協力",
+      "label": "写真機の改良",
+      "text": "フレミネがシャルロットの写真機のレンズを改良した。",
+      "source": "ゲーム内プロフィール・シャルロット「フレミネについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000090",
+      "to": "10000099",
+      "type": "協力",
+      "label": "捜査と化学分析",
+      "text": "エミリエの証拠分析がシュヴルーズの事件捜査を何度も助けた。",
+      "source": "ゲーム内プロフィール・シュヴルーズ「エミリエについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000090",
+      "to": "10000099",
+      "type": "友人",
+      "label": "私生活でも親しい",
+      "text": "シュヴルーズは職務を離れてもエミリエと親しく付き合っている。",
+      "source": "ゲーム内プロフィール・シュヴルーズ「エミリエについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000100",
+      "to": "10000102",
+      "type": "友人",
+      "label": "初めての親友",
+      "text": "カチーナが初めて親友と呼べた相手がムアラニ。",
+      "source": "ゲーム内プロフィール・カチーナ「ムアラニについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000101",
+      "to": "10000102",
+      "type": "協力",
+      "label": "戦闘顧問の依頼",
+      "text": "ムアラニがキィニチに戦闘顧問の仕事を依頼した。",
+      "source": "ゲーム内プロフィール・キィニチ「ムアラニについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000110",
+      "to": "10000111",
+      "type": "師弟",
+      "label": "コーチと教え子",
+      "text": "イアンサはヴァレサに戦い方を教え、パトロール隊に推薦した。",
+      "source": "原神Wiki・イアンサ／ヴァレサの評価",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%A4%E3%82%A2%E3%83%B3%E3%82%B5",
+      "spoiler": false
+    },
+    {
+      "from": "10000113",
+      "to": "10000106",
+      "type": "協力",
+      "label": "急患の救助",
+      "text": "急患のもとへ向かう竜医イファをマーヴィカが運んだ。",
+      "source": "原神Wiki・イファ／マーヴィカについて",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%A4%E3%83%95%E3%82%A1",
+      "spoiler": false
+    },
+    {
+      "from": "10000105",
+      "to": "npc-capitano",
+      "type": "協力",
+      "label": "地脈再構築の計画",
+      "text": "オロルンは隊長を撤退させた後、地脈に関する計画に協力する。",
+      "source": "原神Wiki・キャラ・一族・団体/ナタ",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%8A%E3%82%BF",
+      "spoiler": true
+    },
+    {
+      "from": "10000106",
+      "to": "npc-capitano",
+      "type": "敵対",
+      "label": "ナタでの決闘",
+      "text": "ナタの運命を巡り、炎神と隊長が直接対決した時点の関係。",
+      "source": "原神Wiki・キャラ・一族・団体/ナタ",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%8A%E3%82%BF",
+      "spoiler": true
+    },
+    {
+      "from": "10000121",
+      "to": "10000116",
+      "type": "協力",
+      "label": "技師と工房の相棒",
+      "text": "アイノが整備したイネファは、工房の事務や家事を担いアイノを支える。",
+      "source": "原神Wiki・キャラ・一族・団体/ナド・クライ",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%8A%E3%83%89%E3%83%BB%E3%82%AF%E3%83%A9%E3%82%A4",
+      "spoiler": false
+    },
+    {
+      "from": "10000121",
+      "to": "10000124",
+      "type": "協力",
+      "label": "義手の製作",
+      "text": "ヤフォダの使う義手をアイノが手掛けた。",
+      "source": "原神Wiki・キャラ・一族・団体/ナド・クライ",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%8A%E3%83%89%E3%83%BB%E3%82%AF%E3%83%A9%E3%82%A4",
+      "spoiler": false
+    },
+    {
+      "from": "10000122",
+      "to": "10000124",
+      "type": "主従",
+      "label": "雇い主と従業員",
+      "text": "秘聞の館を営むネフェルは、部下のヤフォダに信頼を寄せている。",
+      "source": "原神Wiki・ラウマ／ヤフォダについて",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%83%A9%E3%82%A6%E3%83%9E",
+      "spoiler": false
+    },
+    {
+      "from": "10000119",
+      "to": "10000124",
+      "type": "協力",
+      "label": "共同潜入",
+      "text": "ラウマとヤフォダは実験設計局に共に潜入した。",
+      "source": "原神Wiki・ラウマ／ヤフォダについて",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%83%A9%E3%82%A6%E3%83%9E",
+      "spoiler": true
+    },
+    {
+      "from": "10000122",
+      "to": "10000119",
+      "type": "友人",
+      "label": "友人",
+      "text": "ネフェルとラウマは頼み事をし合える友人同士。",
+      "source": "原神Wiki・ネフェル",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%83%8D%E3%83%95%E3%82%A7%E3%83%AB",
+      "spoiler": false
+    },
+    {
+      "from": "10000127",
+      "to": "10000120",
+      "type": "協力",
+      "label": "灯台への補給",
+      "text": "イルーガは定期的にフリンズの灯台まで物資を届けている。",
+      "source": "原神Wiki・任務本文/消えた月光に想いを馳せて",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E4%BB%BB%E5%8B%99%E6%9C%AC%E6%96%87/%E6%B6%88%E3%81%88%E3%81%9F%E6%9C%88%E5%85%89%E3%81%AB%E6%83%B3%E3%81%84%E3%82%92%E9%A6%B3%E3%81%9B%E3%81%A6",
+      "spoiler": false
+    },
+    {
+      "from": "10000149",
+      "to": "10000147",
+      "type": "主従",
+      "label": "女皇とメイド長",
+      "text": "宮廷メイド長のダニカは女皇のそばで仕え、軍への指令も伝える。",
+      "source": "原神Wiki・各キャラの反応／ダニカについて・バレリーほか",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E5%90%84%E3%82%AD%E3%83%A3%E3%83%A9%E3%81%AE%E5%8F%8D%E5%BF%9C",
+      "spoiler": false
+    },
+    {
+      "from": "10000147",
+      "to": "10000137",
+      "type": "協力",
+      "label": "共同任務",
+      "text": "バレリーはダニカとの共同任務でその手際のよさに感服した。",
+      "source": "原神Wiki・各キャラの反応／ダニカについて・バレリー",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E5%90%84%E3%82%AD%E3%83%A3%E3%83%A9%E3%81%AE%E5%8F%8D%E5%BF%9C",
+      "spoiler": false
+    },
+    {
+      "from": "10000147",
+      "to": "10000143",
+      "type": "その他",
+      "label": "お目付け役",
+      "text": "ヴォジャニーツァはダニカをヴェスナのお目付け役と評する。",
+      "source": "原神Wiki・各キャラの反応／ダニカについて・ヴォジャニーツァ",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E5%90%84%E3%82%AD%E3%83%A3%E3%83%A9%E3%81%AE%E5%8F%8D%E5%BF%9C",
+      "spoiler": false
+    },
+    {
+      "from": "10000136",
+      "to": "10000143",
+      "type": "仲間",
+      "label": "遊び仲間",
+      "text": "ミティヤは面白い発想をするヴェスナと遊ぶのを楽しんでいる。",
+      "source": "原神Wiki・ミティヤ／ヴェスナについて",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%83%9F%E3%83%86%E3%82%A3%E3%83%A4",
+      "spoiler": false
+    },
+    {
+      "from": "10000114",
+      "to": "10000033",
+      "type": "師弟",
+      "label": "武芸の師弟",
+      "text": "スカークがタルタリヤに武芸を教えた。",
+      "source": "ゲーム内プロフィール・スカーク、タルタリヤ（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": true
+    },
+    {
+      "from": "10000025",
+      "to": "10000036",
+      "type": "協力",
+      "label": "任務の同行者",
+      "text": "行秋と重雲は一緒に任務をこなすことがある。",
+      "source": "ゲーム内プロフィール・行秋「重雲について…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000039",
+      "to": "10000029",
+      "type": "その他",
+      "label": "店外で遊ぶ仲",
+      "text": "クレーが店に来ると、ディオナは安全のために店から離れて遊ぶ。",
+      "source": "ゲーム内プロフィール・ディオナ「クレーについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000031",
+      "to": "10000041",
+      "type": "その他",
+      "label": "占いの相手",
+      "text": "モナがフィッシュルの運命を占おうとした際の出来事を、本人とオズが振り返る。",
+      "source": "ゲーム内プロフィール・フィッシュル「モナについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000045",
+      "to": "10000014",
+      "type": "その他",
+      "label": "礼拝への誘い",
+      "text": "バーバラはロサリアに礼拝や合唱への参加を繰り返し呼びかける。",
+      "source": "ゲーム内プロフィール・ロサリア「バーバラについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000044",
+      "to": "10000064",
+      "type": "その他",
+      "label": "演奏者とファン",
+      "text": "雲菫は辛炎のロックを楽しみ、ライブへも足を運ぶ。",
+      "source": "ゲーム内プロフィール・辛炎「雲菫について…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000049",
+      "to": "10000002",
+      "type": "協力",
+      "label": "祭りの打ち合わせ",
+      "text": "宵宮と綾華は夏祭りの準備で夜遅くまで相談した。",
+      "source": "ゲーム内プロフィール・宵宮「神里綾華について·銭湯」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000072",
+      "to": "10000079",
+      "type": "協力",
+      "label": "村の治安を守る",
+      "text": "アアル村の滞在中、ディシアが団員をまとめてキャンディスの負担を減らす。",
+      "source": "ゲーム内プロフィール・キャンディス「ディシアについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000070",
+      "to": "10000067",
+      "type": "その他",
+      "label": "踊り子と観客",
+      "text": "コレイは時々ニィロウの舞台を観に来る。",
+      "source": "ゲーム内プロフィール・ニィロウ「コレイについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000067",
+      "to": "10000076",
+      "type": "その他",
+      "label": "学びを励ます先輩",
+      "text": "ファルザンはコレイが熱心に勉強する姿をたびたび褒めている。",
+      "source": "ゲーム内プロフィール・コレイ「ファルザンについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000108",
+      "to": "10000092",
+      "type": "友人",
+      "label": "幼なじみ",
+      "text": "藍硯と嘉明は子どもの頃からの付き合い。",
+      "source": "ゲーム内プロフィール・藍硯「嘉明について…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000103",
+      "to": "10000104",
+      "type": "協力",
+      "label": "飛行用の銃を製作",
+      "text": "シロネンはチャスカの銃が高速飛行中にも安定するよう工夫した。",
+      "source": "ゲーム内プロフィール・シロネン「チャスカについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000105",
+      "to": "10000107",
+      "type": "その他",
+      "label": "ばあちゃんと呼ぶ仲",
+      "text": "オロルンはシトラリをばあちゃんと呼び、表情から気持ちを読み取る。血縁を示す呼び名とは限らない。",
+      "source": "ゲーム内プロフィール・オロルン「シトラリについて…」（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000112",
+      "to": "10000088",
+      "type": "その他",
+      "label": "新作の試食",
+      "text": "シャルロットはエスコフィエやその生徒たちの新作料理を試食している。",
+      "source": "原神Wiki・シャルロット／エスコフィエについて",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%B7%E3%83%A3%E3%83%AB%E3%83%AD%E3%83%83%E3%83%88",
+      "spoiler": false
+    },
+    {
+      "from": "10000115",
+      "to": "10000014",
+      "type": "その他",
+      "label": "教会の先輩と後輩",
+      "text": "バーバラはダリアを頼りになる先輩と慕っている。",
+      "source": "原神Wiki・各キャラの反応／ダリアについて",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E5%90%84%E3%82%AD%E3%83%A3%E3%83%A9%E3%81%AE%E5%8F%8D%E5%BF%9C",
+      "spoiler": false
+    },
+    {
+      "from": "10000123",
+      "to": "10000075",
+      "type": "友人",
+      "label": "大切な友達",
+      "text": "ドゥリンは放浪者を大切な友人と呼び、過去を知ろうとする。",
+      "source": "原神Wiki・任務本文/北の果ての夜想詩/2",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E4%BB%BB%E5%8B%99%E6%9C%AC%E6%96%87/%E5%8C%97%E3%81%AE%E6%9E%9C%E3%81%A6%E3%81%AE%E5%A4%9C%E6%83%B3%E8%A9%A9/2",
+      "spoiler": true
+    },
+    {
+      "from": "10000123",
+      "to": "10000038",
+      "type": "その他",
+      "label": "身体の創造者",
+      "text": "アルベドはドゥリンの肉体を作り、物語の境界を越える彼を励ました。",
+      "source": "原神Wiki・任務本文/物語という名の魔法/運命の解答",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E4%BB%BB%E5%8B%99%E6%9C%AC%E6%96%87/%E7%89%A9%E8%AA%9E%E3%81%A8%E3%81%84%E3%81%86%E5%90%8D%E3%81%AE%E9%AD%94%E6%B3%95/%E9%81%8B%E5%91%BD%E3%81%AE%E8%A7%A3%E7%AD%94",
+      "spoiler": true
+    },
+    {
+      "from": "10000126",
+      "to": "10000030",
+      "type": "その他",
+      "label": "互いの素性を知る仲",
+      "text": "兹白は旅人たちの前で鍾離を往生堂の客卿と紹介する。",
+      "source": "原神Wiki・任務本文/銀翎月を遡りて、玄鳥煌めきを結ぶ",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E4%BB%BB%E5%8B%99%E6%9C%AC%E6%96%87/%E9%8A%80%E7%BF%8E%E6%9C%88%E3%82%92%E9%81%A1%E3%82%8A%E3%81%A6%E3%80%81%E7%8E%84%E9%B3%A5%E7%85%8C%E3%82%81%E3%81%8D%E3%82%92%E7%B5%90%E3%81%B6",
+      "spoiler": true
+    },
+    {
+      "from": "10000129",
+      "to": "10000015",
+      "type": "その他",
+      "label": "署名の相談",
+      "text": "ガイアによれば、ローエンはかつて署名の偽造を頼みに来ていた。",
+      "source": "原神Wiki・ガイア／ローエンについて",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AC%E3%82%A4%E3%82%A2",
+      "spoiler": false
+    },
+    {
+      "from": "10000130",
+      "to": "10000121",
+      "type": "その他",
+      "label": "幼い頃からの知人",
+      "text": "幼いアイノは帰ってきたリンネアから面白い話を聞かせてもらっていた。",
+      "source": "原神Wiki・アイノ／リンネアについて",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%A2%E3%82%A4%E3%83%8E",
+      "spoiler": false
+    },
+    {
+      "from": "10000132",
+      "to": "npc-alice",
+      "type": "その他",
+      "label": "魔女ハンターの認定",
+      "text": "アリスはプルーネを魔女ハンターに認定し、クレーのもとへ送り出した。",
+      "source": "原神Wiki・プルーネ",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%83%97%E3%83%AB%E3%83%BC%E3%83%8D",
+      "spoiler": true
+    },
+    {
+      "from": "10000148",
+      "to": "10000140",
+      "type": "協力",
+      "label": "情報提供",
+      "text": "アリョーシャは任務に役立つ情報を得るためヴォジャニーツァを訪れる。",
+      "source": "原神Wiki・アリョーシャ／ヴォジャニーツァについて",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%A2%E3%83%AA%E3%83%A7%E3%83%BC%E3%82%B7%E3%83%A3",
+      "spoiler": true
+    },
+    {
+      "from": "10000148",
+      "to": "10000150",
+      "type": "仲間",
+      "label": "理念を共有する仲間",
+      "text": "オデットがロコットのメンバーだと知り、アリョーシャは理想の実現に希望を抱く。",
+      "source": "原神Wiki・各キャラの反応_2／オデットについて",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E5%90%84%E3%82%AD%E3%83%A3%E3%83%A9%E3%81%AE%E5%8F%8D%E5%BF%9C_2",
+      "spoiler": true
+    },
+    {
+      "from": "npc-andrius",
+      "to": "npc-decarabian",
+      "type": "敵対",
+      "label": "古代モンドの戦い",
+      "text": "かつて北風の王アンドリアスがデカラビアンに戦いを挑んだ。",
+      "source": "原神Wiki・年表/モンド",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E5%B9%B4%E8%A1%A8/%E3%83%A2%E3%83%B3%E3%83%89",
+      "spoiler": true
+    },
+    {
+      "from": "npc-azhdaha",
+      "to": "10000030",
+      "type": "友人",
+      "label": "かつての友",
+      "text": "若陀龍王と岩王帝君は、摩耗による決裂以前は友人だった。",
+      "source": "原神Wiki・年表/璃月",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E5%B9%B4%E8%A1%A8/%E7%92%83%E6%9C%88",
+      "spoiler": true
+    },
+    {
+      "from": "npc-azhdaha",
+      "to": "10000030",
+      "type": "敵対",
+      "label": "層岩巨淵での衝突",
+      "text": "層岩巨淵を襲った若陀龍王を岩王帝君が封印した。",
+      "source": "原神Wiki・年表/璃月",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E5%B9%B4%E8%A1%A8/%E7%92%83%E6%9C%88",
+      "spoiler": true
+    },
+    {
+      "from": "npc-chiyo",
+      "to": "10000052",
+      "type": "その他",
+      "label": "かるたの対戦相手",
+      "text": "影はかるたを練習し、眞や御輿千代に勝負を挑んだ。",
+      "source": "原神Wiki・雷電将軍",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E9%9B%B7%E9%9B%BB%E5%B0%86%E8%BB%8D",
+      "spoiler": true
+    },
+    {
+      "from": "10000073",
+      "to": "npc-apep",
+      "type": "協力",
+      "label": "草龍の救援",
+      "text": "ナヒーダはアペプを救う方法を探るために動く。",
+      "source": "原神Wiki・伝説任務/スメール",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E4%BC%9D%E8%AA%AC%E4%BB%BB%E5%8B%99/%E3%82%B9%E3%83%A1%E3%83%BC%E3%83%AB",
+      "spoiler": true
+    },
+    {
+      "from": "10000079",
+      "to": "npc-rahman",
+      "type": "その他",
+      "label": "旧知の交渉相手",
+      "text": "ディシアは旧知のラフマンを説得するために、自らの右腕を担保にすると申し出た。",
+      "source": "原神Wiki・任務本文/赤砂の王と三人の巡礼者",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E4%BB%BB%E5%8B%99%E6%9C%AC%E6%96%87/%E8%B5%A4%E7%A0%82%E3%81%AE%E7%8E%8B%E3%81%A8%E4%B8%89%E4%BA%BA%E3%81%AE%E5%B7%A1%E7%A4%BC%E8%80%85",
+      "spoiler": true
+    },
+    {
+      "from": "npc-skybracer",
+      "to": "10000030",
+      "type": "その他",
+      "label": "角の贈り主",
+      "text": "移霄導天真君が誇りにしていた角は岩王帝君から賜ったもの。",
+      "source": "Genshin Impact Wiki・Skybracer",
+      "sourceUrl": "https://genshin-impact.fandom.com/wiki/Skybracer",
+      "spoiler": true
+    },
+    {
+      "from": "npc-osial",
+      "to": "10000027",
+      "type": "敵対",
+      "label": "璃月港の攻防",
+      "text": "凝光はオセルを再び封じるために群玉閣を落とした。",
+      "source": "Genshin Impact Wiki・Osial",
+      "sourceUrl": "https://genshin-impact.fandom.com/wiki/Osial",
+      "spoiler": true
+    },
+    {
+      "from": "npc-osial",
+      "to": "10000030",
+      "type": "敵対",
+      "label": "魔神戦争の宿敵",
+      "text": "岩王帝君は魔神戦争の時代にオセルと戦った。",
+      "source": "Genshin Impact Wiki・Osial",
+      "sourceUrl": "https://genshin-impact.fandom.com/wiki/Osial",
+      "spoiler": true
+    },
+    {
+      "from": "npc-verr-goldet",
+      "to": "10000026",
+      "type": "協力",
+      "label": "望舒旅館の支援",
+      "text": "ヴェル・ゴレットらは望舒旅館を拠点に、魈の魔物退治を陰から支える。",
+      "source": "Genshin Impact Wiki・Verr Goldet",
+      "sourceUrl": "https://genshin-impact.fandom.com/wiki/Verr_Goldet",
+      "spoiler": true
+    },
+    {
+      "from": "npc-verr-goldet",
+      "to": "10000027",
+      "type": "協力",
+      "label": "情報を届ける関係",
+      "text": "望舒旅館で集めた情報を凝光に届ける。",
+      "source": "Genshin Impact Wiki・Verr Goldet",
+      "sourceUrl": "https://genshin-impact.fandom.com/wiki/Verr_Goldet",
+      "spoiler": true
+    },
+    {
+      "from": "npc-sasayuri",
+      "to": "10000052",
+      "type": "主従",
+      "label": "将軍と天狗の武将",
+      "text": "笹百合は雷電将軍に仕えた天狗の武将。",
+      "source": "Genshin Impact Wiki・Sasayuri",
+      "sourceUrl": "https://genshin-impact.fandom.com/wiki/Sasayuri",
+      "spoiler": true
+    },
+    {
+      "from": "npc-orobashi",
+      "to": "10000052",
+      "type": "敵対",
+      "label": "海祇との戦い",
+      "text": "オロバシの軍勢と雷電将軍の軍勢が争った戦いで、笹百合が命を落とした。",
+      "source": "Genshin Impact Wiki・Sasayuri",
+      "sourceUrl": "https://genshin-impact.fandom.com/wiki/Sasayuri",
+      "spoiler": true
+    },
+    {
+      "from": "npc-egeria",
+      "to": "npc-focalors",
+      "type": "その他",
+      "label": "水神の継承",
+      "text": "エゲリアの後にフォカロルスが水神の座を継いだ。",
+      "source": "Genshin Impact Wiki・Egeria",
+      "sourceUrl": "https://genshin-impact.fandom.com/wiki/Egeria",
+      "spoiler": true
+    },
+    {
+      "from": "npc-elynas",
+      "to": "10000095",
+      "type": "その他",
+      "label": "生まれた場所",
+      "text": "シグウィンは他のメリュジーヌと同じくエリナスの体から生まれた。",
+      "source": "Genshin Impact Wiki・Sigewinne/Storyline",
+      "sourceUrl": "https://genshin-impact.fandom.com/wiki/Sigewinne/Storyline",
+      "spoiler": true
+    },
+    {
+      "from": "npc-xbalanque",
+      "to": "npc-lord-of-night",
+      "type": "その他",
+      "label": "冠を贈る",
+      "text": "諸部族をまとめたシュバランケに夜神が冠を授けた。",
+      "source": "Genshin Impact Wiki・Xbalanque",
+      "sourceUrl": "https://genshin-impact.fandom.com/wiki/Xbalanque",
+      "spoiler": true
+    },
+    {
+      "from": "10000062",
+      "to": "10000005",
+      "type": "仲間",
+      "label": "相棒への手紙",
+      "text": "アーロイが主人公の旅人にナタでの近況と戦利品を送り、助力を申し出た。",
+      "source": "原神Wiki・誕生日メール/2025年／4月4日",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E8%AA%95%E7%94%9F%E6%97%A5%E3%83%A1%E3%83%BC%E3%83%AB/2025%E5%B9%B4",
+      "spoiler": false
+    },
+    {
+      "from": "10000074",
+      "to": "10000005",
+      "type": "協力",
+      "label": "論文の手助け",
+      "text": "デートイベントの一つの分岐で、主人公の旅人がレイラの論文完成を手伝う。",
+      "source": "Genshin Impact Wiki・Drowsy Evening Star",
+      "sourceUrl": "https://genshin-impact.fandom.com/wiki/Drowsy_Evening_Star",
+      "spoiler": false
+    },
+    {
+      "from": "npc-caribert",
+      "to": "10000005",
+      "type": "その他",
+      "label": "記憶の中での再会",
+      "text": "カリベルトの記憶の中で空と蛍が束の間の再会を果たす。",
+      "source": "Genshin Impact Wiki・Bedtime Story",
+      "sourceUrl": "https://genshin-impact.fandom.com/wiki/Bedtime_Story",
+      "spoiler": true
+    },
+    {
+      "from": "npc-liben",
+      "to": "10000005",
+      "type": "その他",
+      "label": "百貨珍品の取引",
+      "text": "百貨珍品で主人公の旅人が立本に素材を渡し、報酬を受け取る。",
+      "source": "Genshin Impact Wiki・Marvelous Merchandise",
+      "sourceUrl": "https://genshin-impact.fandom.com/wiki/Marvelous_Merchandise",
+      "spoiler": false
+    },
+    {
+      "from": "npc-katheryne",
+      "to": "10000005",
+      "type": "その他",
+      "label": "依頼の受付",
+      "text": "冒険者協会のキャサリンが主人公の旅人に依頼の仕組みを案内する。",
+      "source": "Genshin Impact Wiki・Every Day a New Adventure",
+      "sourceUrl": "https://genshin-impact.fandom.com/wiki/Every_Day_a_New_Adventure",
+      "spoiler": false
+    },
+    {
+      "from": "npc-timmie",
+      "to": "10000005",
+      "type": "その他",
+      "label": "鳥を巡る仲直り",
+      "text": "依頼の分岐で、主人公の旅人が水鳥のことでティミーに謝ることになる。",
+      "source": "Genshin Impact Wiki・Sorry, Timmie!",
+      "sourceUrl": "https://genshin-impact.fandom.com/wiki/Sorry%2C_Timmie%21",
+      "spoiler": true
+    },
+    {
+      "from": "10000062",
+      "to": "10000007",
+      "type": "仲間",
+      "label": "相棒への手紙",
+      "text": "アーロイが主人公の旅人にナタでの近況と戦利品を送り、助力を申し出た。",
+      "source": "原神Wiki・誕生日メール/2025年／4月4日",
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E8%AA%95%E7%94%9F%E6%97%A5%E3%83%A1%E3%83%BC%E3%83%AB/2025%E5%B9%B4",
+      "spoiler": false
+    },
+    {
+      "from": "10000074",
+      "to": "10000007",
+      "type": "協力",
+      "label": "論文の手助け",
+      "text": "デートイベントの一つの分岐で、主人公の旅人がレイラの論文完成を手伝う。",
+      "source": "Genshin Impact Wiki・Drowsy Evening Star",
+      "sourceUrl": "https://genshin-impact.fandom.com/wiki/Drowsy_Evening_Star",
+      "spoiler": false
+    },
+    {
+      "from": "npc-caribert",
+      "to": "10000007",
+      "type": "その他",
+      "label": "記憶の中での再会",
+      "text": "カリベルトの記憶の中で空と蛍が束の間の再会を果たす。",
+      "source": "Genshin Impact Wiki・Bedtime Story",
+      "sourceUrl": "https://genshin-impact.fandom.com/wiki/Bedtime_Story",
+      "spoiler": true
+    },
+    {
+      "from": "npc-liben",
+      "to": "10000007",
+      "type": "その他",
+      "label": "百貨珍品の取引",
+      "text": "百貨珍品で主人公の旅人が立本に素材を渡し、報酬を受け取る。",
+      "source": "Genshin Impact Wiki・Marvelous Merchandise",
+      "sourceUrl": "https://genshin-impact.fandom.com/wiki/Marvelous_Merchandise",
+      "spoiler": false
+    },
+    {
+      "from": "npc-katheryne",
+      "to": "10000007",
+      "type": "その他",
+      "label": "依頼の受付",
+      "text": "冒険者協会のキャサリンが主人公の旅人に依頼の仕組みを案内する。",
+      "source": "Genshin Impact Wiki・Every Day a New Adventure",
+      "sourceUrl": "https://genshin-impact.fandom.com/wiki/Every_Day_a_New_Adventure",
+      "spoiler": false
+    },
+    {
+      "from": "npc-timmie",
+      "to": "10000007",
+      "type": "その他",
+      "label": "鳥を巡る仲直り",
+      "text": "依頼の分岐で、主人公の旅人が水鳥のことでティミーに謝ることになる。",
+      "source": "Genshin Impact Wiki・Sorry, Timmie!",
+      "sourceUrl": "https://genshin-impact.fandom.com/wiki/Sorry%2C_Timmie%21",
+      "spoiler": true
+    },
+    {
+      "from": "npc-ruu",
+      "to": "npc-paimon",
+      "type": "仲間",
+      "label": "セイライ島への同行",
+      "text": "パイモンと旅人はルーと一緒にセイライ島に向かう。",
+      "source": "Genshin Impact Wiki・The Sun-Wheel and Mt. Kanna",
+      "sourceUrl": "https://genshin-impact.fandom.com/wiki/The_Sun-Wheel_and_Mt._Kanna",
+      "spoiler": true
+    },
+    {
+      "from": "10000117-11701",
+      "to": "npc-paimon",
+      "type": "その他",
+      "label": "人形を託された相手",
+      "text": "オクタヴィアと名乗る魔女が旅人とパイモンに託した人形。",
+      "source": "ゲーム内プロフィール・ドール（男）（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "spoiler": false
+    },
+    {
+      "from": "10000118-11801",
+      "to": "npc-paimon",
+      "type": "その他",
+      "label": "人形を託された相手",
+      "text": "オクタヴィアと名乗る魔女が旅人とパイモンに託した人形。",
+      "source": "ゲーム内プロフィール・ドール（女）（genshin-db 5.2.15）",
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
       "spoiler": false
     }
   ]

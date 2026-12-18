@@ -1,9 +1,10 @@
 import { $, esc, get, option, images, image } from "./common.mjs";
-import { network, edges, colors, orgGroups, orgOptions, orgGroup, normalize, priority } from "./links.mjs?v=50";
+import { network, edges, colors, orgGroups, orgOptions, orgGroup, normalize, priority } from "./links.mjs?v=56";
 async function init() {
-  const [{ characters }, profiles, data, npcs, details] = await Promise.all(
-    [...["characters", "ja-characters", "relations"].map(get),get("npcs").catch(()=>({characters:[]})),get("relation-details").catch(()=>({edges:[]}))],
+  const [{ characters }, profiles, data, npcs, details, supplement] = await Promise.all(
+    [...["characters", "ja-characters", "relations"].map(get),get("npcs").catch(()=>({characters:[]})),get("relation-details").catch(()=>({edges:[]})),get("profile-supplements").catch(()=>({characters:{}}))],
   );
+  for(const [id,p] of Object.entries(supplement.characters))if(!Object.values(profiles).some(x=>String(x.id)===id))profiles[id]={id,...p};
   const nodes = network(characters, profiles, data, npcs.characters, details.edges),
     all = [...nodes.values()],
     q = new URLSearchParams(location.search),
@@ -48,7 +49,7 @@ async function init() {
   }
   $("loading").remove();
   $("relations").hidden = false;
-  const visible = x=>edges(x,$("type").value,$("spoiler").checked).filter(e=>$("mentions").checked||e.label!=="言及").sort((a,b)=>priority(a)-priority(b));
+  const visible = x=>edges(x,$("type").value,$("spoiler").checked).filter(e=>$("mentions").checked||!/言及/.test(e.label)).sort((a,b)=>priority(a)-priority(b));
   for (const k of ["region", "type"]) {
     const vals =
       k === "type"

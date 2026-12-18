@@ -1,6 +1,6 @@
 {
-  "version": "55",
-  "scope": "公式プロフィール・Wiki・任務資料に基づく役職。時点に注意。chartOrgは相関図上の補助的な所属枠で元データを変更しない。",
+  "version": "56",
+  "scope": "役職・職業・肩書き。公職の記載がない場合はプロフィールにある人物紹介を短く記す。rankは同じ枠内の表示順で、指揮関係の根拠にはしない。chartOrgは図上の分類。",
   "roles": [
     {
       "id": "10000003",
@@ -164,28 +164,33 @@
       "role": "魔術師",
       "rank": 1,
       "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%AA%E3%83%8D",
-      "chartOrg": "壁炉の家"
+      "chartOrg": "壁炉の家",
+      "orgSpoiler": true
     },
     {
       "id": "10000083",
       "role": "魔術師助手",
       "rank": 2,
       "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E3%83%AA%E3%83%8D%E3%83%83%E3%83%88",
-      "chartOrg": "壁炉の家"
+      "chartOrg": "壁炉の家",
+      "orgSpoiler": true
     },
     {
       "id": "10000085",
       "role": "潜水士",
       "rank": 2,
       "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%95%E3%82%A9%E3%83%B3%E3%83%86%E3%83%BC%E3%83%8C",
-      "chartOrg": "壁炉の家"
+      "chartOrg": "壁炉の家",
+      "orgSpoiler": true
     },
     {
       "id": "10000096",
       "role": "壁炉の家の長・お父様",
       "rank": 0,
       "sourceUrl": "https://genshin-impact.fandom.com/ja/wiki/%E5%A3%81%E7%82%89%E3%81%AE%E5%AE%B6",
-      "chartOrg": "壁炉の家"
+      "chartOrg": "壁炉の家",
+      "orgSpoiler": true,
+      "spoiler": true
     },
     {
       "id": "10000106",
@@ -204,6 +209,1059 @@
       "role": "栄養士・コーチ",
       "rank": 1,
       "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%A4%E3%82%A2%E3%83%B3%E3%82%B5"
+    },
+    {
+      "id": "10000005",
+      "role": "異世界の旅人",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・旅人（空）（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000007",
+      "role": "異世界の旅人",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・旅人（蛍）（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000016",
+      "role": "モンドの酒造を担う貴公子",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・ディルック（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000020",
+      "role": "狼と暮らす少年",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・レザー（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000022",
+      "role": "吟遊詩人",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・ウェンティ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000023",
+      "role": "万民堂の料理人",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・香菱（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000024",
+      "role": "南十字船隊の頭領",
+      "rank": 0,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・北斗（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000025",
+      "role": "飛雲商会の次男",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%92%83%E6%9C%88",
+      "source": "原神Wiki・璃月港"
+    },
+    {
+      "id": "10000026",
+      "role": "護法夜叉大将",
+      "rank": 1,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・魈（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000029",
+      "role": "爆破の専門家",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・クレー（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000030",
+      "role": "往生堂の客卿",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・鍾離（genshin-db 5.2.15）",
+      "chartOrg": "往生堂"
+    },
+    {
+      "id": "10000031",
+      "role": "自称「断罪の皇女」",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・フィッシュル（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000032",
+      "role": "冒険者",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・ベネット（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000033",
+      "role": "ファトゥス第十一位・公子",
+      "rank": 1,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・タルタリヤ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000035",
+      "role": "不卜廬の薬採り・弟子",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・七七（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000036",
+      "role": "方士",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・重雲（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000039",
+      "role": "バーテンダー",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・ディオナ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000041",
+      "role": "占星術師",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・モナ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000044",
+      "role": "ロックミュージシャン",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・辛炎（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000045",
+      "role": "西風教会のシスター",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・ロサリア（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000046",
+      "role": "往生堂七十七代目堂主",
+      "rank": 0,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・胡桃（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000047",
+      "role": "南十字船隊に同行する浪人",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・楓原万葉（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000048",
+      "role": "法律家",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・煙緋（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000049",
+      "role": "花火屋の店主",
+      "rank": 0,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・宵宮（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000052",
+      "role": "御建鳴神主尊大御所様",
+      "rank": 0,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・雷電将軍（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000053",
+      "role": "終末番の忍",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・早柚（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000054",
+      "role": "現人神の巫女",
+      "rank": 0,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・珊瑚宮心海（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000055",
+      "role": "海祇島の大将",
+      "rank": 1,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・ゴロー（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000056",
+      "role": "天領奉行の大将",
+      "rank": 1,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・九条裟羅（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000057",
+      "role": "荒瀧派の初代親分",
+      "rank": 0,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・荒瀧一斗（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000058",
+      "role": "鳴神大社宮司・八重堂編集長",
+      "rank": 0,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・八重神子（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000059",
+      "role": "天領奉行の探偵",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・鹿野院平蔵（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000060",
+      "role": "総務司所属を名乗る人物",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・夜蘭（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000061",
+      "role": "狛荷屋の配達員",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・綺良々（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000062",
+      "role": "狩人",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・アーロイ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000063",
+      "role": "仙人の弟子",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・申鶴（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000064",
+      "role": "璃月劇の看板役者",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・雲菫（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000065",
+      "role": "荒瀧派の二番手",
+      "rank": 1,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・久岐忍（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000068",
+      "role": "旅商人",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・ドリー（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000070",
+      "role": "ズバイルシアターの踊り子",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・ニィロウ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000072",
+      "role": "アアル村の守護者",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・キャンディス（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000073",
+      "role": "スラサタンナ聖処で暮らす少女",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・ナヒーダ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000074",
+      "role": "理論占星学の学生",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・レイラ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000075",
+      "role": "修験者の姿の放浪者",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・放浪者（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000076",
+      "role": "古代文字・ギミックの研究者",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・ファルザン（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000077",
+      "role": "歌塵浪市真君の末弟子",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・ヨォーヨ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000079",
+      "role": "エルマイト旅団の傭兵",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・ディシア（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000081",
+      "role": "建築デザイナー",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・カーヴェ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000082",
+      "role": "不卜廬の店主",
+      "rank": 0,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・白朮（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000086",
+      "role": "メロピデ要塞の公爵",
+      "rank": 0,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・リオセスリ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000088",
+      "role": "スチームバード新聞の記者",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・シャルロット（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000089",
+      "role": "審判の舞台の花形",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・フリーナ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000090",
+      "role": "特巡隊隊長",
+      "rank": 0,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・シュヴルーズ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000092",
+      "role": "鏢師・威水獣舞隊の責任者",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・嘉明（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000094",
+      "role": "千織屋の店主・デザイナー",
+      "rank": 0,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・千織（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000097",
+      "role": "沈黙の殿の継承者",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・セトス（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000099",
+      "role": "調香師",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・エミリエ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000100",
+      "role": "ナナツカヤンの戦士",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・カチーナ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000101",
+      "role": "竜狩り人",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・キィニチ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000102",
+      "role": "ガイド・マリングッズ店経営",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・ムアラニ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000103",
+      "role": "鋳り師",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・シロネン（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000104",
+      "role": "調停者",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・チャスカ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000105",
+      "role": "謎煙の主出身の青年",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・オロルン（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000108",
+      "role": "籐編み職人",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・藍硯（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000109",
+      "role": "心理療法士・秋沙銭湯の大株主",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・夢見月瑞希（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000111",
+      "role": "戦士・果樹園の世話係",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・ヴァレサ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000112",
+      "role": "元ホテル・ドゥボールのシェフ",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・エスコフィエ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000113",
+      "role": "竜医",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・イファ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000114",
+      "role": "深淵を訪れた武芸の師",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・スカーク（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000115",
+      "role": "西風教会の助祭",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・ダリア（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000116",
+      "role": "万能型ロボット",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・イネファ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000119",
+      "role": "霜月の子の聖女",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・ラウマ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000120",
+      "role": "灯台と墓地を守るライトキーパー",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・フリンズ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000121",
+      "role": "機械技師",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・アイノ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000122",
+      "role": "秘聞の館のオーナー",
+      "rank": 0,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・ネフェル（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000123",
+      "role": "物語から生まれた龍",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・ドゥリン（genshin-db 5.2.15）",
+      "spoiler": true
+    },
+    {
+      "id": "10000124",
+      "role": "秘聞の館の従業員",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・ヤフォダ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000125",
+      "role": "月の少女",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・コロンビーナ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000126",
+      "role": "白馬の仙人",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・兹白（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000127",
+      "role": "ライトキーパーの分隊長",
+      "rank": 1,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・イルーガ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000129",
+      "role": "遠距離小隊副隊長",
+      "rank": 1,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・ローエン（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000130",
+      "role": "冒険者協会支部顧問・博物学者",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・リンネア（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000131",
+      "role": "沈黙の魔女",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・ニコ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000132",
+      "role": "魔女ハンター",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・プルーネ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000133",
+      "role": "ファデュイ執行官第七位・傀儡",
+      "rank": 1,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・サンドローネ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000136",
+      "role": "エネルギーの専門家",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・ミティヤ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000137",
+      "role": "特殊任務隊隊長",
+      "rank": 1,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・バレリー（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000140",
+      "role": "劇団のプリマドンナ",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・ヴォジャニーツァ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000143",
+      "role": "冬契軍司令官",
+      "rank": 0,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・ヴェスナ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000147",
+      "role": "宮廷メイド長",
+      "rank": 1,
+      "sourceUrl": "https://genshin.hoyoverse.com/ja/news/detail/168359",
+      "source": "原神公式・Ver.7.3 新キャラクター",
+      "chartOrg": "スネージナヤパレス"
+    },
+    {
+      "id": "10000148",
+      "role": "雪原の狩人",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・アリョーシャ（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000149",
+      "role": "氷の女皇",
+      "rank": 0,
+      "sourceUrl": "https://genshin.hoyoverse.com/ja/news/detail/168359",
+      "source": "原神公式・Ver.7.3 新キャラクター",
+      "chartOrg": "スネージナヤパレス"
+    },
+    {
+      "id": "10000150",
+      "role": "バレリーナ",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・オデット（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000117-11701",
+      "role": "星々の幻境を探る人形",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・ドール（男）（genshin-db 5.2.15）"
+    },
+    {
+      "id": "10000118-11801",
+      "role": "星々の幻境を探る人形",
+      "rank": 2,
+      "sourceUrl": "https://www.npmjs.com/package/genshin-db/v/5.2.15",
+      "source": "ゲーム内プロフィール・ドール（女）（genshin-db 5.2.15）"
+    },
+    {
+      "id": "npc-paimon",
+      "role": "旅人の同行者",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89",
+      "source": "NPC図鑑・パイモンの人物資料",
+      "spoiler": false
+    },
+    {
+      "id": "npc-dainsleif",
+      "role": "枝を拾う者",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89",
+      "source": "NPC図鑑・ダインスレイヴの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-alice",
+      "role": "魔女A",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89",
+      "source": "NPC図鑑・アリスの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-pierro",
+      "role": "執行官の統括官",
+      "rank": 0,
+      "sourceUrl": "https://wiki.hoyolab.com/pc/genshin/entry/7106?lang=ja-jp",
+      "source": "NPC図鑑・ピエロの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-capitano",
+      "role": "ファトゥス第一位",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89",
+      "source": "NPC図鑑・カピターノの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-dottore",
+      "role": "ファトゥス第二位・研究者",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89",
+      "source": "NPC図鑑・ドットーレの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-pulcinella",
+      "role": "ファデュイ執行官",
+      "rank": 2,
+      "sourceUrl": "https://wiki.hoyolab.com/pc/genshin/entry/7106?lang=ja-jp",
+      "source": "NPC図鑑・プルチネッラの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-pantalone",
+      "role": "ファデュイ執行官",
+      "rank": 2,
+      "sourceUrl": "https://wiki.hoyolab.com/pc/genshin/entry/7106?lang=ja-jp",
+      "source": "NPC図鑑・パンタローネの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-signora",
+      "role": "元ファトゥス第八位",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89",
+      "source": "NPC図鑑・シニョーラの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-rhinedottir",
+      "role": "黄金",
+      "rank": 2,
+      "sourceUrl": "https://ghost.mwb.moe/ja/genshin/main_quest/8020",
+      "source": "NPC図鑑・レインドットの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-vedrfolnir",
+      "role": "予言者",
+      "rank": 2,
+      "sourceUrl": "https://ghost.mwb.moe/ja/genshin/main_quest/8020",
+      "source": "NPC図鑑・ヴェズルフェルニルの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-surtalogi",
+      "role": "極悪騎",
+      "rank": 2,
+      "sourceUrl": "https://ghost.mwb.moe/ja/genshin/main_quest/8020",
+      "source": "NPC図鑑・スルトロッチの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-hroptatyr",
+      "role": "賢者",
+      "rank": 2,
+      "sourceUrl": "https://ghost.mwb.moe/ja/genshin/main_quest/8020",
+      "source": "NPC図鑑・フロプタチュールの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-rerir",
+      "role": "月の狩人",
+      "rank": 2,
+      "sourceUrl": "https://ghost.mwb.moe/ja/genshin/main_quest/8020",
+      "source": "NPC図鑑・レリルの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-caribert",
+      "role": "カーンルイアの少年",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89",
+      "source": "NPC図鑑・カリベルトの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-unknown-god",
+      "role": "謎の神",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93",
+      "source": "NPC図鑑・天理の調停者の人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-dvalin",
+      "role": "東風の龍",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89/%E9%AD%94%E7%A5%9E%E4%BB%BB%E5%8B%99",
+      "source": "NPC図鑑・トワリンの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-andrius",
+      "role": "北風の狼",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%A2%E3%83%B3%E3%83%89",
+      "source": "NPC図鑑・アンドリアスの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-decarabian",
+      "role": "古代モンドの統治者",
+      "rank": 0,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%A2%E3%83%B3%E3%83%89",
+      "source": "NPC図鑑・デカラビアンの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-crepus",
+      "role": "ディルックの父",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%A2%E3%83%B3%E3%83%89",
+      "source": "NPC図鑑・クリプスの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-guizhong",
+      "role": "塵の魔神",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%92%83%E6%9C%88",
+      "source": "NPC図鑑・帰終の人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-azhdaha",
+      "role": "岩龍",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%92%83%E6%9C%88",
+      "source": "NPC図鑑・若陀龍王の人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-bosacius",
+      "role": "騰蛇大元帥",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%92%83%E6%9C%88",
+      "source": "NPC図鑑・浮舎の人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-bonanus",
+      "role": "護法夜叉",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%92%83%E6%9C%88",
+      "source": "NPC図鑑・伐難の人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-menogias",
+      "role": "護法夜叉",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%92%83%E6%9C%88",
+      "source": "NPC図鑑・弥怒の人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-indarias",
+      "role": "護法夜叉",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%92%83%E6%9C%88",
+      "source": "NPC図鑑・応達の人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-skybracer",
+      "role": "仙人",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%92%83%E6%9C%88",
+      "source": "NPC図鑑・移霄導天真君の人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-osial",
+      "role": "渦の魔神",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%92%83%E6%9C%88",
+      "source": "NPC図鑑・オセルの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-liben",
+      "role": "商人",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E7%99%BE%E8%B2%A8%E7%8F%8D%E5%93%81",
+      "source": "NPC図鑑・立本の人物資料",
+      "spoiler": false
+    },
+    {
+      "id": "npc-makoto",
+      "role": "先代雷神",
+      "rank": 0,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%A8%B2%E5%A6%BB",
+      "source": "NPC図鑑・雷電眞の人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-kitsune-saiguu",
+      "role": "白狐の巫女",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%A8%B2%E5%A6%BB",
+      "source": "NPC図鑑・狐斎宮の人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-chiyo",
+      "role": "鬼族の武人",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%A8%B2%E5%A6%BB",
+      "source": "NPC図鑑・御輿千代の人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-sasayuri",
+      "role": "天狗の武人",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%A8%B2%E5%A6%BB",
+      "source": "NPC図鑑・笹百合の人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-orobashi",
+      "role": "海祇大御神",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E7%A8%B2%E5%A6%BB",
+      "source": "NPC図鑑・オロバシの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-ruu",
+      "role": "鶴観の少年",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89",
+      "source": "NPC図鑑・ルーの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-rukkhadevata",
+      "role": "先代草神",
+      "rank": 0,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%82%B9%E3%83%A1%E3%83%BC%E3%83%AB",
+      "source": "NPC図鑑・マハールッカデヴァータの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-deshret",
+      "role": "赤砂の王",
+      "rank": 0,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%82%B9%E3%83%A1%E3%83%BC%E3%83%AB",
+      "source": "NPC図鑑・キングデシェレトの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-nabu",
+      "role": "花神",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%82%B9%E3%83%A1%E3%83%BC%E3%83%AB",
+      "source": "NPC図鑑・ナブ・マリカッタの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-apep",
+      "role": "草龍",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%82%B9%E3%83%A1%E3%83%BC%E3%83%AB",
+      "source": "NPC図鑑・アペプの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-rahman",
+      "role": "雇兵",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89",
+      "source": "NPC図鑑・ラフマンの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-focalors",
+      "role": "水神",
+      "rank": 0,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89",
+      "source": "NPC図鑑・フォカロルスの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-egeria",
+      "role": "先代水神",
+      "rank": 0,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%95%E3%82%A9%E3%83%B3%E3%83%86%E3%83%BC%E3%83%8C",
+      "source": "NPC図鑑・エゲリアの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-elynas",
+      "role": "異界の生物",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%95%E3%82%A9%E3%83%B3%E3%83%86%E3%83%BC%E3%83%8C",
+      "source": "NPC図鑑・エリナスの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-xbalanque",
+      "role": "初代炎神",
+      "rank": 0,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%8A%E3%82%BF",
+      "source": "NPC図鑑・シュバランケの人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-lord-of-night",
+      "role": "ナタの地脈に関わる存在",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%BB%E4%B8%80%E6%97%8F%E3%83%BB%E5%9B%A3%E4%BD%93/%E3%83%8A%E3%82%BF",
+      "source": "NPC図鑑・夜神の人物資料",
+      "spoiler": true
+    },
+    {
+      "id": "npc-katheryne",
+      "role": "冒険者協会の受付",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89",
+      "source": "NPC図鑑・キャサリンの人物資料",
+      "spoiler": false
+    },
+    {
+      "id": "npc-timmie",
+      "role": "モンドの少年",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89",
+      "source": "NPC図鑑・ティミーの人物資料",
+      "spoiler": false
+    },
+    {
+      "id": "npc-verr-goldet",
+      "role": "望舒旅館の経営に携わる人物",
+      "rank": 2,
+      "sourceUrl": "https://wikiwiki.jp/genshinwiki/%E7%99%BB%E5%A0%B4%E4%BA%BA%E7%89%A9%EF%BC%88NPC%EF%BC%89",
+      "source": "NPC図鑑・ヴェル・ゴレットの人物資料",
+      "spoiler": false
     }
   ]
 }

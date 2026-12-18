@@ -1,5 +1,5 @@
 import { $, esc, get, option, image, images } from "./common.mjs";
-import { appearances, gallery } from "./gallery.mjs?v=56";
+import { appearances, gallery } from "./gallery.mjs?v=57";
 
 const colors = {
   炎: "#ff967c",
@@ -17,15 +17,21 @@ const link = (url, title) =>
 const select = $("archive-select"),
   list = $("archive-list"),
   detail = $("archive-detail"),
-  dialog = $("art-dialog");
-const controls = ["query", "region", "element", "rarity", "sort"].map((k) =>
-  $("archive-" + k),
-);
-const [q, r, el, ra, sort] = controls;
+  dialog = $("art-dialog"),
+  models = $("model-dialog");
+const controls = [
+  "query",
+  "region",
+  "element",
+  "rarity",
+  "sort",
+  "content",
+].map((k) => $("archive-" + k));
+const [q, r, el, ra, sort, content] = controls;
 
 function card(x, index) {
-  return `<a class="archive-card" style="--accent:${x.rarity === 5 ? "#e7bf7b" : "#b7a0e5"};--glow:${x.rarity === 5 ? "#846145" : "#62518c"};--el:${colors[x.element] || "#ddd"}" href="archive.html?id=${encodeURIComponent(x.id)}&amp;v=56">
-   <div class="archive-card-image">${index < 8 ? image(x).replace('loading="lazy"', 'fetchpriority="high"') : image(x)}<span class="archive-element">${esc(x.element)}</span></div>
+  return `<a class="archive-card" style="--accent:${x.rarity === 5 ? "#e7bf7b" : "#b7a0e5"};--glow:${x.rarity === 5 ? "#846145" : "#62518c"};--el:${colors[x.element] || "#ddd"}" href="archive.html?id=${encodeURIComponent(x.id)}&amp;v=57">
+   <div class="archive-card-image">${index < 8 ? image(x).replace('loading="lazy"', 'fetchpriority="high"') : image(x)}<span class="archive-element">${esc(x.element)}</span>${x.extra.model ? '<span class="model-badge" aria-label="サイト内3D">3D</span>' : ""}</div>
    <div class="archive-card-text"><strong>${esc(x.name)}</strong><span class="archive-stars">${"★".repeat(x.rarity || 0)}</span><small>${esc(x.region)}</small></div></a>`;
 }
 let items = [],
@@ -37,9 +43,16 @@ function zoom(on) {
   view.scrollLeft = (view.scrollWidth - view.clientWidth) / 2;
   view.scrollTop = (view.scrollHeight - view.clientHeight) / 2;
 }
+// Request a smaller preview from HoYoLAB. Retain the original for zooming.
+function preview(url) {
+  return url + "?x-oss-process=image/resize,w_800/format,webp";
+}
 function show(i) {
   current = (i + items.length) % items.length;
-  const { label, url } = items[current];
+  const { label, url, post } = items[current];
+  $("art-source").hidden = !post;
+  if (post) $("art-source").href = "https://www.hoyolab.com/article/" + post;
+  else $("art-source").removeAttribute("href");
   const source = detail.querySelector(
     `[data-index="${current}"] img.ready`,
   )?.currentSrc;
@@ -54,14 +67,19 @@ function show(i) {
   zoom(false);
   LabImages.load(
     full,
-    [...new Set([source, ...LabImages.candidates(url)].filter(Boolean))],
-    (ok) => {
+    post
+      ? [url, preview(url)]
+      : [...new Set([source, ...LabImages.candidates(url)].filter(Boolean))],
+    (ok, loaded) => {
       if (!full.isConnected) return;
       full.hidden = !ok;
       $("art-msg").textContent = ok
-        ? ""
+        ? post && loaded !== url
+          ? "軽量画像を表示中です。元の投稿からも確認できます。"
+          : ""
         : "画像を取得できませんでした。前後の画像に移動できます。";
     },
+    post ? 45000 : 20000,
   );
 }
 $("art-close").onclick = () => dialog.close();
@@ -76,19 +94,68 @@ dialog.onkeydown = (e) => {
 };
 dialog.onclose = () => $("art-view").replaceChildren();
 
-function tiles(section) {
+function tiles(section, year) {
   return items
     .map(({ section: key, url, label }, i) =>
-      key === section
+      key === section && (!year || items[i].year === year)
         ? `<button type="button" class="${key === "hero" ? "archive-splash" : "art-tile"}" data-art="${esc(url)}" data-index="${i}" aria-label="${esc(label)}を拡大">
- <img data-url="${esc(url)}" alt="${esc(label)}" decoding="async" ${key === "hero" ? 'fetchpriority="high"' : 'loading="lazy"'}>
+ <img data-url="${esc(key === "birthdays" ? preview(url) : url)}" ${key === "birthdays" ? `data-alt="${esc(url)}"` : ""} alt="${esc(label)}" decoding="async" ${key === "hero" ? 'fetchpriority="high"' : 'loading="lazy"'}>
  <span>${key === "hero" ? "全体表示・拡大 ↗" : esc(label)}</span></button>`
         : "",
     )
     .join("");
 }
+function credits(m) {
+  return (
+    link(m.url, "Sketchfab") +
+    "　投稿 " +
+    link(m.author, m.creator) +
+    "　© HoYoverse"
+  );
+}
+function modelSection({ roster, model }) {
+  if (!roster) return "";
+  const external = link(
+    "https://skowt.cc/games/genshin-impact/roster/" + roster,
+    "Skowt で見る",
+  );
+  return `<section id="models"><h2>3Dモデル</h2>
+    ${
+      model
+        ? `<button id="model-launch" type="button" aria-haspopup="dialog">
+      <img alt="" loading="lazy" data-url="${esc(model.poster)}">
+      <span>3Dで見る</span></button>
+      <p class="model-info">ドラッグで回転・ピンチで拡大<br>${credits(model)}</p>`
+        : ""
+    }
+    <div class="model-external">${external}<small>外部サイトの「Models」から選択</small></div></section>`;
+}
+function startViewer({ name, extra: { model } }) {
+  const frame = document.createElement("iframe");
+  frame.title = $("model-caption").textContent = name + " · 3Dモデル";
+  frame.allowFullscreen = true;
+  frame.allow = "autoplay; fullscreen; xr-spatial-tracking";
+  frame.src =
+    "https://sketchfab.com/models/" + model.uid + "/embed?autostart=1";
+  $("model-credit").innerHTML = credits(model);
+  $("model-view").replaceChildren(frame);
+  models.showModal();
+}
+$("model-close").onclick = () => models.close();
+models.onclose = () => $("model-view").replaceChildren();
+
+function birthdaySection({ birthdays }) {
+  if (!birthdays?.length) return "";
+  const years = [...new Set(birthdays.map((b) => b.date.slice(0, 4)))];
+  return `<section id="birthdays">
+   <div class="line"><h2>誕生日イラスト · ${birthdays.length}枚</h2>
+    <select aria-label="誕生日イラストの年" id="birth-year">${years.map((y) => option(y, y + "年")).join("")}${option("", "すべて")}</select></div>
+   <div class="archive-media" id="birthday-art">${tiles("birthdays", years[0])}</div>
+   <small>© HoYoverse · 拡大画面から HoYoLAB の投稿を開けます。</small></section>`;
+}
+
 function video(v) {
-  return `<article class="archive-video"><small>${esc(v.type)}</small><strong>${esc(v.title)}</strong><div class="line"><button data-video="${esc(v.id)}">▷ 映像を開く</button>${link("https://www.youtube.com/watch?v=" + encodeURIComponent(v.id), "YouTube")}</div><div class="video-slot"></div></article>`;
+  return `<article class="archive-video"><img alt="" loading="lazy" data-url="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg"><small>${esc(v.type)}</small><strong>${esc(v.title)}</strong><div class="line"><button data-video="${esc(v.id)}">▷ 映像を開く</button>${link("https://www.youtube.com/watch?v=" + encodeURIComponent(v.id), "YouTube")}</div><div class="video-slot"></div></article>`;
 }
 detail.onclick = (e) => {
   const art = e.target.closest("[data-index]"),
@@ -115,8 +182,8 @@ detail.onclick = (e) => {
 };
 
 async function init() {
-  const [c, p, a, g, m, s] = await Promise.all(
-    [
+  const [c, p, a, g, m, s, extras] = await Promise.all([
+    ...[
       "characters",
       "ja-characters",
       "character-art",
@@ -124,7 +191,8 @@ async function init() {
       "official-media",
       "profile-supplements",
     ].map(get),
-  );
+    get("archive-extras").catch(() => null),
+  ]);
   const profiles = new Map(Object.values(p).map((v) => [String(v.id), v]));
   const rows = c.characters.map((x) => {
     const profile =
@@ -132,6 +200,7 @@ async function init() {
     return {
       ...x,
       profile,
+      extra: extras?.[x.id] || {},
       region: profile.region || "不明・その他",
       num: Number(x.id.split("-")[0]),
     };
@@ -149,22 +218,25 @@ async function init() {
       .join("");
   select.innerHTML =
     option("", "キャラを選択") + rows.map((x) => option(x.id, x.name)).join("");
+  if (!extras) content.hidden = true;
   function renderDetail(x) {
     const { id, profile: p } = x,
       art = a.details[id] || {},
       history = appearances(g, id),
       videos = m.filter((v) => v.characters?.includes(id));
-    items = gallery(x, art, history);
+    items = gallery(x, art, history, x.extra);
     const count = art.costumes?.length || 0;
     detail.innerHTML = `<div class="archive-name"><div><small>${esc(p.title || x.region)}</small><h1>${esc(x.name)}</h1></div><div class="gold">${esc(x.element)}　${"★".repeat(x.rarity)}</div></div>
   ${tiles("hero")}
-  <nav class="archive-detail-nav" aria-label="鑑賞メニュー"><a href="#pictures">画像</a>${count ? '<a href="#outfits">衣装 ' + count + "</a>" : ""}<a href="#wishes">祈願 ${history.length}</a><a href="#films">映像 ${videos.length}</a></nav>
+  <nav class="archive-detail-nav" aria-label="鑑賞メニュー">${x.extra.roster ? '<a class="model-link" href="#models">' + (x.extra.model ? "3Dモデル" : "3D・外部") + "</a>" : ""}<a href="#pictures">画像</a>${x.extra.birthdays ? '<a href="#birthdays">誕生日絵 ' + x.extra.birthdays.length + "</a>" : ""}${count ? '<a href="#outfits">衣装 ' + count + "</a>" : ""}<a href="#wishes">祈願 ${history.length}</a><a href="#films">映像 ${videos.length}</a></nav>
   <section class="panel profile"><strong>${esc([x.region, p.affiliation].filter(Boolean).join(" · "))}</strong>
   <p>${esc(p.description || "")}</p>
   <small>${esc([p.cv?.japanese && "CV　" + p.cv.japanese, p.birthday && "誕生日　" + p.birthday, p.constellation].filter(Boolean).join("　／　"))}</small>
   ${s.characters[id] ? "<p>" + link(s.sourceUrl, "公式紹介") + "　" + link(s.cvSourceUrl, "声優情報") + "</p>" : ""}
-  <div class="archive-detail-nav"><a href="org-chart.html?id=${id}&amp;v=56">国・組織相関図</a><a href="relation.html?id=${id}&amp;v=56">人物相関図</a><a href="character.html?id=${id}&amp;v=56">性能・育成</a><a href="voice-index.html?character=${id}">ボイス資料</a></div></section>
-  <section id="pictures"><h2>イラスト・名刺</h2><div class="archive-media paintings">${tiles("gallery") || "<small>キャラカードは未収録です。</small>"}</div>${art.namecard ? "" : "<small>個別の名刺は未収録です。</small>"}</section>
+  <div class="archive-detail-nav"><a href="org-chart.html?id=${id}&amp;v=57">国・組織相関図</a><a href="relation.html?id=${id}&amp;v=57">人物相関図</a><a href="character.html?id=${id}&amp;v=57">性能・育成</a><a href="voice-index.html?character=${id}">ボイス資料</a></div></section>
+  ${modelSection(x.extra)}
+  <section id="pictures"><h2>イラスト・名刺</h2><div class="archive-media paintings">${tiles("portrait")}${tiles("gallery") || "<small>キャラカードは未収録です。</small>"}</div>${art.namecard ? "" : "<small>個別の名刺は未収録です。</small>"}</section>
+  ${birthdaySection(x.extra)}
   ${count ? '<section id="outfits"><h2>衣装</h2><div class="archive-media costumes">' + tiles("outfits") + "</div></section>" : ""}
   <section><h2>アイコン</h2><div class="icon-grid">${tiles("icons")}</div>
   <details><summary>天賦・命ノ星座のアイコン</summary><div class="icon-grid">${tiles("skills") || "未収録"}</div></details></section>
@@ -179,11 +251,18 @@ async function init() {
   ${tiles(v.id) || "<small>画像未収録</small>"}</article>`,
       )
       .join("") || "登録済み祈願なし"
-  }</div><a href="gacha.html?v=56">祈願履歴を見る ↗</a></section>
+  }</div><a href="gacha.html?v=57">祈願履歴を見る ↗</a></section>
   <section id="films"><h2>公式映像 · ${videos.length}本</h2><div class="archive-media">${videos.map(video).join("") || "登録映像なし"}</div></section>`;
+    if ($("model-launch")) $("model-launch").onclick = () => startViewer(x);
+    if ($("birth-year"))
+      $("birth-year").onchange = (e) => {
+        $("birthday-art").innerHTML = tiles("birthdays", e.target.value);
+        images($("birthday-art"));
+      };
     images(detail);
   }
   function render() {
+    if (models.open) models.close();
     const x = rows.find((x) => x.id === select.value);
     list.hidden = $("archive-tools").hidden = !!x;
     detail.hidden = $("archive-back").hidden = !x;
@@ -196,6 +275,10 @@ async function init() {
     const query = normalize(q.value);
     const shown = rows.filter(
       (x) =>
+        (!content.value ||
+          (content.value === "costumes"
+            ? a.details[x.id]?.costumes?.length
+            : x.extra[content.value])) &&
         (!el.value || x.element === el.value) &&
         (!ra.value || String(x.rarity) === ra.value) &&
         (!r.value || x.region === r.value) &&
@@ -234,10 +317,10 @@ async function init() {
       return;
     }
     if (!detail.hidden)
-      history.replaceState(history.state, "", "?id=" + id + "&v=56");
+      history.replaceState(history.state, "", "?id=" + id + "&v=57");
     else {
       saveList();
-      history.pushState({ fromList: true }, "", "?id=" + id + "&v=56");
+      history.pushState({ fromList: true }, "", "?id=" + id + "&v=57");
     }
     select.value = id;
     render();
@@ -246,7 +329,7 @@ async function init() {
   function back() {
     if (history.state?.fromList) history.back();
     else {
-      history.replaceState(null, "", "?v=56");
+      history.replaceState(null, "", "?v=57");
       select.value = "";
       render();
       scrollTo(0, 0);

@@ -1,0 +1,20 @@
+{
+  "source": "原神公式 Ver.7.3 更新内容・COGNOSPHERE 発表",
+  "sourceUrl": "https://genshin.hoyoverse.com/ja/news/detail/168359",
+  "cvSourceUrl": "https://prtimes.jp/main/html/rd/p/000000482.000096124.html",
+  "characters": {
+    "10000147": {
+      "title": "スネージナヤパレスに侍る影",
+      "region": "スネージナヤ",
+      "affiliation": "スネージナヤパレス",
+      "cv": { "japanese": "原由実" },
+      "description": "宮廷のメイド長。宮殿での務めを厳格に果たし、戦いにも長けている。"
+    },
+    "10000149": {
+      "title": "蘇る霜冠",
+      "region": "スネージナヤ",
+      "cv": { "japanese": "戸松遥" },
+      "description": "スネージナヤを治める氷の女皇。ファデュイの忠誠を受け、天理に抗う。"
+    }
+  }
+}

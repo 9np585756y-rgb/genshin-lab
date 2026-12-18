@@ -1,1 +1,72 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CHARACTER ARCHIVE | GENSHIN LAB</title><link rel="stylesheet" href="labs/base.css"><link rel="stylesheet" href="labs/nav.css?v=55"><link rel="stylesheet" href="labs/archive.css?v=55"><script src="images.js" defer></script><script src="labs/nav.js?v=55" defer></script><script type="module" src="labs/archive.mjs?v=55"></script></head><body><header><a class="brand" href="./">GENSHIN LAB</a><small>Ver.55</small></header><main><section class="panel"><h1>CHARACTER ARCHIVE</h1><p>人物・イラスト・名刺・衣装・祈願・公式映像を楽しむ鑑賞図鑑。性能・育成情報は従来の図鑑に分離しています。</p></section><div class="fields"><label>名前<input type="search" id="archive-query" placeholder="名前・所属・CV"></label><label>地域<select id="archive-region"></select></label><label>元素<select id="archive-element"></select></label><label>レアリティ<select id="archive-rarity"><option value="">全レア</option><option value="5">★5</option><option value="4">★4</option></select></label><label>並び順<select id="archive-sort"><option value="new">キャラID順（降順）</option><option value="name">名前順</option><option value="rarity">★5優先</option></select></label><label>キャラ<select id="archive-select"></select></label></div><p id="archive-status" role="status">読み込み中…</p><div id="archive-list" class="archive-grid"></div><div id="archive-detail" hidden></div><dialog id="art-dialog"><div class="line"><strong id="art-caption"></strong><button id="art-close">閉じる</button></div><img id="art-full" alt=""></dialog></main></body></html>
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="preconnect" href="https://enka.network" />
+    <title>キャラクター鑑賞図鑑 | GENSHIN LAB</title>
+    <link rel="stylesheet" href="labs/base.css" />
+    <link rel="stylesheet" href="labs/nav.css?v=56" />
+    <link rel="stylesheet" href="labs/archive.css?v=56" />
+    <script src="images.js" defer></script>
+    <script src="labs/nav.js?v=56" defer></script>
+    <script type="module" src="labs/archive.mjs?v=56"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./?v=56">GENSHIN LAB</a><small>Ver.56</small>
+    </header>
+    <main>
+      <section id="archive-tools">
+        <div class="archive-title">
+          <div>
+            <small>CHARACTER ARCHIVE</small>
+            <h1>キャラクター鑑賞図鑑</h1>
+          </div>
+          <button id="archive-reset">リセット</button>
+        </div>
+        <div class="archive-search">
+          <input
+            type="search"
+            id="archive-query"
+            placeholder="名前・所属・声優で検索"
+            aria-label="名前・所属・声優"
+          />
+          <select id="archive-region" aria-label="地域"></select>
+          <select id="archive-element" aria-label="元素"></select>
+          <select id="archive-rarity" aria-label="レアリティ">
+            <option value="">全レア</option>
+            <option value="5">★5</option>
+            <option value="4">★4</option>
+          </select>
+          <select id="archive-sort" aria-label="並び順">
+            <option value="new">ID降順</option>
+            <option value="old">ID昇順</option>
+            <option value="name">名前順</option>
+            <option value="rarity">★5優先</option>
+          </select>
+        </div>
+      </section>
+      <div class="archive-bar">
+        <button id="archive-back" hidden>‹ 一覧に戻る</button>
+        <p id="archive-status" role="status">読み込み中…</p>
+        <select aria-label="キャラを選択" id="archive-select"></select>
+      </div>
+      <div id="archive-list" class="archive-grid"></div>
+      <div id="archive-detail" hidden></div>
+      <dialog id="art-dialog" aria-labelledby="art-caption">
+        <div class="line">
+          <strong id="art-caption"></strong
+          ><button id="art-close">閉じる</button>
+        </div>
+        <div id="art-view"><img id="art-full" alt="" /></div>
+        <p id="art-msg" role="status"></p>
+        <div class="art-controls">
+          <button id="art-prev">‹ 前へ</button
+          ><button id="art-zoom">2倍に拡大</button
+          ><button id="art-next">次へ ›</button>
+        </div>
+      </dialog>
+    </main>
+  </body>
+</html>

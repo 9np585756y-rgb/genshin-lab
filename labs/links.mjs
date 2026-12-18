@@ -23,8 +23,8 @@ export function network(chars, profiles, rows, npcs=[], details=[]) {
       x.id,
       {
         ...x,
-        org: info.get(x.id)?.affiliation || "",
-        region: info.get(x.id)?.region || "",
+        org: info.get(x.id.split("-")[0])?.affiliation || "",
+        region: info.get(x.id.split("-")[0])?.region || "",
         kind: "playable",
         edges: [],
       },
